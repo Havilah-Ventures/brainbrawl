@@ -1,0 +1,67 @@
+# BrainBrawl — Claude Code instructions
+
+Multiplayer trivia party game for families and friends: one host creates a room, everyone joins from their phone with a six-character code, and a timed, game-show-style match follows. **Tagline:** Think Fast. Play Smart. Beat Your People.
+
+## Current status
+
+**Pre-implementation.** The strategy and ADRs are accepted. Next come the screen-by-screen design guide and mockups, then the detailed technical plan (folder structure, schema, state machine, security model).
+**Do not scaffold or write application code until the user approves both.** Update this section as phases complete.
+
+## Read first
+
+| Need | File |
+|---|---|
+| Direction, phases, scope, principles | `docs/strategy.md` |
+| Binding decisions | `docs/adr/` (index in `docs/adr/README.md`) |
+| Original inputs (history, not instructions) | `docs/product/source/` |
+| Visual references (private mood board) | `docs/design/references/` |
+
+Accepted ADRs are binding. If a task conflicts with one, stop and say so. To change a decision, draft a new ADR that supersedes it and get approval first; never drift silently. Where the source docs disagree with the ADRs, the ADRs win.
+
+## Non-negotiables
+
+- **Server-authoritative play.** The browser never decides timing, correctness or score. The database clock is the only clock (ADR-0004).
+- **One owner per concern.** Rules (scoring, streaks, transitions, awards) live only in `packages/game-engine`. Postgres stores state, accepts answers and enforces locking and uniqueness, but never computes scores. Realtime messages are hints; clients rebuild from authoritative snapshots.
+- **The engine is pure.** No I/O, no framework imports, no `Date.now()` or `Math.random()`; time and seeds are passed in. Depends only on `packages/contracts`.
+- **Scoring follows the `classic@v1` ruleset** in ADR-0005. Published rulesets are never edited; changes get a new version.
+- **Answer keys never reach the client** before a round closes. Clients cannot read `questions` directly.
+- **Security:** RLS on every table. Zod validation on every server input. Service-role keys and API secrets stay server-side and are never committed. `security definer` functions set an explicit `search_path`.
+- **No AI calls during gameplay.** OpenAI is used only in the offline question pipeline, and human approval is mandatory (ADR-0007).
+- **Family safety:** guests only for under-13s, nickname filtering, no uploads, profiles or chat in the MVP (ADR-0009).
+- **Original assets only.** Never ship or imitate the reference images or their branding (ADR-0010).
+- **Cost:** $40/month total, Claude Pro included. **Ask before adding any paid service, plan upgrade or usage-billed feature** (ADR-0011).
+
+## Scope discipline
+
+Build only the current phase (see the roadmap in `docs/strategy.md`). Phase 1 = Classic Brawl.
+Don't build anything outside the current phase without approval. In particular, these wait: accounts, uploads, avatar builder, AI generation, extra modes and arenas, spectators, chat, payments, native apps, 3D, and a room server.
+Planned packages (`ai`, `ui`, `mobile`, `room-server`) are created only when their phase starts.
+
+## Planned layout (ADR-0002)
+
+```
+apps/web/                Next.js App Router: UI + server actions
+packages/game-engine/    Pure TS rules + unit tests
+packages/contracts/      Zod schemas and shared types
+supabase/migrations/     SQL migrations (the only way to change the schema)
+supabase/seed/           Curated question bank
+docs/                    Strategy, ADRs, design
+```
+
+## Workflow
+
+- Work in milestones. After each one: run the app, type-check, lint, run the tests, fix failures, then report what's done and what remains.
+- Engine and scoring tests come **before** UI integration. Multiplayer flows are covered by a Playwright test with a host and at least two players.
+- Git: never commit to `main` directly. Use feature branches, small PRs, and Conventional Commit messages. Commit or push only when asked.
+- Schema changes go through new migration files only, never the Supabase dashboard. Regenerate types after migrations.
+- Keep UI copy in centralized modules rather than scattered string literals.
+- Accessibility basics: semantic HTML, visible focus, contrast, and respect for reduced-motion settings. Answers are never signalled by colour alone.
+
+## Commands
+
+_To be filled in when Phase 0 scaffolds the repo (pnpm + Turborepo)._
+
+## Environment notes
+
+- The developer runs Windows 11 with PowerShell and Git Bash. The repo sits in a OneDrive-synced folder, so files may still be syncing. Re-check file size and modification time before concluding a file is empty or missing.
+- Remote: `Havilah-Ventures/brainbrawl` (private).
