@@ -195,12 +195,19 @@ export default defineConfig([
           patterns: [
             ...frameworkImports,
             {
-              group: ['zod', 'zod/*', '@brainbrawl/*', '!@brainbrawl/contracts', '!@brainbrawl/contracts/*'],
+              group: [
+                'zod',
+                'zod/*',
+                '@brainbrawl/*',
+                '!@brainbrawl/contracts',
+                '!@brainbrawl/contracts/*',
+              ],
               message: 'The display helpers depend only on contracts types.',
             },
             {
               group: ['../*', '../**'],
-              message: 'Display helpers ship to the browser: they may not import the scoring engine (docs/tech/05).',
+              message:
+                'Display helpers ship to the browser: they may not import the scoring engine (docs/tech/05).',
             },
           ],
         },
