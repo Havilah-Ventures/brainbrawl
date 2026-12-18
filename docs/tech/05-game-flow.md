@@ -111,9 +111,9 @@ Commands are server actions that run the four steps in the [repository structure
 | `removePlayer(playerId)` | Host | — | `remove_player` | — |
 | `leaveRoom()` | Player | — | `leave_room` (passes the host on) | — |
 | `checkHost()` | Any member | — | `transfer_host_if_absent` | — |
-| `startGame()` | Host | `planGame` | `load_game_start`, then `start_game` | `lobby.needPlayers` |
+| `startGame()` | Host | `planGame`, with a seed from `node:crypto` stored on the game | `load_game_start`, then `start_game` | `lobby.needPlayers` · `setup.host.notEnough` (the categories can't fill the game) |
 | `submitAnswer(roundId, choice)` | Eligible player | `closeRound` if this was the last answer | `submit_answer`, then possibly `apply_round_result` | `question.tooLate` |
-| `closeRound(roundId)` | Any member | `closeRound` | `load_round_for_close`, then `apply_round_result` | `too_early` (silent; the phone waits) |
+| `closeRound(roundId)` | Any member | `closeRound` | `load_round_for_close`, then `apply_round_result`; on `stale` it loads and scores again, up to 3 times | none: returns `applied`, `closed` (already closed) or `too_early` (the phone waits) |
 | `voteRematch()` | Game player, in results | — | `vote_rematch` | — |
 | `get_room_snapshot(code)` | Member (direct call) | — | — | not a member |
 | `get_round_question(roundId)` | Member (direct call) | — | — | `retryAfterMs` |

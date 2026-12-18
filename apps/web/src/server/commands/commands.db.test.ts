@@ -3,13 +3,13 @@
 
 import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { GameSettings, type Avatar } from '@brainbrawl/contracts';
-import { getRuleset, planGame, type CandidateQuestion } from '@brainbrawl/game-engine';
+import type { Avatar } from '@brainbrawl/contracts';
 import { createClient } from '@supabase/supabase-js';
 import { afterAll, describe, expect, it } from 'vitest';
-import type { Database, Json } from '../database.types';
+import type { Database } from '../database.types';
 import type { CommandContext } from './context';
 import { createRoom } from './create-room';
+import { closeRound, startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
 import { checkHost, leaveRoom, removePlayer, updateSettings } from './lobby';
 import { peekRoom } from './peek-room';
@@ -181,36 +181,7 @@ describe('joinRoom', () => {
     const { host, roomId, code } = await hostRoom();
     await joinRoom(await player(), { code, nickname: 'Sam', avatar: brawler('hoot') });
 
-    // Start a game as startGame (milestone 1.4) will
-    const start = await db.rpc('load_game_start', { p_user_id: host.userId, p_room_id: roomId });
-    const loaded = start.data as unknown as {
-      settings: unknown;
-      players: string[];
-      candidates: CandidateQuestion[];
-    };
-    const ruleset = getRuleset({ id: 'classic', version: 1 });
-    const plan = planGame({
-      ruleset,
-      settings: GameSettings.parse(loaded.settings),
-      seed: 1,
-      candidates: loaded.candidates,
-      players: loaded.players,
-    });
-    const started = await db.rpc('start_game', {
-      p_user_id: host.userId,
-      p_room_id: roomId,
-      p_plan: {
-        rulesetId: ruleset.id,
-        rulesetVersion: ruleset.version,
-        pacing: ruleset.pacing,
-        answerGraceMs: ruleset.scoring.acceptanceGraceMs,
-        seed: 1,
-        introMs: ruleset.pacing.introMs,
-        rounds: plan.rounds,
-        players: loaded.players,
-      } satisfies Record<string, unknown> as unknown as Json,
-    });
-    expect(started.error).toBeNull();
+    expect(await startGame(host, { roomId })).toMatchObject({ ok: true });
 
     const late = await joinRoom(await player(), { code, nickname: 'Kim', avatar: brawler('pip') });
     expect(late).toMatchObject({ ok: true, value: { late: { firstRoundNo: 2 } } });
@@ -327,6 +298,165 @@ describe('peekRoom', () => {
     expect(await peekRoom(await player(), { code })).toEqual({
       ok: false,
       error: 'join.error.ended',
+    });
+  });
+});
+
+/** Moves a round in time, as if its question appeared `agoMs` ago. */
+async function revealed(roundId: string, agoMs: number, timeLimitMs = 20_000) {
+  const revealedAt = Date.now() - agoMs;
+  const { error } = await db
+    .from('rounds')
+    .update({
+      intro_at: new Date(revealedAt - 3000).toISOString(),
+      revealed_at: new Date(revealedAt).toISOString(),
+      ends_at: new Date(revealedAt + timeLimitMs).toISOString(),
+    })
+    .eq('id', roundId);
+  if (error) throw error;
+}
+
+/** The current round and its correct slot, read with the server's key (never sent to phones). */
+async function currentRound(gameId: string) {
+  const { data, error } = await db
+    .from('rounds')
+    .select('id, round_no, status, option_order, questions(correct_index)')
+    .eq('game_id', gameId)
+    .eq('status', 'scheduled')
+    .order('round_no')
+    .limit(1)
+    .single();
+  if (error) throw error;
+  const correct = data.option_order.indexOf(data.questions.correct_index);
+  return { id: data.id, no: data.round_no, correct, wrong: (correct + 1) % 4 };
+}
+
+async function twoPlayerGame() {
+  const room = await hostRoom();
+  const sam = await player();
+  await joinRoom(sam, { code: room.code, nickname: 'Sam', avatar: brawler('hoot') });
+  const started = await startGame(room.host, { roomId: room.roomId });
+  if (!started.ok) throw new Error(started.error);
+  return { ...room, sam, gameId: started.value.gameId };
+}
+
+describe('game commands', () => {
+  it('starts a game only for the host, with two connected players', async () => {
+    const { host, roomId, code } = await hostRoom();
+    expect(await startGame(host, { roomId })).toEqual({ ok: false, error: 'lobby.needPlayers' });
+
+    const sam = await player();
+    await joinRoom(sam, { code, nickname: 'Sam', avatar: brawler('hoot') });
+    expect(await startGame(sam, { roomId })).toEqual({ ok: false, error: 'stale' });
+
+    const started = await startGame(host, { roomId });
+    expect(started.ok).toBe(true);
+    const gameId = started.ok ? started.value.gameId : '';
+    const { count } = await db
+      .from('rounds')
+      .select('id', { count: 'exact', head: true })
+      .eq('game_id', gameId);
+    expect(count).toBe(settings.questionCount);
+    expect(await startGame(host, { roomId })).toEqual({ ok: false, error: 'stale' });
+  });
+
+  it('asks for more categories when they cannot fill the game', async () => {
+    const host = await player();
+    const created = await createRoom(host, {
+      settings: { ...settings, categories: ['general'] },
+      nickname: 'Ada',
+      avatar: brawler('bolt'),
+    });
+    if (!created.ok) throw new Error(created.error);
+    await joinRoom(await player(), {
+      code: created.value.code,
+      nickname: 'Sam',
+      avatar: brawler('hoot'),
+    });
+    expect(await startGame(host, { roomId: created.value.roomId })).toEqual({
+      ok: false,
+      error: 'setup.host.notEnough',
+    });
+  });
+
+  it('scores answers, and the last one closes the round', async () => {
+    const { host, sam, gameId } = await twoPlayerGame();
+    const round = await currentRound(gameId);
+    expect(await submitAnswer(host, { roundId: round.id, choice: round.correct })).toEqual({
+      ok: false,
+      error: 'question.tooLate',
+    });
+
+    await revealed(round.id, 2000);
+    expect(await submitAnswer(host, { roundId: round.id, choice: round.correct })).toEqual({
+      ok: true,
+      value: { answered: 1, eligible: 2, closed: false },
+    });
+    expect(await submitAnswer(host, { roundId: round.id, choice: round.wrong })).toEqual({
+      ok: false,
+      error: 'stale',
+    });
+    expect(await submitAnswer(sam, { roundId: round.id, choice: round.wrong })).toEqual({
+      ok: true,
+      value: { answered: 2, eligible: 2, closed: true },
+    });
+
+    const { data: scores } = await db
+      .from('game_players')
+      .select('score, streak, rank, room_players(nickname)')
+      .eq('game_id', gameId)
+      .order('rank');
+    // Correct about 2 s into 20 s: 1000 + speed, no streak bonus on the first.
+    expect(scores?.map((p) => [p.room_players.nickname, p.rank, p.streak])).toEqual([
+      ['Ada', 1, 1],
+      ['Sam', 2, 0],
+    ]);
+    expect(scores?.[0]?.score).toBeGreaterThan(1400);
+    expect(scores?.[1]?.score).toBe(0);
+    expect((await currentRound(gameId)).no).toBe(2);
+  });
+
+  it('closes at the deadline once, for anyone in the room, and refuses late answers', async () => {
+    const { host, sam, gameId } = await twoPlayerGame();
+    const round = await currentRound(gameId);
+    await revealed(round.id, 2000);
+    expect(await closeRound(sam, { roundId: round.id })).toEqual({
+      ok: true,
+      value: { status: 'too_early' },
+    });
+
+    // 20.6 s after it appeared: past the 20 s limit and the 500 ms grace.
+    await revealed(round.id, 20_600);
+    expect(await submitAnswer(host, { roundId: round.id, choice: round.correct })).toEqual({
+      ok: false,
+      error: 'question.tooLate',
+    });
+    expect(await closeRound(sam, { roundId: round.id })).toEqual({
+      ok: true,
+      value: { status: 'applied' },
+    });
+    expect(await closeRound(host, { roundId: round.id })).toEqual({
+      ok: true,
+      value: { status: 'closed' },
+    });
+
+    const outsider = await player();
+    expect(await closeRound(outsider, { roundId: round.id })).toEqual({
+      ok: false,
+      error: 'stale',
+    });
+  });
+
+  it('refuses input the UI never sends', async () => {
+    const { host, gameId } = await twoPlayerGame();
+    const round = await currentRound(gameId);
+    expect(await submitAnswer(host, { roundId: round.id, choice: 4 })).toEqual({
+      ok: false,
+      error: 'state.error.title',
+    });
+    expect(await closeRound(host, { roundId: 'nope' })).toEqual({
+      ok: false,
+      error: 'state.error.title',
     });
   });
 });

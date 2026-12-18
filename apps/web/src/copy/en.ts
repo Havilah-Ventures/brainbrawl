@@ -62,6 +62,7 @@ export const en = {
   'setup.host.estimate': 'About {min} minutes · {n} questions',
   'setup.host.submit': 'Open the room',
   'setup.host.save': 'Save settings',
+  'setup.host.notEnough': 'Not enough questions in these categories. Add another one.',
   'setup.familyFriendly.label': 'Family-friendly',
   'setup.familyFriendly.on': 'Questions suitable for all ages',
   'setup.familyFriendly.off': 'Off: questions may suit adults only',

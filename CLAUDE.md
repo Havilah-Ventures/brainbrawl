@@ -4,7 +4,7 @@ Multiplayer trivia party game for families and friends: one host creates a room,
 
 ## Current status
 
-**Phase 1 (Classic Brawl) in progress.** The strategy, the ADRs, the design guide (PR #1) and the technical plan (PR #2) are approved. Phase 0 is complete. In Phase 1, the engine (1.1), the schema and functions (1.2) and rooms (1.3) are merged, and 1.4, the game loop, is next. Milestones are listed in `docs/tech/07-testing-and-delivery.md#milestones`. Update this section as milestones complete.
+**Phase 1 (Classic Brawl) in progress.** The strategy, the ADRs, the design guide (PR #1) and the technical plan (PR #2) are approved. Phase 0 is complete. In Phase 1, the engine (1.1), the schema and functions (1.2) and rooms (1.3) are merged, and 1.4, the game loop, is under way. Milestones are listed in `docs/tech/07-testing-and-delivery.md#milestones`. Update this section as milestones complete.
 
 ## Read first
 

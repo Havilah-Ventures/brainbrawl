@@ -44,3 +44,16 @@ export type RemovePlayerInput = z.infer<typeof RemovePlayerInput>;
 /** Leave the room, or check whether an absent host should hand over. */
 export const RoomInput = z.strictObject({ roomId: RoomId });
 export type RoomInput = z.infer<typeof RoomInput>;
+
+const RoundId = z.uuid();
+
+/** Tap an answer: the display slot (0–3). The server stamps the time (ADR-0004). */
+export const SubmitAnswerInput = z.strictObject({
+  roundId: RoundId,
+  choice: z.int().min(0).max(3),
+});
+export type SubmitAnswerInput = z.infer<typeof SubmitAnswerInput>;
+
+/** Ask the server to close a round whose time is up. */
+export const CloseRoundInput = z.strictObject({ roundId: RoundId });
+export type CloseRoundInput = z.infer<typeof CloseRoundInput>;
