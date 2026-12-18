@@ -17,6 +17,10 @@ export const RoomCodeInput = z.string().max(32);
 
 const RoomId = z.uuid();
 
+/** Look at a room before joining it: does it exist, and which Brawlers are taken. */
+export const PeekRoomInput = z.strictObject({ code: RoomCodeInput });
+export type PeekRoomInput = z.infer<typeof PeekRoomInput>;
+
 export const CreateRoomInput = z.strictObject({
   settings: GameSettings,
   nickname: NicknameInput,

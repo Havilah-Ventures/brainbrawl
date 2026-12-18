@@ -12,6 +12,7 @@ import type { CommandContext } from './context';
 import { createRoom } from './create-room';
 import { joinRoom } from './join-room';
 import { checkHost, leaveRoom, removePlayer, updateSettings } from './lobby';
+import { peekRoom } from './peek-room';
 
 const status = Object.fromEntries(
   execSync('pnpm exec supabase status -o env', {
@@ -262,6 +263,70 @@ describe('lobby commands', () => {
     ).toEqual({
       ok: false,
       error: 'state.error.title',
+    });
+  });
+});
+
+describe('peekRoom', () => {
+  it('shows which Brawlers are taken, and no names', async () => {
+    const { code } = await hostRoom();
+    const peek = await peekRoom(await player(), { code: code.toLowerCase() });
+    expect(peek).toEqual({ ok: true, value: { code, taken: ['bolt'], you: null } });
+  });
+
+  it('recognises a player coming back', async () => {
+    const { host, code } = await hostRoom();
+    expect(await peekRoom(host, { code })).toEqual({
+      ok: true,
+      value: { code, taken: [], you: { nickname: 'Ada', avatar: 'bolt' } },
+    });
+  });
+
+  it('reports missing, closed, full and removed rooms as the Join screen shows them', async () => {
+    expect(await peekRoom(await player(), { code: '222222' })).toEqual({
+      ok: false,
+      error: 'join.error.notFound',
+    });
+
+    const { host, roomId, code } = await hostRoom();
+    const kim = await player();
+    const joined = await joinRoom(kim, { code, nickname: 'Kim', avatar: brawler('pip') });
+    await removePlayer(host, { roomId, playerId: joined.ok ? joined.value.playerId : '' });
+    expect(await peekRoom(kim, { code })).toEqual({ ok: false, error: 'state.removed.title' });
+
+    const presets = [
+      'ember',
+      'mochi',
+      'fizz',
+      'spark',
+      'taro',
+      'mango',
+      'chip',
+      'nova',
+      'chomp',
+      'brick',
+      'gizmo',
+    ];
+    for (const [i, presetId] of presets.entries()) {
+      await joinRoom(await player(), {
+        code,
+        nickname: `Player ${String(i)}`,
+        avatar: brawler(presetId),
+      });
+    }
+    expect(await peekRoom(await player(), { code })).toEqual({
+      ok: false,
+      error: 'join.error.full',
+    });
+    expect((await peekRoom(host, { code })).ok).toBe(true);
+
+    await db
+      .from('rooms')
+      .update({ status: 'closed', closed_at: new Date().toISOString() })
+      .eq('id', roomId);
+    expect(await peekRoom(await player(), { code })).toEqual({
+      ok: false,
+      error: 'join.error.ended',
     });
   });
 });

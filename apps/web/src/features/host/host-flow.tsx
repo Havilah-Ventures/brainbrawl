@@ -1,0 +1,96 @@
+'use client';
+
+import type { CommandError, GameSettings } from '@brainbrawl/contracts';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { t } from '@/copy';
+import { createRoomAction } from '@/features/entry/actions';
+import { errorText } from '@/features/entry/error-text';
+import { pickBrawler } from '@/features/entry/pick-brawler';
+import { PlayerSetup, type PlayerChoice } from '@/features/entry/player-setup';
+import { loadProfile, saveLastRoom, saveProfile } from '@/features/entry/profile';
+import { ensureSignedIn } from '@/lib/supabase-browser';
+import { useMounted } from '@/lib/use-mounted';
+import type { SettingsOptions } from '@/server/ruleset';
+import { HostSetup } from './host-setup';
+
+/** Create: Player setup ("You're hosting"), then Host setup, then the lobby (design guide §13 flow). */
+export function HostFlow({ options }: { options: SettingsOptions }) {
+  // The remembered profile and the random Brawler exist only in the browser.
+  return useMounted() ? <HostSteps options={options} /> : null;
+}
+
+function HostSteps({ options }: { options: SettingsOptions }) {
+  const router = useRouter();
+  const [profile] = useState(loadProfile);
+  const [suggested] = useState(() => pickBrawler([], profile?.avatar ?? null));
+  const [player, setPlayer] = useState<PlayerChoice | null>(null);
+  const [editingPlayer, setEditingPlayer] = useState(true);
+  const [settings, setSettings] = useState<GameSettings>(options.defaults);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<CommandError | null>(null);
+
+  async function open() {
+    if (!player) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await ensureSignedIn();
+      const created = await createRoomAction({
+        settings,
+        nickname: player.nickname,
+        avatar: { kind: 'preset', presetId: player.avatar },
+      });
+      if (!created.ok) {
+        setError(created.error);
+        if (created.error === 'join.nickname.rejected') setEditingPlayer(true);
+        return;
+      }
+      saveProfile(player);
+      saveLastRoom(created.value.code);
+      router.push(`/r/${created.value.code}`);
+    } catch {
+      setError('state.error.title');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (editingPlayer) {
+    return (
+      <PlayerSetup
+        title={t('setup.player.hostTitle')}
+        submitLabel={t('setup.player.hostSubmit')}
+        initial={{
+          nickname: player?.nickname ?? profile?.nickname ?? '',
+          avatar: player?.avatar ?? suggested,
+        }}
+        taken={[]}
+        busy={false}
+        error={
+          error === 'join.nickname.rejected' ? { about: 'name', text: errorText(error) } : null
+        }
+        onBack="/"
+        onSubmit={(choice) => {
+          setPlayer(choice);
+          setError(null);
+          setEditingPlayer(false);
+        }}
+      />
+    );
+  }
+
+  return (
+    <HostSetup
+      options={options}
+      value={settings}
+      onChange={setSettings}
+      busy={busy}
+      error={error ? errorText(error) : null}
+      onBack={() => {
+        setEditingPlayer(true);
+      }}
+      onSubmit={() => void open()}
+    />
+  );
+}

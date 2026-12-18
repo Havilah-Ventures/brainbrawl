@@ -1,0 +1,183 @@
+/* Form controls (design guide §12), ported from docs/design/mockups/mockup.css. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font: var(--bb-typography-label);
+  display: flex;
+  justify-content: space-between;
+}
+.count {
+  color: var(--bb-semantic-text-muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.input {
+  min-height: 56px;
+  padding: 0 16px;
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-semantic-bg-input);
+  border: 2px solid var(--bb-semantic-border-strong);
+  color: var(--bb-semantic-text-primary);
+  font: var(--bb-typography-bodyStrong);
+  font-size: 18px;
+}
+.input::placeholder {
+  color: var(--bb-semantic-text-muted);
+  font-weight: 400;
+}
+.input:focus-visible {
+  outline: none;
+  border-color: var(--bb-semantic-border-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bb-semantic-border-focus) 20%, transparent);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--bb-semantic-feedback-wrong);
+}
+
+.message {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font: var(--bb-typography-label);
+  font-weight: 500;
+  color: var(--bb-semantic-text-secondary);
+}
+.message svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+}
+.error {
+  color: var(--bb-semantic-feedback-wrong);
+}
+
+.sectionLabel {
+  font: var(--bb-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--bb-semantic-text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+.sectionLabel b {
+  color: var(--bb-semantic-text-secondary);
+  font-weight: 600;
+}
+
+/* Segmented control and radio grids use real radio inputs, hidden but focusable. */
+.srOnlyInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--bb-semantic-border-subtle);
+  border-radius: var(--bb-radius-pill);
+  background: var(--bb-semantic-bg-input);
+  margin: 0;
+}
+.segment {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  border-radius: var(--bb-radius-pill);
+  color: var(--bb-semantic-text-secondary);
+  font: var(--bb-typography-label);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.segment:has(input:checked) {
+  background: var(--bb-semantic-text-primary);
+  color: var(--bb-semantic-text-onAccent);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 40%);
+}
+.segment:has(input:focus-visible) {
+  outline: 3px solid var(--bb-semantic-border-focus);
+  outline-offset: 3px;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-semantic-bg-raised);
+  border: 1px solid var(--bb-semantic-border-subtle);
+}
+.switchRow > div {
+  flex: 1;
+}
+.switchRow b {
+  font: var(--bb-typography-bodyStrong);
+  display: block;
+}
+.switchRow small {
+  font: var(--bb-typography-label);
+  font-weight: 400;
+  color: var(--bb-semantic-text-secondary);
+}
+.switch {
+  position: relative;
+  width: 70px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--bb-radius-pill);
+  border: 2px solid var(--bb-semantic-border-strong);
+  background: var(--bb-semantic-bg-input);
+  cursor: pointer;
+  padding: 0;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bb-semantic-text-secondary);
+  transition: transform var(--bb-motion-duration-base) var(--bb-motion-easing-standard);
+}
+.switch[aria-checked='true'] {
+  background: var(--bb-semantic-feedback-correct);
+  border-color: var(--bb-semantic-feedback-correct);
+}
+.switch[aria-checked='true']::after {
+  transform: translateX(34px);
+  background: var(--bb-semantic-text-onAccent);
+}
+.switchState {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 800 9px/1 var(--bb-font-family-display);
+  letter-spacing: 0.06em;
+  color: var(--bb-semantic-text-secondary);
+  right: 7px;
+}
+.switch[aria-checked='true'] .switchState {
+  right: auto;
+  left: 9px;
+  color: var(--bb-semantic-text-onAccent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch::after {
+    transition: none;
+  }
+}
