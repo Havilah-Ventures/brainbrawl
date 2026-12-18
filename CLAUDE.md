@@ -70,6 +70,7 @@ Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by 
 | `pnpm lint` / `pnpm lint:fix` | ESLint over the whole repo, including the architecture rules |
 | `pnpm format` | Prettier (Markdown and `docs/` are formatted by hand) |
 | `pnpm typecheck` / `pnpm test` / `pnpm build` / `pnpm dev` | Through Turborepo |
+| `pnpm design:build` / `pnpm design:check` | Regenerate design files from `tokens.json` / WCAG contrast check |
 
 The full planned list is in `docs/tech/02-tooling-and-ci.md#scripts`; add rows here as they land.
 
