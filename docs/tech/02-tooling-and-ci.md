@@ -19,7 +19,7 @@ Implements [ADR-0003](../adr/0003-technology-stack.md) (stack) and [ADR-0013](..
 | Property tests | fast-check (dev only) | Scoring invariants; see [Tests](#tests) |
 | Database tests | pgTAP via `supabase test db` | |
 | End-to-end | Playwright | Chromium with phone-sized contexts |
-| Local backend | Supabase CLI (dev dependency) | Needs Docker Desktop (approved, [Q2](README.md#owner-questions)) |
+| Local backend | Supabase CLI 3 (dev dependency; config in `supabase/config.jsonc`) | Needs Docker Desktop (approved, [Q2](README.md#owner-questions)) |
 
 ## TypeScript layout
 
@@ -117,7 +117,8 @@ PR / push ─►│ install · format · lint · typecheck · unit    │
             └────────────────────────────┘     └───────────────────────┘
 ```
 
-- **database** proves migrations apply cleanly to an empty database (ADR-0013), runs pgTAP and fails if `database.types.ts` is out of date.
+- **database** proves migrations apply cleanly to an empty database (ADR-0013), runs pgTAP and fails if `database.types.ts` is out of date. It runs on every PR for now (no docs-only path filter yet), since only `static` is a required check.
+- **Scripts in TypeScript** (the seed builder) run directly on Node 26 with type stripping, so `contracts` imports carry `.ts` extensions and every package sets `erasableSyntaxOnly`.
 - **e2e** uploads the Playwright trace and video only when a test fails.
 - **Docs-only changes** (only `docs/**` or `*.md`) skip the database and e2e jobs through path filters, so a typo fix costs about 3 minutes.
 - **Concurrency:** a new push cancels the running workflow for the same branch.

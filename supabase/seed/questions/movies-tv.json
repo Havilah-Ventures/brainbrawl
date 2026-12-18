@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "tv-0001",
+    "text": "In The Lion King (1994), who murders Simba's father, Mufasa?",
+    "options": ["Scar", "Rafiki", "Zazu", "Timon"],
+    "correct": 0,
+    "explanation": "Simba's uncle Scar murders Mufasa and tricks Simba into thinking it was his fault.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Simba",
+      "quote": "starting as a cub where he flees the Pride Lands after his father, Mufasa, is murdered by his uncle, Scar"
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0002",
+    "text": "Toy Story (1995) was the first entirely computer-animated feature film. Which studio made it?",
+    "options": ["DreamWorks", "Illumination", "Pixar", "Aardman"],
+    "correct": 2,
+    "explanation": "Toy Story was Pixar's first feature film, made for Walt Disney Pictures.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Toy_Story",
+      "quote": "The first entirely computer-animated feature film, as well as the first feature film produced by Pixar Animation Studios for Walt Disney Pictures"
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation"]
+  }
+]

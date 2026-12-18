@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "geo-0001",
+    "text": "What is the largest ocean on Earth?",
+    "options": ["Atlantic", "Indian", "Pacific", "Arctic"],
+    "correct": 2,
+    "explanation": "The Pacific is the largest and deepest of Earth's five oceans.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+      "quote": "The Pacific Ocean is the largest and deepest of Earth's five oceanic divisions."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["oceans"]
+  },
+  {
+    "ref": "geo-0002",
+    "text": "What is the capital city of Canada?",
+    "options": ["Toronto", "Ottawa", "Vancouver", "Montreal"],
+    "correct": 1,
+    "explanation": "Ottawa, in Ontario, is Canada's capital, though Toronto is its largest city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ottawa",
+      "quote": "Ottawa is the capital city of Canada."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals"]
+  }
+]

@@ -74,6 +74,10 @@ Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by 
 | `pnpm dev` | Web app at http://localhost:3000 (Next dev server) |
 | `pnpm design:build` / `pnpm design:check` | Regenerate design files from `tokens.json` / WCAG contrast check |
 | `pnpm design:sync` | Copy tokens, Brawlers and brand assets from `docs/design` into the app; commit the result |
+| `pnpm db:start` / `pnpm db:stop` | Local Supabase in Docker (Studio at http://localhost:54323) |
+| `pnpm db:reset` / `pnpm db:test` | Rebuild the local database from migrations and seed / pgTAP tests |
+| `pnpm db:new <name>` / `pnpm db:types` | New migration / regenerate `apps/web/src/server/database.types.ts` |
+| `pnpm seed:build` | Validate `supabase/seed/questions/*.json` and regenerate `seed.sql`; commit the result |
 
 The full planned list is in `docs/tech/02-tooling-and-ci.md#scripts`; add rows here as they land.
 

@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "mu-0001",
+    "text": "How many keys does a standard modern piano have?",
+    "options": ["76", "88", "92", "64"],
+    "correct": 1,
+    "explanation": "Modern pianos have 88 black and white keys, with a couple of rare exceptions.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Piano",
+      "quote": "Modern pianos have a row of 88 black and white keys"
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0002",
+    "text": "How many strings does a typical guitar have?",
+    "options": ["Four", "Five", "Three", "Six"],
+    "correct": 3,
+    "explanation": "Most guitars have six strings; twelve-string guitars and other variants also exist.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Guitar",
+      "quote": "The guitar is a stringed musical instrument that is usually fretted and typically has six or twelve strings"
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  }
+]
