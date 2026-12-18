@@ -83,7 +83,12 @@ supabase/              Migrations, seed questions, database tests
 
 ## Getting started
 
-Setup steps arrive with Phase 0. It will need Node.js (LTS), pnpm and Docker Desktop for the local Supabase stack.
+Phase 0 is in progress; there is no app to run yet. You need pnpm 12 (`npm i -g pnpm@12`) and, from milestone 0.5, Docker Desktop for the local Supabase stack. pnpm downloads the right Node.js version for the repo by itself.
+
+```sh
+pnpm install
+pnpm check      # format, lint, typecheck, tests
+```
 
 ## Contributing
 

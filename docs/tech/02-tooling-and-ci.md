@@ -6,14 +6,14 @@ Implements [ADR-0003](../adr/0003-technology-stack.md) (stack) and [ADR-0013](..
 
 | Tool | Choice | Notes |
 |---|---|---|
-| Node | Current LTS (24 at time of writing) | Pinned in `.nvmrc` and `engines`; CI reads `.nvmrc` |
-| Package manager | pnpm 10 | Pinned with the `packageManager` field. Lifecycle scripts are blocked except an allow-list (`onlyBuiltDependencies`), and `minimumReleaseAge` holds back versions published in the last day, a guard against hijacked packages |
+| Node | 26 (Active LTS) | Pinned in `package.json` `devEngines.runtime`: pnpm downloads Node 26 for this repo's scripts, whatever Node the machine has. `.nvmrc` says the same for CI and editors |
+| Package manager | pnpm 12 | Pinned with the `packageManager` field. Dependency install scripts are blocked unless listed in `allowBuilds`, and `minimumReleaseAge: 1440` holds back versions published in the last day, a guard against hijacked packages. Both live in `pnpm-workspace.yaml` |
 | Monorepo tasks | Turborepo | Local cache only. Remote caching stays off: it needs a Vercel token in CI and isn't needed at this size |
-| Language | TypeScript, `strict` | Plus `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax` |
+| Language | TypeScript 6.0, `strict` | Plus `noUncheckedIndexedAccess`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`, `verbatimModuleSyntax`. Held at 6.0 because `typescript-eslint` doesn't support TypeScript 7 yet; Dependabot ignores TypeScript majors until it does |
 | Framework | Next.js App Router, React | `transpilePackages` for the two internal packages |
 | Styling | Tailwind CSS 4, shadcn/ui | Tokens arrive as CSS variables; see [Design tokens](#design-tokens-in-the-app) |
 | Fonts | Unbounded and Inter through `next/font` | Downloaded at build time and served from our own domain, so players' browsers never call Google |
-| Lint | ESLint (flat config) with `typescript-eslint`, React, hooks, Next and `jsx-a11y` rules | Run through the ESLint CLI |
+| Lint | ESLint 10 (flat config) with `typescript-eslint` (strict, type-aware) and `import-x`; React, hooks, Next and `jsx-a11y` rules join with the web app | One run over the whole repo from the root, cached; no per-package lint task |
 | Format | Prettier | `endOfLine: "lf"`, matching `.gitattributes` |
 | Unit tests | Vitest | One root config with a project per package |
 | Property tests | fast-check (dev only) | Scoring invariants; see [Tests](#tests) |
@@ -38,7 +38,7 @@ Rules in CLAUDE.md that a machine can check are checked by a machine, so they su
 
 | Rule | Enforced by |
 |---|---|
-| The engine has no I/O, clock or randomness | 1. Its `tsconfig` has `types: []` and no DOM lib, so `window`, `fetch`, `process` and `setTimeout` don't type-check. 2. ESLint bans `Date.now()`, `new Date()`, `Math.random()`, `crypto`, `performance` and `console` in `packages/game-engine/src`. 3. Its `package.json` lists only `@brainbrawl/contracts`, and ESLint's `import/no-extraneous-dependencies` rejects anything else |
+| The engine has no I/O, clock or randomness | 1. Its `tsconfig` has `types: []` and no DOM lib, so `window`, `fetch`, `process` and `setTimeout` don't type-check. 2. ESLint bans `Date.now()`, `new Date()`, `Math.random()`, `crypto`, `performance` and `console` in `packages/game-engine/src`. 3. Its `package.json` lists only `@brainbrawl/contracts`, and ESLint's `import-x/no-extraneous-dependencies` rejects anything else |
 | `contracts` depends only on Zod | Same `package.json` and lint rule |
 | Packages never import from apps | `no-restricted-imports` on `@brainbrawl/web` and relative paths that climb out of a package |
 | Server code never reaches the browser | Every file in `apps/web/src/server/` imports `server-only`, so a client import fails the build. The secret key is read only in `server/supabase.ts` |
@@ -84,7 +84,8 @@ Root `package.json`, so every command is `pnpm <name>` from the repo root.
 | Script | Does |
 |---|---|
 | `dev` | Start the web app (Supabase must be running) |
-| `build` · `typecheck` · `lint` · `test` | Through Turborepo, across the workspace |
+| `build` · `typecheck` · `test` | Through Turborepo, across the workspace |
+| `lint` · `lint:fix` | ESLint once over the whole repo |
 | `format` · `format:check` | Prettier |
 | `check` | `format:check` + `lint` + `typecheck` + `test`: the pre-PR command |
 | `db:start` · `db:stop` | Local Supabase up and down |
