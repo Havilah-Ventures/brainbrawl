@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="mochi-title">
+<title id="mochi-title">Mochi</title>
+<defs>
+<radialGradient id="mochi-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#26C2B4"/><stop offset="1" stop-color="#0B4744"/></radialGradient>
+<clipPath id="mochi-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#mochi-clip)">
+<rect width="128" height="128" fill="url(#mochi-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<polygon points="28,50 30,16 56,34" fill="#F4B8D8" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><polygon points="34,42 35,26 48,35" fill="#FF8FB8" /><g transform="translate(128 0) scale(-1 1)"><polygon points="28,50 30,16 56,34" fill="#F4B8D8" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><polygon points="34,42 35,26 48,35" fill="#FF8FB8" /></g>
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#F4B8D8" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="66" rx="38" ry="32" fill="#F4B8D8" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M44.25 64.7 Q51 53.9 57.75 64.7" fill="none" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M70.25 64.7 Q77 53.9 83.75 64.7" fill="none" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><polygon points="60,73 68,73 64,78" fill="#FF6FA8" stroke="#060918" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 80 Q60 85 64 80 Q68 85 72 80" fill="none" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="38" cy="74" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/><ellipse cx="90" cy="74" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/><line x1="16" y1="70" x2="34" y2="73" stroke="#060918" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="80" x2="34" y2="79" stroke="#060918" stroke-width="2" stroke-linecap="round"/><g transform="translate(128 0) scale(-1 1)"><line x1="16" y1="70" x2="34" y2="73" stroke="#060918" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="80" x2="34" y2="79" stroke="#060918" stroke-width="2" stroke-linecap="round"/></g>
+</g>
+</svg>

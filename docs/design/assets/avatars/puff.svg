@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="puff-title">
+<title id="puff-title">Puff</title>
+<defs>
+<radialGradient id="puff-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#F07A3A"/><stop offset="1" stop-color="#6A2410"/></radialGradient>
+<clipPath id="puff-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#puff-clip)">
+<rect width="128" height="128" fill="url(#puff-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+
+
+<circle cx="40" cy="70" r="22" fill="#EAF3FF" stroke="#060918" stroke-width="7"/><circle cx="64" cy="52" r="27" fill="#EAF3FF" stroke="#060918" stroke-width="7"/><circle cx="88" cy="70" r="22" fill="#EAF3FF" stroke="#060918" stroke-width="7"/><circle cx="64" cy="82" r="26" fill="#EAF3FF" stroke="#060918" stroke-width="7"/><circle cx="40" cy="48" r="13" fill="#EAF3FF" stroke="#060918" stroke-width="7"/><circle cx="40" cy="70" r="22" fill="#EAF3FF" /><circle cx="64" cy="52" r="27" fill="#EAF3FF" /><circle cx="88" cy="70" r="22" fill="#EAF3FF" /><circle cx="64" cy="82" r="26" fill="#EAF3FF" /><circle cx="40" cy="48" r="13" fill="#EAF3FF" />
+<circle cx="52" cy="68" r="8" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="53.2" cy="68.96" r="4.64" fill="#060918"  /><circle cx="55.04" cy="66.4" r="1.6" fill="#FFFFFF"  /><circle cx="76" cy="68" r="8" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="77.2" cy="68.96" r="4.64" fill="#060918"  /><circle cx="79.04" cy="66.4" r="1.6" fill="#FFFFFF"  /><path d="M55 83 Q64 92 73 83" fill="none" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="38" cy="80" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/><ellipse cx="90" cy="80" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/>
+</g>
+</svg>

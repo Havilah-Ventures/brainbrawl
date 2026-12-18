@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatars · BrainBrawl mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .block { margin-bottom: 48px; }
+  .block > h2 { font: var(--bb-typography-displayM); margin-bottom: 6px; }
+  .block > p { color: var(--bb-semantic-text-secondary); margin-bottom: 20px; max-width: 72ch; }
+  .panel { background: var(--bb-semantic-bg-base); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-xl); padding: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 22px 14px; list-style: none; margin: 0; padding: 0; }
+  .grid li { text-align: center; }
+  .grid img { width: 96px; height: 96px; display: block; margin: 0 auto 8px; }
+  .grid b { display: block; font: var(--bb-typography-label); }
+  .grid small { font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); }
+  .sizes { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .sizes figure { margin: 0; text-align: center; font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); }
+  .sizes .row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Preset avatars: the Brawlers</h1>
+      <p class="page-sub">24 original creatures for Phase 1 (ADR-0008). Players pick one when they join; there are no photos or uploads in the MVP (ADR-0009). Generated from shared parts by <code>scripts/build-avatars.mjs</code>.</p>
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>The set</h2>
+    <p>Eight background colours, three Brawlers each, so neighbours in a lobby are easy to tell apart. Each has a name used as its accessible label.</p>
+    <div class="panel"><ul class="grid" id="grid"></ul></div>
+  </section>
+
+  <section class="block">
+    <h2>Size check</h2>
+    <p>They must still read at the small sizes used in answer stacks and leaderboards. 24 px is the floor.</p>
+    <div class="panel sizes" id="sizes"></div>
+  </section>
+</main>
+<script>
+  // Mockup convenience only: builds the gallery from the avatar list.
+  const avatars = [
+    ["bolt","Bolt","Robot"],["hoot","Hoot","Owl"],["ember","Ember","Fox"],["mochi","Mochi","Cat"],
+    ["pip","Pip","Penguin"],["fizz","Fizz","Alien"],["chomp","Chomp","Dino"],["nova","Nova","Bunny"],
+    ["brick","Brick","Bear"],["gizmo","Gizmo","Bot"],["ziggy","Ziggy","Frog"],["sprout","Sprout","Plant sprite"],
+    ["blip","Blip","Slime"],["rocket","Rocket","Monkey"],["quill","Quill","Hedgehog"],["taro","Taro","Panda"],
+    ["comet","Comet","Unicorn"],["fang","Fang","Bat"],["puff","Puff","Cloud"],["spark","Spark","Dragon"],
+    ["bubbles","Bubbles","Octopus"],["chip","Chip","Hamster"],["frost","Frost","Yeti"],["mango","Mango","Parrot"],
+  ];
+  const src = (id) => `../assets/avatars/${id}.svg`;
+  document.getElementById("grid").innerHTML = avatars
+    .map(([id, name, sp]) => `<li><img src="${src(id)}" alt=""><b>${name}</b><small>${sp}</small></li>`).join("");
+  document.getElementById("sizes").innerHTML = [64, 48, 32, 24]
+    .map((s) => `<figure><div class="row">${avatars.slice(0, 8).map(([id]) => `<img src="${src(id)}" alt="" width="${s}" height="${s}">`).join("")}</div>${s} px</figure>`).join("");
+</script>
+</body>
+</html>

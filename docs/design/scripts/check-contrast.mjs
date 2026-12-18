@@ -58,6 +58,8 @@ for (const fill of [
 ]) {
   add("semantic.text.onAccent", fill, TEXT, "dark text on fill");
 }
+add("semantic.text.onAccent", "semantic.feedback.wrong", TEXT, "danger button");
+add("semantic.text.onAccent", "semantic.text.primary", TEXT, "selected segment");
 add("semantic.text.onPurple", "semantic.action.secondary", TEXT, "secondary button");
 add("semantic.text.onPurple", "semantic.action.secondaryHover", TEXT, "secondary button hover");
 for (const c of ["a", "b", "c", "d"]) {

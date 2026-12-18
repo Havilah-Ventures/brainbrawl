@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · BrainBrawl mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .block { margin-bottom: 52px; }
+  .block > h2 { font: var(--bb-typography-displayM); margin-bottom: 6px; }
+  .block > p { color: var(--bb-semantic-text-secondary); margin-bottom: 18px; max-width: 76ch; }
+  .panel { background: var(--bb-semantic-bg-base); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-xl); padding: 28px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+  .col { max-width: 390px; display: grid; gap: 14px; align-content: start; }
+  .cap { font: var(--bb-typography-caption); text-transform: uppercase; letter-spacing: 0.12em; color: var(--bb-semantic-text-muted); margin-bottom: -4px; }
+  .row-flex { display: flex; flex-wrap: wrap; gap: 26px; align-items: center; }
+  .demo-fig { margin: 0; text-align: center; font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); display: grid; justify-items: center; gap: 10px; }
+  .demo-fig .avatar { margin-top: 18px; }
+  .backdrop { display: grid; place-items: center; padding: 28px; border-radius: var(--bb-radius-lg); background: #060918cc; }
+  table.map { width: 100%; border-collapse: collapse; font: var(--bb-typography-label); font-weight: 400; }
+  table.map th, table.map td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bb-semantic-border-subtle); vertical-align: top; }
+  table.map th { color: var(--bb-semantic-text-muted); font-weight: 600; }
+  table.map code { color: var(--bb-semantic-accent-electric); }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.4-1.7M2 9.5a15 15 0 0 1 4.3-2.6M12 20h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 12 12" fill="currentColor"><path d="M6 2l4 6H2z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 12 12" fill="currentColor"><path d="M6 10L2 4h8z"/></symbol>
+  <symbol id="i-same" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="5" width="8" height="2" rx="1"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 3.4-1.2 5-2.6 6.7C8 10.4 7 12 7 14.4 7 18 9.2 21 12 21s5-3 5-6.4c0-2.2-1-3.9-2-5.1.1 1.4-.4 2.6-1.4 3.1.3-3.8-.6-7.6-1.6-10.6z"/></symbol>
+  <!-- Category icons -->
+  <symbol id="c-general" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="c-sports" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z M12 3v4M21 10.5l-5-.5M18 19l-3.5-4.5M6 19l3.5-4.5M3 10.5l5-.5"/></symbol>
+  <symbol id="c-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="c-movies" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 9l2.5-5 15.5 2.5L20.5 9M8 5l1.5 4M13 6l1.5 3"/></symbol>
+  <symbol id="c-science" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></symbol>
+  <symbol id="c-geo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="c-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M12 3l8 4H4zM6 10v8M10 10v8M14 10v8M18 10v8"/></symbol>
+  <symbol id="c-weird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Component sheet</h1>
+      <p class="page-sub">The building blocks for every Phase 1 screen, in all their states. Each maps to a shadcn/ui primitive restyled with our tokens (see the table at the end).</p>
+    </div>
+  </header>
+
+  <!-- AVATAR -->
+  <section class="block">
+    <h2>Avatar</h2>
+    <p>One <code>&lt;Avatar&gt;</code> component for every avatar kind (ADR-0008). Status flags and cosmetics sit <em>around</em> the picture, so they work the same for presets now and for the builder and uploads later. Every flag pairs a colour with an icon.</p>
+    <div class="panel row-flex">
+      <figure class="demo-fig"><span class="avatar" style="--s:96px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>96 · podium</figure>
+      <figure class="demo-fig"><span class="avatar" style="--s:64px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>64</figure>
+      <figure class="demo-fig"><span class="avatar" style="--s:48px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>48</figure>
+      <figure class="demo-fig"><span class="avatar" style="--s:32px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>32</figure>
+      <figure class="demo-fig"><span class="avatar" style="--s:24px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>24 (min)</figure>
+      <figure class="demo-fig"><span class="avatar is-you" style="--s:64px"><img src="../assets/avatars/hoot.svg" alt="Hoot (you)"></span>You</figure>
+      <figure class="demo-fig"><span class="avatar" style="--s:64px"><img src="../assets/avatars/taro.svg" alt="Taro, host"><span class="flag host" aria-hidden="true"><svg><use href="#i-crown"/></svg></span></span>Host</figure>
+      <figure class="demo-fig"><span class="avatar" style="--s:64px"><img src="../assets/avatars/blip.svg" alt="Blip, answered"><span class="flag answered" aria-hidden="true"><svg><use href="#i-check"/></svg></span></span>Answered</figure>
+      <figure class="demo-fig"><span class="avatar is-offline" style="--s:64px"><img src="../assets/avatars/chip.svg" alt="Chip, offline"><span class="flag offline" aria-hidden="true"><svg><use href="#i-offline"/></svg></span></span>Offline</figure>
+      <figure class="demo-fig"><span class="avatar has-streak" style="--s:64px"><img src="../assets/avatars/spark.svg" alt="Spark, on a streak"></span>Streak aura (3+)</figure>
+      <figure class="demo-fig"><span class="avatar" style="--s:64px;margin-top:34px"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 5l5 4 5-8 5 8 5-4-2 10H4z" fill="#FFC53D" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/></svg><img src="../assets/avatars/comet.svg" alt="Comet, champion"></span>Champion crown</figure>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section class="block">
+    <h2>Room code and player cards</h2>
+    <p>The lobby's core pieces. The code is huge and spaced for reading across a room; the QR code holds a join link with the code filled in. Player cards fill a 3-column grid (up to 12 players). The host sees a remove button on every card but their own, with a 44 px tap area and a confirmation dialog.</p>
+    <div class="panel cols">
+      <div class="col">
+        <p class="cap">Room code (host view)</p>
+        <div class="room-code">
+          <span class="room-code-label">Room code</span>
+          <span class="room-code-value" aria-label="Room code K 7 Q X 4 M">K7QX4M</span>
+          <div class="qr" id="qr" role="img" aria-label="QR code to join room K7QX4M"></div>
+          <div class="row-flex" style="gap:10px;margin-top:6px">
+            <button class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+            <button class="btn btn-secondary"><svg aria-hidden="true"><use href="#i-share"/></svg>Share invite</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <p class="cap">Player cards (host view)</p>
+        <ul class="players">
+          <li class="player is-you"><span class="avatar"><img src="../assets/avatars/taro.svg" alt=""><span class="flag host" aria-hidden="true"><svg><use href="#i-crown"/></svg></span></span><span class="player-name">Dad</span><span class="player-tag you">You · Host</span></li>
+          <li class="player"><span class="avatar"><img src="../assets/avatars/ember.svg" alt=""></span><span class="player-name">Ama</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Ama"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player"><span class="avatar"><img src="../assets/avatars/fizz.svg" alt=""></span><span class="player-name">Kwesi_the_Great</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Kwesi_the_Great"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player"><span class="avatar is-offline"><img src="../assets/avatars/chip.svg" alt=""><span class="flag offline" aria-hidden="true"><svg><use href="#i-offline"/></svg></span></span><span class="player-name">Tobi</span><span class="player-tag offline">Reconnecting…</span><button class="player-remove" aria-label="Remove Tobi"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player"><span class="avatar"><img src="../assets/avatars/mango.svg" alt=""></span><span class="player-name">Zara</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Zara"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player is-empty">Waiting for players…</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INPUTS -->
+  <section class="block">
+    <h2>Inputs</h2>
+    <p>The code field is <strong>one</strong> real input drawn as six cells, so paste, autofill and screen readers all work. It upper-cases as you type and joins as soon as the sixth character goes in. The nickname is checked on the server (ADR-0009); errors say what to do, never what was wrong with the word.</p>
+    <div class="panel cols">
+      <div class="col">
+        <p class="cap">Room code · typing</p>
+        <div class="field">
+          <label class="field-label" for="code1">Room code</label>
+          <div class="code-cells" aria-hidden="true"><span class="code-cell">K</span><span class="code-cell">7</span><span class="code-cell">Q</span><span class="code-cell is-active"></span><span class="code-cell"></span><span class="code-cell"></span></div>
+        </div>
+        <p class="cap">Room code · error</p>
+        <div class="field">
+          <div class="code-cells is-error" aria-hidden="true"><span class="code-cell">K</span><span class="code-cell">7</span><span class="code-cell">Q</span><span class="code-cell">X</span><span class="code-cell">4</span><span class="code-cell">N</span></div>
+          <p class="field-msg error" role="alert"><svg aria-hidden="true"><use href="#i-alert"/></svg>No room with that code. Check it with your host.</p>
+        </div>
+      </div>
+      <div class="col">
+        <p class="cap">Nickname · default</p>
+        <div class="field">
+          <label class="field-label" for="nick1">Your name <span>3/16</span></label>
+          <input class="input" id="nick1" value="Ama" autocomplete="off">
+          <p class="field-msg">This is what everyone sees. No real names needed.</p>
+        </div>
+        <p class="cap">Nickname · focused, empty</p>
+        <div class="field">
+          <label class="field-label" for="nick2">Your name <span>0/16</span></label>
+          <input class="input" id="nick2" placeholder="e.g. QuizWizard" style="border-color:var(--bb-semantic-border-focus);box-shadow:0 0 0 4px #22D3EE33">
+        </div>
+        <p class="cap">Nickname · rejected by the filter</p>
+        <div class="field">
+          <label class="field-label" for="nick3">Your name <span>9/16</span></label>
+          <input class="input is-error" id="nick3" value="••••••••" aria-invalid="true" aria-describedby="nick3-msg">
+          <p class="field-msg error" id="nick3-msg" role="alert"><svg aria-hidden="true"><use href="#i-alert"/></svg>Let's pick a different name.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP CONTROLS -->
+  <section class="block">
+    <h2>Setup controls</h2>
+    <p>For host setup. Categories are a multi-select: a tick box joins the colour change. Difficulty, length and timer are single-choice presets (ADR-0005 allows presets only). The family-friendly switch spells out ON/OFF inside the track.</p>
+    <div class="panel cols">
+      <div class="col">
+        <p class="cap">Categories · 3 selected</p>
+        <ul class="chips">
+          <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-general"/></svg>General Knowledge<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-sports"/></svg>Sports<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-music"/></svg>Music<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-movies"/></svg>Movies &amp; TV<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-science"/></svg>Science<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-geo"/></svg>Geography<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-history"/></svg>History<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-weird"/></svg>Fun &amp; Weird<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+        </ul>
+      </div>
+      <div class="col">
+        <p class="cap">Difficulty</p>
+        <div class="segmented" role="radiogroup" aria-label="Difficulty"><button role="radio" aria-checked="false">Easy</button><button role="radio" aria-checked="true">Mixed</button><button role="radio" aria-checked="false">Hard</button></div>
+        <p class="cap">Questions</p>
+        <div class="segmented" role="radiogroup" aria-label="Number of questions"><button role="radio" aria-checked="false">5</button><button role="radio" aria-checked="true">10</button><button role="radio" aria-checked="false">15</button><button role="radio" aria-checked="false">20</button></div>
+        <p class="cap">Time per question</p>
+        <div class="segmented" role="radiogroup" aria-label="Seconds per question"><button role="radio" aria-checked="false">10 s</button><button role="radio" aria-checked="false">15 s</button><button role="radio" aria-checked="true">20 s</button><button role="radio" aria-checked="false">30 s</button></div>
+        <p class="cap">Family-friendly</p>
+        <div class="switch-row"><div><b>Family-friendly</b><small>Questions suitable for all ages</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Family-friendly"></button></div>
+        <div class="switch-row"><div><b>Family-friendly</b><small>Off: questions may suit adults only</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Family-friendly"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="block">
+    <h2>Leaderboard rows and progress</h2>
+    <p>Rank movement is shown with an arrow and a number, not colour alone. Your row gets the cyan ring; first place gets a gold wash. Rows animate to their new places (instant under reduced motion).</p>
+    <div class="panel cols">
+      <div class="col">
+        <ul class="board">
+          <li class="row is-first"><span class="row-rank">1</span><span class="row-move up" aria-label="up 2"><svg aria-hidden="true"><use href="#i-up"/></svg>2</span><span class="avatar"><img src="../assets/avatars/mango.svg" alt=""></span><span class="row-name">Zara<small><svg aria-hidden="true"><use href="#i-flame"/></svg>4 streak</small></span><span class="row-score">6,940</span></li>
+          <li class="row is-you"><span class="row-rank">2</span><span class="row-move down" aria-label="down 1"><svg aria-hidden="true"><use href="#i-down"/></svg>1</span><span class="avatar"><img src="../assets/avatars/hoot.svg" alt=""></span><span class="row-name">You (Ama)</span><span class="row-score">6,474</span></li>
+          <li class="row"><span class="row-rank">3</span><span class="row-move same" aria-label="no change"><svg aria-hidden="true"><use href="#i-same"/></svg></span><span class="avatar"><img src="../assets/avatars/taro.svg" alt=""></span><span class="row-name">Dad</span><span class="row-score">5,102</span></li>
+          <li class="row"><span class="row-rank">4</span><span class="row-move down" aria-label="down 1"><svg aria-hidden="true"><use href="#i-down"/></svg>1</span><span class="avatar is-offline"><img src="../assets/avatars/chip.svg" alt=""></span><span class="row-name">Tobi</span><span class="row-score">4,388</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <p class="cap">Game progress (question 4 of 10)</p>
+        <div class="pips" role="img" aria-label="Question 4 of 10"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="cap" style="margin-top:14px">Button states</p>
+        <div class="row-flex" style="gap:10px">
+          <button class="btn btn-primary">Start brawl</button>
+          <button class="btn btn-primary" aria-disabled="true">Need 2 players</button>
+          <button class="btn btn-primary" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Starting…</button>
+          <button class="btn btn-ghost btn-icon" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="block">
+    <h2>Toasts and dialogs</h2>
+    <p>Toasts announce through a polite live region and never carry the only copy of something important. Dialogs are reserved for actions that are hard to undo; the safe choice comes first and gets focus.</p>
+    <div class="panel cols">
+      <div class="col">
+        <div class="toast info" role="status"><span class="spinner" aria-hidden="true"></span><span>Reconnecting…<small>Hang tight. Your score is safe.</small></span></div>
+        <div class="toast success" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Code copied<small>Send it to your people.</small></span></div>
+        <div class="toast info" role="status"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Zara joined the room</span></div>
+        <div class="toast error" role="alert"><svg aria-hidden="true"><use href="#i-alert"/></svg><span>Couldn't start the game<small>Check your connection and try again.</small></span></div>
+      </div>
+      <div class="col">
+        <div class="backdrop">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+            <span class="avatar" style="--s:64px"><img src="../assets/avatars/fizz.svg" alt=""></span>
+            <h3 id="dlg-t">Remove Kwesi_the_Great?</h3>
+            <p>They'll leave the room and can't rejoin this game.</p>
+            <div class="actions"><button class="btn btn-ghost">Keep</button><button class="btn btn-danger">Remove</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPPING -->
+  <section class="block">
+    <h2>Implementation map</h2>
+    <p>How each component is built in Phase 0/1. shadcn/ui gives accessible behaviour (focus traps, keyboard, ARIA); our tokens give the look.</p>
+    <div class="panel">
+      <table class="map">
+        <thead><tr><th>Component</th><th>Built on</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Button</td><td><code>shadcn Button</code></td><td>Variants: primary (gold), secondary (purple), ghost, danger, icon. Sizes: md (48), lg (60)</td></tr>
+          <tr><td>Avatar</td><td>Own component</td><td>Renders <code>preset | builder | upload</code>; flags and cosmetics are props</td></tr>
+          <tr><td>Answer tile</td><td>Own component on <code>&lt;button&gt;</code></td><td>States from the Question spec</td></tr>
+          <tr><td>Room code / QR</td><td>Own component</td><td>QR generated in the browser by a free library, no network call</td></tr>
+          <tr><td>Code input</td><td>One <code>&lt;input&gt;</code></td><td><code>inputmode="text"</code>, <code>autocapitalize="characters"</code>, <code>maxlength=6</code>, paste-friendly</td></tr>
+          <tr><td>Text input</td><td><code>shadcn Input</code></td><td>Server-side filter result shown in the message slot</td></tr>
+          <tr><td>Category chips</td><td><code>shadcn Toggle</code></td><td><code>aria-pressed</code>, at least one must stay selected</td></tr>
+          <tr><td>Segmented control</td><td><code>shadcn ToggleGroup</code> (single)</td><td>Arrow keys move between options</td></tr>
+          <tr><td>Switch</td><td><code>shadcn Switch</code></td><td>ON/OFF text inside the track</td></tr>
+          <tr><td>Toast</td><td><code>shadcn Sonner</code></td><td>Polite live region; errors use <code>role="alert"</code></td></tr>
+          <tr><td>Dialog</td><td><code>shadcn AlertDialog</code></td><td>Focus trapped; Escape cancels</td></tr>
+          <tr><td>UI icons</td><td>Lucide (ISC licence, free)</td><td>Generic icons only; brand marks, shapes and category icons stay custom SVG</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+  // Mockup only: draws a placeholder QR-style pattern (not a real, scannable code).
+  (function () {
+    const n = 25, cell = 4, finder = (x, y) =>
+      `<rect x="${x*cell}" y="${y*cell}" width="${7*cell}" height="${7*cell}" fill="#060918"/>` +
+      `<rect x="${(x+1)*cell}" y="${(y+1)*cell}" width="${5*cell}" height="${5*cell}" fill="#fff"/>` +
+      `<rect x="${(x+2)*cell}" y="${(y+2)*cell}" width="${3*cell}" height="${3*cell}" fill="#060918"/>`;
+    let s = 7, mods = "";
+    const inFinder = (x, y) => (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      s = (s * 9301 + 49297) % 233280;
+      if (!inFinder(x, y) && s / 233280 > 0.52) mods += `<rect x="${x*cell}" y="${y*cell}" width="${cell}" height="${cell}" fill="#060918"/>`;
+    }
+    document.getElementById("qr").innerHTML =
+      `<svg viewBox="0 0 ${n*cell} ${n*cell}" aria-hidden="true">${mods}${finder(0,0)}${finder(n-7,0)}${finder(0,n-7)}</svg>`;
+  })();
+</script>
+</body>
+</html>

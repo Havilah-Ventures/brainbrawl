@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="gizmo-title">
+<title id="gizmo-title">Gizmo</title>
+<defs>
+<radialGradient id="gizmo-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#26C2B4"/><stop offset="1" stop-color="#0B4744"/></radialGradient>
+<clipPath id="gizmo-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#gizmo-clip)">
+<rect width="128" height="128" fill="url(#gizmo-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<line x1="64" y1="30" x2="64" y2="20" stroke="#060918" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="51" cy="18" rx="12" ry="4" fill="#22D3EE" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="77" cy="18" rx="12" ry="4" fill="#22D3EE" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="64" cy="18" r="4" fill="#FFC53D" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#D9822A" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="28" cy="62" r="7" fill="#D9822A" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><g transform="translate(128 0) scale(-1 1)"><circle cx="28" cy="62" r="7" fill="#D9822A" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /></g><rect x="28" y="30" width="72" height="66" rx="12" fill="#FFB547" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="48" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="48" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="48" y="55" width="7" height="7" rx="1.5" fill="#060918" /><rect x="78" y="55" width="7" height="7" rx="1.5" fill="#060918" /><rect x="48" y="76" width="32" height="10" rx="5" fill="#0B1026" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="53" y="79.5" width="22" height="3" rx="1.5" fill="#22D3EE" />
+</g>
+</svg>
