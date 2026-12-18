@@ -1,0 +1,5 @@
+{
+  "//": "Source only, with no DOM or Node types: browser and server globals don't type-check here.",
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@brainbrawl/game-engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pure, deterministic game rules: scoring, streaks, ranking, state transitions and awards",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@brainbrawl/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "fast-check": "^5.0.0",
+    "vitest": "^5.1.2"
+  }
+}
