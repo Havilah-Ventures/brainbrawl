@@ -1,0 +1,182 @@
+import { describe, expect, it } from 'vitest';
+import { classicV1, NotEnoughQuestionsError, planGame, type CandidateQuestion } from '../src';
+import { settings } from './helpers';
+
+let n = 0;
+const q = (change: Partial<CandidateQuestion> = {}): CandidateQuestion => ({
+  id: `q${String(++n)}`,
+  categoryId: 'general',
+  difficulty: 'medium',
+  ageRating: 'all',
+  lastSeenAt: null,
+  ...change,
+});
+const many = (count: number, change: Partial<CandidateQuestion> = {}) =>
+  Array.from({ length: count }, () => q(change));
+
+const plan = (candidates: CandidateQuestion[], change = {}, seed = 42) =>
+  planGame({
+    ruleset: classicV1,
+    settings: settings({ questionCount: 5, ...change }),
+    seed,
+    candidates,
+    players: ['a', 'b'],
+  });
+
+describe('planGame', () => {
+  it('plans one round per question, numbered from 1, with a permutation of the options', () => {
+    const p = plan(many(8));
+    expect(p.rounds.map((r) => r.roundNo)).toEqual([1, 2, 3, 4, 5]);
+    for (const r of p.rounds) expect([...r.optionOrder].sort()).toEqual([0, 1, 2, 3]);
+    expect(new Set(p.rounds.map((r) => r.questionId)).size).toBe(5);
+  });
+
+  it('sets up every player at round 1, tied first, in join order', () => {
+    const p = plan(many(5));
+    expect(p.players.map((s) => [s.playerId, s.firstRoundNo, s.score, s.rank])).toEqual([
+      ['a', 1, 0, 1],
+      ['b', 1, 0, 1],
+    ]);
+  });
+
+  it('gives the same plan for the same seed, and a different one for another seed', () => {
+    const pool = many(30);
+    expect(plan(pool, {}, 7)).toEqual(plan(pool, {}, 7));
+    expect(plan(pool, {}, 7).rounds).not.toEqual(plan(pool, {}, 8).rounds);
+  });
+
+  it('puts unseen questions before seen ones, and the least recently seen first', () => {
+    const seen = [
+      q({ id: 'old', lastSeenAt: 100 }),
+      q({ id: 'older', lastSeenAt: 50 }),
+      q({ id: 'recent', lastSeenAt: 900 }),
+    ];
+    const fresh = many(3);
+    const ids = plan([...seen, ...fresh]).rounds.map((r) => r.questionId);
+    expect(new Set(ids.slice(0, 3))).toEqual(new Set(fresh.map((f) => f.id)));
+    expect(ids.slice(3)).toEqual(['older', 'old']);
+  });
+
+  it('draws only the chosen categories, spreading unseen questions across them', () => {
+    const pool = [
+      ...many(10, { categoryId: 'general' }),
+      ...many(10, { categoryId: 'science' }),
+      ...many(10, { categoryId: 'music' }),
+    ];
+    const p = plan(pool, { categories: ['general', 'science'], questionCount: 10 });
+    const cats = p.rounds.map((r) => pool.find((c) => c.id === r.questionId)?.categoryId);
+    expect(cats.filter((c) => c === 'general')).toHaveLength(5);
+    expect(cats.filter((c) => c === 'science')).toHaveLength(5);
+  });
+
+  it('leaves adult questions out when family-friendly is on, and includes them when it is off', () => {
+    const pool = [...many(5, { ageRating: 'adult' }), ...many(5)];
+    const adultIds = new Set(pool.filter((c) => c.ageRating === 'adult').map((c) => c.id));
+    const familyIds = plan(pool, { familyFriendly: true }).rounds.map((r) => r.questionId);
+    expect(familyIds.some((id) => adultIds.has(id))).toBe(false);
+    const allIds = plan(pool, { familyFriendly: false, questionCount: 10 }).rounds.map(
+      (r) => r.questionId,
+    );
+    expect(allIds.filter((id) => adultIds.has(id))).toHaveLength(5);
+  });
+
+  it.each([
+    ['easy', 'easy'],
+    ['hard', 'hard'],
+  ] as const)('%s draws %s questions while there are enough', (difficulty, level) => {
+    const pool = [
+      ...many(6, { difficulty: 'easy' }),
+      ...many(6, { difficulty: 'medium' }),
+      ...many(6, { difficulty: 'hard' }),
+    ];
+    const p = plan(pool, { difficulty });
+    for (const r of p.rounds)
+      expect(pool.find((c) => c.id === r.questionId)?.difficulty).toBe(level);
+  });
+
+  it('tops hard up with medium, then easy', () => {
+    const pool = [
+      ...many(2, { difficulty: 'hard' }),
+      ...many(2, { difficulty: 'medium' }),
+      ...many(5, { difficulty: 'easy' }),
+    ];
+    const levels = plan(pool, { difficulty: 'hard' }).rounds.map(
+      (r) => pool.find((c) => c.id === r.questionId)?.difficulty,
+    );
+    expect(levels).toEqual(['hard', 'hard', 'medium', 'medium', 'easy']);
+  });
+
+  it('mixed draws from every level', () => {
+    const pool = [...many(5, { difficulty: 'easy' }), ...many(5, { difficulty: 'hard' })];
+    expect(plan(pool, { difficulty: 'mixed', questionCount: 10 }).rounds).toHaveLength(10);
+  });
+
+  it('refuses when the categories cannot fill the game, saying how many matched', () => {
+    expect(() => plan(many(4))).toThrow(NotEnoughQuestionsError);
+    try {
+      plan(many(4));
+    } catch (error) {
+      expect(error).toMatchObject({ available: 4, needed: 5 });
+    }
+  });
+
+  it('puts the right answer in each slot about equally often over many seeds', () => {
+    const pool = many(5);
+    const slots = [0, 0, 0, 0];
+    for (let seed = 0; seed < 2000; seed++) {
+      for (const r of plan(pool, {}, seed).rounds) {
+        const slot = r.optionOrder.indexOf(0);
+        slots[slot] = (slots[slot] ?? 0) + 1;
+      }
+    }
+    // 10,000 shuffles: each slot expects 2,500; ±10% is far outside chance.
+    for (const count of slots) expect(Math.abs(count - 2500)).toBeLessThan(250);
+  });
+
+  it.each<[string, Parameters<typeof planGame>[0]]>([
+    [
+      'a question count the ruleset does not offer',
+      {
+        ruleset: classicV1,
+        settings: settings({ questionCount: 7 }),
+        seed: 1,
+        candidates: [],
+        players: ['a'],
+      },
+    ],
+    [
+      'a time limit the ruleset does not offer',
+      {
+        ruleset: classicV1,
+        settings: settings({ timeLimitMs: 25_000 }),
+        seed: 1,
+        candidates: [],
+        players: ['a'],
+      },
+    ],
+    [
+      'no players',
+      { ruleset: classicV1, settings: settings(), seed: 1, candidates: [], players: [] },
+    ],
+    [
+      'a duplicate player',
+      { ruleset: classicV1, settings: settings(), seed: 1, candidates: [], players: ['a', 'a'] },
+    ],
+    [
+      'a duplicate question',
+      {
+        ruleset: classicV1,
+        settings: settings(),
+        seed: 1,
+        candidates: [q({ id: 'x' }), q({ id: 'x' })],
+        players: ['a'],
+      },
+    ],
+    [
+      'a fractional seed',
+      { ruleset: classicV1, settings: settings(), seed: 1.5, candidates: [], players: ['a'] },
+    ],
+  ])('refuses %s', (_name, input) => {
+    expect(() => planGame(input)).toThrow(RangeError);
+  });
+});

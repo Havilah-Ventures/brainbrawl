@@ -5,7 +5,8 @@
   "description": "Pure, deterministic game rules: scoring, streaks, ranking, state transitions and awards",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./display": "./src/display/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json",

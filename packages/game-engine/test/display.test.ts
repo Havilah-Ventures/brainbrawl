@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { beatAt, estimateMinutes, secondsLeft, type RoundTimes } from '../src/display';
+import { classicV1 } from '../src';
+
+const pacing = classicV1.pacing;
+const game = { questionCount: 10, awardCount: 3 };
+// Intro at 0, question 3 000–23 000.
+const open: RoundTimes = {
+  roundNo: 1,
+  introAt: 0,
+  revealedAt: 3_000,
+  endsAt: 23_000,
+  closedAt: null,
+};
+const beat = (round: RoundTimes, now: number, g = game) => beatAt(pacing, g, round, now);
+
+describe('beatAt: a normal round', () => {
+  it.each([
+    [-1, 'waiting', 0],
+    [0, 'intro', 3_000],
+    [2_999, 'intro', 3_000],
+    [3_000, 'question', 23_000],
+    [22_999, 'question', 23_000],
+    [23_000, 'timesUp', null],
+    [60_000, 'timesUp', null],
+  ] as const)('at %i: %s until %s', (now, name, endsAt) => {
+    expect(beat(open, now)).toEqual({ beat: name, endsAt });
+  });
+
+  const closed = { ...open, closedAt: 23_400 };
+  it.each([
+    [23_400, 'reveal', 28_400],
+    [28_399, 'reveal', 28_400],
+    [28_400, 'board', 33_400],
+    [33_399, 'board', 33_400],
+    [33_400, 'next', null],
+  ] as const)('closed, at %i: %s until %s', (now, name, endsAt) => {
+    expect(beat(closed, now)).toEqual({ beat: name, endsAt });
+  });
+});
+
+describe('beatAt: an early close', () => {
+  it('shows the reveal from the close, even before ends_at', () => {
+    expect(beat({ ...open, closedAt: 9_000 }, 9_000)).toEqual({ beat: 'reveal', endsAt: 14_000 });
+  });
+});
+
+describe('beatAt: the last round', () => {
+  const last = { ...open, roundNo: 10, closedAt: 23_000 };
+  it.each([
+    [33_000, 'podium', 39_000],
+    [38_999, 'podium', 39_000],
+    [39_000, 'awards', 43_500],
+    [43_499, 'awards', 43_500],
+    [43_500, 'results', null],
+    [999_999, 'results', null],
+  ] as const)('at %i: %s until %s', (now, name, endsAt) => {
+    expect(beat(last, now)).toEqual({ beat: name, endsAt });
+  });
+
+  it('skips the awards when there are none', () => {
+    expect(beat(last, 39_000, { questionCount: 10, awardCount: 0 })).toEqual({
+      beat: 'results',
+      endsAt: null,
+    });
+  });
+});
+
+describe('secondsLeft', () => {
+  it.each([
+    [10_000, 0, 10],
+    [10_000, 1, 10],
+    [10_000, 9_001, 1],
+    [10_000, 10_000, 0],
+    [10_000, 12_000, 0],
+  ])('ends %i, now %i → %i', (endsAt, now, expected) => {
+    expect(secondsLeft(endsAt, now)).toBe(expected);
+  });
+});
+
+describe('estimateMinutes', () => {
+  it('matches the design guide: 10 questions at 20 s ≈ 6 minutes', () => {
+    expect(estimateMinutes(pacing, { questionCount: 10, timeLimitMs: 20_000 })).toBe(6);
+  });
+
+  it.each([
+    [5, 10_000, 2],
+    [20, 30_000, 15],
+  ])('%i questions at %i ms ≈ %i minutes', (questionCount, timeLimitMs, minutes) => {
+    expect(estimateMinutes(pacing, { questionCount, timeLimitMs })).toBe(minutes);
+  });
+});

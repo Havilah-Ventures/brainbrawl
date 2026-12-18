@@ -14,6 +14,17 @@ export type RulesetRef = z.infer<typeof RulesetRef>;
  * A versioned, data-driven ruleset (ADR-0005). Published versions are never edited;
  * a change is a new version. All times are milliseconds measured by the database clock.
  */
+/** How long each beat is shown (design guide §13). Snapshots carry it, so phones move together. */
+export const Pacing = z.object({
+  introMs: positiveInt,
+  revealMs: positiveInt,
+  boardMs: positiveInt,
+  podiumMs: positiveInt,
+  awardMs: positiveInt,
+  closeFallbackMs: positiveInt,
+});
+export type Pacing = z.infer<typeof Pacing>;
+
 export const Ruleset = RulesetRef.extend({
   game: z.object({
     questionCounts: z.array(positiveInt).nonempty(),
@@ -31,14 +42,7 @@ export const Ruleset = RulesetRef.extend({
     streakStep: nonNegativeInt,
     streakCap: nonNegativeInt,
   }),
-  pacing: z.object({
-    introMs: positiveInt,
-    revealMs: positiveInt,
-    boardMs: positiveInt,
-    podiumMs: positiveInt,
-    awardMs: positiveInt,
-    closeFallbackMs: positiveInt,
-  }),
+  pacing: Pacing,
   awards: z.object({
     speedDemonMinCorrect: positiveInt,
     comebackMinGain: positiveInt,

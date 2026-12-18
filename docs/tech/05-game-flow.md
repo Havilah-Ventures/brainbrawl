@@ -132,39 +132,51 @@ export function getRuleset(ref: { id: string; version: number }): Ruleset;
 // Start: choose and order questions, shuffle options, set up players
 export function planGame(input: {
   ruleset: Ruleset;
-  settings: GameSettings;
+  settings: GameSettings;            // contracts; values checked against ruleset.game
   seed: number;
-  candidates: CandidateQuestion[];   // id, categoryId, difficulty, lastSeenAt | null
-  players: PlayerId[];               // connected players, in join order
+  candidates: CandidateQuestion[];   // id, categoryId, difficulty, ageRating, lastSeenAt | null
+  players: string[];                 // connected players, in join order
 }): GamePlan;                        // { rounds: { roundNo, questionId, optionOrder }[], players: PlayerState[] }
+// Throws NotEnoughQuestionsError { available, needed } when the categories can't fill the game,
+// even after topping up from other difficulties. The host is asked to add categories.
 
 // Close: score one round and decide what happens next
 export function closeRound(input: {
   ruleset: Ruleset;
   questionCount: number;
   round: { roundNo: number; revealedAt: number; endsAt: number; timeLimitMs: number; correctChoice: number };
-  players: PlayerState[];            // every game player, with first_round_no
-  answers: { playerId: PlayerId; choice: number; receivedAt: number }[];
+  players: PlayerState[];            // every game player, with firstRoundNo
+  answers: { playerId: string; choice: number; receivedAt: number }[];
+  eligible?: string[];               // in the round, active and connected; for "Everyone got it!"
 }): RoundOutcome;
 // RoundOutcome = {
-//   answers:   { playerId, correct, tMs, speedPoints, streakPoints, points }[]
-//   players:   PlayerState[]        score, streak, bestStreak, correctTMs, rank, prevRank, halftimeRank
+//   results:   { playerId, outcome, tMs, speedPoints, streakPoints, points, streak }[]
+//              one per player in the round; outcome 'missed' for no answer
+//   players:   PlayerState[]        score, streak, bestStreak, correctCount, correctTMs,
+//                                   rank, prevRank, halftimeRank (input order)
 //   summary:   { counts: [n, n, n, n], gotIt: n, moment: Moment | null }
 //   next:      { kind: 'round', roundNo } | { kind: 'finish', awards: Award[] }
-//   schedule:  { introDelayMs, introMs, timeLimitMs }   offsets; the database adds them to now()
+//   schedule:  { introDelayMs, introMs, timeLimitMs } | null   offsets; the database adds them to now()
 // }
 
 // Late join
 export function firstEligibleRound(rounds: { roundNo: number; introAt: number | null }[], now: number): number | null;
+export function latePlayerState(players: PlayerState[], playerId: string, firstRoundNo: number): PlayerState;
 
 // Building blocks, exported for tests and for replays
 export function scoreAnswer(ruleset: Ruleset, a: ScoreInput): ScoredAnswer;
-export function rankPlayers(players: PlayerState[]): Standing[];
-export function pickMoment(before: Standing[], after: Standing[], players: PlayerState[], allCorrect: boolean): Moment | null;
-export function computeAwards(ruleset: Ruleset, game: FinishedGame): Award[];
+export function rankPlayers(players: RankInput[]): Standing[];
+export function pickMoment(ruleset: Ruleset, input: { allCorrect: boolean; players: PlayerState[] }): Moment | null;
+export function computeAwards(ruleset: Ruleset, players: PlayerState[]): Award[];
 ```
 
-A second entry point, `@brainbrawl/game-engine/display`, holds the few pure helpers the browser needs and nothing that scores: `beatAt(pacing, round, now)` (which screen to show), `secondsLeft(...)` and `estimateMinutes(settings)` for host setup. It is the only part of the engine client code may import ([lint rules](02-tooling-and-ci.md#enforcing-the-architecture)).
+A second entry point, `@brainbrawl/game-engine/display`, holds the few pure helpers the browser needs and nothing that scores: `beatAt(pacing, game, round, now)` (which screen to show and until when), `secondsLeft(endsAt, now)` and `estimateMinutes(pacing, settings)` for host setup. It is the only part of the engine client code may import, and a lint rule stops it importing the rest of the engine ([lint rules](02-tooling-and-ci.md#enforcing-the-architecture)).
+
+**Rules the design left open, settled in milestone 1.1:**
+
+- **Question order:** never-seen questions first, taking the chosen categories in turn; then the least recently seen. Easy tops up with medium then hard; Hard with medium then easy.
+- **Award ties:** when an award's own measure ties, it goes to the better final rank, then the lower player id. Brainiac needs more than 0 points; Unlucky Genius needs at least one correct answer.
+- **Moment ties:** the better rank after the round, then the lower player id. Round 1 has no climbs, since everyone starts tied first.
 
 ### `classic@v1` completed
 

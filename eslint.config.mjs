@@ -185,6 +185,29 @@ export default defineConfig([
     },
   },
 
+  // Architecture: the browser's entry point (game-engine/display) holds no scoring code
+  {
+    files: ['packages/game-engine/src/display/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            ...frameworkImports,
+            {
+              group: ['zod', 'zod/*', '@brainbrawl/*', '!@brainbrawl/contracts', '!@brainbrawl/contracts/*'],
+              message: 'The display helpers depend only on contracts types.',
+            },
+            {
+              group: ['../*', '../**'],
+              message: 'Display helpers ship to the browser: they may not import the scoring engine (docs/tech/05).',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // Web app: React, hooks, Next and accessibility
   {
     files: WEB,
