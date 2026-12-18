@@ -39,6 +39,7 @@ Checked again at Phase 0 and before any public launch (ADR-0011).
 | `NEXT_PUBLIC_SUPABASE_URL` | No | Browser + server | `.env.local` (from `supabase status`) | Set by the job | Vercel env |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | No (public by design; RLS protects data) | Browser + server | `.env.local` | Set by the job | Vercel env |
 | `SUPABASE_SECRET_KEY` | **Yes** | Server only: `server/supabase.ts` | `.env.local` | Set by the job | Vercel env (sensitive) |
+| `RATE_LIMIT_SECRET` | **Yes** | Server only: keys IP addresses for rate limits so raw IPs are never stored | `.env.local` (any random value) | Set by the job | Vercel env (sensitive) |
 | `NEXT_PUBLIC_SENTRY_DSN` | No | Browser + server | Unset (Sentry off) | Unset | Vercel env |
 | `SENTRY_AUTH_TOKEN` | **Yes** | Release build only (uploads source maps) | — | — | GitHub secret |
 | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | Token **yes** | Release workflow | — | — | GitHub secrets |
@@ -49,9 +50,9 @@ Supabase's current API keys are used: a **publishable** key for the browser and 
 
 ### Why the server needs the secret key at all (P7)
 
-Players call database functions with their own session, and RLS limits them to their own rooms. But the round results are computed by the engine in a server action, then written by `apply_round_result` ([ADR-0004](../adr/0004-game-authority-boundary.md)). If a player's session could call that function, a player could post any scores they liked from the browser console.
+Round results are computed by the engine in a server action, then written by `apply_round_result` ([ADR-0004](../adr/0004-game-authority-boundary.md)). If a player's session could call that function, a player could post any scores they liked from the browser console. The same goes for joining: a direct call would skip the nickname filter and the rate limits.
 
-So the functions that persist engine decisions are **not executable by players at all** (`revoke execute … from anon, authenticated`) and are called only with the secret key, from `server/commands/`. Everything a player may do directly (join, submit an answer, read their snapshot) runs as that player under RLS. Step 3 lists every function and who may call it.
+So **every write function is executable only by the server** (`revoke execute … from public, anon, authenticated`) and is called with the secret key from `server/commands/`, passing the user id from the verified session. Players can call only three read functions directly: the snapshot, the question and the heartbeat. The [security model](06-security-model.md#database-access) lists every function and who may call it.
 
 ### Rules
 

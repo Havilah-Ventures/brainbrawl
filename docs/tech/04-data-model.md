@@ -45,6 +45,7 @@ erDiagram
 | `rematch_votes` | "I want a rematch" tap | Vote function |
 | `game_events` | Something that happened | Every write function, append-only |
 | `metrics_daily` | Day of anonymous totals | Nightly roll-up |
+| `rate_limits` | Key and time window | `hit_rate_limit` ([security](06-security-model.md#rate-limits)) |
 
 ## Content
 
@@ -343,6 +344,19 @@ create table metrics_daily (
 ```
 
 These map to the strategy's targets: completion rate, players per room, game length, 7-day return and rematch rate.
+
+### `rate_limits`
+
+```sql
+create table rate_limits (
+  key           text not null,          -- 'join:user:{uuid}' or 'join:ip:{hmac}'; never a raw IP
+  window_start  timestamptz not null,
+  hits          integer not null default 1,
+  primary key (key, window_start)
+);
+```
+
+An unlogged table would be faster, but it empties after a crash, which is acceptable for limits; that choice is made at implementation.
 
 ## Reading the question history
 

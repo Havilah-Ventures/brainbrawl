@@ -100,7 +100,7 @@ A question is never sent before it appears.
 
 ## Commands
 
-Commands are server actions that run the four steps in the [repository structure](01-repo-structure.md#server-actions-are-thin): validate, authorize, decide, persist. Reads and the heartbeat call database functions directly as the player, protected by RLS and membership checks. Step 3 lists every function, its `security` mode and who may execute it.
+Commands are server actions that run the four steps in the [repository structure](01-repo-structure.md#server-actions-are-thin): validate, authorize, decide, persist. Every write function is executable only by the server; reads and the heartbeat are the only functions players call directly, with membership checked inside ([security model](06-security-model.md#functions)).
 
 | Command | Caller | Engine | Persists through | Errors (copy keys) |
 |---|---|---|---|---|
@@ -118,7 +118,7 @@ Commands are server actions that run the four steps in the [repository structure
 | `get_round_question(roundId)` | Member (direct call) | — | — | `retryAfterMs` |
 | `heartbeat(roomId)` | Member (direct call, every 15 s) | — | `heartbeat` | — |
 
-The functions that persist engine decisions (`start_game`, `apply_round_result`) are called only with the server's secret key and can't be executed by players at all ([environments](03-environments-and-secrets.md#why-the-server-needs-the-secret-key-at-all-p7)).
+All write functions are called with the server's secret key and the user id from the verified session; players can't execute them at all ([environments](03-environments-and-secrets.md#why-the-server-needs-the-secret-key-at-all-p7)).
 
 ## Engine API
 
@@ -252,7 +252,7 @@ sequenceDiagram
   participant D as Database
   P->>S: joinRoom(code, nickname, avatar)
   S->>S: validate (contracts), nickname filter, rate limit
-  S->>D: join_room(...)  as the player
+  S->>D: join_room(verified user id, ...)  secret key
   D-->>S: player id, room status, rounds' intro times
   alt a game is running
     S->>S: engine.firstEligibleRound(rounds, now)
@@ -271,11 +271,11 @@ sequenceDiagram
   participant E as Engine
   participant D as Database
   P->>S: submitAnswer(roundId, choice)
-  S->>D: submit_answer  (member, eligible, within ends_at + grace, unique)
+  S->>D: submit_answer  (secret key: member, eligible, within ends_at + grace, unique)
   D-->>P: broadcast round.answered {answered, eligible}
   D-->>S: received_at, allAnswered
   opt allAnswered
-    S->>D: load round, answers, players, key  (secret key)
+    S->>D: load_round_for_close  (round, answers, players, key)
     S->>E: closeRound(...)
     E-->>S: RoundOutcome
     S->>D: apply_round_result(outcome, answer count, latest received_at)
@@ -311,7 +311,8 @@ sequenceDiagram
   participant H as Host
   participant S as Server action
   participant D as Database
-  P->>D: vote_rematch  (logged: the success metric)
+  P->>S: voteRematch()
+  S->>D: vote_rematch  (logged: the success metric)
   D-->>H: broadcast rematch.voted {votes}
   H->>S: startGame()
   S->>D: candidates with the room's question history

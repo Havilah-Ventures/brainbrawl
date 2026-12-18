@@ -4,7 +4,7 @@ Multiplayer trivia party game for families and friends: one host creates a room,
 
 ## Current status
 
-**Pre-implementation.** The strategy, the ADRs and the design guide (`docs/design/design-guide.md`, PR #1) are approved. The technical plan (`docs/tech/`) is in progress.
+**Pre-implementation.** The strategy, the ADRs and the design guide (`docs/design/design-guide.md`, PR #1) are approved. The technical plan (`docs/tech/`) is written and awaiting final approval.
 **Do not scaffold or write application code until the user approves the technical plan.** Update this section as phases complete.
 
 ## Read first
