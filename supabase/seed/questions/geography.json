@@ -21,10 +21,725 @@
     "explanation": "Ottawa, in Ontario, is Canada's capital, though Toronto is its largest city.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Ottawa",
-      "quote": "Ottawa is the capital city of Canada."
+      "quote": "Ottawa ( , ; Canadian French: [ɔtawɑ] ) is the capital city of Canada."
     },
     "difficulty": "medium",
     "ageRating": "all",
     "tags": ["capitals"]
+  },
+  {
+    "ref": "geo-0003",
+    "text": "What is the capital of France?",
+    "options": ["Lyon", "Marseille", "Paris", "Nice"],
+    "correct": 2,
+    "explanation": "Paris is France's capital and its largest city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paris",
+      "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["capitals", "europe"]
+  },
+  {
+    "ref": "geo-0004",
+    "text": "What is the capital of Japan?",
+    "options": ["Kyoto", "Tokyo", "Osaka", "Hiroshima"],
+    "correct": 1,
+    "explanation": "Kyoto was the old imperial capital; Tokyo is the capital today.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tokyo",
+      "quote": "Tokyo, officially the Tokyo Metropolis, is the capital and most populous city of Japan."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["capitals", "asia"]
+  },
+  {
+    "ref": "geo-0005",
+    "text": "What is the capital of Australia?",
+    "options": ["Canberra", "Sydney", "Melbourne", "Perth"],
+    "correct": 0,
+    "explanation": "Canberra was chosen as a compromise between rivals Sydney and Melbourne.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Canberra",
+      "quote": "Canberra (  KAN-brə; Ngunawal: Kanbarra) is the capital city of Australia and the largest population centre in the Australian Capital Territory."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals", "oceania"]
+  },
+  {
+    "ref": "geo-0006",
+    "text": "What is the capital of Italy?",
+    "options": ["Milan", "Venice", "Florence", "Rome"],
+    "correct": 3,
+    "explanation": "Rome has been an important city for over two and a half thousand years.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rome",
+      "quote": "Rome is the capital and largest city of Italy."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["capitals", "europe"]
+  },
+  {
+    "ref": "geo-0007",
+    "text": "What is the capital of Egypt?",
+    "options": ["Alexandria", "Luxor", "Cairo", "Giza"],
+    "correct": 2,
+    "explanation": "Cairo sits on the River Nile, close to the Giza pyramids.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cairo",
+      "quote": "Cairo is the capital and largest city of Egypt and the Cairo Governorate."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["capitals", "africa"]
+  },
+  {
+    "ref": "geo-0008",
+    "text": "What is the capital of Kenya?",
+    "options": ["Mombasa", "Nairobi", "Kisumu", "Kampala"],
+    "correct": 1,
+    "explanation": "Kampala is the capital of neighbouring Uganda.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nairobi",
+      "quote": "Nairobi (  ny-ROH-bee) (Jiji kuu la Nairobi, in Swahili) is the capital and largest city of Kenya, located in the south-central part of the country."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals", "africa"]
+  },
+  {
+    "ref": "geo-0009",
+    "text": "What is the capital of Brazil?",
+    "options": ["Brasília", "Rio de Janeiro", "São Paulo", "Salvador"],
+    "correct": 0,
+    "explanation": "Brasília was built as a new capital and opened in 1960.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Brasília",
+      "quote": "Brasília ( brə-ZIL-ee-ə; Brazilian Portuguese: [bɾaˈziliɐ, bɾaˈziljɐ] ) is the capital city of Brazil and the Federal District."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals", "south-america"]
+  },
+  {
+    "ref": "geo-0010",
+    "text": "What is the capital of Nigeria?",
+    "options": ["Lagos", "Kano", "Ibadan", "Abuja"],
+    "correct": 3,
+    "explanation": "Abuja replaced Lagos as Nigeria's capital in 1991.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Abuja",
+      "quote": "Abuja () is the capital city of Nigeria, strategically situated at the geographic midpoint of the country within the Federal Capital Territory (FCT)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals", "africa"]
+  },
+  {
+    "ref": "geo-0011",
+    "text": "What is the capital of Ghana?",
+    "options": ["Kumasi", "Tamale", "Accra", "Lomé"],
+    "correct": 2,
+    "explanation": "Lomé is the capital of neighbouring Togo.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Accra",
+      "quote": "Accra ( ə-KRAH) is the capital and largest city of Ghana, located on the southern coast at the Gulf of Guinea, which is part of the Atlantic Ocean."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals", "africa"]
+  },
+  {
+    "ref": "geo-0012",
+    "text": "What is the capital of Spain?",
+    "options": ["Barcelona", "Madrid", "Seville", "Valencia"],
+    "correct": 1,
+    "explanation": "Madrid sits near the centre of Spain.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Madrid",
+      "quote": "Madrid is the capital and largest city of Spain."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["capitals", "europe"]
+  },
+  {
+    "ref": "geo-0013",
+    "text": "What is the capital of Germany?",
+    "options": ["Berlin", "Munich", "Hamburg", "Frankfurt"],
+    "correct": 0,
+    "explanation": "Berlin is Germany's capital and its largest city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Berlin",
+      "quote": "Berlin is the capital and largest city of Germany."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["capitals", "europe"]
+  },
+  {
+    "ref": "geo-0014",
+    "text": "What is the capital of Argentina?",
+    "options": ["Córdoba", "Santiago", "Montevideo", "Buenos Aires"],
+    "correct": 3,
+    "explanation": "Santiago is Chile's capital and Montevideo is Uruguay's.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Buenos_Aires",
+      "quote": "Buenos Aires, officially the Autonomous City of Buenos Aires, is the capital and largest city of Argentina."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals", "south-america"]
+  },
+  {
+    "ref": "geo-0015",
+    "text": "What is the capital of New Zealand?",
+    "options": ["Auckland", "Christchurch", "Wellington", "Queenstown"],
+    "correct": 2,
+    "explanation": "Auckland is bigger, but Wellington is the capital.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wellington",
+      "quote": "Wellington is the capital city of New Zealand."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["capitals", "oceania"]
+  },
+  {
+    "ref": "geo-0016",
+    "text": "What is the capital of Turkey?",
+    "options": ["Istanbul", "Ankara", "Izmir", "Antalya"],
+    "correct": 1,
+    "explanation": "Istanbul is Turkey's biggest city, but Ankara has been the capital since 1923.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ankara",
+      "quote": "Ankara is the capital city of Turkey."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["capitals", "europe", "asia"]
+  },
+  {
+    "ref": "geo-0017",
+    "text": "What is the capital of South Korea?",
+    "options": ["Seoul", "Busan", "Pyongyang", "Incheon"],
+    "correct": 0,
+    "explanation": "Pyongyang is the capital of North Korea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Seoul",
+      "quote": "Seoul, officially Seoul Special Metropolitan City, is the capital and largest city of South Korea, and the largest city in the whole of Korea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["capitals", "asia"]
+  },
+  {
+    "ref": "geo-0018",
+    "text": "Into which sea does the River Nile flow?",
+    "options": ["The Red Sea", "The Black Sea", "The Arabian Sea", "The Mediterranean Sea"],
+    "correct": 3,
+    "explanation": "The Nile flows north through Egypt and empties into the Mediterranean.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nile",
+      "quote": "The Nile is a major north-flowing river in northeast Africa which empties into the Mediterranean Sea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["rivers", "africa"]
+  },
+  {
+    "ref": "geo-0019",
+    "text": "Which is the largest country in the world by area?",
+    "options": ["Canada", "China", "Russia", "United States"],
+    "correct": 2,
+    "explanation": "Russia stretches across eleven time zones in Europe and Asia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Russia",
+      "quote": "It is the largest country in the world, spanning eleven time zones and sharing land borders with fourteen countries."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["countries"]
+  },
+  {
+    "ref": "geo-0020",
+    "text": "What is the highest mountain on Earth above sea level?",
+    "options": ["K2", "Mount Everest", "Kilimanjaro", "Mont Blanc"],
+    "correct": 1,
+    "explanation": "Everest is in the Himalayas, on the border of Nepal and China.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "quote": "Mount Everest is the highest mountain on Earth above sea level."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["mountains", "asia"]
+  },
+  {
+    "ref": "geo-0021",
+    "text": "What is the largest hot desert in the world?",
+    "options": ["The Sahara", "The Gobi", "The Kalahari", "The Atacama"],
+    "correct": 0,
+    "explanation": "The Sahara covers much of North Africa. Antarctica, a cold desert, is bigger.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sahara",
+      "quote": "With an area of 9,200,000 square kilometres (3,600,000 sq mi), it is the largest hot desert in the world and the third-largest desert overall, smaller only than the deserts of Antarctica and the northern Arctic."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["deserts", "africa"]
+  },
+  {
+    "ref": "geo-0022",
+    "text": "Most of the Amazon rainforest is in which country?",
+    "options": ["Peru", "Colombia", "Venezuela", "Brazil"],
+    "correct": 3,
+    "explanation": "About 60% of the Amazon rainforest lies within Brazil.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+      "quote": "The majority of the forest, 60%, is in Brazil, followed by Peru with 13%, Colombia with 10%, and with minor amounts in Bolivia, Ecuador, French Guiana, Guyana, Suriname, and Venezuela."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["forests", "south-america"]
+  },
+  {
+    "ref": "geo-0023",
+    "text": "What is the smallest country in the world?",
+    "options": ["Monaco", "San Marino", "Vatican City", "Liechtenstein"],
+    "correct": 2,
+    "explanation": "Vatican City lies entirely inside the city of Rome.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Vatican_City",
+      "quote": "With an area of 0.49 square kilometres (0.19 mi2) and population of about 882, Vatican City is both the smallest country by area and the least populous."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["countries", "europe"]
+  },
+  {
+    "ref": "geo-0024",
+    "text": "Which is the largest continent?",
+    "options": ["Africa", "Asia", "North America", "Europe"],
+    "correct": 1,
+    "explanation": "Asia is the biggest continent by both area and population.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Asia",
+      "quote": "Asia (  AY-zhə, UK also  AY-shə) is the largest continent in the world by both land area and population."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["continents"]
+  },
+  {
+    "ref": "geo-0025",
+    "text": "Off the coast of which country is the Great Barrier Reef?",
+    "options": ["Australia", "Indonesia", "Brazil", "South Africa"],
+    "correct": 0,
+    "explanation": "The Great Barrier Reef is the world's largest coral reef system.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+      "quote": "The reef is located in the Coral Sea, off the coast of Queensland, Australia."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["oceans", "oceania"]
+  },
+  {
+    "ref": "geo-0026",
+    "text": "Which is the smallest of the world's five oceans?",
+    "options": ["The Indian Ocean", "The Southern Ocean", "The Atlantic Ocean", "The Arctic Ocean"],
+    "correct": 3,
+    "explanation": "The Arctic Ocean surrounds the North Pole and is covered by ice for much of the year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Arctic_Ocean",
+      "quote": "The Arctic Ocean is the smallest and shallowest of the world's five oceanic divisions."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["oceans"]
+  },
+  {
+    "ref": "geo-0027",
+    "text": "Mount Kilimanjaro, Africa's highest mountain, is in which country?",
+    "options": ["Kenya", "Ethiopia", "Tanzania", "Uganda"],
+    "correct": 2,
+    "explanation": "Kilimanjaro is a dormant volcano in north-east Tanzania.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+      "quote": "Mount Kilimanjaro () is a large dormant stratovolcano in Tanzania."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["mountains", "africa"]
+  },
+  {
+    "ref": "geo-0028",
+    "text": "Victoria Falls is on which river?",
+    "options": ["The Nile", "The Zambezi", "The Congo", "The Limpopo"],
+    "correct": 1,
+    "explanation": "Victoria Falls lies on the Zambezi, on the border of Zambia and Zimbabwe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Victoria_Falls",
+      "quote": "Victoria Falls (Lozi: Mosi-oa-Tunya, \"Thundering Smoke/Rising Smoke\"; Tonga: Shungu Namutitima, \"Boiling Water\") is a waterfall on the Zambezi River, located on the border between Zambia and Zimbabwe."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["rivers", "africa"]
+  },
+  {
+    "ref": "geo-0029",
+    "text": "Which river carved the Grand Canyon?",
+    "options": [
+      "The Colorado River",
+      "The Mississippi River",
+      "The Rio Grande",
+      "The Missouri River"
+    ],
+    "correct": 0,
+    "explanation": "The Colorado River cut the canyon over millions of years.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+      "quote": "The Grand Canyon is a steep-sided canyon carved by the Colorado River in Arizona, United States."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["rivers", "north-america"]
+  },
+  {
+    "ref": "geo-0030",
+    "text": "Niagara Falls lies on the border of the United States and which country?",
+    "options": ["Mexico", "Greenland", "Cuba", "Canada"],
+    "correct": 3,
+    "explanation": "Niagara Falls is a group of three waterfalls between New York State and Ontario.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Niagara_Falls",
+      "quote": "Niagara Falls is a group of three waterfalls at the southern end of Niagara Gorge, spanning the border between the Canadian province of Ontario and the U.S."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["north-america"]
+  },
+  {
+    "ref": "geo-0031",
+    "text": "Which Italian city is famous for its canals and gondolas?",
+    "options": ["Rome", "Milan", "Venice", "Naples"],
+    "correct": 2,
+    "explanation": "Venice is built on more than 100 small islands linked by canals and bridges.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Venice",
+      "quote": "It is built on a group of 126 islands that are separated by expanses of open water and by canals; portions of the city are linked by 472 bridges."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["cities", "europe"]
+  },
+  {
+    "ref": "geo-0032",
+    "text": "In which city is the clock tower known as Big Ben?",
+    "options": ["Paris", "London", "Edinburgh", "Dublin"],
+    "correct": 1,
+    "explanation": "Big Ben is the name of the great bell; the tower is officially the Elizabeth Tower.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Big_Ben",
+      "quote": "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower that stands at the north end of the Palace of Westminster in London, England."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["landmarks", "europe"]
+  },
+  {
+    "ref": "geo-0033",
+    "text": "In which country is the ancient Inca site Machu Picchu?",
+    "options": ["Peru", "Mexico", "Chile", "Bolivia"],
+    "correct": 0,
+    "explanation": "Machu Picchu sits high in the Andes mountains of Peru.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+      "quote": "Machu Picchu is a 15th-century Inca citadel located in the Eastern Cordillera of southern  Peru  on a mountain ridge at  2,430 meters (7,970 ft)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["landmarks", "south-america"]
+  },
+  {
+    "ref": "geo-0034",
+    "text": "In which country is the ancient city of Petra, carved into rock?",
+    "options": ["Egypt", "Turkey", "Iran", "Jordan"],
+    "correct": 3,
+    "explanation": "Petra's buildings were carved straight into pink sandstone cliffs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Petra",
+      "quote": "Petra is an ancient city and archaeological site in southern Jordan."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["landmarks", "asia"]
+  },
+  {
+    "ref": "geo-0035",
+    "text": "In which country is the temple complex Angkor Wat?",
+    "options": ["Thailand", "Vietnam", "Cambodia", "Laos"],
+    "correct": 2,
+    "explanation": "Angkor Wat is one of the largest religious monuments in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Angkor_Wat",
+      "quote": "Angkor Wat is a Theravada Buddhist temple complex, originally built as a Vaishnava Hindu temple, in Siem Reap, Cambodia."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["landmarks", "asia"]
+  },
+  {
+    "ref": "geo-0036",
+    "text": "The shore of which sea is the lowest land on Earth?",
+    "options": ["The Caspian Sea", "The Dead Sea", "The Red Sea", "The Black Sea"],
+    "correct": 1,
+    "explanation": "The Dead Sea's shore lies more than 400 metres below sea level.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+      "quote": "As of 2025, the lake's surface is 439.78 metres (1,443 ft) below sea level, making its shores the lowest land-based elevation on Earth."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["seas", "asia"]
+  },
+  {
+    "ref": "geo-0037",
+    "text": "What is the world's largest island?",
+    "options": ["Greenland", "Australia", "Madagascar", "Borneo"],
+    "correct": 0,
+    "explanation": "Australia is counted as a continent, so Greenland is the largest island.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Greenland",
+      "quote": "It is the world's largest island and lies between the Arctic and Atlantic oceans, east of the Canadian Arctic Archipelago."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["islands"]
+  },
+  {
+    "ref": "geo-0038",
+    "text": "Madagascar is an island in which ocean?",
+    "options": [
+      "The Atlantic Ocean",
+      "The Pacific Ocean",
+      "The Southern Ocean",
+      "The Indian Ocean"
+    ],
+    "correct": 3,
+    "explanation": "Madagascar lies off the south-east coast of Africa.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Madagascar",
+      "quote": "Madagascar, officially the Republic of Madagascar, is an island country in the Indian Ocean that includes the island of Madagascar and numerous smaller peripheral islands."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["islands", "africa"]
+  },
+  {
+    "ref": "geo-0039",
+    "text": "The Strait of Gibraltar connects the Mediterranean Sea to which ocean?",
+    "options": ["The Indian Ocean", "The Pacific Ocean", "The Atlantic Ocean", "The Arctic Ocean"],
+    "correct": 2,
+    "explanation": "The strait also separates Europe (Spain) from Africa (Morocco).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
+      "quote": "The Strait of Gibraltar, also known as the Straits of Gibraltar, is a strait that connects the Atlantic Ocean to the Mediterranean Sea and separates Europe from Africa."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["seas", "europe", "africa"]
+  },
+  {
+    "ref": "geo-0040",
+    "text": "Which two oceans does the Panama Canal connect?",
+    "options": [
+      "The Atlantic and the Indian",
+      "The Atlantic and the Pacific",
+      "The Pacific and the Indian",
+      "The Arctic and the Atlantic"
+    ],
+    "correct": 1,
+    "explanation": "The canal saves ships the long journey around South America.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "quote": "The Panama Canal (Spanish: Canal de Panamá) is an artificial 82-kilometer (51-mile) waterway in Panama that connects the Caribbean Sea in the Atlantic Ocean with the Pacific Ocean."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["oceans", "north-america"]
+  },
+  {
+    "ref": "geo-0041",
+    "text": "In which country is the Suez Canal?",
+    "options": ["Egypt", "Panama", "Turkey", "Saudi Arabia"],
+    "correct": 0,
+    "explanation": "The Suez Canal links the Mediterranean Sea to the Red Sea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Suez_Canal",
+      "quote": "The Suez Canal (; Egyptian Arabic: قناة السويس, Qanāt as-Suwais) is an artificial sea-level waterway in Egypt, connecting the Mediterranean Sea to the Red Sea through the Isthmus of Suez and dividing Africa and Asia (and by extension, the Sinai Peninsula from the rest of Egypt)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["africa"]
+  },
+  {
+    "ref": "geo-0042",
+    "text": "In which country is Mount Fuji?",
+    "options": ["China", "South Korea", "Indonesia", "Japan"],
+    "correct": 3,
+    "explanation": "Mount Fuji is Japan's highest mountain, an active volcano near Tokyo.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mount_Fuji",
+      "quote": "Mount Fuji (富士山・富士の山, Fujisan, Fuji no Yama) is an active stratovolcano located on the Japanese island of Honshu, with a summit elevation of 3,776.24 m (12,389 ft 3 in)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["mountains", "asia"]
+  },
+  {
+    "ref": "geo-0043",
+    "text": "The Andes mountains run along which continent?",
+    "options": ["Africa", "Asia", "South America", "Europe"],
+    "correct": 2,
+    "explanation": "The Andes stretch along the western side of South America.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Andes",
+      "quote": "The Andes ( AN-deez), Andes Mountains or Andean Mountain Range (Spanish: Cordillera de los Andes; Quechua: Anti) are the longest continental mountain range in the world, forming a continuous highland along the western edge of South America."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["mountains", "south-america"]
+  },
+  {
+    "ref": "geo-0044",
+    "text": "Mont Blanc, the highest peak in the Alps, sits on the border of France and which country?",
+    "options": ["Switzerland", "Italy", "Austria", "Germany"],
+    "correct": 1,
+    "explanation": "Mont Blanc rises more than 4,800 metres on the French–Italian border.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mont_Blanc",
+      "quote": "Mont Blanc (UK: ; US: ) is a mountain in the Alps, rising 4,807.3 m (15,771.9 ft) above sea level, located right at the Franco-Italian border."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["mountains", "europe"]
+  },
+  {
+    "ref": "geo-0045",
+    "text": "What is the largest lake in Africa?",
+    "options": ["Lake Victoria", "Lake Tanganyika", "Lake Malawi", "Lake Chad"],
+    "correct": 0,
+    "explanation": "Lake Victoria is shared by Uganda, Kenya and Tanzania.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+      "quote": "With a surface area of approximately 59,947 km2 (23,146 sq mi), Lake Victoria is Africa's largest lake by area, the world's largest tropical lake, and the world's second-largest fresh water lake by surface area after Lake Superior in North America."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["lakes", "africa"]
+  },
+  {
+    "ref": "geo-0046",
+    "text": "Which is the largest lake in the world by area?",
+    "options": ["Lake Superior", "Lake Victoria", "Lake Baikal", "The Caspian Sea"],
+    "correct": 3,
+    "explanation": "Despite its name, the Caspian Sea is a lake, because it is enclosed by land.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Caspian_Sea",
+      "quote": "The Caspian Sea is the world's largest inland body of water, also called the world's largest lake and usually referred to as a full-fledged sea."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["lakes", "asia"]
+  },
+  {
+    "ref": "geo-0047",
+    "text": "In which country is the city of Rio de Janeiro?",
+    "options": ["Argentina", "Portugal", "Brazil", "Mexico"],
+    "correct": 2,
+    "explanation": "Rio is famous for Sugarloaf Mountain, Copacabana beach and its carnival.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rio_de_Janeiro",
+      "quote": "It is the second-largest city in Brazil after São Paulo, and the largest by number of international tourists."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["cities", "south-america"]
+  },
+  {
+    "ref": "geo-0048",
+    "text": "The Prime Meridian, at 0 degrees longitude, passes through which part of London?",
+    "options": ["Westminster", "Greenwich", "Camden", "Wimbledon"],
+    "correct": 1,
+    "explanation": "World time zones are measured from the Greenwich meridian.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Prime_meridian_(Greenwich)",
+      "quote": "The Greenwich meridian is a prime meridian, a geographical reference line that passes through the Royal Observatory, Greenwich, in London, England."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["maps", "europe"]
+  },
+  {
+    "ref": "geo-0049",
+    "text": "Angel Falls, the world's highest waterfall, is in which country?",
+    "options": ["Venezuela", "Brazil", "Canada", "Norway"],
+    "correct": 0,
+    "explanation": "Angel Falls drops 979 metres from a flat-topped mountain.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Angel_Falls",
+      "quote": "Angel Falls   (Spanish: Salto Ángel; Pemon: Körepakupai Vená) is a waterfall in Venezuela."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["south-america"]
+  },
+  {
+    "ref": "geo-0050",
+    "text": "In which country does the Mississippi River flow?",
+    "options": ["Canada", "Mexico", "Brazil", "The United States"],
+    "correct": 3,
+    "explanation": "The Mississippi flows south through the US to the Gulf of Mexico.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mississippi_River",
+      "quote": "The Mississippi River is the primary river of the largest drainage basin in the United States."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["rivers", "north-america"]
+  },
+  {
+    "ref": "geo-0051",
+    "text": "Which island country in the North Atlantic is known for its volcanoes and geysers?",
+    "options": ["Ireland", "Malta", "Iceland", "Cyprus"],
+    "correct": 2,
+    "explanation": "Iceland sits on the boundary of two tectonic plates, which makes it very volcanic.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Iceland",
+      "quote": "Iceland is on a rift between tectonic plates, and its geologic activity includes geysers and frequent volcanic eruptions."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["islands", "europe"]
+  },
+  {
+    "ref": "geo-0052",
+    "text": "In which city is the famous Opera House with its sail-shaped roofs?",
+    "options": ["Melbourne", "Sydney", "Auckland", "Cape Town"],
+    "correct": 1,
+    "explanation": "The Sydney Opera House opened in 1973 on Sydney Harbour.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+      "quote": "The Sydney Opera House is a multi-venue performing arts centre in Sydney, New South Wales, Australia."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["landmarks", "oceania"]
   }
 ]

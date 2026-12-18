@@ -360,10 +360,10 @@ describe('game commands', () => {
     expect(await startGame(host, { roomId })).toEqual({ ok: false, error: 'stale' });
   });
 
-  it('asks for more categories when they cannot fill the game', async () => {
+  it('starts a default game: General Knowledge only, 10 questions', async () => {
     const host = await player();
     const created = await createRoom(host, {
-      settings: { ...settings, categories: ['general'] },
+      settings: { ...settings, categories: ['general'], questionCount: 10 },
       nickname: 'Ada',
       avatar: brawler('bolt'),
     });
@@ -373,10 +373,48 @@ describe('game commands', () => {
       nickname: 'Sam',
       avatar: brawler('hoot'),
     });
-    expect(await startGame(host, { roomId: created.value.roomId })).toEqual({
-      ok: false,
-      error: 'setup.host.notEnough',
-    });
+    const started = await startGame(host, { roomId: created.value.roomId });
+    if (!started.ok) throw new Error(started.error);
+    const { count } = await db
+      .from('rounds')
+      .select('id', { count: 'exact', head: true })
+      .eq('game_id', started.value.gameId);
+    expect(count).toBe(10);
+  });
+
+  it('asks for more categories when they cannot fill the game', async () => {
+    // Every category in the seed bank can fill a game, so shrink one to two questions for this
+    // test and put it back afterwards.
+    const { data: spare, error } = await db
+      .from('questions')
+      .select('id')
+      .eq('category_id', 'sports')
+      .eq('status', 'approved')
+      .order('ref')
+      .range(2, 1000);
+    if (error) throw error;
+    const ids = spare.map((q) => q.id);
+    await db.from('questions').update({ status: 'retired' }).in('id', ids).throwOnError();
+    try {
+      const host = await player();
+      const created = await createRoom(host, {
+        settings: { ...settings, categories: ['sports'] },
+        nickname: 'Ada',
+        avatar: brawler('bolt'),
+      });
+      if (!created.ok) throw new Error(created.error);
+      await joinRoom(await player(), {
+        code: created.value.code,
+        nickname: 'Sam',
+        avatar: brawler('hoot'),
+      });
+      expect(await startGame(host, { roomId: created.value.roomId })).toEqual({
+        ok: false,
+        error: 'setup.host.notEnough',
+      });
+    } finally {
+      await db.from('questions').update({ status: 'approved' }).in('id', ids).throwOnError();
+    }
   });
 
   it('scores answers, and the last one closes the round', async () => {

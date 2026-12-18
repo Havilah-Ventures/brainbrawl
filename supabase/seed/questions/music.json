@@ -21,9 +21,744 @@
     "explanation": "Most guitars have six strings; twelve-string guitars and other variants also exist.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Guitar",
-      "quote": "The guitar is a stringed musical instrument that is usually fretted and typically has six or twelve strings"
+      "quote": "The guitar is a stringed musical instrument that is usually fretted (with some exceptions) and typically has six or twelve strings, though guitars with seven, eight and nine strings also exist."
     },
     "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0003",
+    "text": "Which composer began losing his hearing in his twenties but kept on composing?",
+    "options": [
+      "Wolfgang Amadeus Mozart",
+      "Johann Sebastian Bach",
+      "Ludwig van Beethoven",
+      "Frédéric Chopin"
+    ],
+    "correct": 2,
+    "explanation": "Beethoven's hearing began to fail around 1798, yet he went on to write works like his Ninth Symphony.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
+      "quote": "Beethoven told the English pianist Charles Neate (in 1815) that his hearing loss began in 1798, during a heated quarrel with a singer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["composers"]
+  },
+  {
+    "ref": "mu-0004",
+    "text": "In which city was Mozart born?",
+    "options": ["Vienna", "Salzburg", "Berlin", "Prague"],
+    "correct": 1,
+    "explanation": "Mozart was born in Salzburg in 1756 and was composing music by the age of five.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+      "quote": "Born in Salzburg, Mozart quickly emerged as a child prodigy under the training of his father Leopold, a skilled pedagogue."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["composers"]
+  },
+  {
+    "ref": "mu-0005",
+    "text": "Which city did the Beatles come from?",
+    "options": ["Liverpool", "London", "Manchester", "Glasgow"],
+    "correct": 0,
+    "explanation": "John, Paul, George and Ringo formed the band in Liverpool in 1960.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Beatles",
+      "quote": "The Beatles were an English rock band formed in Liverpool in 1960."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["bands"]
+  },
+  {
+    "ref": "mu-0006",
+    "text": "Which singer is known as the 'King of Rock and Roll'?",
+    "options": ["Chuck Berry", "Little Richard", "Buddy Holly", "Elvis Presley"],
+    "correct": 3,
+    "explanation": "Elvis was one of the biggest stars of the 1950s and 60s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Elvis_Presley",
+      "quote": "Referred to as the \"King of Rock and Roll\", Presley's energetic and sexually provocative performance style, combined with a mixture of influences across color lines during a transformative era in race relations, brought both great success and initial controversy."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["singers"]
+  },
+  {
+    "ref": "mu-0007",
+    "text": "Which singer is known as the 'King of Pop'?",
+    "options": ["Prince", "Elvis Presley", "Michael Jackson", "Stevie Wonder"],
+    "correct": 2,
+    "explanation": "Michael Jackson started out singing with his brothers in the Jackson 5.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Michael_Jackson",
+      "quote": "Dubbed the \"King of Pop\", he is widely regarded as one of the most significant cultural figures of the 20th century."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["singers"]
+  },
+  {
+    "ref": "mu-0008",
+    "text": "Which Michael Jackson album is the best-selling album of all time?",
+    "options": ["Bad", "Thriller", "Off the Wall", "Dangerous"],
+    "correct": 1,
+    "explanation": "Thriller came out in 1982 and has sold tens of millions of copies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Thriller_(album)",
+      "quote": "Sales of Thriller surged after Jackson debuted his signature moonwalk dance in Motown 25 and the \"Thriller\" music video premiered on MTV, and by early 1984 it had become the best-selling album of all time, with sales of over 30 million copies."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["albums"]
+  },
+  {
+    "ref": "mu-0009",
+    "text": "Bob Marley is most famous for which style of music?",
+    "options": ["Reggae", "Jazz", "Country", "Opera"],
+    "correct": 0,
+    "explanation": "Bob Marley, from Jamaica, helped make reggae popular around the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bob_Marley",
+      "quote": "Robert Nesta Marley (6 February 1945 – 11 May 1981) was a Jamaican reggae singer, songwriter, and guitarist."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["singers", "genres"]
+  },
+  {
+    "ref": "mu-0010",
+    "text": "Which is the largest instrument in the violin family?",
+    "options": ["The cello", "The viola", "The violin", "The double bass"],
+    "correct": 3,
+    "explanation": "The double bass is so big that players stand up or sit on a tall stool to play it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Double_bass",
+      "quote": "The double bass, also known as the upright bass, the acoustic bass, the bull fiddle, the bass fiddle, the string bass, the contrabass, or simply the bass, is the largest and lowest-pitched chordophone in the modern symphony orchestra (excluding rare additions such as the octobass)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0011",
+    "text": "In an orchestra, who directs the musicians, often with a baton?",
+    "options": ["The composer", "The first violinist", "The conductor", "The drummer"],
+    "correct": 2,
+    "explanation": "The conductor keeps everyone together and shapes how the music sounds.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Conducting",
+      "quote": "Conductors communicate with their musicians primarily through hand gestures, usually with the aid of a baton, and may use other gestures or signals such as facial expression and eye contact."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["orchestra"]
+  },
+  {
+    "ref": "mu-0012",
+    "text": "Which large instrument has many strings that are plucked with the fingers?",
+    "options": ["The cello", "The harp", "The piano", "The trombone"],
+    "correct": 1,
+    "explanation": "A concert harp has 47 strings.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Harp",
+      "quote": "The harp is a stringed musical instrument that has individual strings running at an angle to its soundboard; the strings are plucked with the fingers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0013",
+    "text": "Which brass instrument uses a slide to change notes?",
+    "options": ["The trombone", "The trumpet", "The tuba", "The French horn"],
+    "correct": 0,
+    "explanation": "Trombone players move the slide in and out to change the pitch.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Trombone",
+      "quote": "Nearly all trombones use a telescoping slide mechanism to alter the pitch instead of the valves used by other brass instruments."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0014",
+    "text": "Which woodwind instrument is played with a double reed?",
+    "options": ["The flute", "The clarinet", "The recorder", "The oboe"],
+    "correct": 3,
+    "explanation": "The oboe's double reed is two thin pieces of cane that vibrate together.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Oboe",
+      "quote": "The oboe uses a double reed, similar to that used for the bassoon."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0015",
+    "text": "How many lines are on a standard musical staff?",
+    "options": ["Three", "Four", "Five", "Six"],
+    "correct": 2,
+    "explanation": "Notes sit on the five lines of the staff or in the spaces between them.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Staff_(music)",
+      "quote": "In Western musical notation, the staff (UK usually stave); (plural: staves), also occasionally referred to as a pentagram, is a set of horizontal lines (usually five) with spaces between them, that each represent a different musical pitch."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["theory"]
+  },
+  {
+    "ref": "mu-0016",
+    "text": "In music, what does 'tempo' describe?",
+    "options": ["The loudness", "The speed", "The pitch", "The key"],
+    "correct": 1,
+    "explanation": "Tempo is how fast or slow a piece of music is played.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tempo",
+      "quote": "In musical terminology, tempo (from Italian for 'time'; plural 'tempos', or tempi from the Italian plural), measured in beats per minute, is the speed or pace of a given composition, and is often also an indication of the composition's character or atmosphere."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["theory"]
+  },
+  {
+    "ref": "mu-0017",
+    "text": "In music, what does 'forte' tell you to do?",
+    "options": ["Play loudly", "Play quietly", "Play quickly", "Play slowly"],
+    "correct": 0,
+    "explanation": "Forte is Italian for 'strong'; piano means 'soft'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dynamics_(music)",
+      "quote": "p (piano – \"soft\") never indicates a precise level of loudness; it merely indicates that music in a passage so marked should be considerably quieter than f (forte – \"loud\")."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["theory"]
+  },
+  {
+    "ref": "mu-0018",
+    "text": "A xylophone's bars are traditionally made of what?",
+    "options": ["Glass", "Metal", "Plastic", "Wood"],
+    "correct": 3,
+    "explanation": "'Xylophone' comes from Greek words meaning 'wood' and 'sound'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Xylophone",
+      "quote": "'sound of wood') is a musical instrument in the percussion family that consists of wooden bars struck by mallets."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0019",
+    "text": "Bagpipes are especially linked with which country?",
+    "options": ["Spain", "Wales", "Scotland", "Norway"],
+    "correct": 2,
+    "explanation": "Bagpipes are played in many countries, but they are a famous symbol of Scotland.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bagpipes",
+      "quote": "The Scottish Great Highland bagpipe is well known, but people have played bagpipes for centuries throughout large parts of Europe, North Africa, West Asia, around the Persian Gulf and northern parts of South Asia."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0020",
+    "text": "The didgeridoo is a wind instrument from which country?",
+    "options": ["New Zealand", "Australia", "South Africa", "Brazil"],
+    "correct": 1,
+    "explanation": "The didgeridoo was developed by Aboriginal Australians in northern Australia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Didgeridoo",
+      "quote": "The didgeridoo was developed by Aboriginal peoples of northern Australia at least 1,000 years ago, and is now in use around the world, though still most strongly associated with Indigenous Australian music."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0021",
+    "text": "The sitar is a stringed instrument from which country?",
+    "options": ["India", "Japan", "Turkey", "Egypt"],
+    "correct": 0,
+    "explanation": "The sitar is central to Hindustani classical music.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sitar",
+      "quote": "The sitar (English:   or ; IAST: sitāra) is a plucked stringed instrument originating from the Indian subcontinent and used in Hindustani classical music."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0022",
+    "text": "The ukulele is closely linked with which place?",
+    "options": ["Mexico", "Ireland", "Jamaica", "Hawaii"],
+    "correct": 3,
+    "explanation": "The ukulele grew out of small guitars that Portuguese settlers brought to Hawaii.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ukulele",
+      "quote": "The ukulele is of Portuguese origin and was popularized in Hawaii."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0023",
+    "text": "The saxophone is named after its inventor. What was his name?",
+    "options": ["Antonio Sax", "Johann Saxe", "Adolphe Sax", "Pierre Saxon"],
+    "correct": 2,
+    "explanation": "Belgian instrument maker Adolphe Sax invented the saxophone in the 1840s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Saxophone",
+      "quote": "The saxophone was invented by the Belgian instrument maker Adolphe Sax in the early 1840s and was patented on 28 June 1846."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["instruments", "inventions"]
+  },
+  {
+    "ref": "mu-0024",
+    "text": "Who composed the opera The Magic Flute?",
+    "options": [
+      "Giuseppe Verdi",
+      "Wolfgang Amadeus Mozart",
+      "Richard Wagner",
+      "Ludwig van Beethoven"
+    ],
+    "correct": 1,
+    "explanation": "The Magic Flute premiered in Vienna in 1791, the year Mozart died.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Magic_Flute",
+      "quote": "620, is an opera in two acts by Wolfgang Amadeus Mozart to a German libretto by Emanuel Schikaneder."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["composers", "opera"]
+  },
+  {
+    "ref": "mu-0025",
+    "text": "Which composer wrote The Four Seasons?",
+    "options": [
+      "Antonio Vivaldi",
+      "Johann Sebastian Bach",
+      "George Frideric Handel",
+      "Joseph Haydn"
+    ],
+    "correct": 0,
+    "explanation": "The Four Seasons is a set of four violin concertos, one for each season.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+      "quote": "The Four Seasons (Italian: Le quattro stagioni) is a group of four violin concerti by Italian composer Antonio Vivaldi, each of which gives musical expression to a season of the year."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["composers"]
+  },
+  {
+    "ref": "mu-0026",
+    "text": "Who composed the music for the ballet The Nutcracker?",
+    "options": [
+      "Sergei Prokofiev",
+      "Igor Stravinsky",
+      "Johann Strauss II",
+      "Pyotr Ilyich Tchaikovsky"
+    ],
+    "correct": 3,
+    "explanation": "Tchaikovsky also wrote the ballets Swan Lake and The Sleeping Beauty.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Nutcracker",
+      "quote": "71, is an 1892 two-act classical ballet (conceived as a ballet-féerie) by Pyotr Ilyich Tchaikovsky, set on Christmas Eve at the foot of a Christmas tree in a child's imagination featuring a Nutcracker doll."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["composers", "ballet"]
+  },
+  {
+    "ref": "mu-0027",
+    "text": "Which composer wrote the famous piano piece Für Elise?",
+    "options": [
+      "Frédéric Chopin",
+      "Franz Schubert",
+      "Ludwig van Beethoven",
+      "Wolfgang Amadeus Mozart"
+    ],
+    "correct": 2,
+    "explanation": "Für Elise is one of the most popular pieces for piano students.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Für_Elise",
+      "quote": "'For Elise'), is one of Ludwig van Beethoven's most popular compositions."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["composers"]
+  },
+  {
+    "ref": "mu-0028",
+    "text": "'Twinkle, Twinkle, Little Star' shares its tune with which other children's song?",
+    "options": [
+      "Row, Row, Row Your Boat",
+      "The ABC Song",
+      "Old MacDonald Had a Farm",
+      "London Bridge Is Falling Down"
+    ],
+    "correct": 1,
+    "explanation": "The same French melody is used for 'Baa, Baa, Black Sheep' too.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star",
+      "quote": "The melody is used in other nursery rhymes, including the ABC Song and \"Baa, Baa, Black Sheep\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["songs"]
+  },
+  {
+    "ref": "mu-0029",
+    "text": "Which band released the song 'Bohemian Rhapsody'?",
+    "options": ["Queen", "The Beatles", "The Rolling Stones", "Led Zeppelin"],
+    "correct": 0,
+    "explanation": "'Bohemian Rhapsody' was written by Queen's singer, Freddie Mercury.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+      "quote": "\"Bohemian Rhapsody\" is the penultimate song from British rock band Queen's fourth studio album, A Night at the Opera."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["bands", "songs"]
+  },
+  {
+    "ref": "mu-0030",
+    "text": "Freddie Mercury was the lead singer of which band?",
+    "options": ["The Who", "Pink Floyd", "Genesis", "Queen"],
+    "correct": 3,
+    "explanation": "Freddie Mercury was famous for his powerful voice and stage presence.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Freddie_Mercury",
+      "quote": "Freddie Mercury (born Farrokh Bulsara; 5 September 1946 – 24 November 1991) was a British singer and songwriter who achieved global fame as the lead vocalist and pianist of the rock band Queen."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["singers", "bands"]
+  },
+  {
+    "ref": "mu-0031",
+    "text": "Which country does the pop group ABBA come from?",
+    "options": ["Norway", "Denmark", "Sweden", "the Netherlands"],
+    "correct": 2,
+    "explanation": "ABBA's name comes from the first letters of the members' first names.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/ABBA",
+      "quote": "ABBA (  AB-ə, Swedish: [ˈâbːa]) were a Swedish pop music group formed in Stockholm in 1972 by Agnetha Fältskog, Björn Ulvaeus, Benny Andersson and Anni-Frid Lyngstad."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["bands"]
+  },
+  {
+    "ref": "mu-0032",
+    "text": "With which song did ABBA win the Eurovision Song Contest in 1974?",
+    "options": ["Dancing Queen", "Waterloo", "Mamma Mia", "Fernando"],
+    "correct": 1,
+    "explanation": "Winning Eurovision with 'Waterloo' launched ABBA's worldwide fame.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Waterloo_(song)",
+      "quote": "In 1974, after winning the 14th edition of the Melodifestivalen, \"Waterloo\" represented Sweden in the 19th edition of the Eurovision Song Contest held in Brighton, England, winning the contest and beginning ABBA's path to worldwide fame."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["bands", "songs"]
+  },
+  {
+    "ref": "mu-0033",
+    "text": "Mick Jagger is the lead singer of which band?",
+    "options": ["The Rolling Stones", "The Beatles", "Queen", "The Who"],
+    "correct": 0,
+    "explanation": "Mick Jagger co-founded the Rolling Stones in 1962.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mick_Jagger",
+      "quote": "Sir Michael Philip Jagger (born 26 July 1943) is an English musician, songwriter, and film producer known as the lead singer and founder member of the Rolling Stones."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["singers", "bands"]
+  },
+  {
+    "ref": "mu-0034",
+    "text": "Beyoncé first became famous as a member of which group?",
+    "options": ["The Supremes", "Spice Girls", "TLC", "Destiny's Child"],
+    "correct": 3,
+    "explanation": "Destiny's Child was one of the best-selling girl groups ever.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Beyoncé",
+      "quote": "Beyoncé rose to fame in the late 1990s as the lead singer of Destiny's Child, one of the best-selling girl groups in history."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["singers"]
+  },
+  {
+    "ref": "mu-0035",
+    "text": "Nigerian musician Fela Kuti was a pioneer of which music style?",
+    "options": ["Reggae", "Soca", "Afrobeat", "Calypso"],
+    "correct": 2,
+    "explanation": "Afrobeat mixes West African music with jazz and funk.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fela_Kuti",
+      "quote": "He is regarded as the principal innovator of Afrobeat, a Nigerian music genre that combines West African music with American funk and jazz."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["singers", "genres"]
+  },
+  {
+    "ref": "mu-0036",
+    "text": "Jazz legend Louis Armstrong was famous for playing which instrument?",
+    "options": ["The saxophone", "The trumpet", "The piano", "The drums"],
+    "correct": 1,
+    "explanation": "Louis Armstrong was also loved for his gravelly singing voice.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Louis_Armstrong",
+      "quote": "Louis Daniel Armstrong (August 4, 1901 – July 6, 1971), nicknamed \"Satchmo\", \"Satch\", and \"Pops\", was an American jazz and blues trumpeter and vocalist."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["jazz"]
+  },
+  {
+    "ref": "mu-0037",
+    "text": "In which US city did jazz music begin?",
+    "options": ["New Orleans", "Chicago", "Nashville", "Los Angeles"],
+    "correct": 0,
+    "explanation": "Jazz grew out of African-American communities in New Orleans in the late 1800s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jazz",
+      "quote": "Jazz is a music genre that originated in the African-American communities of New Orleans, Louisiana, in the late 19th and early 20th centuries."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["genres"]
+  },
+  {
+    "ref": "mu-0038",
+    "text": "Hip-hop began in the 1970s in which part of New York City?",
+    "options": ["Brooklyn", "Manhattan", "Queens", "The Bronx"],
+    "correct": 3,
+    "explanation": "DJs at block parties in the Bronx started the sound of hip-hop.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hip-hop",
+      "quote": "The hip-hop genre and culture emerged from block parties in the Bronx, with influences from African-American, Afro-Caribbean, and Latino communities."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["genres"]
+  },
+  {
+    "ref": "mu-0039",
+    "text": "K-pop is popular music from which country?",
+    "options": ["Japan", "China", "South Korea", "Thailand"],
+    "correct": 2,
+    "explanation": "The K in K-pop stands for Korean.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/K-pop",
+      "quote": "K-pop (Korean: 케이팝; RR: Keipap; an abbreviation of \"Korean popular music\") is a form of popular music originating in South Korea."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["genres"]
+  },
+  {
+    "ref": "mu-0040",
+    "text": "The musical The Sound of Music is set in which country?",
+    "options": ["Switzerland", "Austria", "Germany", "Italy"],
+    "correct": 1,
+    "explanation": "The story follows the von Trapp family singers in Salzburg.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Sound_of_Music",
+      "quote": "Set in Austria on the eve of the Anschluss in 1938, the musical tells the story of Maria, who takes a job as governess to a large family while she decides whether to become a nun."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["musicals"]
+  },
+  {
+    "ref": "mu-0041",
+    "text": "Composer Johann Sebastian Bach was from which country?",
+    "options": ["Germany", "Italy", "France", "England"],
+    "correct": 0,
+    "explanation": "Bach was a German composer of the Baroque period.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+      "quote": "21 March] 1685 – 28 July 1750) was a German composer and musician of the late Baroque period."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["composers"]
+  },
+  {
+    "ref": "mu-0042",
+    "text": "Which is the smallest, highest-pitched member of the violin family?",
+    "options": ["The viola", "The cello", "The double bass", "The violin"],
+    "correct": 3,
+    "explanation": "The violin family, from small to large: violin, viola, cello, double bass.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Violin",
+      "quote": "The violin, sometimes referred to as a fiddle, is a wooden chordophone, and is the smallest, and thus highest-pitched instrument (soprano) in regular use in the violin family."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0043",
+    "text": "Which large brass instrument plays the deep bass notes in a band?",
+    "options": ["The trumpet", "The cornet", "The tuba", "The French horn"],
+    "correct": 2,
+    "explanation": "The tuba was invented in Prussia and patented in 1835.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tuba",
+      "quote": "The tuba (Latin, \"trumpet\"; UK: ; US: ) is a large brass instrument in the bass-to-contrabass range."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0044",
+    "text": "How many musicians play in a string quartet?",
+    "options": ["Two", "Four", "Three", "Five"],
+    "correct": 1,
+    "explanation": "A string quartet has two violins, a viola and a cello.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/String_quartet",
+      "quote": "The associated musical ensemble consists of two violinists, a violist, and a cellist."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["orchestra"]
+  },
+  {
+    "ref": "mu-0045",
+    "text": "Which is the highest singing voice type?",
+    "options": ["Soprano", "Alto", "Tenor", "Bass"],
+    "correct": 0,
+    "explanation": "From high to low, the main voice types are soprano, alto, tenor and bass.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Soprano",
+      "quote": "A soprano (Italian pronunciation: [soˈpraːno]) is a type of classical singing voice and has the highest vocal range of all voice types."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["singing"]
+  },
+  {
+    "ref": "mu-0046",
+    "text": "Graceland, in Memphis, was the home of which singer?",
+    "options": ["Johnny Cash", "Dolly Parton", "Buddy Holly", "Elvis Presley"],
+    "correct": 3,
+    "explanation": "Graceland is now a museum that welcomes hundreds of thousands of visitors a year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Graceland",
+      "quote": "Graceland is a mansion on a 13.8-acre (5.6-hectare) estate in Memphis, Tennessee, United States, where American singer Elvis Presley lived from 1957 until he died there in 1977."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["singers"]
+  },
+  {
+    "ref": "mu-0047",
+    "text": "The Grammy Awards honour achievements in which field?",
+    "options": ["Film", "Television", "Music", "Theatre"],
+    "correct": 2,
+    "explanation": "The Oscars are for film, the Emmys for TV and the Tonys for theatre.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Grammy_Awards",
+      "quote": "The Grammy Awards (stylized in all caps), and often referred to as the Grammys, are awards presented by the Recording Academy of the United States to recognize outstanding achievements in music."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["awards"]
+  },
+  {
+    "ref": "mu-0048",
+    "text": "What does a metronome do for musicians?",
+    "options": [
+      "Tunes the strings",
+      "Keeps a steady beat",
+      "Makes the music louder",
+      "Records the music"
+    ],
+    "correct": 1,
+    "explanation": "A metronome clicks at a set speed so musicians can keep time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Metronome",
+      "quote": "A metronome (from Ancient Greek  μέτρον (métron) 'measure' and  νόμος (nómos) 'law') is a device that produces an audible click or other sound at a uniform interval that can be set by the user, typically in beats per minute (BPM)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["theory"]
+  },
+  {
+    "ref": "mu-0049",
+    "text": "Which instrument is also called a mouth organ?",
+    "options": ["The harmonica", "The accordion", "The kazoo", "The recorder"],
+    "correct": 0,
+    "explanation": "You play the harmonica by blowing and drawing air through its holes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Harmonica",
+      "quote": "The harmonica, also known as a French harp or mouth organ, is a free reed wind instrument used worldwide in many musical genres, notably in blues, American folk music, classical music, jazz, country, and rock."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0050",
+    "text": "The steelpan, or steel drum, comes from which country?",
+    "options": ["Jamaica", "Cuba", "Barbados", "Trinidad and Tobago"],
+    "correct": 3,
+    "explanation": "Steelpans were first made from oil drums in Trinidad and Tobago.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Steelpan",
+      "quote": "The steelpan (also known as a pan or steel drum) is a musical instrument originating in Trinidad and Tobago."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0051",
+    "text": "Which woodwind instrument is played by blowing across a hole, not through a reed?",
+    "options": ["The clarinet", "The oboe", "The flute", "The bassoon"],
+    "correct": 2,
+    "explanation": "Modern flutes are usually made of metal, yet they still belong to the woodwind family.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flute",
+      "quote": "A flute produces sound when a stream of air directed across a hole in the instrument creates a vibration of air at the hole."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0052",
+    "text": "In a drum kit, which drum is played with a foot pedal?",
+    "options": ["The snare drum", "The bass drum", "The tom-tom", "The cymbal"],
+    "correct": 1,
+    "explanation": "The bass drum gives the band its deep, steady thump.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Drum_kit",
+      "quote": "The drummer usually plays while seated on a drum throne, using drumsticks or special wire or nylon brushes to strike the drums and cymbals, as well as pedals to operate the bass drum and hi-hat, allowing them to adapt the sound to their desired effect."
+    },
+    "difficulty": "medium",
     "ageRating": "all",
     "tags": ["instruments"]
   }

@@ -21,10 +21,730 @@
     "explanation": "George Washington served as the first US president, from 1789 to 1797.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/George_Washington",
-      "quote": "George Washington was a Founding Father and the first president of the United States, serving from 1789 to 1797."
+      "quote": "February 11, 1731] – December 14, 1799) was a Founding Father and the first president of the United States, serving from 1789 to 1797."
     },
     "difficulty": "easy",
     "ageRating": "all",
     "tags": ["usa"]
+  },
+  {
+    "ref": "hi-0003",
+    "text": "The Great Pyramid of Giza was built as a tomb for which pharaoh?",
+    "options": ["Tutankhamun", "Ramesses II", "Khufu", "Cleopatra"],
+    "correct": 2,
+    "explanation": "The Great Pyramid is the oldest of the Seven Wonders of the Ancient World.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "The Great Pyramid served as the tomb of Egyptian Pharaoh Khufu (\"Cheops\"), who ruled during the Fourth Dynasty of the Old Kingdom."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["ancient", "egypt"]
+  },
+  {
+    "ref": "hi-0004",
+    "text": "Whose nearly intact tomb did Howard Carter find in 1922?",
+    "options": ["Cleopatra", "Tutankhamun", "Khufu", "Nefertiti"],
+    "correct": 1,
+    "explanation": "Tutankhamun's tomb was full of treasures, including his famous golden mask.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tutankhamun",
+      "quote": "Tutankhamun's tomb was discovered in 1922 by excavators led by Howard Carter and his patron, George Herbert."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["ancient", "egypt"]
+  },
+  {
+    "ref": "hi-0005",
+    "text": "What is the name of the picture writing used in ancient Egypt?",
+    "options": ["Hieroglyphs", "Cuneiform", "Runes", "Sanskrit"],
+    "correct": 0,
+    "explanation": "Egyptian hieroglyphs combined pictures for objects and sounds.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+      "quote": "Egyptian hieroglyphs (, HY-roh-glifs) or hieroglyphics was the formal writing system used in Ancient Egypt for writing the Egyptian language."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["ancient", "egypt"]
+  },
+  {
+    "ref": "hi-0006",
+    "text": "Which stone helped scholars decode Egyptian hieroglyphs?",
+    "options": ["The Blarney Stone", "The Stone of Scone", "The Moonstone", "The Rosetta Stone"],
+    "correct": 3,
+    "explanation": "The same text was carved in three scripts, so the known Greek unlocked the hieroglyphs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+      "quote": "The decree has only minor differences across the three versions, making the Rosetta Stone key to deciphering the Egyptian scripts."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["ancient", "egypt"]
+  },
+  {
+    "ref": "hi-0007",
+    "text": "Julius Caesar was a famous leader of which ancient civilisation?",
+    "options": ["Greece", "Egypt", "Rome", "Persia"],
+    "correct": 2,
+    "explanation": "Caesar was a Roman general and statesman.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Julius_Caesar",
+      "quote": "Gaius Julius Caesar (12 or 13 July 100 BC – 15 March 44 BC) was a Roman general, statesman, and author who was the dictator of the Roman Republic almost continuously from 49 BC until his assassination in 44 BC."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["ancient", "rome"]
+  },
+  {
+    "ref": "hi-0008",
+    "text": "In which city is the Colosseum, the ancient amphitheatre?",
+    "options": ["Athens", "Rome", "Istanbul", "Naples"],
+    "correct": 1,
+    "explanation": "The Colosseum could hold tens of thousands of spectators.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Colosseum",
+      "quote": "The Colosseum ( KOL-ə-SEE-əm; Italian: Colosseo [kolosˈsɛːo]) is an elliptical amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["ancient", "rome"]
+  },
+  {
+    "ref": "hi-0009",
+    "text": "Which Roman town was buried by the eruption of Mount Vesuvius in AD 79?",
+    "options": ["Pompeii", "Rome", "Carthage", "Ostia"],
+    "correct": 0,
+    "explanation": "Ash preserved Pompeii so well that we can still walk its streets today.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pompeii",
+      "quote": "Along with Herculaneum, Stabiae, and many surrounding villas, it was buried under 4 to 6 m (13 to 20 ft) of volcanic ash and pumice in the eruption of Mount Vesuvius in 79 AD."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["ancient", "rome"]
+  },
+  {
+    "ref": "hi-0010",
+    "text": "The Parthenon temple stands in which city?",
+    "options": ["Rome", "Sparta", "Cairo", "Athens"],
+    "correct": 3,
+    "explanation": "The Parthenon sits on the Acropolis, a hill above Athens.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Parthenon",
+      "quote": "The Parthenon (; Ancient Greek: Παρθενών, romanised: Parthenōn [par.tʰe.nɔ̌ːn]; Greek: Παρθενώνας, romanised: Parthenónas [parθeˈnonas]) is a former temple on the Athenian Acropolis, Greece, that was dedicated to the goddess Athena."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["ancient", "greece"]
+  },
+  {
+    "ref": "hi-0011",
+    "text": "The Great Wall was built to protect which country?",
+    "options": ["Japan", "India", "China", "Mongolia"],
+    "correct": 2,
+    "explanation": "The wall was built over many centuries to guard against raids from the north.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "quote": "The Great Wall of China is a series of fortifications in China."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["ancient", "asia"]
+  },
+  {
+    "ref": "hi-0012",
+    "text": "The Terracotta Army was buried with which Chinese emperor?",
+    "options": ["Kublai Khan", "Qin Shi Huang", "Puyi", "Genghis Khan"],
+    "correct": 1,
+    "explanation": "Thousands of life-size clay soldiers were made to guard the emperor's tomb.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "quote": "The Terracotta Army is a collection of terracotta sculptures depicting the armies of Qin Shi Huang, the first emperor of China."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["ancient", "asia"]
+  },
+  {
+    "ref": "hi-0013",
+    "text": "Where did the Vikings come from?",
+    "options": ["Scandinavia", "Ireland", "Italy", "Portugal"],
+    "correct": 0,
+    "explanation": "Vikings came from what is now Norway, Sweden and Denmark.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Vikings",
+      "quote": "Vikings were a seafaring people originally from Scandinavia (present-day Denmark, Norway, and Sweden), who from the late 8th to the late 11th centuries raided, pirated, traded, and settled throughout parts of Europe."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["medieval", "europe"]
+  },
+  {
+    "ref": "hi-0014",
+    "text": "In which year was Magna Carta sealed by King John?",
+    "options": ["1066", "1415", "1605", "1215"],
+    "correct": 3,
+    "explanation": "Magna Carta limited the king's power and is a landmark in the history of rights.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Magna_Carta",
+      "quote": "Magna Carta (Medieval Latin for \"Great Charter\"), sometimes spelled Magna Charta, is a royal charter of rights sealed by King John of England at Runnymede, near Windsor, on 15 June 1215."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["medieval", "europe"]
+  },
+  {
+    "ref": "hi-0015",
+    "text": "In which year was the Battle of Hastings?",
+    "options": ["1215", "1314", "1066", "1485"],
+    "correct": 2,
+    "explanation": "William the Conqueror's victory began the Norman rule of England.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+      "quote": "The Battle of Hastings was fought on 14 October 1066 between the Norman-French army of William, Duke of Normandy, and an English army under the Anglo-Saxon King Harold Godwinson, beginning the Norman Conquest of England."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["medieval", "europe"]
+  },
+  {
+    "ref": "hi-0016",
+    "text": "In which year did Christopher Columbus first reach the Americas?",
+    "options": ["1066", "1492", "1588", "1620"],
+    "correct": 1,
+    "explanation": "Columbus sailed from Spain with three ships, hoping to reach Asia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Christopher_Columbus",
+      "quote": "Columbus left the Port of Palos in August 1492 with three ships and made landfall in the Americas on 12 October, ending the period of human habitation in the Americas now referred to as the pre-Columbian era."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["exploration"]
+  },
+  {
+    "ref": "hi-0017",
+    "text": "Whose expedition was the first to sail all the way around the world?",
+    "options": [
+      "Ferdinand Magellan's",
+      "Christopher Columbus's",
+      "Vasco da Gama's",
+      "James Cook's"
+    ],
+    "correct": 0,
+    "explanation": "Magellan died on the way; the survivors completed the voyage in 1522.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ferdinand_Magellan",
+      "quote": "Magellan was killed in battle in the Philippines in 1521, but his crew, commanded by Spanish navigator Juan Sebastián Elcano, completed the return trip to Spain in 1522, achieving the first circumnavigation of Earth in history."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["exploration"]
+  },
+  {
+    "ref": "hi-0018",
+    "text": "Which Venetian merchant travelled through Asia along the Silk Road in the 1200s?",
+    "options": ["Vasco da Gama", "Ibn Battuta", "Zheng He", "Marco Polo"],
+    "correct": 3,
+    "explanation": "Marco Polo's book introduced many Europeans to Asia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+      "quote": "1254 –  8 January 1324) was a Venetian merchant, explorer, and writer who travelled through Asia along the Silk Road between 1271 and 1295."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["exploration"]
+  },
+  {
+    "ref": "hi-0019",
+    "text": "Leonardo da Vinci lived during which period?",
+    "options": ["The Stone Age", "The Industrial Revolution", "The Renaissance", "The Bronze Age"],
+    "correct": 2,
+    "explanation": "Leonardo was a painter, inventor and scientist of the Italian Renaissance.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+      "quote": "Leonardo di ser Piero da Vinci (15 April 1452 – 2 May 1519), better known as Leonardo da Vinci, was an Italian polymath of the High Renaissance who was active as a painter, draughtsman, engineer, scientist, anatomist, sculptor, and architect."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "europe"]
+  },
+  {
+    "ref": "hi-0020",
+    "text": "In which English town was William Shakespeare born?",
+    "options": ["London", "Stratford-upon-Avon", "Oxford", "Canterbury"],
+    "correct": 1,
+    "explanation": "Shakespeare was born and buried in Stratford-upon-Avon.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/William_Shakespeare",
+      "quote": "Shakespeare was born and raised in Stratford-upon-Avon, Warwickshire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["people", "europe"]
+  },
+  {
+    "ref": "hi-0021",
+    "text": "Queen Elizabeth I was the daughter of which king?",
+    "options": ["Henry VIII", "James I", "Henry VII", "Edward VI"],
+    "correct": 0,
+    "explanation": "Elizabeth I was the last monarch of the Tudor family.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Elizabeth_I",
+      "quote": "Elizabeth was the only surviving child of Henry VIII and his second wife, Anne Boleyn."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["people", "europe"]
+  },
+  {
+    "ref": "hi-0022",
+    "text": "How many wives did King Henry VIII of England have?",
+    "options": ["Two", "Four", "Eight", "Six"],
+    "correct": 3,
+    "explanation": "Henry VIII's six marriages are remembered with the rhyme 'divorced, beheaded, died'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Henry_VIII",
+      "quote": "He is known for his six marriages, his break with the Catholic Church, and his establishment of the Church of England."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "europe"]
+  },
+  {
+    "ref": "hi-0023",
+    "text": "The Mayflower carried the Pilgrims to America in which year?",
+    "options": ["1492", "1588", "1620", "1776"],
+    "correct": 2,
+    "explanation": "The Pilgrims founded Plymouth Colony in what is now Massachusetts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mayflower",
+      "quote": "She was notable in that she transported a group of English families, known today as the Pilgrims, from England to the New World in 1620."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["exploration", "north-america"]
+  },
+  {
+    "ref": "hi-0024",
+    "text": "In which year was the US Declaration of Independence adopted?",
+    "options": ["1620", "1776", "1789", "1812"],
+    "correct": 1,
+    "explanation": "Americans celebrate its adoption every 4 July.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence",
+      "quote": "The Declaration of Independence, headed The unanimous Declaration of the thirteen united States of America on the document directed to be engrossed by Congress on July 19, 1776, is the founding document of the United States."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["north-america"]
+  },
+  {
+    "ref": "hi-0025",
+    "text": "Which US president led the country through the Civil War?",
+    "options": ["Abraham Lincoln", "George Washington", "Thomas Jefferson", "Theodore Roosevelt"],
+    "correct": 0,
+    "explanation": "Lincoln was president from 1861 until his death in 1865.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Abraham_Lincoln",
+      "quote": "He led the United States through the American Civil War, defeating the Confederacy and playing a major role in the abolition of slavery."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["people", "north-america"]
+  },
+  {
+    "ref": "hi-0026",
+    "text": "Napoleon Bonaparte was an emperor of which country?",
+    "options": ["Italy", "Spain", "Austria", "France"],
+    "correct": 3,
+    "explanation": "Napoleon was born on Corsica and became Emperor of the French in 1804.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Napoleon",
+      "quote": "Napoleon Bonaparte (born Napoleone di Buonaparte; 15 August 1769 – 5 May 1821) was Emperor of the French from 18 May 1804 until his first abdication in 1814, with a brief restoration during the Hundred Days in 1815."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "europe"]
+  },
+  {
+    "ref": "hi-0027",
+    "text": "At which battle was Napoleon finally defeated in 1815?",
+    "options": ["Trafalgar", "Hastings", "Waterloo", "Austerlitz"],
+    "correct": 2,
+    "explanation": "Waterloo is in present-day Belgium.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "quote": "The Battle of Waterloo was fought on Sunday 18 June 1815, near Waterloo (then in the United Kingdom of the Netherlands, now in Belgium), and was the last engagement with Napoleon I."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["europe"]
+  },
+  {
+    "ref": "hi-0028",
+    "text": "In which country did the Industrial Revolution begin?",
+    "options": ["France", "Great Britain", "Germany", "the United States"],
+    "correct": 1,
+    "explanation": "Steam power and factories changed Britain first, from about 1760.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Industrial_Revolution",
+      "quote": "Beginning in Great Britain around 1760, the Industrial Revolution had spread to continental Europe and the United States by about 1840."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["europe"]
+  },
+  {
+    "ref": "hi-0029",
+    "text": "James Watt is famous for improving which machine?",
+    "options": ["The steam engine", "The printing press", "The telephone", "The aeroplane"],
+    "correct": 0,
+    "explanation": "Watt's improvements made steam engines far more efficient.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/James_Watt",
+      "quote": "James Watt (; 30 January 1736 (19 January 1736 OS) – 25 August 1819) was a Scottish inventor, engineer and chemist who improved on Thomas Newcomen's 1712 Newcomen steam engine with his Watt steam engine in 1776, which was fundamental to the changes brought by the Industrial Revolution in both his native Great Britain and the rest of the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["inventions", "people"]
+  },
+  {
+    "ref": "hi-0030",
+    "text": "Florence Nightingale is famous as a founder of modern what?",
+    "options": ["Banking", "Policing", "Teaching", "Nursing"],
+    "correct": 3,
+    "explanation": "She became known as 'The Lady with the Lamp' for nursing soldiers at night.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Florence_Nightingale",
+      "quote": "Florence Nightingale ()  (12 May 1820 – 13 August 1910) was an English social reformer, statistician and the founder of modern nursing."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "medicine"]
+  },
+  {
+    "ref": "hi-0031",
+    "text": "Which inventor set up the famous Menlo Park laboratory?",
+    "options": ["Nikola Tesla", "Alexander Graham Bell", "Thomas Edison", "Henry Ford"],
+    "correct": 2,
+    "explanation": "Edison's lab produced inventions such as the phonograph.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Thomas_Edison",
+      "quote": "Edison expanded, developing Menlo Park, now considered the first industrial research laboratory."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["inventions", "people"]
+  },
+  {
+    "ref": "hi-0032",
+    "text": "Alexander Graham Bell is credited with patenting the first practical what?",
+    "options": ["The radio", "The telephone", "The light bulb", "The television"],
+    "correct": 1,
+    "explanation": "Bell was granted his telephone patent in the United States in 1876.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+      "quote": "Alexander Graham Bell ( ; born Alexander Bell; March 3, 1847 – August 2, 1922) was a  Scottish-born Canadian-American inventor, scientist, and engineer who is credited with patenting the first practical telephone."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["inventions", "people"]
+  },
+  {
+    "ref": "hi-0033",
+    "text": "Which car, built by Henry Ford, was the first that many ordinary families could afford?",
+    "options": ["The Model T", "The Beetle", "The Mini", "The Model A"],
+    "correct": 0,
+    "explanation": "The Model T was built on a moving assembly line, which kept its price low.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ford_Model_T",
+      "quote": "It is generally regarded as the first mass-affordable automobile, which made car travel available to middle-class Americans."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["inventions"]
+  },
+  {
+    "ref": "hi-0034",
+    "text": "In which year did World War I begin?",
+    "options": ["1905", "1918", "1939", "1914"],
+    "correct": 3,
+    "explanation": "The war lasted from 1914 to 1918.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_War_I",
+      "quote": "World War I, or the First World War (28 July 1914 – 11 November 1918), also known as the Great War, was a global conflict between two coalitions: the Allies (or Entente) and the Central Powers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["wars", "20th-century"]
+  },
+  {
+    "ref": "hi-0035",
+    "text": "In which year did World War II end?",
+    "options": ["1918", "1939", "1945", "1950"],
+    "correct": 2,
+    "explanation": "World War II lasted from 1939 to 1945.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_War_II",
+      "quote": "World War II, or the Second World War (1 September 1939 – 2 September 1945), was a global conflict between two coalitions: the Allies and the Axis powers."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["wars", "20th-century"]
+  },
+  {
+    "ref": "hi-0036",
+    "text": "Who was Britain's prime minister for most of World War II?",
+    "options": ["Neville Chamberlain", "Winston Churchill", "Margaret Thatcher", "Clement Attlee"],
+    "correct": 1,
+    "explanation": "Churchill led Britain from 1940 to 1945, and again from 1951 to 1955.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Winston_Churchill",
+      "quote": "Sir Winston Leonard Spencer Churchill (30 November 1874 – 24 January 1965) was a British statesman, military officer, and writer who was Prime Minister of the United Kingdom from 1940 to 1945, during the Second World War, and again from 1951 to 1955."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["people", "20th-century"]
+  },
+  {
+    "ref": "hi-0037",
+    "text": "Nelson Mandela became the first Black president of which country?",
+    "options": ["South Africa", "Kenya", "Nigeria", "Zimbabwe"],
+    "correct": 0,
+    "explanation": "Mandela spent 27 years in prison before being elected president in 1994.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+      "quote": "Nelson Rolihlahla Mandela (18 July 1918 – 5 December 2013) was a South African anti-apartheid revolutionary, politician, and philanthropist who served as the first black and democratically elected president of South Africa from 1994 to 1999."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "africa"]
+  },
+  {
+    "ref": "hi-0038",
+    "text": "Mahatma Gandhi led which country's peaceful movement for independence?",
+    "options": ["Pakistan", "Sri Lanka", "Bangladesh", "India"],
+    "correct": 3,
+    "explanation": "Gandhi championed non-violent protest against British rule.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
+      "quote": "Mohandas Karamchand Gandhi (2 October 1869 – 30 January 1948) was an Indian lawyer, anti-colonial nationalist, and political ethicist who employed nonviolent resistance to lead the successful campaign for India's independence from British rule, and whose legacy would later inspire movements for civil rights and freedom across the world."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "asia"]
+  },
+  {
+    "ref": "hi-0039",
+    "text": "Which civil rights leader gave the 'I Have a Dream' speech?",
+    "options": ["Malcolm X", "Rosa Parks", "Martin Luther King Jr.", "Frederick Douglass"],
+    "correct": 2,
+    "explanation": "King gave the speech at the 1963 March on Washington.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
+      "quote": "King was one of the leaders of the 1963 March on Washington, where he delivered his \"I Have a Dream\" speech, and helped organize two of the three Selma to Montgomery marches during the 1965 Selma voting rights movement."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "north-america"]
+  },
+  {
+    "ref": "hi-0040",
+    "text": "Rosa Parks became famous for refusing to give up her seat on what?",
+    "options": ["A train", "A bus", "A plane", "A boat"],
+    "correct": 1,
+    "explanation": "Her protest in 1955 sparked the Montgomery bus boycott.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rosa_Parks",
+      "quote": "She is best known for her 1955 refusal to move from her seat on a bus in Montgomery, Alabama, in defiance of Jim Crow racial segregation laws, which sparked the Montgomery bus boycott."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["people", "north-america"]
+  },
+  {
+    "ref": "hi-0041",
+    "text": "In which year did the Berlin Wall fall?",
+    "options": ["1989", "1961", "1975", "1991"],
+    "correct": 0,
+    "explanation": "The wall had divided East and West Berlin since 1961.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+      "quote": "The Berlin Wall (German: Berliner Mauer, pronounced [bɛʁˌliːnɐ ˈmaʊɐ] ) was a guarded concrete barrier that encircled West Berlin from 1961 to 1989, separating it from East Berlin and the German Democratic Republic (GDR; East Germany)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["20th-century", "europe"]
+  },
+  {
+    "ref": "hi-0042",
+    "text": "Which Apollo mission had to abandon its Moon landing after an oxygen tank failed?",
+    "options": ["Apollo 11", "Apollo 8", "Apollo 17", "Apollo 13"],
+    "correct": 3,
+    "explanation": "The crew used the lunar module as a lifeboat and returned safely to Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Apollo_13",
+      "quote": "The craft was launched from Kennedy Space Center on April 11, 1970, but the landing was aborted after an oxygen tank in the service module (SM) exploded two days into the mission, disabling its electrical and life-support system."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["space", "20th-century"]
+  },
+  {
+    "ref": "hi-0043",
+    "text": "What was the name of the first artificial satellite, launched in 1957?",
+    "options": ["Explorer 1", "Vostok 1", "Sputnik 1", "Apollo 1"],
+    "correct": 2,
+    "explanation": "The Soviet Union launched Sputnik 1, starting the space race.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sputnik_1",
+      "quote": "Sputnik 1  (, Russian: Спутник-1, Satellite 1), often referred to as simply Sputnik, was the first artificial Earth satellite."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["space", "20th-century"]
+  },
+  {
+    "ref": "hi-0044",
+    "text": "Joan of Arc led the army of which country?",
+    "options": ["England", "France", "Spain", "Scotland"],
+    "correct": 1,
+    "explanation": "Joan of Arc led French troops during the Hundred Years' War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Joan_of_Arc",
+      "quote": "Claiming to be acting under divine guidance, she became a military leader who gained recognition as a savior of France and was later canonized in the Catholic Church."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["people", "medieval"]
+  },
+  {
+    "ref": "hi-0045",
+    "text": "Genghis Khan founded which empire?",
+    "options": [
+      "The Mongol Empire",
+      "The Ottoman Empire",
+      "The Roman Empire",
+      "The Persian Empire"
+    ],
+    "correct": 0,
+    "explanation": "The Mongol Empire became the largest land empire in history.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Genghis_Khan",
+      "quote": "1162 – 18 or 25 August 1227), also known as Chinggis Khan, was the founder and first khan of the Mongol Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["people", "asia"]
+  },
+  {
+    "ref": "hi-0046",
+    "text": "Cleopatra was queen of which ancient kingdom?",
+    "options": ["Persia", "Greece", "Babylon", "Egypt"],
+    "correct": 3,
+    "explanation": "Cleopatra ruled the Ptolemaic Kingdom of Egypt from 51 to 30 BC.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cleopatra",
+      "quote": "'Cleopatra father-loving goddess'; 70/69 BC – 10 or 12 August 30 BC) was Queen of the Ptolemaic Kingdom of Egypt from 51 to 30 BC, and the last active pharaoh of the Hellenistic period."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["people", "ancient"]
+  },
+  {
+    "ref": "hi-0047",
+    "text": "In which country is the prehistoric monument Stonehenge?",
+    "options": ["Ireland", "France", "England", "Scotland"],
+    "correct": 2,
+    "explanation": "Stonehenge's great stones were raised about 4,500 years ago.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Stonehenge",
+      "quote": "Stonehenge is a prehistoric megalithic structure on Salisbury Plain in Wiltshire, England, two miles (3 km) west of Amesbury."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["ancient", "europe"]
+  },
+  {
+    "ref": "hi-0048",
+    "text": "What was the capital of the Ottoman Empire from 1453?",
+    "options": ["Baghdad", "Constantinople", "Cairo", "Damascus"],
+    "correct": 1,
+    "explanation": "Constantinople is the city known today as Istanbul.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+      "quote": "The Ottomans ended the Byzantine Empire with the conquest of Constantinople in 1453 by Mehmed II and claimed themselves as successors to the Roman Empire."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["asia", "europe"]
+  },
+  {
+    "ref": "hi-0049",
+    "text": "Mansa Musa, famed for his great wealth, ruled which African empire?",
+    "options": [
+      "The Mali Empire",
+      "The Zulu Kingdom",
+      "The Kingdom of Aksum",
+      "The Songhai Empire"
+    ],
+    "correct": 0,
+    "explanation": "Mansa Musa's pilgrimage to Mecca in the 1300s became legendary for its gold.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+      "quote": "1337) was the ninth Mansa of the Mali Empire, which reached its territorial peak during his reign."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["people", "africa"]
+  },
+  {
+    "ref": "hi-0050",
+    "text": "On its first voyage, the Titanic was sailing to which city?",
+    "options": ["Boston", "Halifax", "Lisbon", "New York City"],
+    "correct": 3,
+    "explanation": "The Titanic sank in 1912 on its way from Southampton to New York.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Titanic",
+      "quote": "RMS Titanic was a British ocean liner that sank in the early hours of 15 April 1912 after striking an iceberg on her maiden voyage from Southampton, England, to New York City."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["20th-century"]
+  },
+  {
+    "ref": "hi-0051",
+    "text": "Where did the Wright brothers make their first powered flight?",
+    "options": [
+      "Paris, France",
+      "Berlin, Germany",
+      "Near Kitty Hawk, North Carolina",
+      "Dayton, Ohio"
+    ],
+    "correct": 2,
+    "explanation": "The Wright Flyer first flew on 17 December 1903.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wright_brothers",
+      "quote": "They made the first controlled, sustained flight of an engine-powered, heavier-than-air aircraft with the Wright Flyer on December 17, 1903, four miles (6 km) south of Kitty Hawk, North Carolina, at what is now known as Kill Devil Hills."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["inventions", "20th-century"]
+  },
+  {
+    "ref": "hi-0052",
+    "text": "In which country were the first modern Olympic Games held in 1896?",
+    "options": ["France", "Greece", "England", "the United States"],
+    "correct": 1,
+    "explanation": "The modern Games began in Athens, honouring the ancient Olympics in Greece.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Olympic_Games",
+      "quote": "Baron Pierre de Coubertin founded the International Olympic Committee (IOC) in 1894, leading to the first modern Games in Athens in 1896."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["sport"]
   }
 ]

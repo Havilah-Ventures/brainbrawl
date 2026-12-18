@@ -7,7 +7,7 @@
     "explanation": "Gold's symbol, Au, comes from aurum, the Latin word for gold.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Gold",
-      "quote": "Gold is a chemical element; its chemical symbol is Au and atomic number 79."
+      "quote": "Gold is a chemical element; its chemical symbol is Au (from Latin aurum) and atomic number 79."
     },
     "difficulty": "medium",
     "ageRating": "all",
@@ -26,5 +26,715 @@
     "difficulty": "easy",
     "ageRating": "all",
     "tags": ["biology", "plants"]
+  },
+  {
+    "ref": "sc-0003",
+    "text": "What is the chemical formula for water?",
+    "options": ["CO2", "O2", "H2O", "H2O2"],
+    "correct": 2,
+    "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Properties_of_water",
+      "quote": "Water (H2O) is a polar inorganic compound that is, at room temperature, a tasteless and odorless liquid, which is nearly colorless apart from an inherent hint of blue."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["chemistry"]
+  },
+  {
+    "ref": "sc-0004",
+    "text": "Which element has the chemical symbol Na?",
+    "options": ["Nitrogen", "Sodium", "Neon", "Nickel"],
+    "correct": 1,
+    "explanation": "Na comes from natrium, sodium's Latin name.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sodium",
+      "quote": "Sodium is a chemical element; it has symbol Na (from Neo-Latin natrium) and atomic number 11."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["chemistry"]
+  },
+  {
+    "ref": "sc-0005",
+    "text": "Which element has the chemical symbol Fe?",
+    "options": ["Iron", "Fluorine", "Fermium", "Lead"],
+    "correct": 0,
+    "explanation": "Fe comes from ferrum, the Latin word for iron.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Iron",
+      "quote": "Iron is a chemical element; it has symbol Fe (from Latin  ferrum) and atomic number 26."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["chemistry"]
+  },
+  {
+    "ref": "sc-0006",
+    "text": "Which gas makes up most of the air we breathe?",
+    "options": ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"],
+    "correct": 3,
+    "explanation": "Air is about 78% nitrogen and only about 21% oxygen.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+      "quote": "By mole fraction (i.e., by quantity of molecules), dry air contains 78.08% nitrogen, 20.95% oxygen, 0.93% argon, 0.04% carbon dioxide, and small amounts of other trace gases (see Composition below for more detail)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["chemistry", "earth"]
+  },
+  {
+    "ref": "sc-0007",
+    "text": "About how fast does light travel in a vacuum?",
+    "options": [
+      "3,000 km per second",
+      "30,000 km per second",
+      "300,000 km per second",
+      "3 million km per second"
+    ],
+    "correct": 2,
+    "explanation": "Light travels at 299,792,458 metres per second, nearly 300,000 km every second.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+      "quote": "The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards c0),  exactly equal to 299792458 m⋅s−1."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["physics"]
+  },
+  {
+    "ref": "sc-0008",
+    "text": "Which star is at the centre of our Solar System?",
+    "options": ["Polaris", "The Sun", "Sirius", "Proxima Centauri"],
+    "correct": 1,
+    "explanation": "The Sun is a star, and every planet in the Solar System orbits it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sun",
+      "quote": "The Sun is the star located at the centre of the Solar System."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "sc-0009",
+    "text": "Which planet is famous for its bright, wide rings?",
+    "options": ["Saturn", "Mars", "Venus", "Mercury"],
+    "correct": 0,
+    "explanation": "Saturn's rings are made mostly of chunks of ice, with some rock and dust.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Saturn",
+      "quote": "The planet has a bright and extensive system of rings, composed mainly of ice particles, with a smaller amount of rocky debris and dust."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "sc-0010",
+    "text": "Which is the hottest planet in our Solar System?",
+    "options": ["Mercury", "Mars", "Jupiter", "Venus"],
+    "correct": 3,
+    "explanation": "Venus's thick atmosphere traps heat, making it hotter than Mercury.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "At the mean surface level, the atmosphere reaches a temperature of 737 K (464 °C; 867 °F), making it the hottest planet in the solar system and also a pressure 92 times greater than Earth's at sea level, turning the lowest layer of the atmosphere into a supercritical fluid."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "sc-0011",
+    "text": "In which year was Pluto reclassified as a dwarf planet?",
+    "options": ["1996", "2001", "2006", "2011"],
+    "correct": 2,
+    "explanation": "Astronomers agreed a new definition of 'planet' in 2006, and Pluto didn't fit it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pluto",
+      "quote": "In 2006, the International Astronomical Union (IAU) formally redefined the term planet to exclude dwarf planets such as Pluto."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "sc-0012",
+    "text": "Who was the first person to travel into space?",
+    "options": ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "John Glenn"],
+    "correct": 1,
+    "explanation": "Soviet cosmonaut Yuri Gagarin orbited the Earth in 1961.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+      "quote": "Yuri Alekseyevich Gagarin (9 March 1934 – 27 March 1968) was a Soviet pilot and cosmonaut who became the first person to journey into outer space during the first successful crewed spaceflight."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["space", "people"]
+  },
+  {
+    "ref": "sc-0013",
+    "text": "Which pigment makes plants green?",
+    "options": ["Chlorophyll", "Melanin", "Carotene", "Haemoglobin"],
+    "correct": 0,
+    "explanation": "Chlorophyll captures light energy that plants use to make food.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chlorophyll",
+      "quote": "Chlorophyll is any of several related photochemical catalysts and green pigments found in cyanobacteria and in the chloroplasts of algae and plants."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["biology", "plants"]
+  },
+  {
+    "ref": "sc-0014",
+    "text": "Which part of a cell is often called its powerhouse?",
+    "options": ["The nucleus", "The cell wall", "The ribosome", "The mitochondrion"],
+    "correct": 3,
+    "explanation": "Mitochondria release energy from food for the rest of the cell to use.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mitochondria",
+      "quote": "The mitochondrion is popularly nicknamed the \"powerhouse of the cell\", a phrase popularized by Philip Siekevitz in a 1957 Scientific American article of the same name."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["biology"]
+  },
+  {
+    "ref": "sc-0015",
+    "text": "What does DNA stand for?",
+    "options": [
+      "Dinitrogen acid",
+      "Double nucleic acid",
+      "Deoxyribonucleic acid",
+      "Deoxyribose nitrate"
+    ],
+    "correct": 2,
+    "explanation": "DNA carries the instructions living things use to grow and work.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/DNA",
+      "quote": "Deoxyribonucleic acid (; DNA) is a polymer composed of two polynucleotide chains that coil around each other in a double helical structure."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["biology"]
+  },
+  {
+    "ref": "sc-0016",
+    "text": "What do red blood cells carry around the body?",
+    "options": ["Sugar", "Oxygen", "Water", "Nitrogen"],
+    "correct": 1,
+    "explanation": "Red blood cells pick up oxygen in the lungs and deliver it around the body.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Red_blood_cell",
+      "quote": "Erythrocytes take up oxygen in the lungs, or in fish the gills, and release it into tissues while squeezing through the body's capillaries."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["biology", "human-body"]
+  },
+  {
+    "ref": "sc-0017",
+    "text": "Counting outwards from the Sun, which planet is Earth?",
+    "options": ["The third", "The second", "The fourth", "The fifth"],
+    "correct": 0,
+    "explanation": "Mercury and Venus are closer to the Sun; Mars comes next after Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Earth",
+      "quote": "Earth is the third planet from the Sun and the only astronomical object known to harbor life."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "sc-0018",
+    "text": "Which organ makes insulin?",
+    "options": ["The liver", "The kidneys", "The heart", "The pancreas"],
+    "correct": 3,
+    "explanation": "Insulin, made in the pancreas, helps control the sugar in our blood.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Insulin",
+      "quote": "Insulin ( ; from Latin  insula 'island') is a peptide hormone produced by beta cells of the pancreatic islets encoded in humans by the insulin (INS) gene."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["biology", "human-body"]
+  },
+  {
+    "ref": "sc-0019",
+    "text": "What is the unit of electrical resistance?",
+    "options": ["The volt", "The amp", "The ohm", "The watt"],
+    "correct": 2,
+    "explanation": "The ohm is named after German physicist Georg Ohm.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ohm",
+      "quote": "The ohm (symbol: Ω, the uppercase Greek letter omega) is the unit of electrical resistance in the International System of Units (SI)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["physics", "units"]
+  },
+  {
+    "ref": "sc-0020",
+    "text": "What is the unit of force?",
+    "options": ["The joule", "The newton", "The pascal", "The watt"],
+    "correct": 1,
+    "explanation": "The newton is named after Isaac Newton.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Newton_(unit)",
+      "quote": "The newton (symbol: N) is the unit of force in the International System of Units (SI)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["physics", "units"]
+  },
+  {
+    "ref": "sc-0021",
+    "text": "What is the unit of power, often seen on light bulbs?",
+    "options": ["The watt", "The volt", "The ohm", "The hertz"],
+    "correct": 0,
+    "explanation": "The watt is named after James Watt, the Scottish engineer.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Watt",
+      "quote": "The watt (symbol: W) is the unit of power or radiant flux in the International System of Units (SI), equal to 1 joule per second or 1 kg⋅m2⋅s−3."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["physics", "units"]
+  },
+  {
+    "ref": "sc-0022",
+    "text": "Which scientist described the law of universal gravitation?",
+    "options": ["Galileo Galilei", "Albert Einstein", "Charles Darwin", "Isaac Newton"],
+    "correct": 3,
+    "explanation": "Newton showed that the same force pulls an apple down and keeps the Moon in orbit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Isaac_Newton",
+      "quote": "In the Principia, Newton formulated the laws of motion and universal gravitation that formed the dominant scientific viewpoint for centuries until it was superseded by the theory of relativity."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["physics", "people"]
+  },
+  {
+    "ref": "sc-0023",
+    "text": "Which scientist developed the theory of relativity?",
+    "options": ["Isaac Newton", "Marie Curie", "Albert Einstein", "Stephen Hawking"],
+    "correct": 2,
+    "explanation": "Einstein's relativity changed how we understand space, time and gravity.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+      "quote": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["physics", "people"]
+  },
+  {
+    "ref": "sc-0024",
+    "text": "Who discovered penicillin, the first widely used antibiotic?",
+    "options": ["Louis Pasteur", "Alexander Fleming", "Marie Curie", "Edward Jenner"],
+    "correct": 1,
+    "explanation": "Fleming noticed in 1928 that a mould killed the bacteria around it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Penicillin",
+      "quote": "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["medicine", "people"]
+  },
+  {
+    "ref": "sc-0025",
+    "text": "Which chemist is best known for creating the periodic table?",
+    "options": ["Dmitri Mendeleev", "Marie Curie", "John Dalton", "Antoine Lavoisier"],
+    "correct": 0,
+    "explanation": "Mendeleev arranged the elements in a table and even predicted ones not yet found.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+      "quote": "20 January] 1907) was a Russian chemist known for formulating the periodic law and creating a version of the periodic table of elements."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["chemistry", "people"]
+  },
+  {
+    "ref": "sc-0026",
+    "text": "What is the lightest chemical element?",
+    "options": ["Helium", "Oxygen", "Lithium", "Hydrogen"],
+    "correct": 3,
+    "explanation": "Hydrogen is number 1 on the periodic table and the most common element in the universe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hydrogen",
+      "quote": "It is the lightest and most abundant chemical element in the universe, constituting about 75% of all normal matter."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["chemistry"]
+  },
+  {
+    "ref": "sc-0027",
+    "text": "Diamonds are made of which element?",
+    "options": ["Silicon", "Quartz", "Carbon", "Iron"],
+    "correct": 2,
+    "explanation": "Diamond is carbon with its atoms locked in a very strong crystal pattern.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Diamond",
+      "quote": "Diamond is a mineral form of the element carbon with its atoms arranged in a crystal structure called diamond cubic."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["chemistry"]
+  },
+  {
+    "ref": "sc-0028",
+    "text": "Rainbows appear when sunlight shines through what?",
+    "options": ["Dust", "Water droplets", "Clouds of smoke", "Ice on the ground"],
+    "correct": 1,
+    "explanation": "Each raindrop bends and reflects sunlight, splitting it into colours.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rainbow",
+      "quote": "A rainbow is an optical phenomenon caused by refraction, internal reflection and dispersion of light in water droplets resulting in a continuous spectrum of light appearing in the sky."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["physics", "weather"]
+  },
+  {
+    "ref": "sc-0029",
+    "text": "Which force pulls objects towards the Earth?",
+    "options": ["Gravity", "Magnetism", "Friction", "Electricity"],
+    "correct": 0,
+    "explanation": "Gravity gives things weight and keeps the planets in orbit around the Sun.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gravity",
+      "quote": "In physics, gravity (from Latin  gravitas 'weight'), also known as gravitation or a gravitational interaction, is a fundamental interaction, which may be described as the force that draws material objects towards each other."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["physics"]
+  },
+  {
+    "ref": "sc-0030",
+    "text": "What do all vertebrate animals have?",
+    "options": ["Feathers", "Fur", "Six legs", "A backbone"],
+    "correct": 3,
+    "explanation": "Vertebrates, like fish, birds and humans, have a spine made of vertebrae.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Vertebrate",
+      "quote": "Vertebrates (), also called craniates, are animals with a vertebral column and a cranium."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "animals"]
+  },
+  {
+    "ref": "sc-0031",
+    "text": "What do mammal mothers feed their babies?",
+    "options": ["Seeds", "Nectar", "Milk", "Insects"],
+    "correct": 2,
+    "explanation": "Mammals have mammary glands that make milk for their young.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mammal",
+      "quote": "Mammals are characterized by the presence of milk-producing mammary glands for feeding their young, a broad neocortex region of the brain, fur or hair, and three middle ear bones."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "animals"]
+  },
+  {
+    "ref": "sc-0032",
+    "text": "What kind of animal is a frog?",
+    "options": ["A reptile", "An amphibian", "A fish", "A mammal"],
+    "correct": 1,
+    "explanation": "Amphibians usually start life in water and can later live on land.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Frog",
+      "quote": "A frog is any member of a diverse and largely semiaquatic group of short-bodied, tailless amphibian vertebrates composing the order Anura (coming from the Ancient Greek ἀνούρα, literally 'without tail')."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "animals"]
+  },
+  {
+    "ref": "sc-0033",
+    "text": "What type of animal is a whale?",
+    "options": ["A mammal", "A fish", "A reptile", "An amphibian"],
+    "correct": 0,
+    "explanation": "Whales breathe air and feed their calves milk, like other mammals.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Whale",
+      "quote": "Whales are a widely distributed and diverse group of fully aquatic placental marine mammals."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "animals"]
+  },
+  {
+    "ref": "sc-0034",
+    "text": "Which are the only mammals capable of true flight?",
+    "options": ["Flying squirrels", "Sugar gliders", "Flying fish", "Bats"],
+    "correct": 3,
+    "explanation": "Flying squirrels only glide; bats flap their wings to fly.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bat",
+      "quote": "Bats (order Chiroptera ) are winged mammals, the only mammals capable of true and sustained flight."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["biology", "animals"]
+  },
+  {
+    "ref": "sc-0035",
+    "text": "What is a young butterfly called before it changes into its adult form?",
+    "options": ["A tadpole", "A larva fly", "A caterpillar", "A grub worm"],
+    "correct": 2,
+    "explanation": "A caterpillar forms a chrysalis, then emerges as a butterfly.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Butterfly",
+      "quote": "Winged adults lay eggs on plant foliage on which their larvae, known as caterpillars, will feed."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "animals"]
+  },
+  {
+    "ref": "sc-0036",
+    "text": "What does a seismometer measure?",
+    "options": ["Wind speed", "Ground movement from earthquakes", "Rainfall", "Air pressure"],
+    "correct": 1,
+    "explanation": "Seismometers record how the ground shakes during earthquakes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Seismometer",
+      "quote": "A seismometer is an instrument that responds to ground displacement and shaking caused by quakes, volcanic eruptions, and explosions."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["earth"]
+  },
+  {
+    "ref": "sc-0037",
+    "text": "What is molten rock beneath the Earth's surface called?",
+    "options": ["Magma", "Lava", "Basalt", "Ash"],
+    "correct": 0,
+    "explanation": "Molten rock is called magma underground and lava once it erupts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Magma",
+      "quote": "Magma (from Ancient Greek  μάγμα (mágma) 'thick unguent') is the molten or semi-molten natural material from which all igneous rocks are formed."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["earth"]
+  },
+  {
+    "ref": "sc-0038",
+    "text": "What do palaeontologists study?",
+    "options": ["Stars and planets", "Weather", "Volcanoes", "Fossils and ancient life"],
+    "correct": 3,
+    "explanation": "Palaeontologists use fossils to learn about life long ago, including dinosaurs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paleontology",
+      "quote": "Paleontology or palaeontology is the scientific study of the life of the past, mainly but not exclusively through the study of fossils."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["earth", "biology"]
+  },
+  {
+    "ref": "sc-0039",
+    "text": "Which metal is Earth's inner core mostly made of?",
+    "options": ["Gold", "Copper", "Iron", "Aluminium"],
+    "correct": 2,
+    "explanation": "The inner core is a ball of mostly iron and nickel at the centre of the Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Earth's_inner_core",
+      "quote": "Thought to consist of an iron–nickel alloy mixed with lighter elements, it reaches an estimated temperature of about 5,700 K (5,430 °C), comparable to that of the Sun's surface."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["earth"]
+  },
+  {
+    "ref": "sc-0040",
+    "text": "The ozone layer protects us from which kind of sunlight?",
+    "options": ["Infrared light", "Ultraviolet light", "Visible light", "Radio waves"],
+    "correct": 1,
+    "explanation": "Ozone high in the atmosphere absorbs most of the Sun's harmful ultraviolet light.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ozone_layer",
+      "quote": "The ozone layer or ozone shield is a region of Earth's stratosphere that absorbs most of the Sun's ultraviolet radiation."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["earth"]
+  },
+  {
+    "ref": "sc-0041",
+    "text": "What is it called when liquid water turns into water vapour?",
+    "options": ["Evaporation", "Condensation", "Melting", "Freezing"],
+    "correct": 0,
+    "explanation": "Evaporation is how puddles dry up on a sunny day.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Evaporation",
+      "quote": "Evaporation is a type of vaporization that occurs on the surface of a liquid as it changes into the gas phase."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["physics", "weather"]
+  },
+  {
+    "ref": "sc-0042",
+    "text": "At what temperature does water freeze on the Celsius scale?",
+    "options": ["10 °C", "32 °C", "100 °C", "0 °C"],
+    "correct": 3,
+    "explanation": "On the Celsius scale, water freezes at 0 °C and boils at 100 °C.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Celsius",
+      "quote": "Throughout the 19th and the first half of the 20th centuries, the scale was based on 0 °C for the freezing point of water and 100 °C for the boiling point of water at 1 atm pressure."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["physics"]
+  },
+  {
+    "ref": "sc-0043",
+    "text": "What does a thermometer measure?",
+    "options": ["Air pressure", "Humidity", "Temperature", "Wind speed"],
+    "correct": 2,
+    "explanation": "Thermometers show how hot or cold something is.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Thermometer",
+      "quote": "A thermometer is a device that measures temperature (the hotness or coldness of an object)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["physics"]
+  },
+  {
+    "ref": "sc-0044",
+    "text": "What is the coldest possible temperature called?",
+    "options": ["Deep freeze", "Absolute zero", "The freezing point", "The dew point"],
+    "correct": 1,
+    "explanation": "Absolute zero is 0 kelvin, or −273.15 °C.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Absolute_zero",
+      "quote": "Absolute zero is the theoretically coldest temperature, a state at which a system's internal energy, and in ideal cases entropy, reach their minimum values."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["physics"]
+  },
+  {
+    "ref": "sc-0045",
+    "text": "In which year was the Hubble Space Telescope launched?",
+    "options": ["1990", "1975", "1983", "2001"],
+    "correct": 0,
+    "explanation": "Hubble has orbited the Earth since 1990, taking sharp pictures of space.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "quote": "The Hubble Space Telescope (HST or Hubble) is a space telescope that was launched into low Earth orbit in 1990 on STS-31 and remains in operation."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "sc-0046",
+    "text": "What is Earth's only natural satellite?",
+    "options": ["The Sun", "Mars", "The International Space Station", "The Moon"],
+    "correct": 3,
+    "explanation": "The Moon orbits Earth; the Space Station is a satellite too, but made by people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "quote": "The Moon is the only natural satellite of Earth."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "sc-0047",
+    "text": "Who was the first person to walk on the Moon?",
+    "options": ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "Michael Collins"],
+    "correct": 2,
+    "explanation": "Neil Armstrong stepped onto the Moon in 1969 during Apollo 11.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "quote": "Neil Alden Armstrong (August 5, 1930 – August 25, 2012) was an American astronaut and aeronautical engineer who, as the commander of the 1969 Apollo 11 mission, became the first person to walk on the Moon."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space", "people"]
+  },
+  {
+    "ref": "sc-0048",
+    "text": "Marie Curie is famous for research into what?",
+    "options": ["Electricity", "Radioactivity", "Vaccines", "Gravity"],
+    "correct": 1,
+    "explanation": "Marie Curie was the first woman to win a Nobel Prize, and the first person to win two.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+      "quote": "In 1895, Curie married Pierre, with whom she conducted pioneering research on radioactivity—a term she coined."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["people", "physics"]
+  },
+  {
+    "ref": "sc-0049",
+    "text": "Which naturalist is famous for the theory of evolution by natural selection?",
+    "options": ["Charles Darwin", "Isaac Newton", "Gregor Mendel", "Louis Pasteur"],
+    "correct": 0,
+    "explanation": "Darwin's book On the Origin of Species was published in 1859.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Charles_Darwin",
+      "quote": "In a joint presentation with Alfred Russel Wallace, he proposed that this branching pattern of evolution resulted from a process he called natural selection, in which the struggle for existence has a similar effect to the artificial selection involved in selective breeding."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "people"]
+  },
+  {
+    "ref": "sc-0050",
+    "text": "Which organs do humans use to breathe?",
+    "options": ["The kidneys", "The liver", "The stomach", "The lungs"],
+    "correct": 3,
+    "explanation": "The lungs take in oxygen and get rid of carbon dioxide.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lung",
+      "quote": "The lungs are the primary organs of the respiratory system in many animals, including humans."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "human-body"]
+  },
+  {
+    "ref": "sc-0051",
+    "text": "Which light gas makes party balloons float?",
+    "options": ["Hydrogen", "Oxygen", "Helium", "Carbon dioxide"],
+    "correct": 2,
+    "explanation": "Helium is lighter than air and, unlike hydrogen, doesn't burn.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Helium",
+      "quote": "A small but well-known use is as a lifting gas in balloons and airships."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["chemistry"]
+  },
+  {
+    "ref": "sc-0052",
+    "text": "Sound cannot travel through which of these?",
+    "options": ["Water", "A vacuum", "Air", "Steel"],
+    "correct": 1,
+    "explanation": "Sound needs something to travel through, so space is silent.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sound",
+      "quote": "However, sound cannot propagate through a vacuum because there is no medium to support mechanical disturbances."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["physics"]
   }
 ]
