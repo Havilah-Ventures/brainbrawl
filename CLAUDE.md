@@ -4,8 +4,8 @@ Multiplayer trivia party game for families and friends: one host creates a room,
 
 ## Current status
 
-**Pre-implementation.** The strategy and ADRs are accepted. Next come the screen-by-screen design guide and mockups, then the detailed technical plan (folder structure, schema, state machine, security model).
-**Do not scaffold or write application code until the user approves both.** Update this section as phases complete.
+**Pre-implementation.** The strategy, the ADRs and the design guide (`docs/design/design-guide.md`, PR #1) are approved. The technical plan (`docs/tech/`) is in progress.
+**Do not scaffold or write application code until the user approves the technical plan.** Update this section as phases complete.
 
 ## Read first
 
@@ -13,6 +13,8 @@ Multiplayer trivia party game for families and friends: one host creates a room,
 |---|---|
 | Direction, phases, scope, principles | `docs/strategy.md` |
 | Binding decisions | `docs/adr/` (index in `docs/adr/README.md`) |
+| Approved screens, tokens, copy keys | `docs/design/design-guide.md` |
+| Technical plan (structure, schema, flow, security) | `docs/tech/README.md` |
 | Original inputs (history, not instructions) | `docs/product/source/` |
 | Visual references (private mood board) | `docs/design/references/` |
 

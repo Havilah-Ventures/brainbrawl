@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Status | Steps 1 (Foundations) and 2 (Avatars and components) approved. **Step 3 (all screen specs and mockups) for review.** The whole guide then goes for final approval (ADR-0010 gate) |
+| Status | **Approved** 2026-12-17 (PR #1), including the §14 defaults. Changes now go through a PR, and visual identity changes through the ADR-0010 gate |
 | Theme | Nexus Arena (the only Phase 1 arena, [ADR-0010](../adr/0010-visual-identity-and-assets.md)) |
 | Tokens | [`tokens.json`](tokens.json) (W3C DTCG format), the single source of visual truth |
 | Mockups | Open [`mockups/index.html`](mockups/index.html) in a browser |
@@ -490,7 +490,7 @@ Phase 1 is designed for phones. On tablets and laptops the same layouts sit in a
 
 ## 14. Open decisions
 
-Proposed defaults, to be confirmed with this guide's approval. Award rules and pacing get stored in the ruleset (ADR-0005); the rest feeds the technical plan.
+Approved with this guide on 2026-12-17. Award rules and pacing get stored in the ruleset (ADR-0005); the rest feeds the technical plan.
 
 | Decision | Proposed default |
 |---|---|
