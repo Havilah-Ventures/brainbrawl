@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">BrainBrawl</title>
+  <defs>
+    <linearGradient id="bb-ring" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="0.55" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="bb-bolt" x1="22" y1="10" x2="42" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD873"/>
+      <stop offset="1" stop-color="#FF7A1A"/>
+    </linearGradient>
+  </defs>
+  <!-- Arena hexagon -->
+  <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18" fill="#0B1026" stroke="url(#bb-ring)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner track -->
+  <polygon points="32,11 50.2,21.5 50.2,42.5 32,53 13.8,42.5 13.8,21.5" fill="none" stroke="#2C3770" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Bolt: think fast -->
+  <path d="M37 10 L19 35 H30 L26 54 L45 27 H34 Z" fill="url(#bb-bolt)" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Sparks -->
+  <circle cx="47" cy="14" r="2" fill="#22D3EE"/>
+  <circle cx="15" cy="50" r="1.6" fill="#A78BFA"/>
+</svg>

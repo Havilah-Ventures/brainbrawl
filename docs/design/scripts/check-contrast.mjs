@@ -1,0 +1,82 @@
+// WCAG 2.2 contrast check for BrainBrawl design tokens.
+// Usage: node docs/design/scripts/check-contrast.mjs
+// Exits with code 1 if any pair fails its threshold.
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const tokens = JSON.parse(readFileSync(join(here, "..", "tokens.json"), "utf8"));
+
+function resolve(path) {
+  let node = path.split(".").reduce((n, key) => n?.[key], tokens);
+  if (!node || node.$value === undefined) throw new Error(`Unknown token: ${path}`);
+  const v = node.$value;
+  return typeof v === "string" && v.startsWith("{") ? resolve(v.slice(1, -1)) : v;
+}
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function ratio(a, b) {
+  const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+}
+
+const TEXT = 4.5; // WCAG 1.4.3, normal text
+const UI = 3; // WCAG 1.4.11, non-text UI components and large text
+
+const surfaces = ["semantic.bg.base", "semantic.bg.surface", "semantic.bg.raised"];
+const pairs = [];
+const add = (fg, bg, min, use) => pairs.push({ fg, bg, min, use });
+
+for (const bg of [...surfaces, "semantic.bg.input"]) {
+  add("semantic.text.primary", bg, TEXT, "body text");
+  add("semantic.text.secondary", bg, TEXT, "secondary text");
+}
+for (const bg of surfaces) {
+  add("semantic.text.muted", bg, TEXT, "captions");
+  add("semantic.accent.electric", bg, TEXT, "cyan text (timer, links)");
+  add("semantic.accent.highlight", bg, TEXT, "gold text (scores)");
+  add("color.purple.400", bg, TEXT, "purple text");
+  add("semantic.accent.heat", bg, TEXT, "streak text");
+  add("semantic.feedback.correct", bg, TEXT, "correct label");
+  add("semantic.feedback.wrong", bg, TEXT, "wrong label, urgent timer");
+}
+for (const fill of [
+  "semantic.action.primary",
+  "semantic.action.primaryHover",
+  "semantic.accent.electric",
+  "semantic.feedback.correct",
+  "color.answer.a",
+  "color.answer.b",
+  "color.answer.c",
+  "color.answer.d",
+]) {
+  add("semantic.text.onAccent", fill, TEXT, "dark text on fill");
+}
+add("semantic.text.onPurple", "semantic.action.secondary", TEXT, "secondary button");
+add("semantic.text.onPurple", "semantic.action.secondaryHover", TEXT, "secondary button hover");
+for (const c of ["a", "b", "c", "d"]) {
+  add(`color.answer.${c}`, "semantic.bg.raised", UI, "answer tile border/badge");
+}
+add("semantic.border.focus", "semantic.bg.base", UI, "focus ring");
+add("semantic.border.focus", "semantic.bg.raised", UI, "focus ring");
+add("semantic.border.strong", "semantic.bg.surface", UI, "input boundary");
+add("semantic.feedback.locked", "semantic.bg.raised", UI, "locked ring");
+
+let failures = 0;
+console.log("| Foreground | Background | Use | Ratio | Min | Result |");
+console.log("|---|---|---|---|---|---|");
+for (const p of pairs) {
+  const r = ratio(resolve(p.fg), resolve(p.bg));
+  const ok = r >= p.min;
+  if (!ok) failures++;
+  const short = (t) => t.replace(/^semantic\.|^color\./, "");
+  console.log(`| \`${short(p.fg)}\` | \`${short(p.bg)}\` | ${p.use} | ${r.toFixed(2)} | ${p.min} | ${ok ? "pass" : "**FAIL**"} |`);
+}
+console.log(`\n${pairs.length - failures}/${pairs.length} pairs pass.`);
+process.exit(failures ? 1 : 0);
