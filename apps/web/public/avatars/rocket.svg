@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="rocket-title">
+<title id="rocket-title">Rocket</title>
+<defs>
+<radialGradient id="rocket-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#22B8DC"/><stop offset="1" stop-color="#0B3B5C"/></radialGradient>
+<clipPath id="rocket-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#rocket-clip)">
+<rect width="128" height="128" fill="url(#rocket-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<circle cx="28" cy="64" r="12" fill="#9A6236" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="28" cy="64" r="6" fill="#F2C9A0"  /><g transform="translate(128 0) scale(-1 1)"><circle cx="28" cy="64" r="12" fill="#9A6236" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="28" cy="64" r="6" fill="#F2C9A0"  /></g>
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#9A6236" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="62" rx="36" ry="34" fill="#9A6236" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M58 30 Q62 20 70 24 Q64 26 66 32 Z" fill="#9A6236" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M64 58 Q60 44 47 46 Q34 50 36 66 Q38 92 64 94 Q90 92 92 66 Q94 50 81 46 Q68 44 64 58 Z" fill="#F2C9A0" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="52" cy="62" r="7.5" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="53.125" cy="62.9" r="4.35" fill="#060918"  /><circle cx="54.85" cy="60.5" r="1.5" fill="#FFFFFF"  /><circle cx="76" cy="62" r="7.5" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="77.125" cy="62.9" r="4.35" fill="#060918"  /><circle cx="78.85" cy="60.5" r="1.5" fill="#FFFFFF"  /><circle cx="61" cy="76" r="1.8" fill="#060918"  /><circle cx="67" cy="76" r="1.8" fill="#060918"  /><path d="M55 82 Q64 91 73 82" fill="none" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

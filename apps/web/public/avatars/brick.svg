@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="brick-title">
+<title id="brick-title">Brick</title>
+<defs>
+<radialGradient id="brick-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#35C277"/><stop offset="1" stop-color="#0E4A33"/></radialGradient>
+<clipPath id="brick-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#brick-clip)">
+<rect width="128" height="128" fill="url(#brick-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<circle cx="36" cy="36" r="11" fill="#B9763F" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="36" cy="36" r="5.5" fill="#8A5228"  /><g transform="translate(128 0) scale(-1 1)"><circle cx="36" cy="36" r="11" fill="#B9763F" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="36" cy="36" r="5.5" fill="#8A5228"  /></g>
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#B9763F" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="64" rx="38" ry="34" fill="#B9763F" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="49" cy="58" r="7.5" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="50.125" cy="58.9" r="4.35" fill="#060918"  /><circle cx="51.85" cy="56.5" r="1.5" fill="#FFFFFF"  /><circle cx="79" cy="58" r="7.5" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="80.125" cy="58.9" r="4.35" fill="#060918"  /><circle cx="81.85" cy="56.5" r="1.5" fill="#FFFFFF"  /><ellipse cx="64" cy="79" rx="17" ry="13" fill="#F1D2AE" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="64" cy="74" rx="6" ry="4" fill="#060918"  /><path d="M64 78 V83 M58 83 Q64 89 70 83" fill="none" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

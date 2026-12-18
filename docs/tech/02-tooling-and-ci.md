@@ -13,7 +13,7 @@ Implements [ADR-0003](../adr/0003-technology-stack.md) (stack) and [ADR-0013](..
 | Framework | Next.js App Router, React | `transpilePackages` for the two internal packages |
 | Styling | Tailwind CSS 4, shadcn/ui | Tokens arrive as CSS variables; see [Design tokens](#design-tokens-in-the-app) |
 | Fonts | Unbounded and Inter through `next/font` | Downloaded at build time and served from our own domain, so players' browsers never call Google |
-| Lint | ESLint 10 (flat config) with `typescript-eslint` (strict, type-aware) and `import-x`; React, hooks, Next and `jsx-a11y` rules join with the web app | One run over the whole repo from the root, cached; no per-package lint task |
+| Lint | ESLint 10 (flat config) with `typescript-eslint` (strict, type-aware), `import-x`, `@eslint-react`, React hooks, Next and `jsx-a11y` | One run over the whole repo from the root, cached. `eslint-plugin-react` doesn't support ESLint 10, so `@eslint-react` replaces it; `jsx-a11y` runs through `@eslint/compat` |
 | Format | Prettier | `endOfLine: "lf"`, matching `.gitattributes` |
 | Unit tests | Vitest | One config per package, run through Turborepo so unchanged packages are cached |
 | Property tests | fast-check (dev only) | Scoring invariants; see [Tests](#tests) |
@@ -68,12 +68,13 @@ The layers and priorities come from [ADR-0013](../adr/0013-quality-gates-and-obs
 `docs/design/tokens.json` stays the single design source (P5); it is the approved artifact from the design gate ([ADR-0010](../adr/0010-visual-identity-and-assets.md)).
 
 ```
-docs/design/tokens.json ──► apps/web/scripts/sync-design.mjs ──► apps/web/src/styles/tokens.css   (CSS variables)
+docs/design/tokens.json ──► mockups/tokens.css ──► apps/web/scripts/sync-design.mjs ──► apps/web/src/styles/tokens.css   (CSS variables)
 docs/design/assets/avatars ─┘                                 ├─► apps/web/public/avatars/*.svg
                                                                └─► packages/contracts/src/avatars.ts (the 24 ids)
 ```
 
-- `globals.css` maps the variables into Tailwind 4's `@theme`, so `bg-surface` or `text-muted` resolve to tokens.
+- `globals.css` maps the variables into Tailwind 4's `@theme`, so `bg-bg-surface` or `text-text-muted` resolve to tokens, and switches Tailwind's default palette off so no other colour exists. Each typography token becomes a `type-*` class.
+- The web app turns off `noPropertyAccessFromIndexSignature`, which doesn't suit CSS modules; the packages keep it.
 - Generated files are committed so a fresh clone builds without running the script. CI runs the script and fails if anything changed (`git diff --exit-code`).
 - The contrast check (`check-contrast.mjs`) runs in CI; a token change that breaks WCAG AA fails the PR.
 
@@ -95,7 +96,7 @@ Root `package.json`, so every command is `pnpm <name>` from the repo root.
 | `db:test` | pgTAP tests |
 | `seed:build` | Validate the question JSON and regenerate `seed.sql` |
 | `design:build` · `design:check` | Regenerate the design guide's generated files; run the contrast check |
-| `design:sync` | (milestone 0.4) Copy tokens and Brawlers into the app |
+| `design:sync` | Copy tokens (typography converted to `rem`), Brawlers, the Brawler id list and brand assets into the app |
 | `e2e` | Build, start and run Playwright against local Supabase |
 
 `CLAUDE.md`'s Commands section gets this table when Phase 0 lands.

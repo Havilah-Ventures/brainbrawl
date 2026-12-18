@@ -1,0 +1,64 @@
+import type { BrawlerId } from '@brainbrawl/contracts';
+import Link from 'next/link';
+import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { Logo } from '@/components/brand/logo';
+import { Button } from '@/components/ui/button';
+import { t } from '@/copy';
+import { cn } from '@/lib/cn';
+import styles from './home.module.css';
+
+const CREW: readonly { id: BrawlerId; size: number; className: string | undefined }[] = [
+  { id: 'fizz', size: 76, className: styles.m1 },
+  { id: 'mochi', size: 88, className: styles.m2 },
+  { id: 'spark', size: 118, className: styles.m3 },
+  { id: 'hoot', size: 88, className: styles.m4 },
+  { id: 'pip', size: 76, className: styles.m5 },
+];
+
+/** Screen 1: start or join a game in one tap. */
+export function HomeScreen() {
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-content flex-col gap-4 px-4 pt-14 pb-6">
+      <div className="mt-4.5 grid justify-items-center gap-2.5">
+        <h1 className="text-[clamp(1.375rem,7vw,1.75rem)]">
+          <Logo />
+        </h1>
+        <p className="max-w-[26ch] text-center font-display text-[0.8125rem] leading-[1.2] font-bold tracking-[0.08em] text-balance text-accent-electric uppercase">
+          {t('home.tagline')}
+        </p>
+      </div>
+
+      <div className={styles.crew} aria-hidden="true">
+        {CREW.map(({ id, size, className }) => (
+          <BrawlerAvatar
+            key={id}
+            id={id}
+            size={size}
+            decorative
+            className={cn(styles.member, className)}
+          />
+        ))}
+      </div>
+
+      <div className="mt-auto grid gap-3">
+        <Button asChild variant="primary" size="lg" block>
+          <Link href="/host">{t('home.create')}</Link>
+        </Button>
+        <Button asChild variant="secondary" size="lg" block>
+          <Link href="/join">{t('home.join')}</Link>
+        </Button>
+        <p className="type-caption text-center text-text-muted">
+          {t('home.fine')}
+          {' · '}
+          <Link className="text-text-secondary underline" href="/how-to-play">
+            {t('home.howTo')}
+          </Link>
+          {' · '}
+          <Link className="text-text-secondary underline" href="/privacy">
+            {t('home.privacy')}
+          </Link>
+        </p>
+      </div>
+    </main>
+  );
+}

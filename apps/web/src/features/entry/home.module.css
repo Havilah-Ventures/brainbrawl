@@ -1,0 +1,51 @@
+/* Home (design guide §13.1): the crew of Brawlers, placed as in the approved mockup. */
+.crew {
+  position: relative;
+  height: 270px;
+  margin: auto -16px;
+}
+
+.crew::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 300px;
+  height: 56px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--bb-semantic-accent-electric) 33%, transparent),
+    transparent
+  );
+}
+
+.member {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px -8px #000;
+}
+
+.m1 {
+  left: 6%;
+  top: 92px;
+}
+.m2 {
+  left: 22%;
+  top: 40px;
+}
+.m3 {
+  left: 35%;
+  top: 96px;
+  z-index: 2;
+}
+.m4 {
+  left: 58%;
+  top: 36px;
+}
+.m5 {
+  left: 76%;
+  top: 100px;
+}
