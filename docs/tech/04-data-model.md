@@ -1,0 +1,367 @@
+# 4. Data model
+
+The Postgres schema for Phase 1. It implements [ADR-0004](../adr/0004-game-authority-boundary.md) (Postgres stores state and enforces locking, never computes scores), [ADR-0005](../adr/0005-scoring-ruleset.md) (games record their ruleset), [ADR-0006](../adr/0006-guest-identity.md) (players are anonymous auth users), [ADR-0007](../adr/0007-ai-question-pipeline.md) (the question record) and [ADR-0008](../adr/0008-avatar-model.md) (the avatar model).
+
+The SQL below is a **draft for review**, not a migration. Phase 0 and Phase 1 turn it into migration files, adding the RLS policies and functions from [step 3](README.md#documents) in the same migrations.
+
+## Conventions
+
+| Rule | Why |
+|---|---|
+| `uuid` primary keys from `gen_random_uuid()`, except lookup tables and the event log | No guessable ids in URLs or payloads |
+| `timestamptz` everywhere, always set from `now()` inside a function | The database clock is the only clock (ADR-0004) |
+| `text` with a `check` constraint instead of Postgres enums | Adding a value is a one-line migration, with no enum-alteration limits |
+| Columns that only the engine decides are written only by result functions | A score is never computed in SQL or in the browser |
+| Every table has RLS enabled in the migration that creates it | No table ever exists without policies (step 3) |
+| Deleting a room deletes everything in it (`on delete cascade`) | Retention is one `delete` (ADR-0009) |
+
+## Overview
+
+```mermaid
+erDiagram
+    categories ||--o{ questions : contains
+    rooms ||--o{ room_players : has
+    rooms ||--o{ games : runs
+    rooms ||--o{ game_events : logs
+    games ||--o{ game_players : scores
+    games ||--o{ rounds : has
+    games ||--o{ rematch_votes : collects
+    room_players ||--o{ game_players : plays
+    room_players ||--o{ answers : gives
+    rounds ||--o{ answers : receives
+    questions ||--o{ rounds : asked_in
+```
+
+| Table | One row per | Written by |
+|---|---|---|
+| `categories` | Launch category (8) | Seed |
+| `questions` | Curated question | Seed (Phase 2: the review tool) |
+| `rooms` | Room code | Room functions |
+| `room_players` | Person in a room | Join, leave, remove, heartbeat |
+| `games` | Game in a room (the first, then each rematch) | Start and result functions |
+| `game_players` | Player in a game: score, streak, rank | Result functions only (engine output) |
+| `rounds` | Question in a game | Start and result functions |
+| `answers` | Answer to a round | `submit_answer`; result columns by the result function |
+| `rematch_votes` | "I want a rematch" tap | Vote function |
+| `game_events` | Something that happened | Every write function, append-only |
+| `metrics_daily` | Day of anonymous totals | Nightly roll-up |
+| `rate_limits` | Key and time window | `hit_rate_limit` ([security](06-security-model.md#rate-limits)) |
+
+## Content
+
+### `categories`
+
+```sql
+create table categories (
+  id    text primary key check (id ~ '^[a-z][a-z-]{1,23}$'),  -- 'general', 'movies-tv'
+  sort  smallint not null unique
+);
+```
+
+Display names are UI copy (`category.{id}`), not data, so they stay in the copy module with the rest of the text.
+
+### `questions`
+
+The full ADR-0007 record, so Phase 2's AI pipeline needs no migration.
+
+```sql
+create table questions (
+  id                   uuid primary key default gen_random_uuid(),
+  ref                  text not null unique check (ref ~ '^[a-z]+-[0-9]{4}$'),  -- 'gk-0001', stable in seed files
+  category_id          text not null references categories,
+  text                 text not null check (char_length(text) between 10 and 140),
+  options              text[] not null check (cardinality(options) = 4),
+  correct_index        smallint not null check (correct_index between 0 and 3),
+  explanation          text not null check (char_length(explanation) <= 200),
+  source_url           text not null check (source_url ~ '^https://'),
+  source_quote         text not null,
+  difficulty_declared  text not null check (difficulty_declared in ('easy', 'medium', 'hard')),
+  difficulty_observed  real,                -- learned from play (share answered correctly)
+  age_rating           text not null check (age_rating in ('all', 'adult')),
+  locale               text not null default 'en',
+  tags                 text[] not null default '{}',
+  generation_model     text,                -- null for hand-written questions
+  prompt_version       text,
+  verifier_model       text,
+  verification_status  text not null default 'manual'
+                       check (verification_status in ('manual', 'verified', 'flagged', 'failed')),
+  confidence           real,
+  reviewer_id          uuid,
+  reviewer_notes       text,
+  status               text not null default 'draft' check (status in ('draft', 'approved', 'retired')),
+  created_at           timestamptz not null default now(),
+  approved_at          timestamptz,
+  check (status <> 'approved' or approved_at is not null)
+);
+create index questions_pick on questions (category_id, difficulty_declared) where status = 'approved';
+```
+
+- **Clients can never read this table** (ADR-0004). Players see a question only through the round functions, and only after `revealed_at`.
+- **Family-friendly on** draws only `age_rating = 'all'`. Off draws both.
+- The host's **Mixed** difficulty draws from all three levels; **Easy** draws easy; **Hard** draws hard, topped up with medium if needed.
+- Options are stored in authored order with the right one at `correct_index`. Each round shuffles them ([`rounds.option_order`](#rounds)), so the right answer isn't always A.
+
+### Question bank files
+
+Curated questions live in the repo as `supabase/seed/questions/{category}.json`, reviewed in PRs like code:
+
+```json
+{
+  "ref": "gk-0001",
+  "text": "Which planet has the most known moons?",
+  "options": ["Saturn", "Jupiter", "Uranus", "Neptune"],
+  "correct": 0,
+  "explanation": "Saturn passed Jupiter in 2023 and has well over 100 confirmed moons.",
+  "source": { "url": "https://…", "quote": "…" },
+  "difficulty": "medium",
+  "ageRating": "all",
+  "tags": ["space"]
+}
+```
+
+`pnpm seed:build` validates every file against the `contracts` question schema (lengths, exactly four distinct options, an `https` source and a quote) and regenerates `seed.sql`, which upserts by `ref`. A question is retired by setting `"status": "retired"`, never by deleting it, so past games can still be replayed.
+
+## Rooms and players
+
+### `rooms`
+
+```sql
+create table rooms (
+  id                uuid primary key default gen_random_uuid(),
+  code              text not null check (code ~ '^[2-9A-HJKMNPR-Z]{6}$'),  -- 30 symbols: no 0/O/Q, 1/I/L
+  status            text not null default 'lobby'
+                    check (status in ('lobby', 'playing', 'results', 'closed')),
+  host_player_id    uuid,                -- fk to room_players, added below (deferrable)
+  settings          jsonb not null,      -- RoomSettings from contracts; editable until a game starts
+  current_game_id   uuid,                -- fk to games, added below
+  state_version     bigint not null default 0,   -- +1 on every change; carried by snapshots and broadcasts
+  created_by        uuid not null references auth.users on delete cascade,
+  created_at        timestamptz not null default now(),
+  last_activity_at  timestamptz not null default now(),
+  closed_at         timestamptz,
+  check ((status = 'closed') = (closed_at is not null))
+);
+create unique index rooms_code_live on rooms (code) where status <> 'closed';
+create index rooms_idle on rooms (last_activity_at) where status <> 'closed';
+```
+
+- **Codes are unique only among open rooms,** so a closed room's code can come back later. 30⁶ ≈ 730 million codes keeps collisions rare; `create_room` retries on a clash.
+- `settings` is JSON because it is validated as a whole by one `contracts` schema and copied whole into each game. Its shape: `{ categories: string[1..8], difficulty: 'easy'|'mixed'|'hard', questionCount: 5|10|15|20, timeLimitS: 10|15|20|30, familyFriendly: boolean }`, with a `check` on the keys as a second line of defence.
+- **Status:** `lobby` (before the first game) → `playing` → `results` (final screen, rematch vote) → `playing` again on a rematch. `closed` is final.
+
+### `room_players`
+
+```sql
+create table room_players (
+  id                uuid primary key default gen_random_uuid(),
+  room_id           uuid not null references rooms on delete cascade,
+  user_id           uuid not null references auth.users on delete cascade,
+  nickname          text not null check (char_length(nickname) between 2 and 16),
+  nickname_key      text not null,       -- normalised for uniqueness: NFKC, lower case, single spaces
+  avatar            jsonb not null,      -- ADR-0008 Avatar; Phase 1 accepts only { kind: 'preset', presetId }
+  avatar_preset_id  text generated always as (avatar ->> 'presetId') stored,
+  status            text not null default 'active' check (status in ('active', 'left', 'removed')),
+  joined_at         timestamptz not null default now(),
+  last_seen_at      timestamptz not null default now(),
+  left_at           timestamptz,
+  removed_at        timestamptz,
+  unique (room_id, user_id)
+);
+create unique index room_players_name on room_players (room_id, nickname_key) where status = 'active';
+create unique index room_players_avatar on room_players (room_id, avatar_preset_id) where status = 'active';
+
+alter table rooms add foreign key (host_player_id) references room_players deferrable initially deferred;
+```
+
+- **One row per person per room.** `unique (room_id, user_id)` makes rejoining a reconnect, never a duplicate (ADR-0006). Coming back after leaving sets `status` back to `active` and keeps the score.
+- **Names and Brawlers are unique among active players.** Two "Sam"s or two Hoots on one leaderboard would confuse everyone. The partial indexes make this race-free: two people tapping the same Brawler at once can't both get it.
+- **Nicknames:** 2–16 characters of letters (any language), digits, spaces and `.'_-`, checked against the filter on the server (ADR-0009, step 3). No emoji in Phase 1.
+- `last_seen_at` is refreshed by a heartbeat every 15 s while the page is visible. It is the server's view of who is connected; Realtime Presence is the client's view and drives the UI only ([game flow](05-game-flow.md#presence-and-connection)).
+- **Removed players** can't rejoin until the room starts a later game: `join_room` refuses while `removed_at` is newer than the current game's start.
+
+## Games
+
+### `games`
+
+```sql
+create table games (
+  id               uuid primary key default gen_random_uuid(),
+  room_id          uuid not null references rooms on delete cascade,
+  seq              smallint not null,           -- 1 = first game in the room, 2 = first rematch…
+  ruleset_id       text not null,               -- 'classic'
+  ruleset_version  smallint not null,           -- 1
+  settings         jsonb not null,              -- frozen copy of rooms.settings at start
+  seed             bigint not null,             -- question order and option shuffles; replays exactly
+  question_count   smallint not null,
+  status           text not null default 'playing' check (status in ('playing', 'finished', 'abandoned')),
+  started_at       timestamptz not null default now(),
+  finished_at      timestamptz,
+  awards           jsonb,                       -- engine output when the game finishes
+  unique (room_id, seq)
+);
+alter table rooms add foreign key (current_game_id) references games;
+```
+
+The seed comes from the server's cryptographic random generator and goes into the engine as a number, so the engine stays deterministic and an old game can be rebuilt exactly (ADR-0005).
+
+### `game_players`
+
+The live leaderboard. Every column except the keys is engine output.
+
+```sql
+create table game_players (
+  game_id         uuid not null references games on delete cascade,
+  player_id       uuid not null references room_players on delete cascade,
+  first_round_no  smallint not null default 1,   -- later for late joiners
+  score           integer  not null default 0,
+  correct_count   smallint not null default 0,
+  streak          smallint not null default 0,   -- current run of correct answers
+  best_streak     smallint not null default 0,
+  correct_t_ms    integer  not null default 0,   -- sum of t on correct answers: the tie-break
+  rank            smallint,
+  prev_rank       smallint,                      -- for the movement arrows
+  halftime_rank   smallint,                      -- for Comeback King
+  primary key (game_id, player_id)
+);
+```
+
+### `rounds`
+
+```sql
+create table rounds (
+  id              uuid primary key default gen_random_uuid(),
+  game_id         uuid not null references games on delete cascade,
+  round_no        smallint not null,
+  question_id     uuid not null references questions,
+  option_order    smallint[] not null check (cardinality(option_order) = 4),  -- display slot → authored option
+  time_limit_ms   integer not null,
+  status          text not null default 'pending' check (status in ('pending', 'scheduled', 'closed')),
+  intro_at        timestamptz,     -- "Question 3 of 10" appears
+  revealed_at     timestamptz,     -- question and answers appear; answer time starts
+  ends_at         timestamptz,     -- revealed_at + time limit
+  closed_at       timestamptz,
+  correct_choice  smallint,        -- display slot of the right answer; null until closed
+  summary         jsonb,           -- engine output: answers per slot, got-it count, the leaderboard moment
+  unique (game_id, round_no),
+  check (status = 'pending' or (intro_at is not null and revealed_at > intro_at and ends_at > revealed_at)),
+  check ((status = 'closed') = (closed_at is not null and correct_choice is not null))
+);
+```
+
+- **All rounds are created when the game starts,** with their question and shuffle, as `pending`. A round becomes `scheduled` when its times are set (at game start for round 1, at the close of the previous round for the rest), and `closed` when its results are written.
+- **"Open" is not stored.** A scheduled round is open when `revealed_at ≤ now() ≤ ends_at + grace`. Nothing has to flip a flag at the right moment, so nothing can be late doing it ([game flow](05-game-flow.md#who-moves-the-game-forward)).
+- `correct_choice` stays null until `apply_round_result` writes it in the same transaction that closes the round. That, plus no access to `questions`, is how the answer key stays off phones (ADR-0004).
+
+### `answers`
+
+```sql
+create table answers (
+  id             uuid primary key default gen_random_uuid(),
+  round_id       uuid not null references rounds on delete cascade,
+  player_id      uuid not null references room_players on delete cascade,
+  choice         smallint not null check (choice between 0 and 3),   -- display slot
+  received_at    timestamptz not null default now(),
+  -- written when the round closes (engine output):
+  correct        boolean,
+  t_ms           integer,
+  speed_points   smallint,
+  streak_points  smallint,
+  points         smallint,
+  unique (round_id, player_id)
+);
+```
+
+- `unique (round_id, player_id)`: one answer per player per round, enforced by the database (ADR-0004). A second tap is rejected, not overwritten.
+- A player who doesn't answer has **no row**; the engine scores them as missed.
+- Answers that arrive after `ends_at` + 500 ms are refused by `submit_answer` and never stored.
+
+### `rematch_votes`
+
+```sql
+create table rematch_votes (
+  game_id    uuid not null references games on delete cascade,
+  player_id  uuid not null references room_players on delete cascade,
+  voted_at   timestamptz not null default now(),
+  primary key (game_id, player_id)
+);
+```
+
+Votes are the Phase 1 success metric (strategy §10). A rematch includes every connected player, voted or not.
+
+## Event log
+
+### `game_events`
+
+```sql
+create table game_events (
+  id             bigint generated always as identity primary key,
+  room_id        uuid not null references rooms on delete cascade,
+  game_id        uuid references games on delete cascade,
+  round_id       uuid references rounds on delete cascade,
+  player_id      uuid references room_players on delete cascade,
+  type           text not null,
+  payload        jsonb not null default '{}',
+  state_version  bigint not null,
+  created_at     timestamptz not null default now()
+);
+create index game_events_room on game_events (room_id, id);
+```
+
+Append-only: no role can `update` or `delete`; only the write functions insert, in the same transaction as the change they record. Retention deletes it with its room.
+
+| Type | Payload |
+|---|---|
+| `room.created` | settings |
+| `player.joined` · `player.rejoined` · `player.left` · `player.removed` | nickname, avatar (removed: by whom) |
+| `host.changed` | from, to, reason (`left` or `absent`) |
+| `settings.changed` | old and new settings |
+| `game.started` | game seq, ruleset, settings, players, seed |
+| `game.late_joined` | player, first round |
+| `round.closed` | answers with engine results, standings, moment |
+| `game.finished` | final standings, awards, duration |
+| `game.abandoned` | last round reached |
+| `rematch.voted` | player |
+| `rematch.started` | votes, players |
+| `room.closed` | reason (`idle` or `expired`) |
+
+### `metrics_daily`
+
+Anonymous data is deleted after 30 days (ADR-0006, ADR-0009), but the success metrics need longer trends. A nightly `pg_cron` job (SQL-only, ADR-0004) rolls the previous day into totals with no personal data:
+
+```sql
+create table metrics_daily (
+  day                 date primary key,
+  rooms_created       integer not null,
+  games_started       integer not null,
+  games_finished      integer not null,
+  players_total       integer not null,      -- player-games
+  players_per_game    real,
+  median_game_s       integer,
+  rematch_votes       integer not null,
+  rematches_started   integer not null,
+  returning_players   integer not null       -- users seen again within 7 days of a previous game
+);
+```
+
+These map to the strategy's targets: completion rate, players per room, game length, 7-day return and rematch rate.
+
+### `rate_limits`
+
+```sql
+create table rate_limits (
+  key           text not null,          -- 'join:user:{uuid}' or 'join:ip:{hmac}'; never a raw IP
+  window_start  timestamptz not null,
+  hits          integer not null default 1,
+  primary key (key, window_start)
+);
+```
+
+An unlogged table would be faster, but it empties after a crash, which is acceptable for limits; that choice is made at implementation.
+
+## Reading the question history
+
+Rematches use questions nobody in the room has seen (design guide §13). The start command builds the candidate list in one query: approved questions matching the settings, each with the last time any current player saw it (through `rounds → game_players → room_players.user_id`, across all rooms that user played in). The engine then prefers unseen questions and falls back to the least recently seen. It never fails for lack of fresh questions; it only repeats sooner.
+
+## Size
+
+Tiny by database standards. A 12-player, 20-question game writes about 20 rounds, at most 240 answers, about 40 events and one row per player. A busy month of 1,000 games is well under 1 million rows, inside the Supabase Free database limit, and retention keeps it from growing.

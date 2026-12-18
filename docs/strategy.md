@@ -35,8 +35,8 @@ BrainBrawl is a multiplayer trivia **party game** for families and friends. One 
 
 | Phase | Name | Scope | Exit criterion |
 |---|---|---|---|
-| **0** | Product foundation | Private repo, monorepo skeleton, Next.js, Supabase (local + hosted), design system, game-engine package with tests, basic CI | App runs locally and in CI. Design approved |
-| **1** | **Classic Brawl** *(highest priority)* | Room codes, guest join, lobby with presence, 2–12 players, preset avatars, synchronized timed questions, server scoring, live leaderboard, podium, awards, rematch, about 100 curated questions | 4–8 real people complete a game on their own phones and ask for a rematch |
+| **0** | Product foundation | Repo protections ([ADR-0014](adr/0014-public-repository-for-now.md)), monorepo skeleton, Next.js, Supabase (local + hosted), design system, game-engine package with tests, basic CI | App runs locally and in CI. Design approved |
+| **1** | **Classic Brawl** *(highest priority)* | Room codes, guest join, lobby with presence, 2–12 players, preset avatars, synchronized timed questions, server scoring, live leaderboard, podium, awards, rematch, about 200 curated questions (about 60 in General Knowledge) | 4–8 real people complete a game on their own phones and ask for a rematch |
 | **2** | AI question engine | OpenAI generation, grounded verification, dedupe, moderation, mandatory human approval | A reviewed, sourced question bank grows without hand-writing |
 | **3** | Identity & personalization | Guest-to-account upgrade, game history, avatar builder, photo uploads (with full privacy/consent design) | Returning players keep their identity and stats |
 | **4** | Modes & arenas | Chaos Mode, Family Face-Off, Daily Brawl, Category Wars, extra arenas, spectators | Measurable lift in repeat play |

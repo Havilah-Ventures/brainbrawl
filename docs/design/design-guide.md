@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Status | Steps 1 (Foundations) and 2 (Avatars and components) approved. **Step 3 (all screen specs and mockups) for review.** The whole guide then goes for final approval (ADR-0010 gate) |
+| Status | **Approved** 2026-12-17 (PR #1), including the §14 defaults. Changes now go through a PR, and visual identity changes through the ADR-0010 gate |
 | Theme | Nexus Arena (the only Phase 1 arena, [ADR-0010](../adr/0010-visual-identity-and-assets.md)) |
 | Tokens | [`tokens.json`](tokens.json) (W3C DTCG format), the single source of visual truth |
 | Mockups | Open [`mockups/index.html`](mockups/index.html) in a browser |
@@ -402,7 +402,7 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 - **Purpose:** choose how you appear: a name and a Brawler. Nothing else is collected (ADR-0009).
 - **Layout:** back + room code → name field with counter → "Pick your Brawler" with the chosen name → 6 × 4 picker → *Join the room* → privacy line.
 - **Behaviour:** a random free Brawler is pre-selected. Taken Brawlers are greyed with a lock and announced as "taken". The name is checked on the server when submitted; the filter message never repeats the word. The device remembers the last name and Brawler. Hosts see this screen first, titled "You're hosting".
-- **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your Brawler" · `setup.player.taken` "{name}, taken" · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and Brawler are shared with the room."
+- **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your Brawler" · `setup.player.taken` "{name}, taken" · `setup.player.nameTaken` "Someone here already has that name." · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and Brawler are shared with the room."
 
 ### 4. Host setup
 Mockup: [`flow-host.html`](mockups/flow-host.html)
@@ -483,14 +483,14 @@ Mockup: [`states.html`](mockups/states.html)
 | Error | Unexpected failure | "Something went wrong" + short reference id (matches Sentry, ADR-0013) | Try again · Home |
 | Host left | Host disconnects for good | Toast "{old} left. {new} is the host now." | Game continues |
 
-**Copy:** `state.reconnecting.*` · `state.late.title` "The brawl's already on!" · `state.late.at` "You'll jump in at question {n} of {total}." · `state.late.missed` "Questions you missed give 0 points. You don't lose anything, so you can still climb." · `state.removed.title` "You've been removed from this room" · `state.removed.body` "The host removed you from this game. You can start your own game or join another one." · `state.closed.title` "This room has closed" · `state.offline.title` "You're offline" · `state.error.title` "Something went wrong" · `state.error.body` "We couldn't load the game. Check your connection and try again." · `state.error.ref` "Ref: {id}" · `toast.newHost` "{old} left. {new} is the host now."
+**Copy:** `state.reconnecting.*` · `state.late.title` "The brawl's already on!" · `state.late.at` "You'll jump in at question {n} of {total}." · `state.late.missed` "Questions you missed give 0 points. You don't lose anything, so you can still climb." · `state.late.nextGame` "This game's nearly over. You'll play in the next one." · `state.removed.title` "You've been removed from this room" · `state.removed.body` "The host removed you from this game. You can start your own game or join another one." · `state.closed.title` "This room has closed" · `state.offline.title` "You're offline" · `state.error.title` "Something went wrong" · `state.error.body` "We couldn't load the game. Check your connection and try again." · `state.error.ref` "Ref: {id}" · `toast.newHost` "{old} left. {new} is the host now."
 
 ### Larger screens
 Phase 1 is designed for phones. On tablets and laptops the same layouts sit in a centred column (max 480 px) on the full-width arena backdrop. A dedicated "TV mode" for a shared screen is a later idea, not Phase 1.
 
 ## 14. Open decisions
 
-Proposed defaults, to be confirmed with this guide's approval. Award rules and pacing get stored in the ruleset (ADR-0005); the rest feeds the technical plan.
+Approved with this guide on 2026-12-17. Award rules and pacing get stored in the ruleset (ADR-0005); the rest feeds the technical plan.
 
 | Decision | Proposed default |
 |---|---|
