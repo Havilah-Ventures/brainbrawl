@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations · BrainBrawl mockups</title>
+<!-- Mockup only: fonts load from Google Fonts here. The app self-hosts them via next/font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  section.block { margin-bottom: 56px; }
+  .block > h2 { font: var(--bb-typography-displayM); margin-bottom: 6px; }
+  .block > p { color: var(--bb-semantic-text-secondary); margin-bottom: 20px; max-width: 72ch; }
+  .panel { background: var(--bb-semantic-bg-base); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-xl); padding: 28px; }
+  .logos { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .logos .on-light { background: #F5F7FF; border-radius: var(--bb-radius-lg); padding: 16px; }
+  .tagline { font: var(--bb-typography-displayS); color: var(--bb-semantic-accent-electric); letter-spacing: 0.04em; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .sw { border-radius: var(--bb-radius-lg); overflow: hidden; border: 1px solid var(--bb-semantic-border-subtle); background: var(--bb-semantic-bg-surface); }
+  .sw i { display: block; height: 64px; }
+  .sw div { padding: 8px 10px; font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); }
+  .sw b { display: block; color: var(--bb-semantic-text-primary); font: var(--bb-typography-label); }
+  .group-title { font: var(--bb-typography-label); text-transform: uppercase; letter-spacing: 0.12em; color: var(--bb-semantic-text-muted); margin: 22px 0 10px; }
+  .type-row { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--bb-semantic-border-subtle); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row code { font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); }
+  .answer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .shapes { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 20px; }
+  .shapes figure { margin: 0; text-align: center; font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); }
+  .shapes .badge { width: 64px; height: 64px; margin: 0 auto 8px; }
+  .shapes .badge b { font-size: 24px; }
+  .shapes .badge[data-shape="b"] b { font-size: 20px; padding-top: 6px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .motion { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .motion .card { background: var(--bb-semantic-bg-surface); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-lg); padding: 14px; }
+  .motion .card b { font: var(--bb-typography-label); display: block; }
+  .motion .card span { font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); }
+  .track-demo { height: 36px; margin-top: 12px; border-radius: var(--bb-radius-pill); background: var(--bb-semantic-bg-input); position: relative; }
+  .track-demo i { position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--bb-semantic-accent-electric); }
+  .motion .card:hover .track-demo i { transform: translateX(calc(100% * 6)); }
+  .sp-demo { display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; }
+  .sp-demo i { display: block; background: var(--bb-semantic-accent-brand); height: 14px; border-radius: 3px; }
+  .sp-demo span { font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); display: block; text-align: center; margin-top: 4px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="shape-a" viewBox="0 0 24 24"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="shape-b" viewBox="0 0 24 24"><polygon points="12,1.5 15.64,7.48 22.46,9.1 17.9,14.42 18.47,21.4 12,18.7 5.53,21.4 6.1,14.42 1.54,9.1 8.36,7.48" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="shape-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.25"/></symbol>
+  <symbol id="shape-d" viewBox="0 0 24 24"><polygon points="12,1.25 22.75,12 12,22.75 1.25,12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Foundations</h1>
+      <p class="page-sub">Logo, colour, type, the answer system, buttons, spacing and motion for the Nexus Arena theme. Every value comes from <code>tokens.json</code> through the generated <code>tokens.css</code>.</p>
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>Logo</h2>
+    <p>An arena hexagon with a bolt: <em>think fast</em>. The mark works alone as the app icon and favicon. The lockup pairs it with an Unbounded wordmark, with BRAWL in gold.</p>
+    <div class="panel logos">
+      <img src="../assets/logo/mark.svg" alt="BrainBrawl mark" width="96" height="96">
+      <img src="../assets/logo/mark.svg" alt="" width="40" height="40">
+      <img src="../assets/logo/mark.svg" alt="" width="20" height="20">
+      <div>
+        <img src="../assets/logo/lockup.svg" alt="BrainBrawl" height="72">
+        <p class="tagline">THINK FAST. PLAY SMART. BEAT YOUR PEOPLE.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Colour</h2>
+    <p>A deep navy stage lit by electric purple and cyan, with gold for winning moments and orange for heat (streaks, urgency). All 49 text and UI pairs pass WCAG AA; see the results in the design guide.</p>
+    <div class="panel">
+      <p class="group-title" style="margin-top:0">Stage (backgrounds and borders)</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--bb-color-navy-950)"></i><div><b>bg.base</b>navy-950 #060918</div></div>
+        <div class="sw"><i style="background:var(--bb-color-navy-900)"></i><div><b>bg.surface</b>navy-900 #0B1026</div></div>
+        <div class="sw"><i style="background:var(--bb-color-navy-800)"></i><div><b>bg.raised</b>navy-800 #131A3A</div></div>
+        <div class="sw"><i style="background:var(--bb-color-navy-700)"></i><div><b>bg.input</b>navy-700 #1D2652</div></div>
+        <div class="sw"><i style="background:var(--bb-color-navy-600)"></i><div><b>border.subtle</b>navy-600 #2C3770</div></div>
+        <div class="sw"><i style="background:var(--bb-color-navy-400)"></i><div><b>border.strong</b>navy-400 #5562A6</div></div>
+      </div>
+      <p class="group-title">Light (accents and actions)</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--bb-color-purple-500)"></i><div><b>accent.brand</b>purple-500 #8B5CF6</div></div>
+        <div class="sw"><i style="background:var(--bb-color-purple-600)"></i><div><b>action.secondary</b>purple-600 #7C3AED</div></div>
+        <div class="sw"><i style="background:var(--bb-color-cyan-400)"></i><div><b>accent.electric</b>cyan-400 #22D3EE</div></div>
+        <div class="sw"><i style="background:var(--bb-color-gold-400)"></i><div><b>action.primary</b>gold-400 #FFC53D</div></div>
+        <div class="sw"><i style="background:var(--bb-color-orange-500)"></i><div><b>accent.heat</b>orange-500 #FF7A1A</div></div>
+      </div>
+      <p class="group-title">Text and feedback</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--bb-color-ink-50)"></i><div><b>text.primary</b>ink-50 #F5F7FF</div></div>
+        <div class="sw"><i style="background:var(--bb-color-ink-300)"></i><div><b>text.secondary</b>ink-300 #B4BCE3</div></div>
+        <div class="sw"><i style="background:var(--bb-color-ink-400)"></i><div><b>text.muted</b>ink-400 #8C96C7</div></div>
+        <div class="sw"><i style="background:var(--bb-color-green-400)"></i><div><b>feedback.correct</b>green-400 #2EE59D</div></div>
+        <div class="sw"><i style="background:var(--bb-color-red-400)"></i><div><b>feedback.wrong</b>red-400 #FF5470</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Typography</h2>
+    <p><strong>Unbounded</strong> (wide, chunky, game-show) for headings, the timer, scores and the room code. <strong>Inter</strong> for everything people read quickly: questions, answers, controls. Numbers use tabular figures so scores don't jitter as they count up. Both fonts are free (SIL OFL) and self-hosted.</p>
+    <div class="panel">
+      <div class="type-row"><code>displayXl · 40/800</code><span style="font:var(--bb-typography-displayXl);letter-spacing:0.12em">K7RX4M</span></div>
+      <div class="type-row"><code>displayL · 32/800</code><span style="font:var(--bb-typography-displayL)">Round 3 of 10</span></div>
+      <div class="type-row"><code>displayM · 24/700</code><span style="font:var(--bb-typography-displayM)">Waiting for players</span></div>
+      <div class="type-row"><code>displayS · 18/700</code><span style="font:var(--bb-typography-displayS);color:var(--bb-semantic-accent-highlight)">12,480 pts</span></div>
+      <div class="type-row"><code>question · 22/700</code><span style="font:var(--bb-typography-question)">Which is the largest ocean on Earth?</span></div>
+      <div class="type-row"><code>answer · 18/600</code><span style="font:var(--bb-typography-answer)">Pacific</span></div>
+      <div class="type-row"><code>body · 16/400</code><span style="font:var(--bb-typography-body)">Share the code. Everyone joins from their own phone, with no app and no account.</span></div>
+      <div class="type-row"><code>label · 14/600</code><span style="font:var(--bb-typography-label)">5 of 8 answered</span></div>
+      <div class="type-row"><code>caption · 12/500</code><span style="font:var(--bb-typography-caption);color:var(--bb-semantic-text-secondary)">QUESTION 3 · EASY (smallest size allowed)</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Answer system</h2>
+    <p>Four fixed slots (ADR-0010). Each one is a <strong>colour + letter + shape</strong>, so the answer is never shown by colour alone. The letter sits inside the shape in dark text, and every fill passes 4.5:1 against it.</p>
+    <div class="panel">
+      <div class="shapes">
+        <figure><span class="badge" data-shape="a" style="--c:var(--bb-color-answer-a)"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span>Amber hexagon</figure>
+        <figure><span class="badge" data-shape="b" style="--c:var(--bb-color-answer-b)"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span>Purple star</figure>
+        <figure><span class="badge" data-shape="c" style="--c:var(--bb-color-answer-c)"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span>Blue circle</figure>
+        <figure><span class="badge" data-shape="d" style="--c:var(--bb-color-answer-d)"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span>Green diamond</figure>
+      </div>
+      <ul class="answer-grid">
+        <li><button class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Default</span></button></li>
+        <li><button class="answer is-picked" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Locked</span><span class="answer-tag">🔒 Locked</span></button></li>
+        <li><div class="answer is-correct" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Correct</span><span class="answer-tag">✓ Correct</span></div></li>
+        <li><div class="answer is-wrong is-picked" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Wrong pick</span><span class="answer-tag">✕ Your answer</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Buttons</h2>
+    <p>Gold is the one main action per screen (Create, Start, Rematch). Purple is secondary, the outline style is tertiary. Every button is at least 48 px tall and shows a cyan focus ring on keyboard focus. Try Tab.</p>
+    <div class="panel buttons">
+      <button class="btn btn-primary btn-lg">Create game</button>
+      <button class="btn btn-secondary btn-lg">Join game</button>
+      <button class="btn btn-primary">Start brawl</button>
+      <button class="btn btn-secondary">Rematch</button>
+      <button class="btn btn-ghost">Share code</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Space and radius</h2>
+    <p>A 4 px grid. Phone screens use 16 px side padding and 12–16 px gaps. Corners are soft: 18 px on tiles, 24 px on cards, pills for chips and buttons.</p>
+    <div class="panel sp-demo">
+      <div><i style="width:4px"></i><span>1</span></div><div><i style="width:8px"></i><span>2</span></div><div><i style="width:12px"></i><span>3</span></div><div><i style="width:16px"></i><span>4</span></div><div><i style="width:20px"></i><span>5</span></div><div><i style="width:24px"></i><span>6</span></div><div><i style="width:32px"></i><span>8</span></div><div><i style="width:40px"></i><span>10</span></div><div><i style="width:48px"></i><span>12</span></div><div><i style="width:64px"></i><span>16</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Motion</h2>
+    <p>Quick, confident and bouncy only at moments that earn it. Hover a card to preview its easing. Under <em>reduced motion</em>, movement and scaling become plain fades or instant changes, and nothing pulses.</p>
+    <div class="motion">
+      <div class="card"><b>standard · base 240 ms</b><span>Most transitions</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-base) var(--bb-motion-easing-standard)"></i></div></div>
+      <div class="card"><b>enter · slow 400 ms</b><span>Screens and cards arriving</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-slow) var(--bb-motion-easing-enter)"></i></div></div>
+      <div class="card"><b>exit · fast 150 ms</b><span>Things leaving</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-fast) var(--bb-motion-easing-exit)"></i></div></div>
+      <div class="card"><b>pop · dramatic 700 ms</b><span>Correct, podium, awards</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-dramatic) var(--bb-motion-easing-pop)"></i></div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

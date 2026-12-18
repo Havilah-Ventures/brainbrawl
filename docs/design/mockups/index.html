@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainBrawl mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; list-style: none; padding: 0; }
+  .list a, .list span { display: block; padding: 18px 20px; border-radius: var(--bb-radius-lg); background: var(--bb-semantic-bg-surface); border: 1px solid var(--bb-semantic-border-subtle); text-decoration: none; color: inherit; height: 100%; }
+  .list a:hover { border-color: var(--bb-semantic-accent-electric); }
+  .list b { display: block; font: var(--bb-typography-displayS); margin-bottom: 4px; }
+  .list small { color: var(--bb-semantic-text-secondary); font: var(--bb-typography-label); font-weight: 400; }
+  .list .todo { opacity: 0.55; }
+  .tag { display: inline-block; font: var(--bb-typography-caption); text-transform: uppercase; letter-spacing: 0.1em; color: var(--bb-semantic-accent-electric); margin-bottom: 6px; }
+  .todo .tag { color: var(--bb-semantic-text-muted); }
+  h2 { font: var(--bb-typography-displayS); margin: 32px 0 12px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <h1 class="page-title">Design mockups · Phase 1</h1>
+      <p class="page-sub">Nexus Arena theme. Spec for every screen: <code>docs/design/design-guide.md</code>. All Phase 1 screens, ready for review.</p>
+    </div>
+  </header>
+
+  <h2>Step 1 · Foundations</h2>
+  <ul class="list">
+    <li><a href="foundations.html"><span class="tag">Ready</span><b>Foundations</b><small>Logo, colour, type, answer system, buttons, motion</small></a></li>
+  </ul>
+
+  <h2>Step 2 · Avatars and components</h2>
+  <ul class="list">
+    <li><a href="avatars.html"><span class="tag">Ready</span><b>Preset avatars</b><small>24 original Brawlers</small></a></li>
+    <li><a href="components.html"><span class="tag">Ready</span><b>Component sheet</b><small>Avatar states, lobby, inputs, setup controls, leaderboard, toasts, dialogs</small></a></li>
+  </ul>
+
+  <h2>Step 3 · Screens</h2>
+  <ul class="list">
+    <li><a href="flow-entry.html"><span class="tag">Ready</span><b>1–3 · Entry</b><small>Home, join (code and errors), player setup</small></a></li>
+    <li><a href="flow-host.html"><span class="tag">Ready</span><b>4–5 · Host setup and lobby</b><small>Game settings, lobby for host and players</small></a></li>
+    <li><a href="question.html"><span class="tag">Ready</span><b>7–9 · Question</b><small>Answering, locked in, reveal</small></a></li>
+    <li><a href="flow-round.html"><span class="tag">Ready</span><b>6, 8–10 · Round flow</b><small>Wrong reveal, standings, round intro, time's up</small></a></li>
+    <li><a href="flow-finale.html"><span class="tag">Ready</span><b>11–13 · Finale</b><small>Podium, awards, final results and rematch, share card</small></a></li>
+    <li><a href="states.html"><span class="tag">Ready</span><b>14 · System states</b><small>Reconnecting, late join, removed, error</small></a></li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round flow · BrainBrawl mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Round flow (6, 8–10)</h1>
+      <p class="page-sub">One round: intro → question (see <a class="back" href="question.html">Question screen</a>) → reveal → leaderboard → next intro. Shown here in story order, Ama's phone: Q5 goes wrong, standings, Q6 begins and runs out of time. Specs: design guide §10 and §13.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- 9b REVEAL WRONG -->
+    <section class="frame-col">
+      <h2 class="frame-label">9 · Reveal: wrong</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 5<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#c-geo"/></svg>Geography</span>
+            <span class="pill"><span class="score">8,104</span></span>
+          </div>
+          <section class="result wrong" role="status" aria-label="Not this time, 0 points. Streak reset.">
+            <div class="result-head">
+              <p class="result-title"><svg aria-hidden="true"><use href="#i-x"/></svg>Not this time</p>
+              <p class="result-total zero">+0</p>
+            </div>
+            <p class="streak-lost"><svg aria-hidden="true"><use href="#i-flame"/></svg>Your 5-answer streak ended. Shake it off!</p>
+            <p class="explain">Canberra was picked as a compromise between rivals Sydney and Melbourne.</p>
+          </section>
+          <div class="qcard" style="padding:14px 18px 16px"><h2 style="font-size:18px">What is the capital of Australia?</h2></div>
+          <ul class="answers is-revealed">
+            <li><div class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Melbourne</span><span class="answer-count">1</span><span class="answer-bar" style="width:12.5%"></span></div></li>
+            <li><div class="answer is-wrong is-picked" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Sydney</span><span class="answer-tag"><svg aria-hidden="true"><use href="#i-x"/></svg>Your answer</span><span class="answer-count" style="margin-left:6px">3</span><span class="answer-bar" style="width:37.5%;background:var(--bb-semantic-feedback-wrong)"></span></div></li>
+            <li><div class="answer is-correct" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Canberra</span><span class="answer-tag"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct</span><span class="answer-count" style="margin-left:6px">4</span><span class="answer-bar" style="width:50%"></span></div></li>
+            <li><div class="answer" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Perth</span><span class="answer-count">0</span></div></li>
+          </ul>
+          <div class="footer"><p class="answered" style="text-align:left"><strong>4 of 8</strong> got it right</p><p class="answered">Leaderboard in <strong>3</strong>…</p></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Warm, short copy; never mocking. The correct answer is always shown, with the explanation, so a wrong answer still teaches something.</li>
+        <li>Missed (no answer): title "Missed it", same +0 and streak reset.</li>
+        <li>A lost streak is named, so the reset isn't a surprise on the leaderboard.</li>
+      </ul></div>
+    </section>
+
+    <!-- 10 LEADERBOARD -->
+    <section class="frame-col">
+      <h2 class="frame-label">10 · Leaderboard</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="pips" role="img" aria-label="5 of 10 questions done"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="board-title"><h2 class="title">Standings</h2><span class="frame-note">after Q5 of 10</span></div>
+          <div class="banner" role="status" style="border-color:#2EE59D66"><svg aria-hidden="true" style="color:var(--bb-semantic-feedback-correct)"><use href="#a-comeback"/></svg><span>Zara climbs 2 places!</span></div>
+          <ul class="board compact" data-board='[[1,"up",2,"mango","Zara","8,640","first",3],[2,"down",1,"ember","You (Ama)","8,104","you",0],[3,"down",1,"taro","Dad","7,950","",2],[4,"same",0,"fizz","Kwesi_the_Great","6,210","",0],[5,"up",1,"blip","Yaw","5,488","",0],[6,"down",1,"chip","Tobi","4,388","offline",0],[7,"same",0,"comet","Lulu","3,962","",0],[8,"same",0,"brick","Grandpa","1,644","",0]]'></ul>
+          <div class="footer"><span></span><p class="answered">Question 6 in <strong>4</strong>…</p></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>About 5 seconds. Rows slide to their new places; movement is an arrow plus a number.</li>
+        <li>With more than 8 players, the top 5 show, then a gap, then your row pinned with your neighbours.</li>
+        <li>One "moment" banner per round (biggest climb, longest streak, everyone correct), picked by the engine.</li>
+      </ul></div>
+    </section>
+
+    <!-- 6 ROUND INTRO -->
+    <section class="frame-col">
+      <h2 class="frame-label">6 · Round intro</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="pips" role="img" aria-label="Question 6 of 10"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+          <div class="intro">
+            <p class="intro-kicker">Question</p>
+            <p class="intro-num">6</p>
+            <p class="intro-of">of 10</p>
+            <div class="cat-hex" style="margin-top:18px">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75" fill="#131A3A" stroke="#22D3EE" stroke-width="0.8" stroke-linejoin="round"/></svg>
+              <svg class="ico" aria-hidden="true"><use href="#c-music"/></svg>
+            </div>
+            <p class="cat-name">Music</p>
+            <p class="go">Get ready… 3</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>About 3 seconds. The number and category arrive with a pop; under reduced motion they fade.</li>
+        <li>The question's <code>revealed_at</code> is set by the server after the intro, so the intro never eats answer time.</li>
+        <li>Last question variant: kicker reads "Final question" with a gold number.</li>
+      </ul></div>
+    </section>
+
+    <!-- 8b TIME'S UP -->
+    <section class="frame-col">
+      <h2 class="frame-label">8 · Time's up (no answer)</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 6<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#c-music"/></svg>Music</span>
+            <span class="pill"><span class="score">8,104</span></span>
+          </div>
+          <div class="timer done" role="timer" aria-label="Time's up">
+            <svg viewBox="0 0 104 104" aria-hidden="true"><circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="8"/><circle class="fill" cx="52" cy="52" r="46" fill="none" stroke-width="8" stroke-dasharray="289.03" stroke-dashoffset="289.03"/></svg>
+            <div class="timer-num" style="color:var(--bb-semantic-text-secondary)">0<small>sec</small></div>
+          </div>
+          <div class="qcard"><p class="qcard-meta">Question 6 · Medium</p><h2>How many strings does a standard violin have?</h2></div>
+          <ul class="answers is-locked">
+            <li><button class="answer" data-key="a" disabled><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Three</span></button></li>
+            <li><button class="answer" data-key="b" disabled><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Four</span></button></li>
+            <li><button class="answer" data-key="c" disabled><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Five</span></button></li>
+            <li><button class="answer" data-key="d" disabled><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Six</span></button></li>
+          </ul>
+          <div class="banner" role="status"><svg aria-hidden="true" style="color:var(--bb-semantic-accent-highlight)"><use href="#i-hourglass"/></svg><span>Time's up!<small>Checking answers…</small></span></div>
+          <div class="footer"><span></span><p class="answered"><strong>7 of 8</strong> answered</p></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>At 0 the tiles lock and dim on this phone. The round closes only when the server says so (ADR-0004).</li>
+        <li>"Checking answers…" appears only if the close takes more than 600 ms; usually the reveal lands first.</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>

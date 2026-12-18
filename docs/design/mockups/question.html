@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question screen · BrainBrawl mockups</title>
+<!-- Mockup only: fonts load from Google Fonts here. The app self-hosts them via next/font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<!-- Inline icon + shape sprite (inline so it also works when opened from disk) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="shape-a" viewBox="0 0 24 24"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="shape-b" viewBox="0 0 24 24"><polygon points="12,1.5 15.64,7.48 22.46,9.1 17.9,14.42 18.47,21.4 12,18.7 5.53,21.4 6.1,14.42 1.54,9.1 8.36,7.48" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="shape-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.25"/></symbol>
+  <symbol id="shape-d" viewBox="0 0 24 24"><polygon points="12,1.25 22.75,12 12,22.75 1.25,12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 3.4-1.2 5-2.6 6.7C8 10.4 7 12 7 14.4 7 18 9.2 21 12 21s5-3 5-6.4c0-2.2-1-3.9-2-5.1.1 1.4-.4 2.6-1.4 3.1.3-3.8-.6-7.6-1.6-10.6z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Question screen</h1>
+      <p class="page-sub">The hero screen of a match, shown in its three states on a 390 × 844 phone. The browser only displays the countdown; the server decides when the round closes and what counts (ADR-0004).</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- ───────────── 1. ANSWERING ───────────── -->
+    <section class="frame-col" aria-labelledby="s1">
+      <h2 id="s1" class="frame-label">1 · Answering</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 3<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#i-globe"/></svg>Geography</span>
+            <span class="pill"><span class="score">4,820</span><span class="streak" aria-label="streak of 3"><svg aria-hidden="true" style="color:var(--bb-semantic-accent-heat)"><use href="#i-flame"/></svg></span><span class="streak" style="font:var(--bb-typography-label)">3</span></span>
+          </div>
+
+          <div class="timer" role="timer" aria-label="14 seconds left">
+            <svg viewBox="0 0 104 104" aria-hidden="true">
+              <circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="8"/>
+              <circle class="fill" cx="52" cy="52" r="46" fill="none" stroke-width="8" stroke-dasharray="289.03" stroke-dashoffset="86.7"/>
+            </svg>
+            <div class="timer-num">14<small>sec</small></div>
+          </div>
+
+          <div class="qcard">
+            <p class="qcard-meta">Question 3 · Easy</p>
+            <h2>Which is the largest ocean on Earth?</h2>
+          </div>
+
+          <ul class="answers">
+            <li><button class="answer" data-key="a" aria-label="Answer A: Atlantic"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Atlantic</span></button></li>
+            <li><button class="answer" data-key="b" aria-label="Answer B: Indian"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Indian</span></button></li>
+            <li><button class="answer" data-key="c" aria-label="Answer C: Pacific"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Pacific</span></button></li>
+            <li><button class="answer" data-key="d" aria-label="Answer D: Arctic"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Arctic</span></button></li>
+          </ul>
+
+          <div class="footer">
+            <div class="stack" aria-hidden="true">
+              <img class="av" src="../assets/avatars/taro.svg" alt="">
+              <img class="av" src="../assets/avatars/mango.svg" alt="">
+              <img class="av" src="../assets/avatars/fizz.svg" alt="">
+              <img class="av" src="../assets/avatars/chip.svg" alt="">
+              <img class="av" src="../assets/avatars/blip.svg" alt="">
+              <span class="av waiting">?</span>
+              <span class="av waiting">?</span>
+              <span class="av waiting">?</span>
+            </div>
+            <p class="answered" role="status"><strong>5 of 8</strong> answered</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note">
+        <ul>
+          <li>Tiles are full-width, at least 68 px tall, stacked for one-thumb reach.</li>
+          <li>Each answer has a colour, a letter <em>and</em> a shape.</li>
+          <li>One tap locks the answer. There is no confirm step and no changing it (unique answer per player per round).</li>
+          <li>"5 of 8 answered" shows a count, never <em>who</em> picked what.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── 2. LOCKED IN ───────────── -->
+    <section class="frame-col" aria-labelledby="s2">
+      <h2 id="s2" class="frame-label">2 · Locked in</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 3<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#i-globe"/></svg>Geography</span>
+            <span class="pill"><span class="score">4,820</span><svg aria-hidden="true" style="color:var(--bb-semantic-accent-heat)"><use href="#i-flame"/></svg><span class="streak" style="font:var(--bb-typography-label)">3</span></span>
+          </div>
+
+          <div class="timer urgent" role="timer" aria-label="5 seconds left">
+            <svg viewBox="0 0 104 104" aria-hidden="true">
+              <circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="8"/>
+              <circle class="fill" cx="52" cy="52" r="46" fill="none" stroke-width="8" stroke-dasharray="289.03" stroke-dashoffset="216.8"/>
+            </svg>
+            <div class="timer-num">5<small>sec</small></div>
+          </div>
+
+          <div class="qcard">
+            <p class="qcard-meta">Question 3 · Easy</p>
+            <h2>Which is the largest ocean on Earth?</h2>
+          </div>
+
+          <ul class="answers is-locked">
+            <li><button class="answer" data-key="a" disabled aria-label="Answer A: Atlantic"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Atlantic</span></button></li>
+            <li><button class="answer" data-key="b" disabled aria-label="Answer B: Indian"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Indian</span></button></li>
+            <li><button class="answer is-picked" data-key="c" disabled aria-label="Answer C: Pacific, your answer, locked in"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Pacific</span><span class="answer-tag"><svg aria-hidden="true"><use href="#i-lock"/></svg>Locked</span></button></li>
+            <li><button class="answer" data-key="d" disabled aria-label="Answer D: Arctic"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Arctic</span></button></li>
+          </ul>
+
+          <div class="banner" role="status">
+            <svg aria-hidden="true" style="color:var(--bb-semantic-accent-electric)"><use href="#i-hourglass"/></svg>
+            <span>Locked in at 6.1 s<small>Waiting for 1 more player…</small></span>
+          </div>
+
+          <div class="footer">
+            <div class="stack" aria-hidden="true">
+              <img class="av" src="../assets/avatars/taro.svg" alt="">
+              <img class="av" src="../assets/avatars/mango.svg" alt="">
+              <img class="av" src="../assets/avatars/fizz.svg" alt="">
+              <img class="av" src="../assets/avatars/chip.svg" alt="">
+              <img class="av" src="../assets/avatars/blip.svg" alt="">
+              <img class="av" src="../assets/avatars/comet.svg" alt="">
+              <img class="av" src="../assets/avatars/brick.svg" alt="">
+              <span class="av waiting">?</span>
+            </div>
+            <p class="answered"><strong>7 of 8</strong> answered</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note">
+        <ul>
+          <li>Your pick gets a white ring, a lock icon and a "Locked" label. The other tiles dim.</li>
+          <li>The time shown is the server's <code>received_at</code>, not a client stopwatch.</li>
+          <li>At 5 seconds the timer turns red and pulses (no pulse under reduced motion).</li>
+          <li>The round closes as soon as everyone has answered, without waiting out the clock.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── 3. REVEAL ───────────── -->
+    <section class="frame-col" aria-labelledby="s3">
+      <h2 id="s3" class="frame-label">3 · Reveal</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 3<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#i-globe"/></svg>Geography</span>
+            <span class="pill"><span class="score">6,474</span><svg aria-hidden="true" style="color:var(--bb-semantic-accent-heat)"><use href="#i-flame"/></svg><span class="streak" style="font:var(--bb-typography-label)">4</span></span>
+          </div>
+
+          <section class="result" role="status" aria-label="Correct, plus 1,654 points">
+            <div class="result-head">
+              <p class="result-title"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct!</p>
+              <p class="result-total">+1,654</p>
+            </div>
+            <div class="breakdown">
+              <div><b>1,000</b>Correct</div>
+              <div><b>+354</b>Speed</div>
+              <div class="heat"><b>+300</b>Streak ×4</div>
+            </div>
+            <p class="explain">The Pacific covers about a third of Earth's surface, more than all the land on the planet combined.</p>
+          </section>
+
+          <div class="qcard" style="padding:14px 18px 16px">
+            <h2 style="font-size:18px">Which is the largest ocean on Earth?</h2>
+          </div>
+
+          <ul class="answers is-revealed">
+            <li><div class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Atlantic</span><span class="answer-count">1</span><span class="answer-bar" style="width:12.5%"></span></div></li>
+            <li><div class="answer" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Indian</span><span class="answer-count">0</span></div></li>
+            <li><div class="answer is-correct is-picked" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Pacific</span><span class="answer-tag"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct · You</span><span class="answer-count" style="margin-left:6px">6</span><span class="answer-bar" style="width:75%"></span></div></li>
+            <li><div class="answer" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Arctic</span><span class="answer-count">1</span><span class="answer-bar" style="width:12.5%"></span></div></li>
+          </ul>
+
+          <div class="footer">
+            <p class="answered" style="text-align:left"><strong>6 of 8</strong> got it right</p>
+            <p class="answered">Leaderboard in <strong>3</strong>…</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note">
+        <ul>
+          <li>The correct answer arrives only with the round result (<code>apply_round_result</code>); it is never in the client before that.</li>
+          <li>Correct is shown by a green glow <em>plus</em> a check icon and the word "Correct". A wrong pick gets a red border, an ✕ and "Your answer".</li>
+          <li>The points breakdown follows <code>classic@v1</code>: 1,000 + speed (0–500) + streak (+100 per step, capped at +500). Here: locked in at 6.1 s, minus the 0.25 s grace = 5.85 s → speed round(500 × 14.15 ÷ 20) = 354; 4th correct in a row → +300; total 1,654.</li>
+          <li>Bars and counts show how the room answered, without names.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+</body>
+</html>
