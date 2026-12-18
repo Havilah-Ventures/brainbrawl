@@ -238,7 +238,8 @@ export default defineConfig([
   // Architecture: environment variables are read in one place (src/env.ts)
   {
     files: WEB,
-    ignores: ['apps/web/src/env.ts', 'apps/web/*.config.ts'],
+    // Config files and the e2e harness run outside the app, in Node, and never ship.
+    ignores: ['apps/web/src/env.ts', 'apps/web/*.config.ts', 'apps/web/e2e/**'],
     rules: {
       'no-restricted-properties': [
         'error',

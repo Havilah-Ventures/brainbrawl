@@ -24,6 +24,7 @@ const buttonVariants = cva(
         secondary: 'bg-action-secondary text-text-on-purple hover:bg-action-secondary-hover',
         ghost:
           'bg-transparent text-text-primary shadow-[inset_0_0_0_2px_var(--bb-semantic-border-strong)]',
+        danger: 'bg-feedback-wrong text-text-on-accent',
       },
       size: {
         md: 'min-h-touch px-6 text-[0.9375rem]',

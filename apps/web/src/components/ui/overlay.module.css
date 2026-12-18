@@ -1,0 +1,144 @@
+/* Toasts, confirm dialogs and the reconnecting banner (design guide §12), from the mockups. */
+
+.toasts {
+  /* At the top: the bottom of the screen holds each screen's main button. */
+  position: fixed;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  width: min(448px, calc(100% - 32px));
+  display: grid;
+  gap: 8px;
+  z-index: 40;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px 12px 14px;
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-semantic-bg-raised);
+  border: 1px solid var(--bb-semantic-border-strong);
+  box-shadow: var(--bb-shadow-card);
+  font: var(--bb-typography-bodyStrong);
+  animation: rise var(--bb-motion-duration-base) var(--bb-motion-easing-standard);
+}
+.toast > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--bb-semantic-accent-electric);
+}
+.toast > span {
+  flex: 1;
+}
+.error {
+  border-color: color-mix(in srgb, var(--bb-semantic-feedback-wrong) 55%, transparent);
+}
+.error > svg {
+  color: var(--bb-semantic-feedback-wrong);
+}
+.dismiss {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-content: center;
+  border: 0;
+  background: none;
+  color: var(--bb-semantic-text-secondary);
+  cursor: pointer;
+  border-radius: 50%;
+}
+.dismiss svg {
+  width: 18px;
+  height: 18px;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.dialog {
+  margin: auto; /* the CSS reset removes the browser's centring */
+  width: calc(100% - 32px);
+  max-width: 360px;
+  padding: 24px;
+  border-radius: var(--bb-radius-xl);
+  background: var(--bb-semantic-bg-surface);
+  border: 1px solid var(--bb-semantic-border-strong);
+  box-shadow: var(--bb-shadow-card), var(--bb-shadow-glowPurple);
+  color: var(--bb-semantic-text-primary);
+  text-align: center;
+}
+.dialog::backdrop {
+  background: rgb(3 5 15 / 72%);
+}
+.dialog h2 {
+  font: var(--bb-typography-displayS);
+  margin: 0 0 6px;
+}
+.dialog p {
+  color: var(--bb-semantic-text-secondary);
+  margin: 0 0 20px;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: var(--bb-radius-lg);
+  background: color-mix(in srgb, var(--bb-semantic-bg-raised) 92%, transparent);
+  border: 1px solid var(--bb-semantic-border-strong);
+  font: var(--bb-typography-bodyStrong);
+}
+.banner > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--bb-semantic-accent-electric);
+}
+.banner > div {
+  flex: 1;
+}
+.banner small {
+  display: block;
+  font: var(--bb-typography-label);
+  font-weight: 400;
+  color: var(--bb-semantic-text-secondary);
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Behind the banner the screen is dimmed and frozen until the snapshot catches up. */
+.frozen {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .spin {
+    animation: none;
+  }
+}

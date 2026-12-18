@@ -23,6 +23,8 @@ interface HostSetupProps {
   error: string | null;
   onBack: () => void;
   onSubmit: () => void;
+  /** "Open the room" when creating; "Save settings" when editing from the lobby. */
+  submitLabel?: string;
 }
 
 const DIFFICULTIES: readonly GameDifficulty[] = ['easy', 'mixed', 'hard'];
@@ -36,6 +38,7 @@ export function HostSetup({
   error,
   onBack,
   onSubmit,
+  submitLabel = t('setup.host.submit'),
 }: HostSetupProps) {
   const [minOne, setMinOne] = useState(false);
   const allSelected = value.categories.length === CATEGORIES.length;
@@ -152,7 +155,7 @@ export function HostSetup({
           })}
         </p>
         <Button type="submit" size="lg" block disabled={busy} aria-busy={busy}>
-          {t('setup.host.submit')}
+          {submitLabel}
         </Button>
       </div>
     </form>

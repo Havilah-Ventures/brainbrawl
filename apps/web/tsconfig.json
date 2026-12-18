@@ -20,7 +20,9 @@
     "vitest.config.ts",
     ".next/types/**/*.ts",
     "vitest.db.config.ts",
-    "test"
+    "test",
+    "e2e",
+    "playwright.config.ts"
   ],
   "exclude": ["node_modules"]
 }

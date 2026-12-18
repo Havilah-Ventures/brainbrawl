@@ -97,7 +97,7 @@ Root `package.json`, so every command is `pnpm <name>` from the repo root.
 | `seed:build` | Validate the question JSON and regenerate `seed.sql` |
 | `design:build` · `design:check` | Regenerate the design guide's generated files; run the contrast check |
 | `design:sync` | Copy tokens (typography converted to `rem`), Brawlers, the Brawler id list and brand assets into the app |
-| `e2e` | Build, start and run Playwright against local Supabase |
+| `e2e` | Playwright against local Supabase: starts the dev server on port 3005 (or reuses one) locally; CI runs the production build |
 
 `CLAUDE.md`'s Commands section gets this table when Phase 0 lands.
 
@@ -111,16 +111,17 @@ PR / push ─►│ install · format · lint · typecheck · unit    │
             │ design:sync drift · contrast · secret scan   │
             └───────────────┬──────────────────────────────┘
                             ▼
-            ┌──── database (≈ 5 min) ────┐     ┌──── e2e (≈ 8 min) ────┐
-            │ supabase start · db reset  │────►│ build · start ·       │
-            │ pgTAP · types drift        │     │ Playwright (host + 2) │
-            └────────────────────────────┘     └───────────────────────┘
+            ┌──────── database (≈ 8 min) ──────────┐
+            │ supabase start · db reset            │
+            │ pgTAP · integration · commands       │
+            │ types drift · build · Playwright     │
+            └──────────────────────────────────────┘
 ```
 
 - **database** proves migrations apply cleanly to an empty database (ADR-0013), runs pgTAP and fails if `database.types.ts` is out of date. It runs on every PR for now (no docs-only path filter yet), since only `static` is a required check.
 - **Scripts in TypeScript** (the seed builder) run directly on Node 26 with type stripping, so `contracts` imports carry `.ts` extensions and every package sets `erasableSyntaxOnly`.
-- **e2e** uploads the Playwright trace and video only when a test fails.
-- **Docs-only changes** (only `docs/**` or `*.md`) skip the database and e2e jobs through path filters, so a typo fix costs about 3 minutes.
+- **End-to-end** runs as the last steps of the database job, against the stack it already started, which saves a second `supabase start` (about 3 minutes). It uploads the Playwright report, trace and video only when a test fails.
+- **Docs-only changes** (only `docs/**` or `*.md`) skip the database job through path filters, so a typo fix costs about 3 minutes.
 - **Concurrency:** a new push cancels the running workflow for the same branch.
 - **Secret scan:** gitleaks (MIT licence, run as a plain binary) checks the diff. The `gitleaks-action` wrapper needs a licence for organisation repos, so it isn't used.
 - **Action pinning:** third-party actions are pinned to a commit SHA, not a tag, so a moved tag can't change what runs.

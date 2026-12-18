@@ -1,0 +1,63 @@
+'use client';
+
+import { Copy, Share2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { t } from '@/copy';
+import styles from './lobby.module.css';
+import { QrCode } from './qr-code';
+
+interface CodeCardProps {
+  code: string;
+  onNotice: (text: string) => void;
+}
+
+/** The host's code card: the biggest thing on screen, to read out or scan (design guide §13.5). */
+export function CodeCard({ code, onNotice }: CodeCardProps) {
+  const link = `${window.location.origin}/join/${code}`;
+
+  async function copy(text: string, notice: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      onNotice(notice);
+    } catch {
+      // Clipboard refused (no permission, insecure page): the code is on screen to read out.
+    }
+  }
+
+  async function invite() {
+    const shareData = { title: 'BrainBrawl', text: t('lobby.shareText', { code }), url: link };
+    if ('share' in navigator && navigator.canShare(shareData)) {
+      try {
+        await navigator.share(shareData);
+      } catch {
+        // Closing the share sheet is not an error.
+      }
+      return;
+    }
+    await copy(link, t('toast.linkCopied'));
+  }
+
+  return (
+    <section className={styles.codeCard} aria-labelledby="room-code-label">
+      <div>
+        <h2 id="room-code-label" className={styles.codeLabel}>
+          {t('lobby.code.label')}
+        </h2>
+        <p className={styles.codeValue} aria-label={code.replace(/(.)(?=.)/g, '$1 ')}>
+          {code}
+        </p>
+        <div className={styles.codeButtons}>
+          <Button type="button" variant="ghost" onClick={() => void copy(code, t('toast.copied'))}>
+            <Copy aria-hidden="true" />
+            {t('lobby.copy')}
+          </Button>
+          <Button type="button" variant="secondary" onClick={() => void invite()}>
+            <Share2 aria-hidden="true" />
+            {t('lobby.share')}
+          </Button>
+        </div>
+      </div>
+      <QrCode value={link} label={t('lobby.qr', { code })} />
+    </section>
+  );
+}

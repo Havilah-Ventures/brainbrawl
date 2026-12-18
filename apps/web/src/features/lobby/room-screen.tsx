@@ -1,46 +1,89 @@
 'use client';
 
-import type { RoomSnapshot } from '@brainbrawl/contracts';
+import type { CommandResult, GameSettings, RoomSnapshot } from '@brainbrawl/contracts';
+import { LoaderCircle, LogOut, WifiOff } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
+import overlayStyles from '@/components/ui/overlay.module.css';
+import { ScreenHeader } from '@/components/ui/screen-header';
+import { Toaster, useToasts } from '@/components/ui/toaster';
 import { t } from '@/copy';
-import { loadSnapshot } from './load-snapshot';
+import { errorText } from '@/features/entry/error-text';
+import { forgetLastRoom } from '@/features/entry/profile';
+import { HostSetup } from '@/features/host/host-setup';
+import { cn } from '@/lib/cn';
+import { useWakeLock } from '@/lib/wake-lock';
+import { RELOAD_AFTER_MS, onlineIds, type Notice, type PresenceView } from '@/room/decide';
+import { useRoom, type Connection } from '@/room/use-room';
+import type { SettingsOptions } from '@/server/ruleset';
+import { leaveRoomAction, removePlayerAction, updateSettingsAction } from './actions';
+import { CodeCard } from './code-card';
+import styles from './lobby.module.css';
+import { PlayerGrid } from './player-grid';
+import { SettingsSummary } from './settings-summary';
 
-type View = { at: 'loading' } | { at: 'error' } | { at: 'room'; snapshot: RoomSnapshot };
+const MIN_PLAYERS = 2;
 
-/**
- * The room, rendered from its snapshot. For now a simple lobby: milestone 1.3c adds the live
- * lobby (Realtime, Presence, heartbeat, host controls).
- */
-export function RoomScreen({ code }: { code: string }) {
+type Player = RoomSnapshot['players'][number];
+
+/** The room: the lobby for now; the game screens join it in 1.4 (docs/tech/01#why-one-room-route). */
+export function RoomScreen({ code, options }: { code: string; options: SettingsOptions }) {
   const router = useRouter();
-  const [view, setView] = useState<View>({ at: 'loading' });
+  const { toasts, show, dismiss } = useToasts();
+  const onNotice = useCallback(
+    (notice: Notice) => {
+      show(t(notice.key, notice.params));
+    },
+    [show],
+  );
+  const { view, presence, connection } = useRoom(code, onNotice);
+  const leftRef = useRef(false);
+
+  useWakeLock(view.at === 'room');
 
   useEffect(() => {
-    let current = true;
-    void loadSnapshot(code).then((result) => {
-      if (!current) return;
-      if (result.kind === 'notMember') router.replace(`/join/${code}`);
-      else
-        setView(result.kind === 'ok' ? { at: 'room', snapshot: result.snapshot } : { at: 'error' });
-    });
-    return () => {
-      current = false;
-    };
-  }, [code, router]);
+    if (view.at === 'notMember' && !leftRef.current) router.replace(`/join/${code}`);
+    if (view.at === 'removed') forgetLastRoom();
+  }, [view.at, code, router]);
 
-  if (view.at === 'loading') {
-    return (
-      <p className="m-auto text-text-secondary" role="status">
-        {t('common.loading')}
-      </p>
+  let content;
+  if (view.at === 'room') {
+    content = (
+      <Lobby
+        snapshot={view.snapshot}
+        presence={presence}
+        connection={connection}
+        options={options}
+        showToast={show}
+        onLeft={() => {
+          leftRef.current = true;
+          forgetLastRoom();
+          router.replace('/');
+        }}
+      />
     );
-  }
-  if (view.at === 'error') {
-    return (
+  } else if (view.at === 'removed') {
+    content = (
+      <div className="m-auto grid justify-items-center gap-4 text-center" role="alert">
+        <h1 className="type-display-s text-balance">{t('state.removed.title')}</h1>
+        <p className="text-text-secondary">{t('state.removed.body')}</p>
+        <div className="grid w-full gap-3">
+          <Button asChild size="lg" block>
+            <Link href="/host">{t('home.create')}</Link>
+          </Button>
+          <Button asChild variant="ghost" block>
+            <Link href="/">{t('state.home')}</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  } else if (view.at === 'error') {
+    content = (
       <div className="m-auto grid justify-items-center gap-4 text-center" role="alert">
         <h1 className="type-display-s">{t('state.error.title')}</h1>
         <p className="text-text-secondary">{t('state.error.body')}</p>
@@ -54,56 +97,257 @@ export function RoomScreen({ code }: { code: string }) {
         </Button>
       </div>
     );
+  } else {
+    content = (
+      <p className="m-auto text-text-secondary" role="status">
+        {t('common.loading')}
+      </p>
+    );
   }
 
-  const { snapshot } = view;
-  const me = snapshot.players.find((p) => p.id === snapshot.me?.playerId);
-  const active = snapshot.players.filter((p) => p.status === 'active');
+  return (
+    <>
+      {content}
+      <Toaster toasts={toasts} onDismiss={dismiss} />
+    </>
+  );
+}
+
+interface LobbyProps {
+  snapshot: RoomSnapshot;
+  presence: PresenceView | null;
+  connection: Connection;
+  options: SettingsOptions;
+  showToast: (text: string, tone?: 'info' | 'error') => void;
+  onLeft: () => void;
+}
+
+function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: LobbyProps) {
+  const [editing, setEditing] = useState<GameSettings | null>(null);
+  const [removing, setRemoving] = useState<Player | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+
+  const roomId = snapshot.room.id;
+  const meId = snapshot.me?.playerId ?? '';
+  const isHost = snapshot.me?.isHost ?? false;
+  const players = snapshot.players.filter((p) => p.status === 'active');
+  const me = players.find((p) => p.id === meId);
+  const host = players.find((p) => p.id === snapshot.room.hostPlayerId);
+  const online = onlineIds(snapshot, presence);
+  const enough = online.size >= MIN_PLAYERS;
+
+  async function run(action: () => Promise<CommandResult<unknown>>) {
+    setBusy(true);
+    try {
+      const result = await action();
+      if (!result.ok) showToast(errorText(result.error), 'error');
+      return result.ok;
+    } catch {
+      showToast(t('state.error.title'), 'error');
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (editing) {
+    return (
+      <HostSetup
+        options={options}
+        value={editing}
+        onChange={setEditing}
+        busy={busy}
+        error={editError}
+        submitLabel={t('setup.host.save')}
+        onBack={() => {
+          setEditing(null);
+        }}
+        onSubmit={() => {
+          setEditError(null);
+          setBusy(true);
+          updateSettingsAction({ roomId, settings: editing })
+            .then((result) => {
+              if (result.ok) setEditing(null);
+              else setEditError(errorText(result.error));
+            })
+            .catch(() => {
+              setEditError(t('state.error.title'));
+            })
+            .finally(() => {
+              setBusy(false);
+            });
+        }}
+      />
+    );
+  }
+
   return (
     <div className="flex flex-1 flex-col gap-5">
-      <header className="grid justify-items-center gap-1 pt-4 text-center">
-        <span className={formStyles.sectionLabel}>{t('lobby.code.label')}</span>
-        <p
-          className="type-display-l tracking-[0.12em]"
-          aria-label={snapshot.room.code.replace(/(.)(?=.)/g, '$1 ')}
-        >
-          {snapshot.room.code}
-        </p>
-      </header>
-      {me ? (
-        <div className="grid justify-items-center gap-2.5">
-          <BrawlerAvatar id={me.avatar.presetId} size={96} you />
-          <h1 className="type-display-m text-center">
-            {snapshot.me?.isHost
+      <ReconnectingBanner connection={connection} />
+      <div
+        className={cn(
+          'flex flex-1 flex-col gap-5',
+          connection === 'reconnecting' && overlayStyles.frozen,
+        )}
+      >
+        <ScreenHeader
+          title={
+            isHost && me
               ? t('lobby.title.host', { name: me.nickname })
-              : t('lobby.title.player', { name: me.nickname })}
-          </h1>
-        </div>
+              : t('setup.player.title', { code: snapshot.room.code })
+          }
+          back={() => {
+            setLeaving(true);
+          }}
+          icon={<LogOut aria-hidden="true" />}
+          backLabel={t('lobby.leave.label')}
+        />
+
+        {isHost ? (
+          <CodeCard code={snapshot.room.code} onNotice={showToast} />
+        ) : me ? (
+          <>
+            <div className="grid justify-items-center gap-2.5">
+              <BrawlerAvatar id={me.avatar.presetId} size={96} you decorative />
+              <h2 className="type-display-m text-center">
+                {t('lobby.title.player', { name: me.nickname })}
+              </h2>
+            </div>
+            {host ? (
+              <p className={styles.waiting} role="status">
+                <span className={styles.dots} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                {t('lobby.waitingFor', { host: host.nickname })}
+              </p>
+            ) : null}
+          </>
+        ) : null}
+
+        <SettingsSummary
+          settings={snapshot.room.settings}
+          onEdit={
+            isHost
+              ? () => {
+                  setEditError(null);
+                  setEditing(snapshot.room.settings);
+                }
+              : undefined
+          }
+        />
+
+        <section className="grid gap-3" aria-labelledby="players-label">
+          <h2 id="players-label" className={formStyles.sectionLabel}>
+            {t('lobby.players', { n: players.length })}
+          </h2>
+          <PlayerGrid
+            players={players}
+            meId={meId}
+            hostId={snapshot.room.hostPlayerId}
+            online={online}
+            onRemove={isHost ? setRemoving : undefined}
+          />
+        </section>
+
+        {isHost ? (
+          <div className="sticky bottom-0 mt-auto pt-3 pb-1">
+            <Button
+              type="button"
+              size="lg"
+              block
+              aria-disabled={!enough}
+              onClick={() => {
+                showToast(
+                  enough ? t('lobby.startSoon') : t('lobby.needPlayers', { n: MIN_PLAYERS }),
+                );
+              }}
+            >
+              {enough ? t('lobby.start') : t('lobby.needPlayers', { n: MIN_PLAYERS })}
+            </Button>
+          </div>
+        ) : null}
+      </div>
+
+      <ConfirmDialog
+        open={removing !== null}
+        title={t('host.remove.title', { name: removing?.nickname ?? '' })}
+        body={t('host.remove.body')}
+        cancelLabel={t('host.remove.cancel')}
+        confirmLabel={t('host.remove.confirm')}
+        busy={busy}
+        onCancel={() => {
+          setRemoving(null);
+        }}
+        onConfirm={() => {
+          if (!removing) return;
+          const playerId = removing.id;
+          void run(() => removePlayerAction({ roomId, playerId })).then(() => {
+            setRemoving(null);
+          });
+        }}
+      />
+      <ConfirmDialog
+        open={leaving}
+        title={t('lobby.leave.title')}
+        body={t('lobby.leave.body')}
+        cancelLabel={t('lobby.leave.cancel')}
+        confirmLabel={t('lobby.leave.confirm')}
+        busy={busy}
+        onCancel={() => {
+          setLeaving(false);
+        }}
+        onConfirm={() => {
+          void run(() => leaveRoomAction({ roomId })).then((ok) => {
+            setLeaving(false);
+            if (ok) onLeft();
+          });
+        }}
+      />
+    </div>
+  );
+}
+
+/** "Reconnecting…" over a dimmed, frozen screen; Reload after 20 s (design guide §13 states). */
+function ReconnectingBanner({ connection }: { connection: Connection }) {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (connection !== 'reconnecting') return;
+    const timer = window.setTimeout(() => {
+      setStuck(true);
+    }, RELOAD_AFTER_MS);
+    return () => {
+      window.clearTimeout(timer);
+      setStuck(false);
+    };
+  }, [connection]);
+
+  if (connection !== 'reconnecting') return null;
+  return (
+    <div className={overlayStyles.banner} role="status">
+      {stuck ? (
+        <WifiOff aria-hidden="true" />
+      ) : (
+        <LoaderCircle className={overlayStyles.spin} aria-hidden="true" />
+      )}
+      <div>
+        {t('state.reconnecting.title')}
+        <small>{t('state.reconnecting.body')}</small>
+      </div>
+      {stuck ? (
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => {
+            window.location.reload();
+          }}
+        >
+          {t('state.reconnecting.reload')}
+        </Button>
       ) : null}
-      <section className="grid gap-3" aria-labelledby="players-label">
-        <h2 id="players-label" className={formStyles.sectionLabel}>
-          {t('lobby.players', { n: active.length })}
-        </h2>
-        <ul className="grid grid-cols-3 gap-3">
-          {active.map((player) => (
-            <li key={player.id} className="grid justify-items-center gap-1 text-center">
-              <BrawlerAvatar
-                id={player.avatar.presetId}
-                size={56}
-                decorative
-                you={player.id === me?.id}
-              />
-              <span className="type-label w-full truncate">{player.nickname}</span>
-              {player.id === snapshot.room.hostPlayerId ? (
-                <span className="type-caption text-accent-highlight">{t('lobby.host')}</span>
-              ) : player.id === me?.id ? (
-                <span className="type-caption text-accent-electric">{t('lobby.you')}</span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <p className="type-caption mt-auto text-center text-text-muted">{t('lobby.soon')}</p>
     </div>
   );
 }
