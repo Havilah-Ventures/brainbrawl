@@ -1,0 +1,20 @@
+{
+  "name": "@brainbrawl/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zod schemas and inferred types shared by the browser, the server and the game engine",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

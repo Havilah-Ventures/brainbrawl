@@ -15,7 +15,7 @@ Implements [ADR-0003](../adr/0003-technology-stack.md) (stack) and [ADR-0013](..
 | Fonts | Unbounded and Inter through `next/font` | Downloaded at build time and served from our own domain, so players' browsers never call Google |
 | Lint | ESLint 10 (flat config) with `typescript-eslint` (strict, type-aware) and `import-x`; React, hooks, Next and `jsx-a11y` rules join with the web app | One run over the whole repo from the root, cached; no per-package lint task |
 | Format | Prettier | `endOfLine: "lf"`, matching `.gitattributes` |
-| Unit tests | Vitest | One root config with a project per package |
+| Unit tests | Vitest | One config per package, run through Turborepo so unchanged packages are cached |
 | Property tests | fast-check (dev only) | Scoring invariants; see [Tests](#tests) |
 | Database tests | pgTAP via `supabase test db` | |
 | End-to-end | Playwright | Chromium with phone-sized contexts |
@@ -24,13 +24,13 @@ Implements [ADR-0003](../adr/0003-technology-stack.md) (stack) and [ADR-0013](..
 ## TypeScript layout
 
 ```
-tsconfig.base.json            strict settings shared by all
-packages/contracts/tsconfig.json     extends base; lib ES2023; types: []
-packages/game-engine/tsconfig.json   extends base; lib ES2023; types: []   ← no DOM, no Node
-apps/web/tsconfig.json               extends base; Next plugin; DOM; path alias @/* → src/*
+tsconfig.base.json                       strict settings shared by all; lib ES2023; types: []
+packages/*/tsconfig.src.json             src only                     ← no DOM, no Node: the purity check
+packages/*/tsconfig.json                 src + tests + config         ← editor and ESLint
+apps/web/tsconfig.json                   extends base; Next plugin; DOM; path alias @/* → src/*
 ```
 
-Type-checking runs per package with `tsc --noEmit`, through Turborepo so unchanged packages are cached.
+Each package's `typecheck` runs both: `tsc -p tsconfig.src.json && tsc -p tsconfig.json`. Two files because Vitest's types bring in Node's globals; if tests and source shared one program, `process` and `setTimeout` would type-check in the engine. Turborepo caches unchanged packages.
 
 ## Enforcing the architecture
 

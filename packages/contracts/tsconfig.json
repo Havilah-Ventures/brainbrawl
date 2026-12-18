@@ -1,0 +1,5 @@
+{
+  "//": "Source, tests and config: used by the editor and ESLint. Tests may pull in Node types through Vitest, so purity is checked by tsconfig.src.json.",
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "test", "vitest.config.ts"]
+}
