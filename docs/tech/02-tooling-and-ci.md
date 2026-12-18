@@ -94,7 +94,8 @@ Root `package.json`, so every command is `pnpm <name>` from the repo root.
 | `db:types` | Regenerate `database.types.ts` from the local database |
 | `db:test` | pgTAP tests |
 | `seed:build` | Validate the question JSON and regenerate `seed.sql` |
-| `design:sync` · `design:check` | Regenerate design files; run the contrast check |
+| `design:build` · `design:check` | Regenerate the design guide's generated files; run the contrast check |
+| `design:sync` | (milestone 0.4) Copy tokens and Brawlers into the app |
 | `e2e` | Build, start and run Playwright against local Supabase |
 
 `CLAUDE.md`'s Commands section gets this table when Phase 0 lands.
