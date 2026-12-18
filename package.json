@@ -27,7 +27,7 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:new": "supabase migration new",
-    "db:test": "supabase test db && vitest run --root supabase",
+    "db:test": "supabase test db && vitest run --root supabase && pnpm --filter @brainbrawl/web test:db",
     "db:types": "supabase gen types typescript --local --schema public > apps/web/src/server/database.types.ts",
     "seed:build": "node supabase/seed/build-seed.ts"
   },

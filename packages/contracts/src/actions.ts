@@ -1,0 +1,42 @@
+import { z } from 'zod';
+import { Avatar } from './avatar.ts';
+import { GameSettings } from './game.ts';
+import { PlayerId } from './ids.ts';
+
+// Inputs of the server commands (docs/tech/05#commands). Every server action parses its input
+// with these, whatever the caller: the browser is never trusted (docs/tech/06).
+
+/**
+ * What a person typed as their name. Only the length is limited here; the server's nickname
+ * filter decides the rest (shape, blocklist, reserved names) and reports one neutral error.
+ */
+export const NicknameInput = z.string().max(64);
+
+/** What a person typed as the room code; the command normalises it. */
+export const RoomCodeInput = z.string().max(32);
+
+const RoomId = z.uuid();
+
+export const CreateRoomInput = z.strictObject({
+  settings: GameSettings,
+  nickname: NicknameInput,
+  avatar: Avatar,
+});
+export type CreateRoomInput = z.infer<typeof CreateRoomInput>;
+
+export const JoinRoomInput = z.strictObject({
+  code: RoomCodeInput,
+  nickname: NicknameInput,
+  avatar: Avatar,
+});
+export type JoinRoomInput = z.infer<typeof JoinRoomInput>;
+
+export const UpdateSettingsInput = z.strictObject({ roomId: RoomId, settings: GameSettings });
+export type UpdateSettingsInput = z.infer<typeof UpdateSettingsInput>;
+
+export const RemovePlayerInput = z.strictObject({ roomId: RoomId, playerId: PlayerId });
+export type RemovePlayerInput = z.infer<typeof RemovePlayerInput>;
+
+/** Leave the room, or check whether an absent host should hand over. */
+export const RoomInput = z.strictObject({ roomId: RoomId });
+export type RoomInput = z.infer<typeof RoomInput>;

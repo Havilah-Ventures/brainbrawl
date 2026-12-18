@@ -1,0 +1,56 @@
+import { z } from 'zod';
+
+// The only file that reads process.env (docs/tech/03#rules, enforced by lint). Settings are
+// validated when first used, so a missing or malformed one fails with a clear message.
+
+const ClientEnv = z.object({
+  NEXT_PUBLIC_SUPABASE_URL: z.url({ protocol: /^https?$/ }),
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().startsWith('sb_publishable_'),
+});
+
+const ServerEnv = ClientEnv.extend({
+  SUPABASE_SECRET_KEY: z.string().startsWith('sb_secret_'),
+  /** Keys IP addresses for rate limits (an HMAC), so raw IPs are never stored. */
+  RATE_LIMIT_SECRET: z.string().min(32),
+});
+
+export type ClientEnv = z.infer<typeof ClientEnv>;
+export type ServerEnv = z.infer<typeof ServerEnv>;
+
+function parse<T>(
+  schema: z.ZodType<T>,
+  values: Record<string, string | undefined>,
+  side: string,
+): T {
+  const result = schema.safeParse(values);
+  if (!result.success) {
+    const names = result.error.issues.map((issue) => issue.path.join('.')).join(', ');
+    throw new Error(
+      `Invalid or missing ${side} environment variables: ${names}. See .env.example.`,
+    );
+  }
+  return result.data;
+}
+
+let client: ClientEnv | undefined;
+let server: ServerEnv | undefined;
+
+/** Safe in the browser: Next inlines NEXT_PUBLIC_* names, so each is read by its full name. */
+export function clientEnv(): ClientEnv {
+  client ??= parse(
+    ClientEnv,
+    {
+      NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    },
+    'client',
+  );
+  return client;
+}
+
+/** Server only. Secrets never reach the browser bundle: this throws if called there. */
+export function serverEnv(): ServerEnv {
+  if (typeof window !== 'undefined') throw new Error('serverEnv() called in the browser');
+  server ??= parse(ServerEnv, process.env, 'server');
+  return server;
+}

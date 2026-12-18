@@ -4,8 +4,7 @@ Multiplayer trivia party game for families and friends: one host creates a room,
 
 ## Current status
 
-**Pre-implementation.** The strategy, the ADRs and the design guide (`docs/design/design-guide.md`, PR #1) are approved. The technical plan (`docs/tech/`) is written and awaiting final approval.
-**Do not scaffold or write application code until the user approves the technical plan.** Update this section as phases complete.
+**Phase 1 (Classic Brawl) in progress.** The strategy, the ADRs, the design guide (PR #1) and the technical plan (PR #2) are approved. Phase 0 is complete. In Phase 1, the engine (1.1) and the schema and functions (1.2) are merged, and 1.3 Rooms is under way. Milestones are listed in `docs/tech/07-testing-and-delivery.md#milestones`. Update this section as milestones complete.
 
 ## Read first
 
@@ -75,7 +74,7 @@ Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by 
 | `pnpm design:build` / `pnpm design:check` | Regenerate design files from `tokens.json` / WCAG contrast check |
 | `pnpm design:sync` | Copy tokens, Brawlers and brand assets from `docs/design` into the app; commit the result |
 | `pnpm db:start` / `pnpm db:stop` | Local Supabase in Docker (Studio at http://localhost:54323) |
-| `pnpm db:reset` / `pnpm db:test` | Rebuild the local database from migrations and seed / pgTAP tests plus the integration tests in `supabase/integration` |
+| `pnpm db:reset` / `pnpm db:test` | Rebuild the local database from migrations and seed / pgTAP tests, the integration tests in `supabase/integration`, and the web app's command tests (`*.db.test.ts`) |
 | `pnpm db:new <name>` / `pnpm db:types` | New migration / regenerate `apps/web/src/server/database.types.ts` |
 | `pnpm seed:build` | Validate `supabase/seed/questions/*.json` and regenerate `seed.sql`; commit the result |
 

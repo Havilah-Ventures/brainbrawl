@@ -12,15 +12,15 @@ BrainBrawl is a multiplayer trivia party game for families and friends. One pers
 
 ## Status
 
-**Pre-implementation.** There is no app to run yet.
+**Phase 1 in progress.** The game isn't playable yet.
 
 | Stage | State |
 |---|---|
 | Strategy and architecture decisions | Approved |
 | Design guide and mockups | Approved |
-| Technical plan | In progress |
-| Phase 0: foundation (repo skeleton, CI, design system, game engine) | Starts after the technical plan is approved |
-| Phase 1: Classic Brawl, the first playable game | Next |
+| Technical plan | Approved |
+| Phase 0: foundation (repo skeleton, CI, design system, scoring engine, local database) | Done |
+| Phase 1: Classic Brawl, the first playable game | In progress: engine and database done, rooms under way |
 
 ## How a game works
 
@@ -83,12 +83,16 @@ supabase/              Migrations, seed questions, database tests
 
 ## Getting started
 
-Phase 0 is in progress; there is no app to run yet. You need pnpm 12 (`npm i -g pnpm@12`) and, from milestone 0.5, Docker Desktop for the local Supabase stack. pnpm downloads the right Node.js version for the repo by itself.
+You need pnpm 12 (`npm i -g pnpm@12`) and Docker Desktop for the local Supabase stack. pnpm downloads the right Node.js version for the repo by itself.
 
 ```sh
 pnpm install
 pnpm check      # format, lint, typecheck, tests
+pnpm db:start   # local Supabase in Docker
+pnpm db:test    # database and integration tests
 ```
+
+To run the web app, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in from `pnpm exec supabase status`, then run `pnpm dev`. Never commit a file with values.
 
 ## Contributing
 

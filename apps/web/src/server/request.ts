@@ -1,0 +1,40 @@
+import 'server-only';
+import type { CommandResult } from '@brainbrawl/contracts';
+import { headers } from 'next/headers';
+import { serverEnv } from '@/env';
+import type { CommandContext } from './commands/context';
+import { log } from './log';
+import { hashIp } from './rate-limit';
+import { adminClient, sessionClient } from './supabase';
+
+/**
+ * Runs a command for the caller of a server action. The user id comes only from the verified
+ * session token (getClaims checks its signature); the browser never supplies it (docs/tech/06).
+ */
+export async function runCommand<T>(
+  command: (ctx: CommandContext, input: unknown) => Promise<CommandResult<T>>,
+  input: unknown,
+): Promise<CommandResult<T>> {
+  try {
+    const session = await sessionClient();
+    const { data } = await session.auth.getClaims();
+    const userId = data?.claims.sub;
+    if (!userId) {
+      // Phones sign in anonymously before their first command; without a session, start again.
+      log.warn('command.noSession', { command: command.name });
+      return { ok: false, error: 'state.error.title' };
+    }
+    const forwarded = (await headers()).get('x-forwarded-for');
+    const ip = forwarded?.split(',')[0]?.trim() ?? 'unknown';
+    return await command(
+      { db: adminClient(), userId, ipHash: hashIp(ip, serverEnv().RATE_LIMIT_SECRET) },
+      input,
+    );
+  } catch (error) {
+    log.error('command.failed', {
+      command: command.name,
+      message: error instanceof Error ? error.message : 'unknown',
+    });
+    return { ok: false, error: 'state.error.title' };
+  }
+}

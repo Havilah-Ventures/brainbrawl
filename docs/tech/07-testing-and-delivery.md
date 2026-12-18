@@ -47,6 +47,7 @@ Time-dependent tests use timestamps set relative to `now()` in the test transact
 - **Snapshot contract:** real `get_room_snapshot` output at each stage of a game parses with contracts `RoomSnapshot`.
 - **Full game:** create, join, plan, start, answer, close early and at the deadline, finish, vote and rematch, through the real write functions and the real engine. The stored scores equal the engine's, every `round.closed` message parses with contracts, and the rematch gets fresh questions.
 - **Simultaneous joins:** two connections take the 12th place at once; the second waits on the room lock and is refused.
+- **Commands** (`apps/web/src/server/commands/*.db.test.ts`): the web app's commands as the server actions run them, covering input validation, rate limits, the nickname filter, error mapping and late joins.
 
 ## End-to-end test
 

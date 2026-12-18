@@ -47,9 +47,10 @@ select is((select count(*)::int from auth.users where id = :'u1'), 0, 'An anonym
 select is((select count(*)::int from auth.users where id = :'u2'), 1, 'One still in a recent room is kept');
 
 -- ── Rate limits ──────────────────────────────────────────────────────────────
-insert into public.rate_limits (key, window_start) values ('old', now() - interval '2 hours'), ('new', now());
+insert into public.rate_limits (key, window_start) values ('test:old', now() - interval '2 hours'), ('test:new', now());
 select internal.clear_rate_limits();
-select is(array(select key from public.rate_limits order by key), array['new'], 'Expired rate-limit windows are cleared');
+select is(array(select key from public.rate_limits where key like 'test:%' order by key), array['test:new'],
+  'Expired rate-limit windows are cleared, current ones kept');
 
 select * from finish();
 rollback;
