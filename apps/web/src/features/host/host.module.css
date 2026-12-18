@@ -1,0 +1,82 @@
+/* Category chips (design guide §13.4), ported from the mockups. */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--bb-space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 12px;
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-semantic-bg-raised);
+  border: 2px solid var(--bb-semantic-border-subtle);
+  color: var(--bb-semantic-text-primary);
+  font: var(--bb-typography-label);
+  text-align: left;
+  cursor: pointer;
+}
+.icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--bb-semantic-accent-electric);
+}
+.tick {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 6px;
+  border: 2px solid var(--bb-semantic-border-strong);
+  display: grid;
+  place-content: center;
+}
+.tick svg {
+  width: 14px;
+  height: 14px;
+  visibility: hidden;
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--bb-semantic-accent-brand);
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bb-semantic-accent-brand) 20%, transparent),
+      color-mix(in srgb, var(--bb-semantic-accent-brand) 8%, transparent)
+    ),
+    var(--bb-semantic-bg-raised);
+}
+.chip[aria-pressed='true'] .tick {
+  background: var(--bb-semantic-accent-brand);
+  border-color: var(--bb-semantic-accent-brand);
+  color: var(--bb-semantic-text-primary);
+}
+.chip[aria-pressed='true'] .tick svg {
+  visibility: visible;
+}
+.chip:focus-visible,
+.tagButton:focus-visible {
+  outline: 3px solid var(--bb-semantic-border-focus);
+  outline-offset: 3px;
+}
+.tagButton {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--bb-radius-pill);
+  border: 1px solid color-mix(in srgb, var(--bb-semantic-accent-electric) 40%, transparent);
+  background: transparent;
+  color: var(--bb-semantic-accent-electric);
+  font: var(--bb-typography-caption);
+  font-weight: 600;
+  cursor: pointer;
+}

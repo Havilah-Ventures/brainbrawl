@@ -5,6 +5,11 @@ create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
 select plan(15);
 
+-- These jobs act on every row, so start from an empty slate: rooms and totals left by using the
+-- app locally would change the counts. The transaction is rolled back, so nothing is lost.
+delete from public.rooms;
+delete from public.metrics_daily;
+
 select is(array(select jobname::text from cron.job order by jobname),
   array['clear-rate-limits', 'close-idle-rooms', 'delete-old-data', 'roll-up-metrics'], 'The four jobs are scheduled');
 

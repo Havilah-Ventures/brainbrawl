@@ -12,7 +12,7 @@ const LONG_RUN = /(.)\1{3,}/u;
 
 const graphemes = new Intl.Segmenter();
 /** Length as a person counts it: "é" and "李" are one character each. */
-const lengthOf = (text: string) => Array.from(graphemes.segment(text)).length;
+export const lengthOf = (text: string) => Array.from(graphemes.segment(text)).length;
 
 export type ShapedNickname =
   | { ok: true; nickname: string; key: string }

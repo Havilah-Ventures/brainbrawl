@@ -1,0 +1,123 @@
+/* Join code and Brawler picker (design guide §13.2–3), ported from the mockups. */
+
+/* Six-character code: one real input laid over six drawn cells. */
+.code {
+  position: relative;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.cell {
+  height: 64px;
+  display: grid;
+  place-content: center;
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-semantic-bg-input);
+  border: 2px solid var(--bb-semantic-border-strong);
+  font: var(--bb-typography-displayL);
+  font-size: 28px;
+}
+.codeInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px; /* stops iOS zooming in */
+  caret-color: transparent;
+}
+.code:focus-within .active {
+  border-color: var(--bb-semantic-border-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bb-semantic-border-focus) 20%, transparent);
+}
+.code:focus-within .active::after {
+  content: '';
+  width: 2px;
+  height: 30px;
+  background: var(--bb-semantic-accent-electric);
+  animation: blink 1s steps(1) infinite;
+}
+.invalid .cell {
+  border-color: var(--bb-semantic-feedback-wrong);
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code:focus-within .active::after {
+    animation: none;
+  }
+}
+
+/* 6 × 4 Brawler picker: native radios, drawn as avatars. */
+.picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.pick {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.pick img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+.pick:has(input:checked) img {
+  box-shadow:
+    0 0 0 3px var(--bb-semantic-bg-base),
+    0 0 0 6px var(--bb-semantic-accent-electric),
+    var(--bb-shadow-glowCyan);
+}
+.pick:has(input:focus-visible) {
+  outline: 3px solid var(--bb-semantic-border-focus);
+  outline-offset: 6px;
+}
+.flag {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: none;
+  place-content: center;
+  background: var(--bb-semantic-accent-electric);
+  color: var(--bb-semantic-text-onAccent);
+  border: 2px solid var(--bb-semantic-bg-base);
+}
+.flag svg {
+  width: 12px;
+  height: 12px;
+}
+.pick:has(input:checked) .flag {
+  display: grid;
+}
+.taken {
+  cursor: not-allowed;
+}
+.taken img {
+  filter: grayscale(1) brightness(0.4);
+}
+.lock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--bb-semantic-text-secondary);
+}
+.lock svg {
+  width: 18px;
+  height: 18px;
+}

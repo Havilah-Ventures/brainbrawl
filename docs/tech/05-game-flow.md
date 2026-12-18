@@ -105,6 +105,7 @@ Commands are server actions that run the four steps in the [repository structure
 | Command | Caller | Engine | Persists through | Errors (copy keys) |
 |---|---|---|---|---|
 | `createRoom(settings, profile)` | Anyone signed in | — | `create_room` | `rateLimited` |
+| `peekRoom(code)` | Anyone signed in | — | none: reads `rooms` and `room_players` with the admin client, returning only the taken Brawlers and, for a returning player, their own name; counts against the join limit | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `state.removed.title` |
 | `joinRoom(code, profile)` | Anyone signed in | `firstEligibleRound` when a game is running | `join_room`, then `add_late_player` if needed | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `join.nickname.rejected` · `setup.player.nameTaken` · `setup.player.taken` |
 | `updateSettings(settings)` | Host, in lobby or results | — | `update_settings` | — |
 | `removePlayer(playerId)` | Host | — | `remove_player` | — |

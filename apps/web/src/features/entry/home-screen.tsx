@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import styles from './home.module.css';
+import { ResumeBanner } from './resume-banner';
 
 const CREW: readonly { id: BrawlerId; size: number; className: string | undefined }[] = [
   { id: 'fizz', size: 76, className: styles.m1 },
@@ -19,6 +20,7 @@ const CREW: readonly { id: BrawlerId; size: number; className: string | undefine
 export function HomeScreen() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-content flex-col gap-4 px-4 pt-14 pb-6">
+      <ResumeBanner />
       <div className="mt-4.5 grid justify-items-center gap-2.5">
         <h1 className="text-[clamp(1.375rem,7vw,1.75rem)]">
           <Logo />
