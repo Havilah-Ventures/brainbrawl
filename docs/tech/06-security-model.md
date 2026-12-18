@@ -38,12 +38,17 @@ Phone ──► Server action ────────────────�
 | `game_events` | No access | `insert` only | No role, not even the server, may `update` or `delete` it; only retention deletes rows, by cascading from rooms |
 | `rate_limits` | No access | Through `hit_rate_limit` only | See [Rate limits](#rate-limits) |
 
-Supabase grants `anon` and `authenticated` access to new tables in `public` by default. The first migration revokes that and changes the default privileges, so a forgotten `revoke` can't expose a future table:
+Supabase grants `anon` and `authenticated` access to new tables in `public` by default. The first migration revokes that and changes the default privileges, so a forgotten `revoke` can't expose a future table. The local config also sets `auto_expose_new_tables: false`:
 
 ```sql
 alter default privileges in schema public revoke all on tables    from anon, authenticated;
-alter default privileges in schema public revoke all on functions from anon, authenticated, public;
 alter default privileges in schema public revoke all on sequences from anon, authenticated;
+alter default privileges in schema public revoke all on functions from anon, authenticated;
+-- PUBLIC's execute on new functions is a global default, so it is revoked globally
+alter default privileges revoke execute on functions from public;
+-- the server keeps full access to tables, including future ones
+alter default privileges in schema public grant all on tables    to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
 ```
 
 The GraphQL endpoint (`pg_graphql`) is disabled; nothing uses it, and it would be a second door.

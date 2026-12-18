@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "fw-0001",
+    "text": "How many hearts does an octopus have?",
+    "options": ["One", "Two", "Three", "Eight"],
+    "correct": 2,
+    "explanation": "One heart pumps blood round the body, and two more pump it through the gills.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Octopus",
+      "quote": "They have three hearts; a systemic or main heart that circulates blood around the body and two branchial or gill hearts that pump it through the two gills."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0002",
+    "text": "What is the collective name for a group of crows?",
+    "options": ["A parliament", "A murder", "A gaggle", "A pod"],
+    "correct": 1,
+    "explanation": "A group of crows is called a murder.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Crow",
+      "quote": "The collective name for a group of crows is a \"murder\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals", "words"]
+  }
+]

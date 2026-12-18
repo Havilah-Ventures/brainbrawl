@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "sc-0001",
+    "text": "What is the chemical symbol for gold?",
+    "options": ["Go", "Gd", "Ag", "Au"],
+    "correct": 3,
+    "explanation": "Gold's symbol, Au, comes from aurum, the Latin word for gold.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gold",
+      "quote": "Gold is a chemical element; its chemical symbol is Au and atomic number 79."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["chemistry"]
+  },
+  {
+    "ref": "sc-0002",
+    "text": "Which gas do plants take from the air to make their food?",
+    "options": ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+    "correct": 0,
+    "explanation": "In photosynthesis, plants use light to make food from carbon dioxide and water.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+      "quote": "Most photosynthetic organisms are photoautotrophs, which means that they are able to synthesize food directly from carbon dioxide and water using energy from light."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["biology", "plants"]
+  }
+]

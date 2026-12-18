@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "sp-0001",
+    "text": "How many players does each team have on the pitch in a football (soccer) match?",
+    "options": ["11", "9", "10", "12"],
+    "correct": 0,
+    "explanation": "Football is played between two teams of 11 players each.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Association_football",
+      "quote": "Association football, commonly known as football or soccer, is a team sport played between two teams of 11 players each who mostly use their feet to kick an inflated ball around a pitch."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["football"]
+  },
+  {
+    "ref": "sp-0002",
+    "text": "In which sport would you see a slam dunk?",
+    "options": ["Volleyball", "Tennis", "Basketball", "Netball"],
+    "correct": 2,
+    "explanation": "A slam dunk is a basketball shot pushed straight down through the hoop.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Slam_dunk",
+      "quote": "A slam dunk, also simply known as a dunk, is a type of basketball shot that is performed when a player jumps in the air, controls the ball above the horizontal plane of the rim, and shoves the ball directly through the basket with either one or both hands."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["basketball"]
+  }
+]

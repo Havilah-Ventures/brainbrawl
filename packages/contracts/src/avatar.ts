@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { BRAWLER_IDS } from './avatars';
+import { BRAWLER_IDS } from './avatars.ts';
 
-export { BRAWLERS, BRAWLER_IDS } from './avatars';
+export { BRAWLERS, BRAWLER_IDS } from './avatars.ts';
 
 export const BrawlerId = z.enum(BRAWLER_IDS);
 export type BrawlerId = z.infer<typeof BrawlerId>;

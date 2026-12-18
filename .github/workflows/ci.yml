@@ -1,6 +1,5 @@
 # Quality gates for every pull request and every push to main (ADR-0013).
-# Plan: docs/tech/02-tooling-and-ci.md#ci. The database job arrives in Phase 0
-# milestone 0.5, the end-to-end job in Phase 1.
+# Plan: docs/tech/02-tooling-and-ci.md#ci. The end-to-end job arrives in Phase 1.
 name: CI
 
 on:
@@ -53,13 +52,14 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
-      - name: Generated design files are current
+      - name: Generated files are current
         run: |
           pnpm design:build
           pnpm design:sync
+          pnpm seed:build
           if [ -n "$(git status --porcelain)" ]; then
             git status --short
-            echo "::error::Generated design files are out of date. Run 'pnpm design:build && pnpm design:sync' and commit."
+            echo "::error::Generated files are out of date. Run 'pnpm design:build && pnpm design:sync && pnpm seed:build' and commit."
             exit 1
           fi
 
@@ -82,3 +82,45 @@ jobs:
       - name: Dependency audit (advisory only)
         continue-on-error: true
         run: pnpm audit --audit-level high
+
+  # Migrations apply cleanly to an empty database, pgTAP passes, and the generated types match.
+  database:
+    name: database
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Only what the tests need: no Studio, mail, image proxy, logs or pooler.
+      - name: Start local Supabase
+        run: pnpm exec supabase start -x studio,mailpit,imgproxy,vector,logflare,supavisor
+
+      - name: Migrations and seed apply to an empty database
+        run: pnpm db:reset
+
+      - name: Database tests (pgTAP)
+        run: pnpm db:test
+
+      - name: Generated database types are current
+        run: |
+          pnpm -s db:types
+          if [ -n "$(git status --porcelain)" ]; then
+            git diff --stat
+            echo "::error::database.types.ts is out of date. Run 'pnpm db:types' and commit."
+            exit 1
+          fi
+
+      - name: Stop local Supabase
+        if: always()
+        run: pnpm exec supabase stop --no-backup

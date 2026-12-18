@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "hi-0001",
+    "text": "In which year did Apollo 11 first land humans on the Moon?",
+    "options": ["1965", "1972", "1961", "1969"],
+    "correct": 3,
+    "explanation": "Apollo 11 flew in July 1969, with Neil Armstrong and Buzz Aldrin landing on the Moon.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Apollo_11",
+      "quote": "Apollo 11 (July 16–24, 1969) was the American spaceflight that first landed humans on the Moon"
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "hi-0002",
+    "text": "Who was the first president of the United States?",
+    "options": ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "John Adams"],
+    "correct": 0,
+    "explanation": "George Washington served as the first US president, from 1789 to 1797.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/George_Washington",
+      "quote": "George Washington was a Founding Father and the first president of the United States, serving from 1789 to 1797."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["usa"]
+  }
+]

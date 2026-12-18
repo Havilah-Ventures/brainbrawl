@@ -1,0 +1,30 @@
+[
+  {
+    "ref": "gk-0001",
+    "text": "How many sides does a hexagon have?",
+    "options": ["Five", "Six", "Seven", "Eight"],
+    "correct": 1,
+    "explanation": "A hexagon is a six-sided polygon. Its name comes from the Greek word for six.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hexagon",
+      "quote": "In geometry, a hexagon is a six-sided polygon."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["shapes", "maths"]
+  },
+  {
+    "ref": "gk-0002",
+    "text": "Which planet is known as the Red Planet?",
+    "options": ["Venus", "Jupiter", "Mercury", "Mars"],
+    "correct": 3,
+    "explanation": "Mars gets its nickname from its orange-red appearance.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mars",
+      "quote": "It is also known as the \"Red Planet\", for its orange-red appearance."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space"]
+  }
+]
