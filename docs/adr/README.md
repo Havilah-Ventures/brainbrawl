@@ -18,7 +18,8 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0010](0010-visual-identity-and-assets.md) | Visual identity and original assets | Accepted |
 | [0011](0011-cost-policy.md) | Operating cost policy | Accepted |
 | [0012](0012-defer-dedicated-room-server.md) | Defer a dedicated room server | Accepted |
-| [0013](0013-quality-gates-and-observability.md) | Quality gates and observability | Accepted |
+| [0013](0013-quality-gates-and-observability.md) | Quality gates and observability | Accepted (visibility line superseded by 0014) |
+| [0014](0014-public-repository-for-now.md) | Public repository during early development | Accepted |
 
 ## Template
 

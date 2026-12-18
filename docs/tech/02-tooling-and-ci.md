@@ -19,7 +19,7 @@ Implements [ADR-0003](../adr/0003-technology-stack.md) (stack) and [ADR-0013](..
 | Property tests | fast-check (dev only) | Scoring invariants; see [Tests](#tests) |
 | Database tests | pgTAP via `supabase test db` | |
 | End-to-end | Playwright | Chromium with phone-sized contexts |
-| Local backend | Supabase CLI (dev dependency) | Needs Docker Desktop ([Q2](README.md#open-questions-for-the-owner)) |
+| Local backend | Supabase CLI (dev dependency) | Needs Docker Desktop (approved, [Q2](README.md#owner-questions)) |
 
 ## TypeScript layout
 
@@ -131,7 +131,7 @@ The release workflow is described in [Environments and secrets](03-environments-
 
 ## GitHub plan and repo visibility
 
-The org is on GitHub Free. As of 2026-12-17 the repo is **public** and `main` is **not protected**; CLAUDE.md and the strategy say private ([Q1](README.md#open-questions-for-the-owner)).
+The org is on GitHub Free. The repo is **public for now** ([ADR-0014](../adr/0014-public-repository-for-now.md)); the table shows what changes if it goes private later.
 
 | | Public repo | Private repo (GitHub Free org) |
 |---|---|---|
@@ -141,4 +141,4 @@ The org is on GitHub Free. As of 2026-12-17 the repo is **public** and `main` is
 | Who can read strategy, ADRs and design | Anyone | Only collaborators |
 | Vercel Hobby deploy from the repo | Works | To verify at Phase 0; the CLI-based release flow works either way |
 
-**Recommendation:** decide based on whether the strategy and design should be readable by anyone. The code itself holds no secrets either way; the plan is written to be safe in both. If it stays public, Phase 0 turns on a ruleset for `main` (PR required, CI green, no force-push) and push protection.
+While it is public, Phase 0 turns on a ruleset for `main` (PR required, CI green, no force-push or deletion) and push protection. The plan holds no secrets either way, so it is safe in both states.

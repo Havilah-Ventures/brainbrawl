@@ -1,0 +1,336 @@
+# 5. Game flow
+
+How a game moves from the lobby to the rematch with no game server: who triggers each step, what the engine decides, what the database guards, and what every phone receives. It implements [ADR-0004](../adr/0004-game-authority-boundary.md), [ADR-0005](../adr/0005-scoring-ruleset.md) and [ADR-0012](../adr/0012-defer-dedicated-room-server.md), and the screens and pacing in [design guide §13](../design/design-guide.md#13-screen-specs).
+
+## The idea in one paragraph
+
+Every timed beat is a **timestamp in the database, not an event someone has to fire.** When a round closes, the same transaction schedules the next round: when its intro starts, when the question appears and when it ends, all from the database clock. Phones read those times and render the right screen. So the whole game needs only **two kinds of server decision**: *start a game* and *close a round*. Closing is idempotent and any phone in the room can trigger it, which is the pattern ADR-0004 already sets for rounds, extended to the whole game.
+
+## Timeline
+
+One round, as every phone sees it. Times come from `rounds` and the ruleset's pacing; `now` is the database clock as estimated by the phone ([Clock](#clock)).
+
+```
+intro_at        revealed_at                      ends_at  +500 ms          closed_at          next intro_at
+   │── intro 3 s ──│──────── question: T ────────────│─ grace ─│…close…│── reveal 5 s ──│── board 5 s ──│
+   │  Round intro  │  Question (answer, lock in)     │ Time's up        │  Reveal         │  Leaderboard  │
+```
+
+| Beat | Starts at | Lasts | Screen |
+|---|---|---|---|
+| Intro | `intro_at` | `pacing.introMs` (3 s) | 6 Round intro |
+| Question | `revealed_at` | the time limit | 7 Question; 8 Locked in after answering |
+| Time's up | `ends_at` | until the round closes | 8 Time's up, "Checking answers…" after 600 ms |
+| Reveal | `closed_at` | `pacing.revealMs` (5 s) | 9 Reveal (correct, wrong or missed) |
+| Leaderboard | `closed_at + revealMs` | `pacing.boardMs` (5 s) | 10 Leaderboard |
+| Next intro | `closed_at + revealMs + boardMs` | | set by the close transaction |
+
+After the last round, the leaderboard reads "Final results in {s}…" and is followed by the podium (`pacing.podiumMs`, 6 s), the awards (`pacing.awardMs` × the number of awards, 1.5 s each) and the final results, which stay until a rematch or the room closes.
+
+**Early close.** If every eligible player has answered, the round closes at once instead of waiting for `ends_at`, and the reveal starts sooner. A 10-question, 20 s game takes about 6 minutes at full length, matching the design guide's estimate.
+
+## Who moves the game forward
+
+| Transition | Trigger | Command | Server guard | What the transaction does |
+|---|---|---|---|---|
+| Lobby → game | Host taps *Start brawl* | `startGame` | Caller is host; room in `lobby` or `results`; ≥ 2 connected players | Creates the game, its players and all rounds (questions and shuffles from the engine); schedules round 1: `intro_at = now()` |
+| Intro → question | **Time** (`revealed_at`) | none | Question text is served only when `now() ≥ revealed_at` | — |
+| Question → closed | All eligible answered, **or** time (`ends_at` + grace) has passed and a phone asks | `closeRound` | Round `scheduled`; `now() > ends_at + grace` or all eligible answered; answer set unchanged since the engine read it | Writes results, standings and the moment; closes the round; schedules the next round, or finishes the game |
+| Reveal → board → next intro | **Time** (`closed_at` + pacing) | none | — | — |
+| Last round closed → finale | Same close | `closeRound` | | Also writes awards and final ranks; game `finished`, room `results` |
+| Results → rematch | Host taps *Start rematch* | `startGame` | Same as the first start | New game in the same room, fresh questions |
+
+### Who calls `closeRound`
+
+Every phone runs the same rule, so the room survives anyone leaving, including the host:
+
+1. **Last answer:** the command that accepts the final eligible answer closes the round straight away, in the same request.
+2. **Deadline:** at `ends_at` + grace, the **host's phone** calls `closeRound`.
+3. **Fallback:** if a phone hasn't seen the close 1.5 s after that (`pacing.closeFallbackMs`), it calls `closeRound` itself, after a random 0–500 ms delay so twelve phones don't arrive together.
+
+Calls after the first are harmless no-ops: `apply_round_result` updates the round only `where status = 'scheduled'` (ADR-0004). If every phone is gone, nothing happens and the game simply waits. The first phone back finds an overdue round, closes it, and the next round is scheduled from that moment.
+
+### Why the close is safe
+
+- The engine reads the accepted answers, then `apply_round_result` writes the result. Between the two, a late answer could in theory slip in during an early close. So the command passes the **number and latest `received_at`** of the answers it scored. The function locks the round, rechecks both and, if they changed, returns `stale`, and the command scores again. Answers can't arrive after a deadline close, since `submit_answer` stops accepting at `ends_at` + grace.
+- `submit_answer` reads the round with `for share`; `apply_round_result` takes it `for update`. An answer and a close therefore never interleave.
+- Everything a close changes is in **one transaction** with its `game_events` row and its broadcast (`realtime.send`), so no phone ever hears about a close that was rolled back.
+
+## Who plays a round
+
+| Rule | Definition |
+|---|---|
+| **Game players** | Everyone `active` and connected when the game starts, plus late joiners |
+| **Connected** | `last_seen_at` within 45 s (heartbeat every 15 s while the page is visible) |
+| **Eligible for round n** | Game player with `first_round_no ≤ n`, still `active` and connected |
+| **All answered** | Every eligible player has an accepted answer. Disconnected players don't hold the room up; the timer is the limit |
+| **Late join** | Joining while a game runs makes you a game player from the **first round whose intro hasn't started**. You never land inside a running timer. Rounds before it count as missed: 0 points, and they break no streak because you had none |
+| **Too late to join** | Once the last round's intro has started, a new player joins the room and plays from the rematch. Their screen says so (`state.late.nextGame`, added to the design guide) |
+| **Skipped at start** | A player offline at start becomes a late joiner when they come back |
+| **Leaving** | `left` players keep their place in the standings, marked offline, and stop counting for "all answered". Coming back reactivates them with their score |
+
+## Host
+
+| Situation | Rule |
+|---|---|
+| Host taps *Leave* | Host passes at once to the active, connected player who joined earliest |
+| Host disappears | When a phone's Presence shows the host gone for 30 s, it calls `checkHost`. The server transfers the host only if the host's `last_seen_at` is more than 45 s old, so Presence (which phones report themselves) can't be used to steal it |
+| During a game | Nothing needs the host: rounds close and advance on their own. The host matters only in the lobby and the results (start, settings, remove) |
+| Remove a player | Host only, never themselves. The player's status becomes `removed`, their phone gets the removed screen, and they can't rejoin until the room starts a later game |
+
+## Clock
+
+The database clock is the only clock (ADR-0004). Phones estimate their offset from it **to display countdowns only**.
+
+1. Every snapshot and every command response carries `serverNow` (database `now()` in epoch ms).
+2. The phone records the request's send and receive times and computes `offset = serverNow − (sent + received) / 2`.
+3. It keeps the estimate from the **fastest round trip** of the last 5 samples, since a quick reply has the least error.
+4. Countdowns and beat changes use `Date.now() + offset`. Answers carry no client time at all; the server stamps `received_at`.
+
+When a tab comes back to the foreground (`visibilitychange`), the phone fetches a fresh snapshot, because browsers slow down background timers.
+
+## Question delivery
+
+A question is never sent before it appears.
+
+- At `revealed_at`, by its own clock estimate, each phone calls `get_round_question(round_id)`.
+- The function returns the text, the four options in display order, the category and the difficulty only if `now() ≥ revealed_at`. Otherwise it returns `retryAfterMs`, and the phone tries again then.
+- The fetch takes a few hundred milliseconds at most. The ruleset's 250 ms speed grace (`g`) exists to absorb exactly this, so a slower phone isn't punished for its network (ADR-0005).
+- The correct slot isn't in the response. It appears only in the close broadcast and in later snapshots.
+
+## Commands
+
+Commands are server actions that run the four steps in the [repository structure](01-repo-structure.md#server-actions-are-thin): validate, authorize, decide, persist. Reads and the heartbeat call database functions directly as the player, protected by RLS and membership checks. Step 3 lists every function, its `security` mode and who may execute it.
+
+| Command | Caller | Engine | Persists through | Errors (copy keys) |
+|---|---|---|---|---|
+| `createRoom(settings, profile)` | Anyone signed in | — | `create_room` | `rateLimited` |
+| `joinRoom(code, profile)` | Anyone signed in | `firstEligibleRound` when a game is running | `join_room`, then `add_late_player` if needed | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `join.nickname.rejected` · `setup.player.nameTaken` · `setup.player.taken` |
+| `updateSettings(settings)` | Host, in lobby or results | — | `update_settings` | — |
+| `removePlayer(playerId)` | Host | — | `remove_player` | — |
+| `leaveRoom()` | Player | — | `leave_room` (passes the host on) | — |
+| `checkHost()` | Any member | — | `transfer_host_if_absent` | — |
+| `startGame()` | Host | `planGame` | `start_game` | `lobby.needPlayers` |
+| `submitAnswer(roundId, choice)` | Eligible player | `closeRound` if this was the last answer | `submit_answer`, then possibly `apply_round_result` | `question.tooLate` |
+| `closeRound(roundId)` | Any member | `closeRound` | `apply_round_result` | `too_early` (silent; the phone waits) |
+| `voteRematch()` | Game player, in results | — | `vote_rematch` | — |
+| `get_room_snapshot(code)` | Member (direct call) | — | — | not a member |
+| `get_round_question(roundId)` | Member (direct call) | — | — | `retryAfterMs` |
+| `heartbeat(roomId)` | Member (direct call, every 15 s) | — | `heartbeat` | — |
+
+The functions that persist engine decisions (`start_game`, `apply_round_result`) are called only with the server's secret key and can't be executed by players at all ([environments](03-environments-and-secrets.md#why-the-server-needs-the-secret-key-at-all-p7)).
+
+## Engine API
+
+The public surface of `@brainbrawl/game-engine`. Times are epoch milliseconds passed in by the caller; the seed is a number. Every function is pure and deterministic.
+
+```ts
+// Rulesets: frozen data, looked up by id and version (ADR-0005)
+export const classicV1: Ruleset;
+export function getRuleset(ref: { id: string; version: number }): Ruleset;
+
+// Start: choose and order questions, shuffle options, set up players
+export function planGame(input: {
+  ruleset: Ruleset;
+  settings: GameSettings;
+  seed: number;
+  candidates: CandidateQuestion[];   // id, categoryId, difficulty, lastSeenAt | null
+  players: PlayerId[];               // connected players, in join order
+}): GamePlan;                        // { rounds: { roundNo, questionId, optionOrder }[], players: PlayerState[] }
+
+// Close: score one round and decide what happens next
+export function closeRound(input: {
+  ruleset: Ruleset;
+  questionCount: number;
+  round: { roundNo: number; revealedAt: number; endsAt: number; timeLimitMs: number; correctChoice: number };
+  players: PlayerState[];            // every game player, with first_round_no
+  answers: { playerId: PlayerId; choice: number; receivedAt: number }[];
+}): RoundOutcome;
+// RoundOutcome = {
+//   answers:   { playerId, correct, tMs, speedPoints, streakPoints, points }[]
+//   players:   PlayerState[]        score, streak, bestStreak, correctTMs, rank, prevRank, halftimeRank
+//   summary:   { counts: [n, n, n, n], gotIt: n, moment: Moment | null }
+//   next:      { kind: 'round', roundNo } | { kind: 'finish', awards: Award[] }
+//   schedule:  { introDelayMs, introMs, timeLimitMs }   offsets; the database adds them to now()
+// }
+
+// Late join
+export function firstEligibleRound(rounds: { roundNo: number; introAt: number | null }[], now: number): number | null;
+
+// Building blocks, exported for tests and for replays
+export function scoreAnswer(ruleset: Ruleset, a: ScoreInput): ScoredAnswer;
+export function rankPlayers(players: PlayerState[]): Standing[];
+export function pickMoment(before: Standing[], after: Standing[], players: PlayerState[], allCorrect: boolean): Moment | null;
+export function computeAwards(ruleset: Ruleset, game: FinishedGame): Award[];
+```
+
+A second entry point, `@brainbrawl/game-engine/display`, holds the few pure helpers the browser needs and nothing that scores: `beatAt(pacing, round, now)` (which screen to show), `secondsLeft(...)` and `estimateMinutes(settings)` for host setup. It is the only part of the engine client code may import ([lint rules](02-tooling-and-ci.md#enforcing-the-architecture)).
+
+### `classic@v1` completed
+
+ADR-0005 fixes the scoring. The design guide (§13 and §14) adds pacing and award thresholds, which belong in the same ruleset. `classic@v1` hasn't been published in code yet, so these values complete version 1 rather than change it. Once Phase 1 ships it, the ruleset is frozen.
+
+| Group | Values |
+|---|---|
+| Game | 5 / 10 / 15 / 20 questions (default 10); time limit 10 / 15 / 20 / 30 s (default 20) |
+| Scoring | As in ADR-0005: base 1000, speed up to 500, `g` 250 ms, acceptance grace 500 ms, streak +100 up to +500 |
+| Pacing | intro 3,000 ms · reveal 5,000 · board 5,000 · podium 6,000 · each award 1,500 · close fallback 1,500 |
+| Brainiac | Highest score (after the tie-break) |
+| Speed Demon | Lowest mean `t` on correct answers; at least 3 correct |
+| Comeback King | Biggest rank gain from halftime (after round ⌊n/2⌋) to the end; at least 2 places |
+| Unlucky Genius | Most correct answers outside the top 3; at least 4 players; tie-break lower total `t` on correct answers |
+| Moment | Everyone correct → biggest climb (≥ 2 places) → longest active streak (≥ 3) → none. Ties go to the better-ranked player |
+
+## Contracts
+
+The main shapes in `@brainbrawl/contracts`. Each is a Zod schema; the types are inferred.
+
+```ts
+// The one thing every screen renders from
+type RoomSnapshot = {
+  v: 1;
+  stateVersion: number;
+  serverNow: number;
+  room: { id; code; status: 'lobby' | 'playing' | 'results' | 'closed'; hostPlayerId; settings: RoomSettings };
+  me: { playerId; isHost: boolean; inGame: boolean; firstRoundNo: number | null } | null;
+  players: { id; nickname; avatar: Avatar; status: 'active' | 'left' | 'removed'; connected: boolean }[];
+  game: null | {
+    id; seq; questionCount; pacing: Pacing; status: 'playing' | 'finished' | 'abandoned';
+    round: null | {                   // the current or latest round
+      id; no; introAt; revealedAt; endsAt; closedAt: number | null; timeLimitMs;
+      question: null | { text; options: [string, string, string, string]; categoryId; difficulty };  // null before revealedAt
+      answered: number; eligible: number;
+      myChoice: number | null;
+    };
+    result: RoundResult | null;       // the latest closed round
+    standings: Standing[];
+    final: null | { awards: Award[] };
+    rematchVotes: PlayerId[];
+  };
+};
+
+type RoundResult = {
+  roundId; no; correctChoice; explanation;
+  counts: [number, number, number, number]; gotIt: number;
+  players: { playerId; correct: boolean; points; speedPoints; streakPoints; streak }[];  // no one else's choice
+  moment: Moment | null;
+  next: { introAt: number } | { finishedAt: number };
+};
+```
+
+### Broadcast messages
+
+One private channel per room, `room:{roomId}`, sent from inside the database functions with `realtime.send`. Each message carries `stateVersion`.
+
+| Event | Sent by | Payload | Phone does |
+|---|---|---|---|
+| `room.changed` | join, leave, remove, settings, host change | `{ stateVersion }` | Fetch a snapshot (lobby changes are rare and small) |
+| `round.answered` | `submit_answer` | `{ roundId, answered, eligible }` | Update "X of Y answered". No choice is ever included |
+| `round.closed` | `apply_round_result` | `RoundResult` + standings | Show the reveal at `closedAt` |
+| `game.started` | `start_game` | `{ stateVersion }` | Fetch a snapshot |
+| `rematch.voted` | `vote_rematch` | `{ playerId, votes }` | Update the meter |
+| `player.removed` | `remove_player` | `{ playerId }` | That player's phone shows the removed screen |
+
+Broadcasts are hints (ADR-0004). A phone applies a message only if its `stateVersion` is exactly one more than its own (or it's a `round.answered` count for the current round). On any gap, or after reconnecting, it fetches a snapshot.
+
+### Presence and connection
+
+| | Presence (Realtime) | Heartbeat (`last_seen_at`) |
+|---|---|---|
+| Reported by | Each phone, about itself | Each phone, through a database call |
+| Trusted for | The lobby grid, "Reconnecting…" tags, toasts | "Connected" in server rules: start, all answered, host transfer |
+| Why both | Instant, but unverified | Slower, but the server checks the session |
+
+## Sequences
+
+### Join and late join
+
+```mermaid
+sequenceDiagram
+  participant P as Phone
+  participant S as Server action
+  participant D as Database
+  P->>S: joinRoom(code, nickname, avatar)
+  S->>S: validate (contracts), nickname filter, rate limit
+  S->>D: join_room(...)  as the player
+  D-->>S: player id, room status, rounds' intro times
+  alt a game is running
+    S->>S: engine.firstEligibleRound(rounds, now)
+    S->>D: add_late_player(game, player, roundNo)  (rechecks the intro hasn't started)
+  end
+  D-->>P: broadcast room.changed
+  P->>D: get_room_snapshot(code), subscribe to room:{id}
+```
+
+### Answer, then the last answer closes the round
+
+```mermaid
+sequenceDiagram
+  participant P as Phone
+  participant S as Server action
+  participant E as Engine
+  participant D as Database
+  P->>S: submitAnswer(roundId, choice)
+  S->>D: submit_answer  (member, eligible, within ends_at + grace, unique)
+  D-->>P: broadcast round.answered {answered, eligible}
+  D-->>S: received_at, allAnswered
+  opt allAnswered
+    S->>D: load round, answers, players, key  (secret key)
+    S->>E: closeRound(...)
+    E-->>S: RoundOutcome
+    S->>D: apply_round_result(outcome, answer count, latest received_at)
+    D->>D: lock round, recheck, write, schedule next, log event
+    D-->>P: broadcast round.closed (to everyone)
+  end
+```
+
+### Deadline close and reconnect
+
+```mermaid
+sequenceDiagram
+  participant H as Host phone
+  participant O as Other phones
+  participant S as Server action
+  participant D as Database
+  Note over H,O: ends_at + grace passes
+  H->>S: closeRound(roundId)
+  S->>D: engine result via apply_round_result
+  D-->>H: broadcast round.closed
+  D-->>O: broadcast round.closed
+  Note over O: a phone that missed it falls back after 1.5 s
+  O->>S: closeRound(roundId)
+  S->>D: apply_round_result → no-op (already closed)
+  O->>D: get_room_snapshot → renders the reveal
+```
+
+### Rematch
+
+```mermaid
+sequenceDiagram
+  participant P as Players
+  participant H as Host
+  participant S as Server action
+  participant D as Database
+  P->>D: vote_rematch  (logged: the success metric)
+  D-->>H: broadcast rematch.voted {votes}
+  H->>S: startGame()
+  S->>D: candidates with the room's question history
+  S->>S: engine.planGame(seed)  unseen questions first
+  S->>D: start_game → new game, seq + 1, round 1 scheduled
+  D-->>P: broadcast game.started
+```
+
+## Edge cases
+
+| Case | Behaviour |
+|---|---|
+| Two phones close the same round | One wins; the other is a no-op |
+| An answer races an early close | The close sees a changed answer set, returns `stale`, and rescores |
+| Answer 300 ms after `ends_at` | Accepted (grace 500 ms): `t` clamps to T, so it scores 1000 + streak, no speed points |
+| Answer 600 ms after `ends_at` | Refused; the phone shows "Too late" |
+| Phone clock off by minutes | Display only uses the offset; scoring uses database times |
+| Everyone's phone locks mid-round | The game waits; the first phone back closes the overdue round, and the next one is scheduled from then |
+| Host's phone dies mid-game | The game carries on; host passes in the results if the host stays absent |
+| A tab sleeps in the background | It fetches a snapshot when it wakes, and lands on the right screen |
+| Not enough fresh questions | The engine repeats the least recently seen ones; the game always starts |
+| A room nobody uses | `pg_cron` closes rooms idle for 2 hours and marks their running games `abandoned` (SQL-only cleanup, ADR-0004) |

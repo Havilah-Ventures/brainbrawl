@@ -68,4 +68,4 @@ _To be filled in when Phase 0 scaffolds the repo (pnpm + Turborepo)._
 - The developer runs Windows 11 with PowerShell and Git Bash. The repo lives at `C:\dev\brainbrawl`, deliberately outside OneDrive, so sync doesn't fight `node_modules`. Don't move it back into a synced folder.
 - Line endings are LF in the repo, enforced by `.gitattributes`. Don't commit CRLF changes.
 - `docs/design/references/` is gitignored: it's a local-only mood board of third-party images (ADR-0010).
-- Remote: `Havilah-Ventures/brainbrawl` (private), default branch `main`.
+- Remote: `Havilah-Ventures/brainbrawl` (public for now, ADR-0014), default branch `main`. Treat every commit as world-readable.

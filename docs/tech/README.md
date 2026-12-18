@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Step 1 (architecture and repo) for review.** Step 2 (data and game flow) and step 3 (security, testing and delivery) follow. The whole plan then goes for approval; Phase 0 starts only after that |
+| Status | Step 1 (architecture and repo) committed. **Step 2 (data model and game flow) for review.** Step 3 (security, testing and delivery) follows. The whole plan then goes for approval; Phase 0 starts only after that |
 | Scope | Phase 0 (foundation) and Phase 1 (Classic Brawl) from [`strategy.md`](../strategy.md) |
 | Binding inputs | The [ADRs](../adr/README.md) and the approved [design guide](../design/design-guide.md). Where this plan and an ADR disagree, the ADR wins and this plan is wrong |
 | Last updated | 2026-12-17 |
@@ -14,8 +14,8 @@
 | 1 | [Repository structure](01-repo-structure.md) | Folder tree, packages, import rules, where each kind of code lives | 1 |
 | 2 | [Tooling and CI](02-tooling-and-ci.md) | pnpm, Turborepo, TypeScript, linting, tests, scripts, GitHub Actions, dependency hygiene | 1 |
 | 3 | [Environments and secrets](03-environments-and-secrets.md) | Local, CI and production; every variable and secret and where it lives; release flow | 1 |
-| 4 | Data model | Tables, constraints, indexes, the question bank format, `game_events` | 2 |
-| 5 | Game flow | State machine, pacing, who advances the game, engine API, contracts, realtime messages, sequence diagrams | 2 |
+| 4 | [Data model](04-data-model.md) | Tables, constraints, indexes, the question bank format, `game_events` | 2 |
+| 5 | [Game flow](05-game-flow.md) | State machine, pacing, who advances the game, engine API, contracts, realtime messages, sequence diagrams | 2 |
 | 6 | Security model | RLS matrix, RPC list, answer-key protection, rate limits, nickname filter, retention, threat model | 3 |
 | 7 | Testing and delivery | Test plan by layer, observability, cost check, Phase 0 and Phase 1 milestones as PRs | 3 |
 
@@ -32,10 +32,18 @@ Choices below ADR level: they follow from the ADRs and can change through a norm
 | P5 | `tokens.json` stays the single design source; the app's CSS and avatar files are generated from it and CI fails on drift | [02](02-tooling-and-ci.md#design-tokens-in-the-app) |
 | P6 | Production releases go through one GitHub Actions workflow: migrations first, then the Vercel deploy. No Vercel preview deployments | [03](03-environments-and-secrets.md#release-flow) |
 | P7 | The server holds one privileged credential, the Supabase secret key, used only to persist engine results | [03](03-environments-and-secrets.md#variables-and-secrets) |
+| P8 | Every timed beat is a timestamp set by the close transaction. The only server decisions are *start a game* and *close a round*; any phone can trigger a close | [05](05-game-flow.md#who-moves-the-game-forward) |
+| P9 | "Open" is never stored: a round is open while `revealed_at ≤ now() ≤ ends_at + grace`. The question text is served only from `revealed_at` | [04](04-data-model.md#rounds), [05](05-game-flow.md#question-delivery) |
+| P10 | Presence drives the UI; a 15 s heartbeat (`last_seen_at`) is what server rules trust for "connected" | [05](05-game-flow.md#presence-and-connection) |
+| P11 | Answer options are shuffled per round from the game seed, so the right answer isn't always in the same slot | [04](04-data-model.md#rounds) |
+| P12 | Nicknames and Brawlers are unique among a room's active players, enforced by partial unique indexes | [04](04-data-model.md#room_players) |
+| P13 | Anonymous totals roll up nightly into `metrics_daily`, so success metrics outlive the 30-day data deletion | [04](04-data-model.md#metrics_daily) |
+| P14 | Pacing and award thresholds complete `classic@v1` before it is first published | [05](05-game-flow.md#classicv1-completed) |
 
-## Open questions for the owner
+## Owner questions
 
-| # | Question | Why it matters |
+| # | Question | Answer |
 |---|---|---|
-| Q1 | **The GitHub repo is public.** CLAUDE.md and the strategy say private. Keep it public or make it private? | It decides branch protection, secret scanning and CI minutes on the free plan. See [02](02-tooling-and-ci.md#github-plan-and-repo-visibility) |
-| Q2 | Install Docker Desktop for local Supabase (Phase 0) | The Supabase CLI runs Postgres, Auth and Realtime in Docker. Docker Desktop is free for personal use and small businesses, but it is a new install |
+| Q1 | The GitHub repo is public, but the docs said private. Which? | **Public for now** (2026-12-17), recorded in [ADR-0014](../adr/0014-public-repository-for-now.md). See [02](02-tooling-and-ci.md#github-plan-and-repo-visibility) |
+| Q2 | Docker Desktop for local Supabase? | **Approved** (2026-12-17). Already installed (engine 26.1, WSL 2) and checked working |
+| Q3 | The bank is planned at about 100 questions over 8 categories, about 12 each. With General Knowledge as the only default category, a room repeats questions from its second game, and rematches are the success metric. Grow the bank before the first family test? | **About 200** (2026-12-17), with about 60 in General Knowledge, before the first family test. Strategy updated |

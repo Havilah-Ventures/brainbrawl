@@ -1,6 +1,6 @@
 # ADR-0013: Quality gates and observability
 
-- Status: Accepted
+- Status: Accepted; the repository-visibility line is superseded by [ADR-0014](0014-public-repository-for-now.md)
 - Date: 2026-12-17
 
 ## Context
