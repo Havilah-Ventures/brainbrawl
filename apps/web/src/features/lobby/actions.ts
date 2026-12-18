@@ -1,0 +1,23 @@
+'use server';
+
+import { checkHost, leaveRoom, removePlayer, updateSettings } from '@/server/commands/lobby';
+import { runCommand } from '@/server/request';
+
+// Server actions for the lobby (docs/tech/05#commands). Input is untrusted: each command parses
+// it with its contracts schema, and the database checks who may do what.
+
+export async function updateSettingsAction(input: unknown) {
+  return runCommand(updateSettings, input);
+}
+
+export async function removePlayerAction(input: unknown) {
+  return runCommand(removePlayer, input);
+}
+
+export async function leaveRoomAction(input: unknown) {
+  return runCommand(leaveRoom, input);
+}
+
+export async function checkHostAction(input: unknown) {
+  return runCommand(checkHost, input);
+}

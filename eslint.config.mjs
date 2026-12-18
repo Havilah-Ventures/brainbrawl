@@ -252,6 +252,35 @@ export default defineConfig([
     },
   },
 
+  // Architecture: the secret key is read in one place (src/server/supabase.ts), and server code
+  // stays out of the browser (docs/tech/03#rules)
+  {
+    files: WEB,
+    ignores: ['apps/web/src/env.ts', 'apps/web/src/env.test.ts', 'apps/web/src/server/supabase.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "MemberExpression[property.name='SUPABASE_SECRET_KEY']",
+          message: 'Only src/server/supabase.ts uses the secret key (docs/tech/03).',
+        },
+      ],
+    },
+  },
+  {
+    files: ['apps/web/src/server/**/*.ts'],
+    ignores: ['apps/web/src/server/database.types.ts', 'apps/web/src/server/**/*.test.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Program:not(:has(ImportDeclaration[source.value="server-only"]))',
+          message: "Server files start with import 'server-only' (docs/tech/01).",
+        },
+      ],
+    },
+  },
+
   // Architecture: UI renders snapshots and copy; it never scores or hard-codes text or colours
   {
     files: WEB_UI,

@@ -119,7 +119,7 @@ with check (
 | Sign-in | `signInAnonymously()` when a person first creates or joins a room, not on the Home screen, so casual visitors don't become users |
 | Session | Supabase session in cookies through `@supabase/ssr`, refreshed by `proxy.ts`. A device keeps its identity, which makes reconnects work (ADR-0006) |
 | Verifying on the server | Server actions call `getClaims()`, which checks the JWT signature, and use only its `sub` as the user id |
-| Abuse | Supabase's built-in limit on anonymous sign-ins per IP stays on (default 30 an hour, enough for a family on one Wi-Fi). CAPTCHA (Cloudflare Turnstile, free) is ready to turn on if abuse appears (ADR-0006) |
+| Abuse | Supabase's built-in limit on anonymous sign-ins per IP stays on (default 30 an hour, enough for a family on one Wi-Fi). Phones sign in from the browser, not through the server, so the limit counts each phone's address rather than the server's. CAPTCHA (Cloudflare Turnstile, free) is ready to turn on if abuse appears (ADR-0006) |
 | Accounts | None in Phase 1. Linking an email later keeps the same user id (Phase 3) |
 
 ## Rate limits
@@ -147,7 +147,15 @@ Checked on the server in `joinRoom` and `createRoom`, never only in the browser 
 4. **Reserved names:** `host`, `admin`, `moderator`, `brainbrawl` and the like.
 5. **Message:** always "Let's pick a different name." The rejected word is never repeated or described (design guide §12).
 
-The blocklist starts from a published list whose licence allows commercial use (chosen at implementation, credited in the repo) plus our own additions. False positives are fixed in the list, with a test for each one. The host's *Remove* is the backstop for anything the filter misses.
+The blocklist is the English [LDNOOBW](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) list (CC BY 4.0, credited in `THIRD-PARTY-NOTICES.md`) plus our own additions in `apps/web/src/server/nickname/additions.ts`. It lives on the server only and never ships to browsers. Settled in milestone 1.3:
+
+- Words of three letters or fewer, and the words listed in `WHOLE_WORD_ONLY` (`ass`, `cunt`, `tit`…), match only as whole words. Words are split on spaces, punctuation and camelCase, and runs of up to three neighbouring words are also read together, so "T.I.T" and "BigAss" are caught but "Class" and "Scunthorpe" are not.
+- Phrases match as whole-word sequences. Phrases that are everyday as names ("Girl On Fire", "Jelly Donut") are listed in `IGNORED`.
+- "1" is read both as i and as l. Repeated letters are collapsed only when that can't create a different word: "fuuck" is caught, but "Niger" isn't read as a slur.
+- The list is English. Names in other scripts are checked for shape only, and the host's *Remove* covers them.
+- The uniqueness key is the tidied name in lower case with spaces removed (NFKC), so "Sam", "SAM" and "S am" are the same name in a room.
+
+False positives are fixed in `additions.ts`, with a test for each one in `filter.test.ts`. The host's *Remove* is the backstop for anything the filter misses.
 
 ## Retention
 
