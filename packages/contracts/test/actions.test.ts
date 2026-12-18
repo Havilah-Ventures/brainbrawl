@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { CommandError, CreateRoomInput, JoinRoomInput, RemovePlayerInput } from '../src';
+import {
+  CloseRoundInput,
+  CommandError,
+  CreateRoomInput,
+  JoinRoomInput,
+  RemovePlayerInput,
+  SubmitAnswerInput,
+} from '../src';
 
 const settings = {
   categories: ['general'],
@@ -46,5 +53,23 @@ describe('CommandError', () => {
   it('is a copy key or stale, nothing else', () => {
     expect(CommandError.options.every((code) => code === 'stale' || code.includes('.'))).toBe(true);
     expect(CommandError.safeParse('not_host').success).toBe(false);
+  });
+});
+
+describe('game inputs', () => {
+  const roundId = '9f1c2c55-3d2a-4c1e-8a57-0b6f6d3f9e11';
+
+  it('accepts an answer slot from 0 to 3, and nothing else', () => {
+    expect(SubmitAnswerInput.safeParse({ roundId, choice: 0 }).success).toBe(true);
+    expect(SubmitAnswerInput.safeParse({ roundId, choice: 3 }).success).toBe(true);
+    expect(SubmitAnswerInput.safeParse({ roundId, choice: 4 }).success).toBe(false);
+    expect(SubmitAnswerInput.safeParse({ roundId, choice: 1.5 }).success).toBe(false);
+    // No client time, ever: the server stamps the answer (ADR-0004).
+    expect(SubmitAnswerInput.safeParse({ roundId, choice: 1, at: 123 }).success).toBe(false);
+  });
+
+  it('takes only a round id to close a round', () => {
+    expect(CloseRoundInput.safeParse({ roundId }).success).toBe(true);
+    expect(CloseRoundInput.safeParse({ roundId: 'r1' }).success).toBe(false);
   });
 });

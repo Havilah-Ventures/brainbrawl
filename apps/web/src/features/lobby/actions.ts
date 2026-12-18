@@ -1,5 +1,6 @@
 'use server';
 
+import { closeRound, startGame, submitAnswer } from '@/server/commands/game';
 import { checkHost, leaveRoom, removePlayer, updateSettings } from '@/server/commands/lobby';
 import { runCommand } from '@/server/request';
 
@@ -20,4 +21,16 @@ export async function leaveRoomAction(input: unknown) {
 
 export async function checkHostAction(input: unknown) {
   return runCommand(checkHost, input);
+}
+
+export async function startGameAction(input: unknown) {
+  return runCommand(startGame, input);
+}
+
+export async function submitAnswerAction(input: unknown) {
+  return runCommand(submitAnswer, input);
+}
+
+export async function closeRoundAction(input: unknown) {
+  return runCommand(closeRound, input);
 }

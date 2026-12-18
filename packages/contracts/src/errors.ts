@@ -15,6 +15,7 @@ export const COMMAND_ERRORS = [
   'setup.player.taken',
   'state.removed.title',
   'lobby.needPlayers',
+  'setup.host.notEnough',
   'question.tooLate',
   'state.error.title',
   'stale',
