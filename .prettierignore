@@ -2,6 +2,8 @@
 pnpm-lock.yaml
 **/database.types.ts
 **/styles/tokens.css
+packages/contracts/src/avatars.ts
+apps/web/public/
 
 # Hand-written prose and approved design references: formatted by hand
 *.md

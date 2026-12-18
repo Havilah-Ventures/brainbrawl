@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="taro-title">
+<title id="taro-title">Taro</title>
+<defs>
+<radialGradient id="taro-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#35C277"/><stop offset="1" stop-color="#0E4A33"/></radialGradient>
+<clipPath id="taro-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#taro-clip)">
+<rect width="128" height="128" fill="url(#taro-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<circle cx="36" cy="36" r="11" fill="#1A1F33" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><g transform="translate(128 0) scale(-1 1)"><circle cx="36" cy="36" r="11" fill="#1A1F33" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /></g>
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#1A1F33" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="64" rx="38" ry="34" fill="#F5F7FF" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="50" cy="64" rx="10" ry="12" fill="#1A1F33"  transform="rotate(-20 50 64)"/><ellipse cx="78" cy="64" rx="10" ry="12" fill="#1A1F33"  transform="rotate(20 78 64)"/><circle cx="51" cy="62" r="4.5" fill="#FFFFFF"  /><circle cx="52" cy="63" r="2.5" fill="#060918"  /><circle cx="77" cy="62" r="4.5" fill="#FFFFFF"  /><circle cx="78" cy="63" r="2.5" fill="#060918"  /><ellipse cx="64" cy="77" rx="5" ry="3.5" fill="#060918"  /><path d="M56 82 Q60 87 64 82 Q68 87 72 82" fill="none" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

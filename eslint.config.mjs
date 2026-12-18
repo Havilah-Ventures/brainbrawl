@@ -1,20 +1,25 @@
 // One ESLint config for the whole repo, run once from the root (`pnpm lint`).
 // The architecture rules below are the machine-checked part of CLAUDE.md:
 // see docs/tech/02-tooling-and-ci.md#enforcing-the-architecture.
-// React, Next and accessibility rules join when apps/web is created (Phase 0 milestone 0.4).
-
+import { fixupPluginRules } from '@eslint/compat';
+import reactX from '@eslint-react/eslint-plugin';
 import js from '@eslint/js';
+import nextPlugin from '@next/eslint-plugin-next';
 import prettier from 'eslint-config-prettier';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import { flatConfigs as importX } from 'eslint-plugin-import-x';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 const TS = ['**/*.{ts,tsx,mts,cts}'];
 const ENGINE = ['packages/game-engine/src/**'];
 const CONTRACTS = ['packages/contracts/src/**'];
 const PACKAGES = ['packages/*/src/**'];
+const WEB = ['apps/web/**/*.{ts,tsx}'];
+const WEB_UI = ['apps/web/src/**/*.tsx'];
 
 /** Banned inside the engine: anything that reads a clock, randomness or the outside world. */
 const impureGlobals = [
@@ -69,7 +74,13 @@ export default defineConfig([
   {
     languageOptions: { globals: { ...globals.node } },
     settings: {
-      'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
+          alwaysTryTypes: true,
+          project: ['apps/*/tsconfig.json', 'packages/*/tsconfig.json'],
+          noWarnOnMultipleProjects: true,
+        }),
+      ],
     },
     rules: {
       'import-x/no-extraneous-dependencies': 'error',
@@ -169,6 +180,78 @@ export default defineConfig([
               message: 'The engine depends only on contracts (ADR-0002).',
             },
           ],
+        },
+      ],
+    },
+  },
+
+  // Web app: React, hooks, Next and accessibility
+  {
+    files: WEB,
+    extends: [reactX.configs['recommended-typescript']],
+    plugins: {
+      'react-hooks': reactHooks,
+      '@next/next': nextPlugin,
+      // jsx-a11y declares ESLint ≤ 9; the compat layer adapts it for ESLint 10.
+      'jsx-a11y': fixupPluginRules(jsxA11y),
+    },
+    languageOptions: { globals: { ...globals.browser } },
+    settings: { 'react-x': { version: 'detect' }, next: { rootDir: 'apps/web/' } },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs['core-web-vitals'].rules,
+      ...jsxA11y.flatConfigs.recommended.rules,
+    },
+  },
+
+  // Architecture: environment variables are read in one place (src/env.ts)
+  {
+    files: WEB,
+    ignores: ['apps/web/src/env.ts', 'apps/web/*.config.ts'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'process',
+          property: 'env',
+          message:
+            'Read environment variables through src/env.ts, which validates them (docs/tech/03).',
+        },
+      ],
+    },
+  },
+
+  // Architecture: UI renders snapshots and copy; it never scores or hard-codes text or colours
+  {
+    files: WEB_UI,
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@brainbrawl/game-engine',
+              message:
+                'Components render snapshots; only @brainbrawl/game-engine/display is allowed here (docs/tech/02).',
+            },
+          ],
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'JSXText[value=/[A-Za-z]/]',
+          message: 'UI text comes from the copy module: t("key") (CLAUDE.md, docs/tech/02).',
+        },
+        {
+          selector: 'JSXAttribute[name.name="className"] Literal[value=/#[0-9a-fA-F]{3,8}\\b/]',
+          message: 'Colours come from tokens: use a theme class, not a hex value.',
+        },
+        {
+          selector:
+            'JSXAttribute[name.name="className"] TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b/]',
+          message: 'Colours come from tokens: use a theme class, not a hex value.',
         },
       ],
     },

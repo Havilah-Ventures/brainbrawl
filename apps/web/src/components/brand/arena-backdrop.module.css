@@ -1,0 +1,27 @@
+/* Nexus Arena backdrop (design guide §8): stage lights from above and below, and a perspective floor grid. */
+.arena {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 55% at 50% -8%, #8b5cf64d 0%, transparent 60%),
+    radial-gradient(80% 40% at 100% 30%, #22d3ee1f 0%, transparent 70%),
+    radial-gradient(90% 45% at 50% 112%, #22d3ee38 0%, transparent 65%), var(--bb-semantic-bg-base);
+}
+
+.arena::after {
+  content: '';
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 42%;
+  background:
+    repeating-linear-gradient(90deg, #22d3ee26 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, #8b5cf626 0 1px, transparent 1px 40px);
+  transform: perspective(320px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+}

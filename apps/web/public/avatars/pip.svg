@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="pip-title">
+<title id="pip-title">Pip</title>
+<defs>
+<radialGradient id="pip-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#22B8DC"/><stop offset="1" stop-color="#0B3B5C"/></radialGradient>
+<clipPath id="pip-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#pip-clip)">
+<rect width="128" height="128" fill="url(#pip-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<path d="M58 32 Q60 18 70 20 Q64 24 66 32 Z" fill="#24306A" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#24306A" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="64" cy="132" rx="26" ry="24" fill="#F5F7FF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="64" rx="38" ry="34" fill="#24306A" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M64 50 Q56 40 46 44 Q32 50 34 68 Q38 92 64 94 Q90 92 94 68 Q96 50 82 44 Q72 40 64 50 Z" fill="#F5F7FF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="51" cy="64" rx="4.95" ry="6.3" fill="#060918"  /><circle cx="52.8" cy="61.3" r="1.8" fill="#FFFFFF"  /><ellipse cx="77" cy="64" rx="4.95" ry="6.3" fill="#060918"  /><circle cx="78.8" cy="61.3" r="1.8" fill="#FFFFFF"  /><polygon points="56,74 72,74 64,84" fill="#FF8A3D" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="78" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/><ellipse cx="86" cy="78" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/>
+</g>
+</svg>

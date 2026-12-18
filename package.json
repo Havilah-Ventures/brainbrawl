@@ -21,15 +21,21 @@
     "format:check": "prettier . --check",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "design:build": "node docs/design/scripts/build-css.mjs && node docs/design/scripts/build-avatars.mjs",
-    "design:check": "node docs/design/scripts/check-contrast.mjs"
+    "design:check": "node docs/design/scripts/check-contrast.mjs",
+    "design:sync": "pnpm --filter @brainbrawl/web design:sync"
   },
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.9",
+    "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "^16.5.2",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import-x": "^4.20.3",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "prettier": "^3.10.3",
     "turbo": "^2.11.17",

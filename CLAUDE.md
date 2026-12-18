@@ -71,7 +71,9 @@ Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by 
 | `pnpm format` | Prettier (Markdown and `docs/` are formatted by hand) |
 | `pnpm typecheck` / `pnpm test` / `pnpm build` / `pnpm dev` | Through Turborepo |
 | `pnpm --filter @brainbrawl/game-engine test` | One package's tests (engine tests run with the 95% coverage gate) |
+| `pnpm dev` | Web app at http://localhost:3000 (Next dev server) |
 | `pnpm design:build` / `pnpm design:check` | Regenerate design files from `tokens.json` / WCAG contrast check |
+| `pnpm design:sync` | Copy tokens, Brawlers and brand assets from `docs/design` into the app; commit the result |
 
 The full planned list is in `docs/tech/02-tooling-and-ci.md#scripts`; add rows here as they land.
 
