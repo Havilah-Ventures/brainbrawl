@@ -1,3 +1,5 @@
+import { compareIds } from './compare';
+
 export interface RankInput {
   playerId: string;
   score: number;
@@ -18,9 +20,7 @@ export interface Standing extends RankInput {
 export function rankPlayers(players: readonly RankInput[]): Standing[] {
   const sorted = [...players].sort(
     (a, b) =>
-      b.score - a.score ||
-      a.correctTMs - b.correctTMs ||
-      (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0),
+      b.score - a.score || a.correctTMs - b.correctTMs || compareIds(a.playerId, b.playerId),
   );
 
   const standings: Standing[] = [];
