@@ -1,0 +1,179 @@
+'use client';
+
+import type { QuestionView } from '@brainbrawl/contracts';
+import { Check, CircleAlert, Hourglass, LoaderCircle } from 'lucide-react';
+import { useEffect } from 'react';
+import { AnswerTile } from '@/components/brand/answer-tile';
+import { TimerRing } from '@/components/brand/timer-ring';
+import { t } from '@/copy';
+import { CATEGORIES } from '@/features/host/categories';
+import { formatPoints } from '@/lib/format';
+import type { MyAnswer } from '@/room/use-game';
+import styles from './game.module.css';
+import { SLOTS, answerLabel } from './parts';
+
+interface QuestionScreenProps {
+  no: number;
+  total: number;
+  question: QuestionView | null;
+  endsAt: number;
+  timeLimitMs: number;
+  now: number;
+  timesUp: boolean;
+  score: number;
+  mine: MyAnswer | null;
+  answered: { answered: number; eligible: number } | null;
+  onAnswer: (choice: number) => void;
+}
+
+const KEYS: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+/** "Checking answers…" only if the close takes longer than this (design guide §10). */
+const CHECKING_AFTER_MS = 600;
+
+/** Screens 7–8: answer fast, see that it's locked, or that time ran out. */
+export function QuestionScreen(props: QuestionScreenProps) {
+  const {
+    no,
+    total,
+    question,
+    endsAt,
+    timeLimitMs,
+    now,
+    timesUp,
+    score,
+    mine,
+    answered,
+    onAnswer,
+  } = props;
+  const canAnswer = !timesUp && mine === null && question !== null;
+  const category = question ? CATEGORIES.find((c) => c.id === question.categoryId) : undefined;
+  const CategoryIcon = category?.icon;
+
+  // Keys 1–4 and A–D answer on laptops (design guide §10).
+  useEffect(() => {
+    if (!canAnswer) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const choice = KEYS[event.key.toLowerCase()];
+      if (choice !== undefined) onAnswer(choice);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [canAnswer, onAnswer]);
+
+  const left = Math.max(0, (endsAt - now) / 1000);
+  const waitingFor = answered ? Math.max(0, answered.eligible - answered.answered) : 0;
+  let status: string | null = null;
+  if (mine?.state === 'locked') {
+    status = `${t('question.lockedAt', { seconds: mine.lockedAtS.toFixed(1) })}${
+      waitingFor > 0
+        ? ` · ${t(waitingFor === 1 ? 'question.waitingForOne' : 'question.waitingForMany', { count: waitingFor })}`
+        : ''
+    }`;
+  }
+
+  return (
+    <div className={styles.screen}>
+      <div className={styles.topbar}>
+        <span className={`${styles.pill} ${styles.count}`}>
+          {t('question.counter', { n: no, total })}
+        </span>
+        {category && CategoryIcon ? (
+          <span className={styles.pill}>
+            <CategoryIcon aria-hidden="true" />
+            {t(category.label)}
+          </span>
+        ) : null}
+        <span
+          className={styles.pill}
+          aria-label={t('question.score', { score: formatPoints(score) })}
+        >
+          <span className={styles.score}>{formatPoints(score)}</span>
+        </span>
+      </div>
+
+      <div className={styles.timer}>
+        <TimerRing secondsLeft={left} totalSeconds={timeLimitMs / 1000} />
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {[10, 5].includes(Math.ceil(left)) ? t('timer.label', { seconds: Math.ceil(left) }) : ''}
+      </p>
+
+      <div className={styles.qcard}>
+        <p className={styles.meta}>
+          {question
+            ? t('question.meta', { n: no, difficulty: t(`difficulty.${question.difficulty}`) })
+            : t('common.loading')}
+        </p>
+        <h2>{question?.text ?? ''}</h2>
+      </div>
+
+      {question ? (
+        <ul className={`${styles.answers} ${styles.answersBottom}`}>
+          {question.options.map((text, slot) => {
+            const picked = mine?.choice === slot;
+            const tag = picked ? (
+              mine.state === 'locking' ? (
+                <>
+                  <LoaderCircle aria-hidden="true" />
+                  {t('question.locking')}
+                </>
+              ) : mine.state === 'locked' ? (
+                <>
+                  <Check aria-hidden="true" />
+                  {t('question.locked')}
+                </>
+              ) : (
+                <>
+                  <CircleAlert aria-hidden="true" />
+                  {t('question.tooLate')}
+                </>
+              )
+            ) : undefined;
+            return (
+              <li key={SLOTS[slot]}>
+                <AnswerTile
+                  slot={SLOTS[slot] ?? 'a'}
+                  text={text}
+                  state={picked ? 'picked' : mine || timesUp ? 'dimmed' : 'idle'}
+                  tag={tag}
+                  label={answerLabel(slot, text, picked ? t('question.yourAnswer') : undefined)}
+                  disabled={!canAnswer}
+                  onSelect={() => {
+                    onAnswer(slot);
+                  }}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+
+      {timesUp && mine?.state !== 'locked' ? (
+        <div className={styles.banner} role="status">
+          <Hourglass aria-hidden="true" />
+          <span>
+            {t('question.timeUp')}
+            {now - endsAt > CHECKING_AFTER_MS ? <small>{t('question.checking')}</small> : null}
+          </span>
+        </div>
+      ) : null}
+
+      {status ? (
+        <p className={styles.status} role="status">
+          {status}
+        </p>
+      ) : answered ? (
+        <p className={styles.footer}>
+          <span className={styles.footerEnd}>
+            <strong>
+              {t('question.progress', { answered: answered.answered, total: answered.eligible })}
+            </strong>
+          </span>
+        </p>
+      ) : null}
+    </div>
+  );
+}

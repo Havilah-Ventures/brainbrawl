@@ -261,6 +261,9 @@ The room runtime (`apps/web/src/room/`) puts these together:
 - A player shows as online by Presence once their phone has appeared in it. Until then (just joined, or before the first sync) the snapshot's `connected`, from the heartbeat, decides, so a new arrival doesn't flash "Reconnecting…".
 - Join, leave and host-change toasts come from comparing consecutive snapshots, not from Presence, so they follow what the server recorded.
 - The phone subscribes, then fetches a snapshot on every (re)subscribe, so nothing sent in between is missed. While the channel is down the screen dims under a "Reconnecting…" banner, with Reload after 20 s.
+- Every snapshot fetch, heartbeat and question fetch returns the database's time; the phone keeps the sample with the fastest round trip as its clock estimate (`clock.ts`). The screen re-reads it five times a second and picks the beat from the snapshot's times (`game-view.ts`), so phones agree on what to show without messages.
+- `round.closed` is applied straight from the broadcast when it's exactly the next state, so every phone's reveal starts together; a snapshot fetch follows for the next round. `round.answered` updates "X of Y answered".
+- The question is fetched at `revealedAt`, never before; a phone that's early is told when to ask again (`retryAfterMs`).
 - The heartbeat runs every 15 s while the page is visible, and once more (with a snapshot) when it becomes visible again. The screen stays awake (Wake Lock) while in the room.
 
 ## Sequences

@@ -6,9 +6,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { checkHostAction } from '@/features/lobby/actions';
 import { loadSnapshot, type SnapshotResult } from '@/features/lobby/load-snapshot';
 import { browserClient } from '@/lib/supabase-browser';
+import { ServerClock } from './clock';
 import {
   HEARTBEAT_MS,
   HOST_AWAY_MS,
+  applyRoundClosed,
   decide,
   isNewer,
   rosterChanges,
@@ -25,6 +27,13 @@ export type RoomView =
 
 export type Connection = 'connecting' | 'live' | 'reconnecting';
 
+/** The latest "X of Y answered" for a round, from `round.answered` broadcasts. */
+export interface AnsweredCount {
+  roundId: string;
+  answered: number;
+  eligible: number;
+}
+
 /**
  * The client room runtime (docs/tech/01, 05): the snapshot is the truth; the private channel
  * room:{id} brings hints and Presence; a heartbeat every 15 s keeps `last_seen_at` fresh.
@@ -33,30 +42,40 @@ export function useRoom(code: string, onNotice: (notice: Notice) => void) {
   const [view, setView] = useState<RoomView>({ at: 'loading' });
   const [presence, setPresence] = useState<PresenceView | null>(null);
   const [connection, setConnection] = useState<Connection>('connecting');
+  const [answered, setAnswered] = useState<AnsweredCount | null>(null);
   const snapshotRef = useRef<RoomSnapshot | null>(null);
+  const [clock] = useState(() => new ServerClock());
   const noticeRef = useRef(onNotice);
 
   useEffect(() => {
     noticeRef.current = onNotice;
   }, [onNotice]);
 
-  const apply = useCallback((result: SnapshotResult) => {
-    if (result.kind === 'notMember') {
-      setView({ at: 'notMember' });
-      return;
-    }
-    if (result.kind === 'error') {
-      // Keep showing what we have; the next hint or heartbeat tries again.
-      if (!snapshotRef.current) setView({ at: 'error' });
-      return;
-    }
-    const prev = snapshotRef.current;
-    const next = result.snapshot;
-    if (!isNewer(prev, next)) return;
-    snapshotRef.current = next;
-    if (prev) for (const notice of rosterChanges(prev, next)) noticeRef.current(notice);
-    setView({ at: 'room', snapshot: next });
-  }, []);
+  const apply = useCallback(
+    (result: SnapshotResult) => {
+      if (result.kind === 'notMember') {
+        setView({ at: 'notMember' });
+        return;
+      }
+      if (result.kind === 'error') {
+        // Keep showing what we have; the next hint or heartbeat tries again.
+        if (!snapshotRef.current) setView({ at: 'error' });
+        return;
+      }
+      clock.record({
+        sentAt: result.sentAt,
+        receivedAt: result.receivedAt,
+        serverNow: result.snapshot.serverNow,
+      });
+      const prev = snapshotRef.current;
+      const next = result.snapshot;
+      if (!isNewer(prev, next)) return;
+      snapshotRef.current = next;
+      if (prev) for (const notice of rosterChanges(prev, next)) noticeRef.current(notice);
+      setView({ at: 'room', snapshot: next });
+    },
+    [clock],
+  );
 
   const refresh = useCallback(() => loadSnapshot(code).then(apply), [code, apply]);
 
@@ -79,7 +98,15 @@ export function useRoom(code: string, onNotice: (notice: Notice) => void) {
     channel.on('broadcast', { event: '*' }, (message) => {
       const event = parseRoomEvent(message.event, message.payload);
       if (!event) return;
+      if (event.event === 'round.answered') setAnswered(event.payload);
       const action = decide(event, snapshotRef.current?.stateVersion ?? 0, playerId);
+      if (event.event === 'round.closed') {
+        const closed = applyRoundClosed(snapshotRef.current, event.payload);
+        if (closed) {
+          snapshotRef.current = closed;
+          setView({ at: 'room', snapshot: closed });
+        }
+      }
       if (action === 'removed') setView({ at: 'removed' });
       else if (action === 'refetch') void refresh();
     });
@@ -112,10 +139,12 @@ export function useRoom(code: string, onNotice: (notice: Notice) => void) {
     if (!roomId) return;
     const beat = () => {
       if (document.visibilityState !== 'visible') return;
+      const sentAt = Date.now();
       void browserClient()
         .rpc('heartbeat', { p_room_id: roomId })
-        .then(({ error }) => {
+        .then(({ data, error }) => {
           if (error) void refresh();
+          else clock.record({ sentAt, receivedAt: Date.now(), serverNow: data });
         });
     };
     const onVisible = () => {
@@ -130,7 +159,7 @@ export function useRoom(code: string, onNotice: (notice: Notice) => void) {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [roomId, refresh]);
+  }, [roomId, refresh, clock]);
 
   // Host gone from Presence for 30 s: ask the server, which checks its own heartbeat first.
   const hostId = snapshot?.room.hostPlayerId ?? null;
@@ -150,5 +179,5 @@ export function useRoom(code: string, onNotice: (notice: Notice) => void) {
     };
   }, [roomId, hostAway, refresh]);
 
-  return { view, presence, connection, refresh };
+  return { view, presence, connection, refresh, clock, answered };
 }
