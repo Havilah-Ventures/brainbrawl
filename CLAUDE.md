@@ -4,7 +4,7 @@ Multiplayer trivia party game for families and friends: one host creates a room,
 
 ## Current status
 
-**Phase 1 (Classic Brawl) in progress.** The strategy, the ADRs, the design guide (PR #1) and the technical plan (PR #2) are approved. Phase 0 is complete. In Phase 1, the engine (1.1) and the schema and functions (1.2) are merged, and 1.3 Rooms is under way. Milestones are listed in `docs/tech/07-testing-and-delivery.md#milestones`. Update this section as milestones complete.
+**Phase 1 (Classic Brawl) in progress.** The strategy, the ADRs, the design guide (PR #1) and the technical plan (PR #2) are approved. Phase 0 is complete. In Phase 1, the engine (1.1), the schema and functions (1.2) and rooms (1.3) are merged, and 1.4, the game loop, is next. Milestones are listed in `docs/tech/07-testing-and-delivery.md#milestones`. Update this section as milestones complete.
 
 ## Read first
 
@@ -76,6 +76,7 @@ Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by 
 | `pnpm db:start` / `pnpm db:stop` | Local Supabase in Docker (Studio at http://localhost:54323) |
 | `pnpm db:reset` / `pnpm db:test` | Rebuild the local database from migrations and seed / pgTAP tests, the integration tests in `supabase/integration`, and the web app's command tests (`*.db.test.ts`) |
 | `pnpm db:new <name>` / `pnpm db:types` | New migration / regenerate `apps/web/src/server/database.types.ts` |
+| `pnpm e2e` | Playwright against local Supabase (`pnpm db:start` first); starts the dev server on port 3005, or reuses one. First run: `pnpm --filter @brainbrawl/web exec playwright install chromium` |
 | `pnpm seed:build` | Validate `supabase/seed/questions/*.json` and regenerate `seed.sql`; commit the result |
 
 The full planned list is in `docs/tech/02-tooling-and-ci.md#scripts`; add rows here as they land.

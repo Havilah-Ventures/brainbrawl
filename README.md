@@ -20,7 +20,7 @@ BrainBrawl is a multiplayer trivia party game for families and friends. One pers
 | Design guide and mockups | Approved |
 | Technical plan | Approved |
 | Phase 0: foundation (repo skeleton, CI, design system, scoring engine, local database) | Done |
-| Phase 1: Classic Brawl, the first playable game | In progress: engine and database done, rooms under way |
+| Phase 1: Classic Brawl, the first playable game | In progress: engine, database and rooms (create, join, live lobby) done; the game loop is next |
 
 ## How a game works
 
@@ -92,7 +92,7 @@ pnpm db:start   # local Supabase in Docker
 pnpm db:test    # database and integration tests
 ```
 
-To run the web app, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in from `pnpm exec supabase status`, then run `pnpm dev`. Never commit a file with values.
+To run the web app, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in from `pnpm exec supabase status`, then run `pnpm dev`. Never commit a file with values. With the app configured, `pnpm e2e` runs the Playwright tests (install Chromium once with `pnpm --filter @brainbrawl/web exec playwright install chromium`).
 
 ## Contributing
 

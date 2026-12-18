@@ -1,0 +1,221 @@
+/* Lobby (design guide §13.5), ported from docs/design/mockups/flow-host.html. */
+
+.codeCard {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: var(--bb-radius-xl);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--bb-semantic-accent-electric) 10%, transparent),
+    color-mix(in srgb, var(--bb-semantic-bg-raised) 90%, transparent) 50%
+  );
+  border: 1px solid var(--bb-semantic-border-subtle);
+}
+.codeLabel {
+  font: var(--bb-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--bb-semantic-text-secondary);
+}
+.codeValue {
+  font: var(--bb-typography-displayXl);
+  font-size: 34px;
+  letter-spacing: 0.1em;
+  background: linear-gradient(180deg, #fff, var(--bb-color-cyan-300));
+  background-clip: text;
+  color: transparent;
+  margin: 4px 0 10px;
+}
+.codeButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qr {
+  width: 132px;
+  height: 132px;
+  padding: 8px;
+  border-radius: var(--bb-radius-md);
+  background: #fff;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--bb-radius-pill);
+  background: var(--bb-semantic-bg-raised);
+  border: 1px solid var(--bb-semantic-border-subtle);
+  font: var(--bb-typography-caption);
+  font-weight: 600;
+  color: var(--bb-semantic-text-secondary);
+}
+.tag svg {
+  width: 14px;
+  height: 14px;
+}
+.edit {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--bb-semantic-accent-electric);
+  border-color: color-mix(in srgb, var(--bb-semantic-accent-electric) 40%, transparent);
+  background: transparent;
+}
+.edit:focus-visible {
+  outline: 3px solid var(--bb-semantic-border-focus);
+  outline-offset: 3px;
+}
+
+.players {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--bb-space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.player {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px 10px;
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-semantic-bg-raised);
+  border: 1px solid var(--bb-semantic-border-subtle);
+  text-align: center;
+  min-width: 0;
+}
+.isYou {
+  border-color: var(--bb-semantic-accent-electric);
+  box-shadow: var(--bb-shadow-glowCyan);
+}
+.empty {
+  background: transparent;
+  border: 2px dashed var(--bb-semantic-border-subtle);
+  color: var(--bb-semantic-text-muted);
+  justify-content: center;
+  min-height: 112px;
+  font: var(--bb-typography-caption);
+}
+.name {
+  font: var(--bb-typography-label);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.playerTag {
+  font: var(--bb-typography-caption);
+  color: var(--bb-semantic-text-secondary);
+}
+.tagYou {
+  color: var(--bb-semantic-accent-electric);
+}
+.tagHost {
+  color: var(--bb-semantic-accent-highlight);
+}
+.tagOffline {
+  color: var(--bb-semantic-text-muted);
+}
+.remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--bb-semantic-text-secondary);
+  border-radius: var(--bb-radius-lg);
+}
+.remove span {
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bb-semantic-bg-input);
+}
+.remove svg {
+  width: 14px;
+  height: 14px;
+}
+.remove:hover span,
+.remove:focus-visible span {
+  background: var(--bb-semantic-feedback-wrong);
+  color: var(--bb-semantic-text-onAccent);
+}
+.remove:focus-visible {
+  outline: 3px solid var(--bb-semantic-border-focus);
+  outline-offset: -3px;
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--bb-radius-lg);
+  background: color-mix(in srgb, var(--bb-semantic-bg-raised) 90%, transparent);
+  border: 1px solid var(--bb-semantic-border-strong);
+  font: var(--bb-typography-bodyStrong);
+}
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bb-semantic-accent-electric);
+  animation: dot 1.2s infinite ease-in-out;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dots i {
+    animation: none;
+  }
+}

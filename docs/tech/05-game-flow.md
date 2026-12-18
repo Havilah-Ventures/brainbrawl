@@ -235,7 +235,7 @@ type RoundResult = {
 
 ### Broadcast messages
 
-One private channel per room, `room:{roomId}`, sent from inside the database functions with `realtime.send`. Each message carries `stateVersion`.
+One private channel per room, `room:{roomId}`, sent from inside the database functions with `realtime.send`. Every message except `round.answered` carries `stateVersion`. The schemas live in `packages/contracts/src/events.ts`; Realtime adds an `id` key to each payload, which the schemas drop.
 
 | Event | Sent by | Payload | Phone does |
 |---|---|---|---|
@@ -243,8 +243,8 @@ One private channel per room, `room:{roomId}`, sent from inside the database fun
 | `round.answered` | `submit_answer` | `{ roundId, answered, eligible }` | Update "X of Y answered". No choice is ever included |
 | `round.closed` | `apply_round_result` | `{ stateVersion, closedAt, result: RoundResult, standings: StandingEntry[] }` | Show the reveal at `closedAt` |
 | `game.started` | `start_game` | `{ stateVersion }` | Fetch a snapshot |
-| `rematch.voted` | `vote_rematch` | `{ playerId, votes }` | Update the meter |
-| `player.removed` | `remove_player` | `{ playerId }` | That player's phone shows the removed screen |
+| `rematch.voted` | `vote_rematch` | `{ playerId, votes, stateVersion }` | Update the meter |
+| `player.removed` | `remove_player` | `{ playerId, stateVersion }` | That player's phone shows the removed screen; the others fetch a snapshot |
 
 Broadcasts are hints (ADR-0004). A phone applies a message only if its `stateVersion` is exactly one more than its own (or it's a `round.answered` count for the current round). On any gap, or after reconnecting, it fetches a snapshot.
 
@@ -253,8 +253,15 @@ Broadcasts are hints (ADR-0004). A phone applies a message only if its `stateVer
 | | Presence (Realtime) | Heartbeat (`last_seen_at`) |
 |---|---|---|
 | Reported by | Each phone, about itself | Each phone, through a database call |
-| Trusted for | The lobby grid, "Reconnecting…" tags, toasts | "Connected" in server rules: start, all answered, host transfer |
+| Trusted for | The lobby grid's "Reconnecting…" tags, and when to ask the server about an absent host | "Connected" in server rules: start, all answered, host transfer |
 | Why both | Instant, but unverified | Slower, but the server checks the session |
+
+The room runtime (`apps/web/src/room/`) puts these together:
+
+- A player shows as online by Presence once their phone has appeared in it. Until then (just joined, or before the first sync) the snapshot's `connected`, from the heartbeat, decides, so a new arrival doesn't flash "Reconnecting…".
+- Join, leave and host-change toasts come from comparing consecutive snapshots, not from Presence, so they follow what the server recorded.
+- The phone subscribes, then fetches a snapshot on every (re)subscribe, so nothing sent in between is missed. While the channel is down the screen dims under a "Reconnecting…" banner, with Reload after 20 s.
+- The heartbeat runs every 15 s while the page is visible, and once more (with a snapshot) when it becomes visible again. The screen stays awake (Wake Lock) while in the room.
 
 ## Sequences
 

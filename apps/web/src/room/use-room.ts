@@ -1,0 +1,154 @@
+'use client';
+
+import { parseRoomEvent, roomTopic, type RoomSnapshot } from '@brainbrawl/contracts';
+import { REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { checkHostAction } from '@/features/lobby/actions';
+import { loadSnapshot, type SnapshotResult } from '@/features/lobby/load-snapshot';
+import { browserClient } from '@/lib/supabase-browser';
+import {
+  HEARTBEAT_MS,
+  HOST_AWAY_MS,
+  decide,
+  isNewer,
+  rosterChanges,
+  type Notice,
+  type PresenceView,
+} from './decide';
+
+export type RoomView =
+  | { at: 'loading' }
+  | { at: 'error' }
+  | { at: 'notMember' }
+  | { at: 'removed' }
+  | { at: 'room'; snapshot: RoomSnapshot };
+
+export type Connection = 'connecting' | 'live' | 'reconnecting';
+
+/**
+ * The client room runtime (docs/tech/01, 05): the snapshot is the truth; the private channel
+ * room:{id} brings hints and Presence; a heartbeat every 15 s keeps `last_seen_at` fresh.
+ */
+export function useRoom(code: string, onNotice: (notice: Notice) => void) {
+  const [view, setView] = useState<RoomView>({ at: 'loading' });
+  const [presence, setPresence] = useState<PresenceView | null>(null);
+  const [connection, setConnection] = useState<Connection>('connecting');
+  const snapshotRef = useRef<RoomSnapshot | null>(null);
+  const noticeRef = useRef(onNotice);
+
+  useEffect(() => {
+    noticeRef.current = onNotice;
+  }, [onNotice]);
+
+  const apply = useCallback((result: SnapshotResult) => {
+    if (result.kind === 'notMember') {
+      setView({ at: 'notMember' });
+      return;
+    }
+    if (result.kind === 'error') {
+      // Keep showing what we have; the next hint or heartbeat tries again.
+      if (!snapshotRef.current) setView({ at: 'error' });
+      return;
+    }
+    const prev = snapshotRef.current;
+    const next = result.snapshot;
+    if (!isNewer(prev, next)) return;
+    snapshotRef.current = next;
+    if (prev) for (const notice of rosterChanges(prev, next)) noticeRef.current(notice);
+    setView({ at: 'room', snapshot: next });
+  }, []);
+
+  const refresh = useCallback(() => loadSnapshot(code).then(apply), [code, apply]);
+
+  useEffect(() => {
+    void loadSnapshot(code).then(apply);
+  }, [code, apply]);
+
+  const snapshot = view.at === 'room' ? view.snapshot : null;
+  const roomId = snapshot?.room.id ?? null;
+  const playerId = snapshot?.me?.playerId ?? null;
+
+  // The room channel: broadcasts from the database, and Presence from each phone.
+  useEffect(() => {
+    if (!roomId || !playerId) return;
+    const supabase = browserClient();
+    let disposed = false;
+    const channel = supabase.channel(roomTopic(roomId), {
+      config: { private: true, presence: { key: playerId } },
+    });
+    channel.on('broadcast', { event: '*' }, (message) => {
+      const event = parseRoomEvent(message.event, message.payload);
+      if (!event) return;
+      const action = decide(event, snapshotRef.current?.stateVersion ?? 0, playerId);
+      if (action === 'removed') setView({ at: 'removed' });
+      else if (action === 'refetch') void refresh();
+    });
+    channel.on('presence', { event: 'sync' }, () => {
+      const here = new Set(Object.keys(channel.presenceState()));
+      setPresence((prev) => ({ here, seen: new Set([...(prev?.seen ?? []), ...here]) }));
+    });
+    void supabase.realtime.setAuth().then(() => {
+      if (disposed) return;
+      channel.subscribe((status) => {
+        if (disposed) return;
+        if (status === REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) {
+          setConnection('live');
+          void channel.track({ online: true });
+          // Catch up on anything sent while we weren't listening.
+          void refresh();
+        } else {
+          setConnection('reconnecting');
+        }
+      });
+    });
+    return () => {
+      disposed = true;
+      void supabase.removeChannel(channel);
+    };
+  }, [roomId, playerId, refresh]);
+
+  // Heartbeat: the server's own view of who is connected (start, all answered, host transfer).
+  useEffect(() => {
+    if (!roomId) return;
+    const beat = () => {
+      if (document.visibilityState !== 'visible') return;
+      void browserClient()
+        .rpc('heartbeat', { p_room_id: roomId })
+        .then(({ error }) => {
+          if (error) void refresh();
+        });
+    };
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      beat();
+      void refresh();
+    };
+    beat();
+    const timer = window.setInterval(beat, HEARTBEAT_MS);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [roomId, refresh]);
+
+  // Host gone from Presence for 30 s: ask the server, which checks its own heartbeat first.
+  const hostId = snapshot?.room.hostPlayerId ?? null;
+  const hostAway =
+    presence !== null &&
+    hostId !== null &&
+    hostId !== playerId &&
+    presence.seen.has(hostId) &&
+    !presence.here.has(hostId);
+  useEffect(() => {
+    if (!roomId || !hostAway) return;
+    const timer = window.setTimeout(() => {
+      void checkHostAction({ roomId }).then(() => refresh());
+    }, HOST_AWAY_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [roomId, hostAway, refresh]);
+
+  return { view, presence, connection, refresh };
+}
