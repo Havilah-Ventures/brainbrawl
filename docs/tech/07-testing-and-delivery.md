@@ -59,7 +59,9 @@ One Playwright test, as ADR-0013 specifies, on the production build against loca
 4. Checks along the way: every phone shows the same question number, the reveal shows the right slot, the leaderboard order matches the expected scores, the podium and awards appear.
 5. Both players vote for a rematch; the host starts it; round 1 of the new game appears with a different question.
 
-Until the game loop lands, a lobby test (`e2e/lobby.spec.ts`, milestone 1.3) covers the room: the host opens a room and sees the code card and QR code; one player joins through the invite link and one by typing the code; all three phones see each other live; the host removes one player behind a confirm, and that phone shows the removed screen; the other player leaves, and the host gets a toast and "Need 2 players" again. Each run first clears the local `rate_limits` table, so repeated runs from one machine don't trip the per-IP limits; it refuses any database that isn't local.
+Steps 1–3 and the first three checks run today in `e2e/game.spec.ts` (milestone 1.4): the host picks all eight categories, since the local seed bank has only two questions in each; the right slot for each round is read from the local database; the final table, a plain list until the podium arrives, is checked against the scores the server stored. The podium, awards and rematch steps join it in milestone 1.5.
+
+A lobby test (`e2e/lobby.spec.ts`, milestone 1.3) covers the room: the host opens a room and sees the code card and QR code; one player joins through the invite link and one by typing the code; all three phones see each other live; the host removes one player behind a confirm, and that phone shows the removed screen; the other player leaves, and the host gets a toast and "Need 2 players" again. Each run first clears the local `rate_limits` table, so repeated runs from one machine don't trip the per-IP limits; it refuses any database that isn't local.
 
 Failures keep a trace and a video. A second scenario (reconnect: close a player's page mid-question and reopen it) is added in the resilience milestone; it stays within the CI time budget.
 

@@ -14,24 +14,30 @@ import { ScreenHeader } from '@/components/ui/screen-header';
 import { Toaster, useToasts } from '@/components/ui/toaster';
 import { t } from '@/copy';
 import { errorText } from '@/features/entry/error-text';
+import { MIN_PLAYERS } from '@/features/entry/limits';
 import { forgetLastRoom } from '@/features/entry/profile';
+import { GameScreen } from '@/features/game/game-screen';
 import { HostSetup } from '@/features/host/host-setup';
 import { cn } from '@/lib/cn';
 import { useWakeLock } from '@/lib/wake-lock';
 import { RELOAD_AFTER_MS, onlineIds, type Notice, type PresenceView } from '@/room/decide';
+import { useGame } from '@/room/use-game';
 import { useRoom, type Connection } from '@/room/use-room';
 import type { SettingsOptions } from '@/server/ruleset';
-import { leaveRoomAction, removePlayerAction, updateSettingsAction } from './actions';
+import {
+  leaveRoomAction,
+  removePlayerAction,
+  startGameAction,
+  updateSettingsAction,
+} from './actions';
 import { CodeCard } from './code-card';
 import styles from './lobby.module.css';
 import { PlayerGrid } from './player-grid';
 import { SettingsSummary } from './settings-summary';
 
-const MIN_PLAYERS = 2;
-
 type Player = RoomSnapshot['players'][number];
 
-/** The room: the lobby for now; the game screens join it in 1.4 (docs/tech/01#why-one-room-route). */
+/** The room: the lobby, then the game, on one route (docs/tech/01#why-one-room-route). */
 export function RoomScreen({ code, options }: { code: string; options: SettingsOptions }) {
   const router = useRouter();
   const { toasts, show, dismiss } = useToasts();
@@ -41,7 +47,8 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
     },
     [show],
   );
-  const { view, presence, connection } = useRoom(code, onNotice);
+  const { view, presence, connection, refresh, clock, answered } = useRoom(code, onNotice);
+  const game = useGame(view.at === 'room' ? view.snapshot : null, clock, refresh, answered);
   const leftRef = useRef(false);
 
   useWakeLock(view.at === 'room');
@@ -52,7 +59,21 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
   }, [view.at, code, router]);
 
   let content;
-  if (view.at === 'room') {
+  if (view.at === 'room' && game.stage && game.stage.kind !== 'lobby') {
+    content = (
+      <div className="flex flex-1 flex-col gap-4">
+        <ReconnectingBanner connection={connection} />
+        <div
+          className={cn(
+            'flex flex-1 flex-col',
+            connection === 'reconnecting' && overlayStyles.frozen,
+          )}
+        >
+          <GameScreen snapshot={view.snapshot} game={game} showToast={show} />
+        </div>
+      </div>
+    );
+  } else if (view.at === 'room') {
     content = (
       <Lobby
         snapshot={view.snapshot}
@@ -260,10 +281,13 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
               size="lg"
               block
               aria-disabled={!enough}
+              disabled={busy}
               onClick={() => {
-                showToast(
-                  enough ? t('lobby.startSoon') : t('lobby.needPlayers', { n: MIN_PLAYERS }),
-                );
+                if (!enough) {
+                  showToast(t('lobby.needPlayers', { n: MIN_PLAYERS }));
+                  return;
+                }
+                void run(() => startGameAction({ roomId }));
               }}
             >
               {enough ? t('lobby.start') : t('lobby.needPlayers', { n: MIN_PLAYERS })}

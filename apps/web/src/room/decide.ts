@@ -17,9 +17,36 @@ export type EventAction = 'ignore' | 'refetch' | 'removed';
  */
 export function decide(event: RoomEvent, version: number, myPlayerId: string): EventAction {
   if (event.event === 'player.removed' && event.payload.playerId === myPlayerId) return 'removed';
-  // Answer counts are drawn by the round screen (1.5); they never change the snapshot version.
+  // Answer counts are drawn by the round screen; they never change the snapshot version.
   if (event.event === 'round.answered') return 'ignore';
   return event.payload.stateVersion > version ? 'refetch' : 'ignore';
+}
+
+type RoundClosed = Extract<RoomEvent, { event: 'round.closed' }>['payload'];
+
+/**
+ * The reveal straight from the broadcast, so every phone shows it at the same moment
+ * (docs/tech/05#broadcast-messages). Only when the message is exactly the next state and closes
+ * the round on screen; otherwise null, and the snapshot fetch catches up.
+ */
+export function applyRoundClosed(
+  snapshot: RoomSnapshot | null,
+  payload: RoundClosed,
+): RoomSnapshot | null {
+  const game = snapshot?.game;
+  if (!snapshot || !game?.round) return null;
+  if (payload.stateVersion !== snapshot.stateVersion + 1) return null;
+  if (game.round.id !== payload.result.roundId) return null;
+  return {
+    ...snapshot,
+    stateVersion: payload.stateVersion,
+    game: {
+      ...game,
+      round: { ...game.round, closedAt: payload.closedAt },
+      result: payload.result,
+      standings: payload.standings,
+    },
+  };
 }
 
 /** Snapshot fetches can finish out of order: never go back to an older state. */

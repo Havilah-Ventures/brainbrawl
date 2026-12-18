@@ -1,40 +1,8 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { createRoom, joinRoom, phone } from './phones';
 
 // The lobby with a host and two players (CLAUDE.md: multiplayer flows are covered by a
-// Playwright test with a host and at least two players). Each phone is its own browser
-// context, so each is its own anonymous user.
-
-async function phone(browser: Browser): Promise<Page> {
-  const context = await browser.newContext();
-  return context.newPage();
-}
-
-async function createRoom(page: Page, name: string): Promise<string> {
-  await page.goto('/host');
-  await page.getByLabel('Your name').fill(name);
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await page.getByRole('button', { name: 'Open the room' }).click();
-  await page.waitForURL(/\/r\/[2-9A-Z]{6}$/);
-  return page.url().slice(-6);
-}
-
-/** Joins through the invite link, or by typing the code as a player reading it off the host. */
-async function joinRoom(
-  page: Page,
-  code: string,
-  name: string,
-  via: 'link' | 'code',
-): Promise<void> {
-  if (via === 'link') {
-    await page.goto(`/join/${code}`);
-  } else {
-    await page.goto('/join');
-    await page.getByLabel('Room code').pressSequentially(code.toLowerCase());
-  }
-  await page.getByLabel('Your name').fill(name);
-  await page.getByRole('button', { name: 'Join the room' }).click();
-  await expect(page.getByRole('heading', { name: `You're in, ${name}!` })).toBeVisible();
-}
+// Playwright test with a host and at least two players).
 
 const players = (page: Page) => page.getByRole('heading', { name: /^Players \d+ \/ 12$/ });
 
