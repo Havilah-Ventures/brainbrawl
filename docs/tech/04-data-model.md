@@ -146,7 +146,7 @@ create index rooms_idle on rooms (last_activity_at) where status <> 'closed';
 ```
 
 - **Codes are unique only among open rooms,** so a closed room's code can come back later. 30⁶ ≈ 730 million codes keeps collisions rare; `create_room` retries on a clash.
-- `settings` is JSON because it is validated as a whole by one `contracts` schema and copied whole into each game. Its shape: `{ categories: string[1..8], difficulty: 'easy'|'mixed'|'hard', questionCount: 5|10|15|20, timeLimitS: 10|15|20|30, familyFriendly: boolean }`, with a `check` on the keys as a second line of defence.
+- `settings` is JSON because it is validated as a whole by one `contracts` schema and copied whole into each game. Its shape is contracts `GameSettings`: `{ categories: string[1..8], difficulty: 'easy'|'mixed'|'hard', questionCount: 5|10|15|20, timeLimitMs: 10000|15000|20000|30000, familyFriendly: boolean }`, with a `check` on the keys as a second line of defence. Times are milliseconds everywhere, as in the engine.
 - **Status:** `lobby` (before the first game) → `playing` → `results` (final screen, rematch vote) → `playing` again on a rematch. `closed` is final.
 
 ### `room_players`
@@ -191,6 +191,7 @@ create table games (
   ruleset_id       text not null,               -- 'classic'
   ruleset_version  smallint not null,           -- 1
   settings         jsonb not null,              -- frozen copy of rooms.settings at start
+  pacing           jsonb not null,              -- the ruleset's pacing, copied so snapshots can carry it
   seed             bigint not null,             -- question order and option shuffles; replays exactly
   question_count   smallint not null,
   status           text not null default 'playing' check (status in ('playing', 'finished', 'abandoned')),
@@ -241,7 +242,7 @@ create table rounds (
   ends_at         timestamptz,     -- revealed_at + time limit
   closed_at       timestamptz,
   correct_choice  smallint,        -- display slot of the right answer; null until closed
-  summary         jsonb,           -- engine output: answers per slot, got-it count, the leaderboard moment
+  summary         jsonb,           -- engine output: { counts, gotIt, moment, players: [{ playerId, correct, points, speedPoints, streakPoints, streak }] }
   unique (game_id, round_no),
   check (status = 'pending' or (intro_at is not null and revealed_at > intro_at and ends_at > revealed_at)),
   check ((status = 'closed') = (closed_at is not null and correct_choice is not null))

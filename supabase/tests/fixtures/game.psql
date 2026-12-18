@@ -1,0 +1,69 @@
+-- Test fixtures, included by test files with \ir. Temporary functions: they vanish with the session.
+-- They insert rows directly as postgres, standing in for the write functions of milestone 1.2b.
+
+create function pg_temp.new_user() returns uuid language sql as $$
+  insert into auth.users (id, instance_id, aud, role, is_anonymous, created_at, updated_at)
+  values (gen_random_uuid(), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', true, now(), now())
+  returning id
+$$;
+
+create function pg_temp.add_player(p_room uuid, p_user uuid, p_name text, p_preset text) returns uuid language sql as $$
+  insert into public.room_players (room_id, user_id, nickname, nickname_key, avatar)
+  values (p_room, p_user, p_name, lower(p_name), jsonb_build_object('kind', 'preset', 'presetId', p_preset))
+  returning id
+$$;
+
+-- A room in the lobby with its host.
+create function pg_temp.new_room(p_code text, p_host uuid) returns uuid language plpgsql as $$
+declare v_room uuid; v_player uuid;
+begin
+  insert into public.rooms (code, settings, created_by)
+  values (p_code, '{"categories":["general"],"difficulty":"mixed","questionCount":5,"timeLimitMs":20000,"familyFriendly":true}', p_host)
+  returning id into v_room;
+  v_player := pg_temp.add_player(v_room, p_host, 'Host', 'bolt');
+  update public.rooms set host_player_id = v_player where id = v_room;
+  return v_room;
+end $$;
+
+-- A 5-round game for every active player, rounds pending, options shown in reverse order.
+create function pg_temp.start_game(p_room uuid) returns uuid language plpgsql as $$
+declare v_game uuid;
+begin
+  insert into public.games (room_id, seq, ruleset_id, ruleset_version, settings, pacing, seed, question_count)
+  select r.id, 1, 'classic', 1, r.settings,
+         '{"introMs":3000,"revealMs":5000,"boardMs":5000,"podiumMs":6000,"awardMs":1500,"closeFallbackMs":1500}',
+         42, 5
+  from public.rooms r where r.id = p_room
+  returning id into v_game;
+  insert into public.game_players (game_id, player_id)
+  select v_game, rp.id from public.room_players rp where rp.room_id = p_room and rp.status = 'active';
+  insert into public.rounds (game_id, round_no, question_id, option_order, time_limit_ms)
+  select v_game, row_number() over (order by q.ref), q.id, '{3,2,1,0}', 20000
+  from (select * from public.questions where status = 'approved' order by ref limit 5) q;
+  update public.rooms set status = 'playing', current_game_id = v_game, state_version = state_version + 1
+  where id = p_room;
+  return v_game;
+end $$;
+
+-- Schedule a round so its question appears at now() + p_reveal_in.
+create function pg_temp.schedule(p_game uuid, p_no int, p_reveal_in interval) returns uuid language sql as $$
+  update public.rounds set status = 'scheduled',
+    intro_at = now() + p_reveal_in - interval '3 seconds',
+    revealed_at = now() + p_reveal_in,
+    ends_at = now() + p_reveal_in + interval '20 seconds'
+  where game_id = p_game and round_no = p_no
+  returning id
+$$;
+
+-- Close a round as the result function will: key, summary and time together.
+create function pg_temp.close(p_round uuid, p_correct int) returns void language sql as $$
+  update public.rounds set status = 'closed', closed_at = now(), correct_choice = p_correct,
+    summary = '{"counts":[0,0,1,0],"gotIt":1,"moment":null,"players":[]}'
+  where id = p_round
+$$;
+
+-- Act as a signed-in player for the rest of the transaction (until reset role).
+create function pg_temp.act_as(p_user uuid) returns void language sql as $$
+  select set_config('request.jwt.claims', jsonb_build_object('sub', p_user, 'role', 'authenticated')::text, true);
+  select set_config('role', 'authenticated', true);
+$$;

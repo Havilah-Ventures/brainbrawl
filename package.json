@@ -27,7 +27,7 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:new": "supabase migration new",
-    "db:test": "supabase test db",
+    "db:test": "supabase test db && vitest run --root supabase",
     "db:types": "supabase gen types typescript --local --schema public > apps/web/src/server/database.types.ts",
     "seed:build": "node supabase/seed/build-seed.ts"
   },
@@ -44,10 +44,12 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "postgres": "4.3.0",
     "prettier": "^3.10.3",
     "supabase": "3.6.0",
     "turbo": "^2.11.17",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   }
 }

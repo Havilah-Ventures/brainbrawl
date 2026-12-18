@@ -5,7 +5,33 @@ export type Database = {
   
   "public": {
           Tables: {
-            "categories": {
+            "answers": {
+                  Row: {
+                    "choice": number,"correct": boolean | null,"id": string,"player_id": string,"points": number | null,"received_at": string,"round_id": string,"speed_points": number | null,"streak_points": number | null,"t_ms": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "choice": number,"correct"?: boolean | null,"id"?: string,"player_id": string,"points"?: number | null,"received_at"?: string,"round_id": string,"speed_points"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null
+                  }
+                  Update: {
+                    "choice"?: number,"correct"?: boolean | null,"id"?: string,"player_id"?: string,"points"?: number | null,"received_at"?: string,"round_id"?: string,"speed_points"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "answers_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "room_players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "answers_round_id_fkey"
+      columns: ["round_id"]
+isOneToOne: false
+      referencedRelation: "rounds"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"categories": {
                   Row: {
                     "id": string,"sort": number
                   }
@@ -15,6 +41,104 @@ export type Database = {
                   }
                   Update: {
                     "id"?: string,"sort"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"game_events": {
+                  Row: {
+                    "created_at": string,"game_id": string | null,"id": number,"payload": NonNullable<Json>,"player_id": string | null,"room_id": string,"round_id": string | null,"state_version": number,"type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"game_id"?: string | null,"id"?: never,"payload"?: NonNullable<Json>,"player_id"?: string | null,"room_id": string,"round_id"?: string | null,"state_version": number,"type": string
+                  }
+                  Update: {
+                    "created_at"?: string,"game_id"?: string | null,"id"?: never,"payload"?: NonNullable<Json>,"player_id"?: string | null,"room_id"?: string,"round_id"?: string | null,"state_version"?: number,"type"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_events_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "games"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_events_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "room_players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_events_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_events_round_id_fkey"
+      columns: ["round_id"]
+isOneToOne: false
+      referencedRelation: "rounds"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"game_players": {
+                  Row: {
+                    "best_streak": number,"correct_count": number,"correct_t_ms": number,"first_round_no": number,"game_id": string,"halftime_rank": number | null,"player_id": string,"prev_rank": number | null,"rank": number,"score": number,"streak": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_streak"?: number,"correct_count"?: number,"correct_t_ms"?: number,"first_round_no"?: number,"game_id": string,"halftime_rank"?: number | null,"player_id": string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
+                  }
+                  Update: {
+                    "best_streak"?: number,"correct_count"?: number,"correct_t_ms"?: number,"first_round_no"?: number,"game_id"?: string,"halftime_rank"?: number | null,"player_id"?: string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_players_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "games"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_players_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "room_players"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"games": {
+                  Row: {
+                    "awards": Json | null,"finished_at": string | null,"id": string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at"?: string,"status"?: string
+                  }
+                  Update: {
+                    "awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing"?: NonNullable<Json>,"question_count"?: number,"room_id"?: string,"ruleset_id"?: string,"ruleset_version"?: number,"seed"?: number,"seq"?: number,"settings"?: NonNullable<Json>,"started_at"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "games_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"metrics_daily": {
+                  Row: {
+                    "day": string,"games_finished": number,"games_started": number,"median_game_s": number | null,"players_per_game": number | null,"players_total": number,"rematch_votes": number,"rematches_started": number,"returning_players": number,"rooms_created": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day": string,"games_finished": number,"games_started": number,"median_game_s"?: number | null,"players_per_game"?: number | null,"players_total": number,"rematch_votes": number,"rematches_started": number,"returning_players": number,"rooms_created": number
+                  }
+                  Update: {
+                    "day"?: string,"games_finished"?: number,"games_started"?: number,"median_game_s"?: number | null,"players_per_game"?: number | null,"players_total"?: number,"rematch_votes"?: number,"rematches_started"?: number,"returning_players"?: number,"rooms_created"?: number
                   }
                   Relationships: [
                     
@@ -39,13 +163,136 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"rate_limits": {
+                  Row: {
+                    "hits": number,"key": string,"window_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hits"?: number,"key": string,"window_start": string
+                  }
+                  Update: {
+                    "hits"?: number,"key"?: string,"window_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"rematch_votes": {
+                  Row: {
+                    "game_id": string,"player_id": string,"voted_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "game_id": string,"player_id": string,"voted_at"?: string
+                  }
+                  Update: {
+                    "game_id"?: string,"player_id"?: string,"voted_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "rematch_votes_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "games"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "rematch_votes_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "room_players"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"room_players": {
+                  Row: {
+                    "avatar": NonNullable<Json>,"avatar_preset_id": string | null,"id": string,"joined_at": string,"last_seen_at": string,"left_at": string | null,"nickname": string,"nickname_key": string,"removed_at": string | null,"room_id": string,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "avatar": NonNullable<Json>,"avatar_preset_id"?: never,"id"?: string,"joined_at"?: string,"last_seen_at"?: string,"left_at"?: string | null,"nickname": string,"nickname_key": string,"removed_at"?: string | null,"room_id": string,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "avatar"?: NonNullable<Json>,"avatar_preset_id"?: never,"id"?: string,"joined_at"?: string,"last_seen_at"?: string,"left_at"?: string | null,"nickname"?: string,"nickname_key"?: string,"removed_at"?: string | null,"room_id"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "room_players_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"rooms": {
+                  Row: {
+                    "closed_at": string | null,"code": string,"created_at": string,"created_by": string,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"state_version": number,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"state_version"?: number,"status"?: string
+                  }
+                  Update: {
+                    "closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"state_version"?: number,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "rooms_current_game_fk"
+      columns: ["current_game_id"]
+isOneToOne: false
+      referencedRelation: "games"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "rooms_host_player_fk"
+      columns: ["host_player_id"]
+isOneToOne: false
+      referencedRelation: "room_players"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"rounds": {
+                  Row: {
+                    "closed_at": string | null,"correct_choice": number | null,"ends_at": string | null,"game_id": string,"id": string,"intro_at": string | null,"option_order": (number)[],"question_id": string,"revealed_at": string | null,"round_no": number,"status": string,"summary": Json | null,"time_limit_ms": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "closed_at"?: string | null,"correct_choice"?: number | null,"ends_at"?: string | null,"game_id": string,"id"?: string,"intro_at"?: string | null,"option_order": (number)[],"question_id": string,"revealed_at"?: string | null,"round_no": number,"status"?: string,"summary"?: Json | null,"time_limit_ms": number
+                  }
+                  Update: {
+                    "closed_at"?: string | null,"correct_choice"?: number | null,"ends_at"?: string | null,"game_id"?: string,"id"?: string,"intro_at"?: string | null,"option_order"?: (number)[],"question_id"?: string,"revealed_at"?: string | null,"round_no"?: number,"status"?: string,"summary"?: Json | null,"time_limit_ms"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "rounds_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "games"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "rounds_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "get_room_snapshot":
+{ Args: { "p_code": string }; Returns: Json
+                           },
+"get_round_question":
+{ Args: { "p_round_id": string }; Returns: Json
+                           },
+"heartbeat":
+{ Args: { "p_room_id": string }; Returns: number
+                           },
+"is_room_member":
+{ Args: { "p_room_id": string }; Returns: boolean
+                           }
           }
           Enums: {
             [_ in never]: never

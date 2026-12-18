@@ -1,6 +1,8 @@
 {
-  "//": "Node scripts for the database: the seed builder. Run directly by Node (type stripping), so imports carry .ts extensions.",
+  "//": "Node scripts and integration tests for the database. Scripts run directly on Node (type stripping), so imports carry .ts extensions.",
   "extends": "../tsconfig.base.json",
-  "compilerOptions": { "types": ["node"] },
-  "include": ["seed/**/*.ts"]
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["seed/**/*.ts", "integration/**/*.ts", "vitest.config.ts"]
 }

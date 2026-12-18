@@ -107,8 +107,9 @@ with check (
 );
 ```
 
-- `is_room_member` is a `security definer` helper with `search_path = ''`, executable by `authenticated`, returning only true or false.
-- Public channels are turned off for the project ("allow public access" disabled), so every channel goes through these policies.
+- `is_room_member` is a `security definer` helper with `search_path = ''`, executable by `authenticated`, returning only true or false. It takes the room id as text, so a malformed topic is a plain "no" rather than an error. The policies also require the topic to start with `room:`.
+- Shared helpers live in an `internal` schema that the API doesn't expose and no role may use directly; security-definer functions call them as their owner.
+- Public channels are turned off for the project ("allow public access" disabled), so every channel goes through these policies. This is a dashboard setting on the hosted project, applied with the production setup in milestone 1.7.
 - A removed player's open connection may still receive messages until it reconnects, because Realtime checks policies when the channel is joined. No message carries anything secret, and their phone switches to the removed screen on `player.removed`.
 
 ## Identity
