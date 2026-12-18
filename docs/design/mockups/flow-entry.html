@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry flow · BrainBrawl mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Entry: Home, Join, Player setup (1–3)</h1>
+      <p class="page-sub">From "grab your phone" to sitting in the lobby in three taps and a name. Specs: design guide §13.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- 1 HOME -->
+    <section class="frame-col">
+      <h2 class="frame-label">1 · Home</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="home-logo">
+            <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+            <p>THINK FAST. PLAY SMART.<br>BEAT YOUR PEOPLE.</p>
+          </div>
+          <div class="crew" aria-hidden="true">
+            <img src="../assets/avatars/fizz.svg" alt="" style="width:76px;left:22px;top:92px">
+            <img src="../assets/avatars/mochi.svg" alt="" style="width:88px;left:84px;top:40px">
+            <img src="../assets/avatars/spark.svg" alt="" style="width:118px;left:136px;top:96px;z-index:2">
+            <img src="../assets/avatars/hoot.svg" alt="" style="width:88px;left:226px;top:36px">
+            <img src="../assets/avatars/pip.svg" alt="" style="width:76px;left:296px;top:100px">
+          </div>
+          <div class="bottom">
+            <a class="btn btn-primary btn-lg btn-block" href="#">Create game</a>
+            <a class="btn btn-secondary btn-lg btn-block" href="#">Join game</a>
+            <p class="fine">2–12 players · no app, no sign-up · <a href="#">How to play</a> · <a href="#">Privacy</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Two choices only. Gold for the host action, purple for joining.</li>
+        <li>The Brawler crew on screen sells "multiplayer" before anyone reads a word.</li>
+        <li>A QR or invite link skips this screen and opens Join with the code filled in.</li>
+      </ul></div>
+    </section>
+
+    <!-- 2 JOIN -->
+    <section class="frame-col">
+      <h2 class="frame-label">2 · Join: enter code</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Join a game</h1></div>
+          <div style="margin-top:40px;display:grid;gap:8px">
+            <h2 class="title">Enter the room code</h2>
+            <p class="lead">It's the 6 characters on your host's screen.</p>
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label class="field-label" for="code">Room code</label>
+            <div class="code-cells" aria-hidden="true"><span class="code-cell">K</span><span class="code-cell">7</span><span class="code-cell">R</span><span class="code-cell is-active"></span><span class="code-cell"></span><span class="code-cell"></span></div>
+          </div>
+          <p class="field-msg"><svg aria-hidden="true"><use href="#i-qr"/></svg>Or point your camera at the host's QR code.</p>
+          <div class="bottom">
+            <button class="btn btn-primary btn-lg btn-block" aria-disabled="true">Join</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The keyboard opens straight away. The field upper-cases and ignores spaces.</li>
+        <li>Joins automatically on the 6th character; the button is a fallback.</li>
+        <li>The code alphabet leaves out look-alikes (O/0/Q, I/1/L), so typos are rarer.</li>
+      </ul></div>
+    </section>
+
+    <!-- 2b JOIN ERROR -->
+    <section class="frame-col">
+      <h2 class="frame-label">2 · Join: can't join</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Join a game</h1></div>
+          <div style="margin-top:40px;display:grid;gap:8px">
+            <h2 class="title">Enter the room code</h2>
+            <p class="lead">It's the 6 characters on your host's screen.</p>
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label class="field-label" for="code2">Room code</label>
+            <div class="code-cells is-error" aria-hidden="true"><span class="code-cell">K</span><span class="code-cell">7</span><span class="code-cell">R</span><span class="code-cell">X</span><span class="code-cell">4</span><span class="code-cell">M</span></div>
+            <p class="field-msg error" role="alert"><svg aria-hidden="true"><use href="#i-alert"/></svg>This room is full (12 of 12). Ask the host to start a new one.</p>
+          </div>
+          <div class="jump" style="margin-top:8px">
+            <div><svg aria-hidden="true"><use href="#i-info"/></svg><span><b style="color:var(--bb-semantic-text-primary)">Other messages here:</b><br>"No room with that code. Check it with your host."<br>"That game has finished. Ask your host for a new code."<br>"Too many tries. Wait a minute and try again."</span></div>
+          </div>
+          <div class="bottom">
+            <button class="btn btn-primary btn-lg btn-block">Try again</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Errors replace guessing: each says what happened and what to do.</li>
+        <li>A game in progress is <strong>not</strong> an error: players can still jump in (see System states).</li>
+        <li>Rate-limit message covers ADR-0006's abuse controls.</li>
+      </ul></div>
+    </section>
+
+    <!-- 3 PLAYER SETUP -->
+    <section class="frame-col">
+      <h2 class="frame-label">3 · Player setup</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Room K7RX4M</h1></div>
+          <div class="field">
+            <label class="field-label" for="nick">Your name <span>3/16</span></label>
+            <input class="input" id="nick" value="Ama" autocomplete="off">
+          </div>
+          <p class="section-label">Pick your Brawler <b>Hoot</b></p>
+          <ul class="picker" role="radiogroup" aria-label="Choose an avatar" data-avatar-picker data-selected="hoot" data-taken="taro,fizz,mango,chip"></ul>
+          <div class="bottom">
+            <button class="btn btn-primary btn-lg btn-block">Join the room</button>
+            <p class="fine">Only your name and Brawler are shared with the room.</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>One screen: name plus Brawler. A free Brawler is pre-selected, so it's one tap after typing.</li>
+        <li>Brawlers already taken in this room are greyed and locked.</li>
+        <li>Hosts see the same screen ("You're hosting") before Host setup.</li>
+        <li>Returning on the same device fills in the last name and Brawler.</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>

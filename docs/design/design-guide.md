@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Status | Step 1 (Foundations) approved. **Step 2 (Avatars and components) for review.** Step 3: all screen specs and mockups |
+| Status | Steps 1 (Foundations) and 2 (Avatars and components) approved. **Step 3 (all screen specs and mockups) for review.** The whole guide then goes for final approval (ADR-0010 gate) |
 | Theme | Nexus Arena (the only Phase 1 arena, [ADR-0010](../adr/0010-visual-identity-and-assets.md)) |
 | Tokens | [`tokens.json`](tokens.json) (W3C DTCG format), the single source of visual truth |
 | Mockups | Open [`mockups/index.html`](mockups/index.html) in a browser |
@@ -25,7 +25,7 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 10. [Screen spec: Question (7–9)](#10-screen-spec-question-79)
 11. [Preset avatars: the Brawlers](#11-preset-avatars-the-brawlers)
 12. [Components](#12-components)
-13. [Screens still to come](#13-screens-still-to-come)
+13. [Screen specs](#13-screen-specs)
 14. [Open decisions](#14-open-decisions)
 15. [Working with the tokens](#15-working-with-the-tokens)
 
@@ -289,7 +289,7 @@ Mockup: [`mockups/question.html`](mockups/question.html), which shows answering,
 | Reveal: wrong or missed | Card shows "Not this time" or "Missed it", +0, streak reset; your tile red with "Your answer"; correct tile glowing | Same |
 | Reconnecting | Thin banner "Reconnecting…" over the current state; the timer keeps showing the server-based estimate | Channel drop |
 
-States not in the mockup (time's up, wrong, missed, closing, reconnecting) will be mocked in step 3 alongside the system states.
+Time's up and wrong are mocked in [`mockups/flow-round.html`](mockups/flow-round.html); reconnecting in [`mockups/states.html`](mockups/states.html).
 
 ### Behaviour
 - **One tap locks.** There's no confirm and no changing your answer. This matches the unique `(round_id, player_id)` rule and keeps it fast. The tile reacts immediately (optimistic "Locking…"), and "Locked" is confirmed when the server returns. If the server rejects the answer (too late), the tile shows "Too late" and the time's-up state.
@@ -356,26 +356,141 @@ Sheet: [`mockups/components.html`](mockups/components.html). Styles live in [`mo
 
 **Copy keys** introduced here: `lobby.code.label` "Room code" · `lobby.copy` "Copy" · `lobby.share` "Share invite" · `lobby.waiting` "Waiting for players…" · `lobby.ready` "Ready" · `lobby.reconnecting` "Reconnecting…" · `lobby.needPlayers` "Need {n} players" · `join.code.notFound` "No room with that code. Check it with your host." · `join.nickname.label` "Your name" · `join.nickname.hint` "This is what everyone sees. No real names needed." · `join.nickname.rejected` "Let's pick a different name." · `setup.familyFriendly.on` "Questions suitable for all ages" · `setup.familyFriendly.off` "Off: questions may suit adults only" · `host.remove.title` "Remove {name}?" · `host.remove.body` "They'll leave the room and can't rejoin this game." · `host.remove.cancel` "Keep" · `host.remove.confirm` "Remove" · `toast.reconnecting` "Reconnecting…" / "Hang tight. Your score is safe." · `toast.copied` "Code copied"
 
-## 13. Screens still to come
+## 13. Screen specs
 
-Step 3 specifies and mocks each of these in the same format as section 10.
+Every Phase 1 screen, in the same shape as section 10. Mockups are linked per group. The Question screen (7–9) is specified in section 10.
 
-| # | Screen | Notes |
-|---|---|---|
-| 1 | Home | Create game (gold), Join game (purple), tagline |
-| 2 | Join | Six-character code (no ambiguous characters such as O/0 and I/1, to be confirmed in the technical plan), QR/deep-link prefill; errors: not found, full, expired |
-| 3 | Player setup | Nickname with server-side filter feedback, avatar picker |
-| 4 | Host setup | Categories (mixable), difficulty, question count, time per question, family-friendly toggle (on by default) |
-| 5 | Lobby | Room code + QR + share, live presence grid, host remove/start, waiting view for non-hosts |
-| 6 | Round intro | "Question 3 of 10", category, 3-2-1 |
-| 10 | Leaderboard | Rank movement between rounds |
-| 11–12 | Podium and awards | Top 3, then Brainiac, Speed Demon, Comeback King, Unlucky Genius |
-| 13 | Final results | Standings, rematch, shareable result card (nicknames and scores only, ADR-0009) |
-| 14 | System states | Reconnecting, late join, removed by host, offline, generic error, room expired |
+### Flow
+
+```
+Home ─┬─ Create ─► Player setup (host) ─► Host setup ─► Lobby (host) ──┐
+      └─ Join ───► Join code ──────────► Player setup ─► Lobby (player) ┤
+                         (game running? ─► Late join) ──────────────────┤
+                                                                        ▼
+  ┌──► Round intro ─► Question ─► Locked in / Time's up ─► Reveal ─► Leaderboard ──┐
+  └───────────────────────────────── next question ◄───────────────────────────────┘
+                                         after the last question
+                                                    ▼
+                     Podium ─► Awards ─► Final results ─► Rematch (back to Round intro)
+```
+
+**Pacing** (display time per beat, set by the server, so every phone moves together): round intro ≈ 3 s · question = the time limit · reveal ≈ 5 s · leaderboard ≈ 5 s · podium ≈ 6 s · awards ≈ 1.5 s each. A 10-question, 20 s game runs ≈ 6 minutes. The exact values belong in the ruleset and are settled in the technical plan.
+
+**Wake Lock:** from the lobby to the final results, the screen stays awake where the browser supports it.
+
+### 1. Home
+Mockup: [`flow-entry.html`](mockups/flow-entry.html)
+
+- **Purpose:** start or join a game in one tap.
+- **Layout:** logo lockup and tagline → Brawler crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–12 players · no app, no sign-up · How to play · Privacy).
+- **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
+- **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–12 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.resume` "Back to your game in {code}"
+
+### 2. Join
+Mockup: [`flow-entry.html`](mockups/flow-entry.html)
+
+- **Purpose:** get from a code to a room.
+- **Layout:** back + title → "Enter the room code" → six-cell code field → QR hint → *Join* (pinned above the keyboard).
+- **States:** typing · checking (button spinner) · error · rate-limited.
+- **Behaviour:** the field auto-focuses, upper-cases and drops spaces and look-alike characters. The code alphabet leaves out **0/O/Q and 1/I/L** (to confirm in the technical plan). It submits on the 6th character. A game already running is **not** an error: the player goes on to Player setup, then Late join.
+- **Errors:** `join.error.notFound` "No room with that code. Check it with your host." · `join.error.full` "This room is full ({n} of 12). Ask the host to start a new one." · `join.error.ended` "That game has finished. Ask your host for a new code." · `join.error.rateLimited` "Too many tries. Wait a minute and try again."
+- **Copy:** `join.title` "Join a game" · `join.heading` "Enter the room code" · `join.lead` "It's the 6 characters on your host's screen." · `join.qrHint` "Or point your camera at the host's QR code." · `join.submit` "Join"
+
+### 3. Player setup
+Mockup: [`flow-entry.html`](mockups/flow-entry.html)
+
+- **Purpose:** choose how you appear: a name and a Brawler. Nothing else is collected (ADR-0009).
+- **Layout:** back + room code → name field with counter → "Pick your Brawler" with the chosen name → 6 × 4 picker → *Join the room* → privacy line.
+- **Behaviour:** a random free Brawler is pre-selected. Taken Brawlers are greyed with a lock and announced as "taken". The name is checked on the server when submitted; the filter message never repeats the word. The device remembers the last name and Brawler. Hosts see this screen first, titled "You're hosting".
+- **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your Brawler" · `setup.player.taken` "{name}, taken" · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and Brawler are shared with the room."
+
+### 4. Host setup
+Mockup: [`flow-host.html`](mockups/flow-host.html)
+
+- **Purpose:** pick the game in seconds, or accept the defaults and go.
+- **Layout (scrolls, button pinned):** categories (8 chips, 2 columns, "Select all") → difficulty → questions → time per question → family-friendly → time estimate → *Open the room*.
+- **Defaults:** General Knowledge (broad, and quick to change) · Mixed · 10 questions · 20 s · family-friendly on. A host can tap *Open the room* without touching anything.
+- **Behaviour:** at least one category stays selected; tapping the last one shows "Pick at least one category". The time estimate updates live. Settings stay editable from the lobby until the game starts.
+- **Copy:** `setup.host.title` "Set up your brawl" · `setup.host.categories` "Categories" · `setup.host.selectAll` "Select all" · `setup.host.minOne` "Pick at least one category" · `setup.host.difficulty` "Difficulty" (`easy` / `mixed` / `hard`) · `setup.host.questions` "Questions" · `setup.host.time` "Time per question" · `setup.host.estimate` "About {min} minutes · {n} questions" · `setup.host.submit` "Open the room"
+
+### 5. Lobby
+Mockup: [`flow-host.html`](mockups/flow-host.html)
+
+- **Purpose:** get everyone in, then start.
+- **Host view:** a code card (code, Copy, Invite, QR) → settings summary with *Edit* → "Players n / 12" grid → *Start brawl*.
+- **Player view:** your Brawler, big → "You're in, {name}!" → "Waiting for {host} to start" → settings summary (read-only) → player grid. A *Leave* icon sits top-left, behind a confirm.
+- **Realtime:** Presence drives the grid and the Reconnecting tags. Joins and leaves show toasts. Snapshot on load and on reconnect (ADR-0004).
+- **Rules:** Start needs ≥ 2 connected players ("Need 2 players" otherwise). Offline players at start are skipped, and can join late. The host can remove anyone except themselves, through a confirm dialog.
+- **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}!" · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / 12" · `lobby.start` "Start brawl" · `lobby.edit` "Edit" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
+
+### 6. Round intro
+Mockup: [`flow-round.html`](mockups/flow-round.html)
+
+- **Purpose:** a beat of anticipation, and a fair start: everyone's question opens at the same server time.
+- **Layout:** progress pips → "Question" → huge number → "of 10" → category in a glowing hexagon → "Get ready… 3".
+- **Behaviour:** about 3 s, then the question. `revealed_at` is set after the intro, so it never uses answer time. The last round reads "Final question" with a gold number.
+- **Copy:** `intro.kicker` "Question" · `intro.final` "Final question" · `intro.of` "of {total}" · `intro.ready` "Get ready… {n}"
+
+### 8–9. Time's up and reveal variants
+Mockup: [`flow-round.html`](mockups/flow-round.html) (and section 10)
+
+- **Time's up:** tiles lock and dim, the timer greys out, and "Time's up!" shows (plus "Checking answers…" after 600 ms).
+- **Wrong:** "Not this time", +0, "Your {n}-answer streak ended. Shake it off!" (only when a streak of 2+ ended), the explanation, your tile red with ✕ "Your answer", and the correct tile green with ✓.
+- **Missed:** same as wrong, titled "Missed it".
+
+### 10. Leaderboard
+Mockup: [`flow-round.html`](mockups/flow-round.html)
+
+- **Purpose:** the social payoff of each round: who's up, who's down.
+- **Layout:** progress pips → "Standings · after Q{n} of {total}" → one *moment* banner → rows (rank, movement, Brawler, name and streak, score) → "Question {n} in {s}…".
+- **Behaviour:** rows slide to their new order over 700 ms (instant under reduced motion). With more than 8 players: top 5, a gap marker, then your row with one neighbour above and below. The engine picks one moment per round, in priority: everyone correct → biggest climb (≥ 2 places) → longest active streak (≥ 3) → none.
+- **Copy:** `board.title` "Standings" · `board.after` "after Q{n} of {total}" · `board.next` "Question {n} in {s}…" · `board.last` "Final results in {s}…" · `moment.climb` "{name} climbs {n} places!" · `moment.streak` "{name} is on a {n}-answer streak!" · `moment.allCorrect` "Everyone got it!"
+
+### 11. Podium
+Mockup: [`flow-finale.html`](mockups/flow-finale.html)
+
+- **Purpose:** crown the winner in front of everyone.
+- **Layout:** "Brawl champion" / "{name} wins!" → podium with 2nd · 1st · 3rd (numbers and "1ST / 2ND / 3RD" on the pedestals) → "Awards in {s}…".
+- **Behaviour:** 3rd, then 2nd, then a pause, then 1st with the crown and sparks. Ties share a pedestal. With 2 players, only 1st and 2nd. Reduced motion: all together, no sparks.
+- **Copy:** `podium.kicker` "Brawl champion" · `podium.wins` "{name} wins!" · `podium.tie` "It's a tie!" · `podium.next` "Awards in {s}…"
+
+### 12. Awards
+Mockup: [`flow-finale.html`](mockups/flow-finale.html)
+
+- **Layout:** "Awards" / "The stories behind the scores" → up to four cards (hexagon badge with icon, name, reason with a number, winner).
+- **Rules** (ADR-0005; final thresholds in section 14): Brainiac = highest score · Speed Demon = lowest average `t` on correct answers, needs ≥ 3 correct · Comeback King = biggest rank gain from halftime to the end, ≥ 2 places · Unlucky Genius = most correct answers outside the top 3, needs ≥ 4 players. An award whose rule isn't met is left out. One player can win several.
+- **Copy:** `award.brainiac` "Brainiac" / "Highest score · {score}" · `award.speed` "Speed Demon" / "Fastest correct answers · avg {s} s" · `award.comeback` "Comeback King" / "{from} at halftime → {to}" · `award.unlucky` "Unlucky Genius" / "{n} right, still {place}. Too careful!"
+
+### 13. Final results and share card
+Mockup: [`flow-finale.html`](mockups/flow-finale.html)
+
+- **Your card:** place ("2nd of 8"), a one-line reaction ("So close. 1,730 behind Zara." / "Champion!" / "Great game!"), then points · correct · best streak.
+- **Standings:** top 4, plus "See all {n}".
+- **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The host's primary button reads *Start rematch ({n} ready)*, with *Change settings* beside it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
+- **Share:** a 1080 × 1350 PNG drawn in the browser from the same tokens: the champion, the top 4 with Brawlers and scores, the sharer's row ringed, and the game's length and categories. Nicknames, Brawlers and scores only (ADR-0009). Shared through the Web Share API, with download as the fallback.
+- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.share` "Share" · `final.leave` "Leave"
+
+### 14. System states
+Mockup: [`states.html`](mockups/states.html)
+
+| State | Trigger | What the player sees | Next step |
+|---|---|---|---|
+| Reconnecting | Realtime channel drops | Current screen dimmed and frozen, toast "Reconnecting… Hang tight. Your score is safe." | Auto-resync from the snapshot; "Reload" after 20 s |
+| Late join | Joining a running game | Your Brawler, "The brawl's already on!", "You'll jump in at question {n} of {total}", how missed questions score | Waits for the next round intro |
+| Removed | Host removes you | "You've been removed from this room", neutral, no reason | Create a game · Home |
+| Room closed | Room expired or long finished | "This room has closed" | Create a game · Home |
+| Offline | No network | "You're offline" | Try again (also retries automatically) |
+| Error | Unexpected failure | "Something went wrong" + short reference id (matches Sentry, ADR-0013) | Try again · Home |
+| Host left | Host disconnects for good | Toast "{old} left. {new} is the host now." | Game continues |
+
+**Copy:** `state.reconnecting.*` · `state.late.title` "The brawl's already on!" · `state.late.at` "You'll jump in at question {n} of {total}." · `state.late.missed` "Questions you missed give 0 points. You don't lose anything, so you can still climb." · `state.removed.title` "You've been removed from this room" · `state.removed.body` "The host removed you from this game. You can start your own game or join another one." · `state.closed.title` "This room has closed" · `state.offline.title` "You're offline" · `state.error.title` "Something went wrong" · `state.error.body` "We couldn't load the game. Check your connection and try again." · `state.error.ref` "Ref: {id}" · `toast.newHost` "{old} left. {new} is the host now."
+
+### Larger screens
+Phase 1 is designed for phones. On tablets and laptops the same layouts sit in a centred column (max 480 px) on the full-width arena backdrop. A dedicated "TV mode" for a shared screen is a later idea, not Phase 1.
 
 ## 14. Open decisions
 
-Proposed defaults, to be confirmed before step 3 finishes. The award rules get stored in the ruleset (ADR-0005).
+Proposed defaults, to be confirmed with this guide's approval. Award rules and pacing get stored in the ruleset (ADR-0005); the rest feeds the technical plan.
 
 | Decision | Proposed default |
 |---|---|
@@ -383,6 +498,12 @@ Proposed defaults, to be confirmed before step 3 finishes. The award rules get s
 | Comeback King threshold | Biggest rank gain from the midpoint to the end, only awarded for a gain of at least 2 places |
 | Host leaves mid-game | The game keeps going; the next player in join order becomes host (to be confirmed in the technical plan) |
 | Removed players | Can't rejoin the same game (shown in the remove dialog). They can join the next game or a rematch. To confirm in the technical plan |
+| Room code alphabet | 6 characters without look-alikes (no 0/O/Q, 1/I/L): about 30<sup>6</sup> ≈ 730 million codes |
+| Default categories | General Knowledge only pre-selected; Select all is one tap |
+| Late join | Allowed until the last question opens. Missed questions score 0 and break streaks, with no penalty |
+| Rematch | A player vote with a host start; same room, players and settings, fresh questions. Votes are logged as the rematch metric |
+| Leaderboard moments | One per round, picked by the engine: everyone correct → biggest climb (≥ 2) → longest streak (≥ 3) |
+| Share card | Drawn in the browser (no server image service). Domain line added once a domain exists |
 | Sound | Designed now (tick in the last 5 s, lock, correct, wrong, podium fanfare), produced in the polish milestone from licensed or original audio. Muted by default until the player taps, as browsers require |
 
 ## 15. Working with the tokens

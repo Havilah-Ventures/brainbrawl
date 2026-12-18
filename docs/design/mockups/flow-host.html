@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host setup and lobby · BrainBrawl mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Host setup and Lobby (4–5)</h1>
+      <p class="page-sub">The host picks the game in one scrolling screen, then everyone gathers in the lobby. Specs: design guide §13.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- 4 HOST SETUP (full scroll height) -->
+    <section class="frame-col">
+      <h2 class="frame-label">4 · Host setup <span class="frame-note">(full scroll)</span></h2>
+      <div class="phone arena tall">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Set up your brawl</h1></div>
+
+          <p class="section-label">Categories <b>3 selected</b></p>
+          <ul class="chips">
+            <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-general"/></svg>General Knowledge<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-sports"/></svg>Sports<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-music"/></svg>Music<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-movies"/></svg>Movies &amp; TV<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-science"/></svg>Science<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-geo"/></svg>Geography<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-history"/></svg>History<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#c-weird"/></svg>Fun &amp; Weird<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          </ul>
+          <button class="tag-chip edit" style="align-self:flex-start">Select all</button>
+
+          <p class="section-label">Difficulty</p>
+          <div class="segmented" role="radiogroup" aria-label="Difficulty"><button role="radio" aria-checked="false">Easy</button><button role="radio" aria-checked="true">Mixed</button><button role="radio" aria-checked="false">Hard</button></div>
+
+          <p class="section-label">Questions</p>
+          <div class="segmented" role="radiogroup" aria-label="Number of questions"><button role="radio" aria-checked="false">5</button><button role="radio" aria-checked="true">10</button><button role="radio" aria-checked="false">15</button><button role="radio" aria-checked="false">20</button></div>
+
+          <p class="section-label">Time per question</p>
+          <div class="segmented" role="radiogroup" aria-label="Seconds per question"><button role="radio" aria-checked="false">10 s</button><button role="radio" aria-checked="false">15 s</button><button role="radio" aria-checked="true">20 s</button><button role="radio" aria-checked="false">30 s</button></div>
+
+          <div class="switch-row"><div><b>Family-friendly</b><small>Questions suitable for all ages</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Family-friendly"></button></div>
+
+          <div class="bottom">
+            <p class="fine" style="font-size:13px"><svg aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-clock"/></svg> About 6 minutes · 10 questions</p>
+            <button class="btn btn-primary btn-lg btn-block">Open the room</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Everything has a sensible default (Mixed, 10, 20 s, family-friendly on), so "Open the room" works without touching anything.</li>
+        <li>At least one category stays selected; tapping the last one does nothing and says so.</li>
+        <li>Presets only, no free numbers (ADR-0005). The time estimate updates live.</li>
+        <li>The button stays pinned to the bottom while the list scrolls.</li>
+      </ul></div>
+    </section>
+
+    <!-- 5 LOBBY HOST -->
+    <section class="frame-col">
+      <h2 class="frame-label">5 · Lobby: host</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="lobby-code">
+            <div class="room-code">
+              <span class="room-code-label">Room code</span>
+              <span class="room-code-value" aria-label="Room code K 7 R X 4 M">K7RX4M</span>
+              <div class="btns">
+                <button class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+                <button class="btn btn-secondary"><svg aria-hidden="true"><use href="#i-share"/></svg>Invite</button>
+              </div>
+            </div>
+            <div class="qr" data-qr role="img" aria-label="QR code to join room K7RX4M"></div>
+          </div>
+
+          <div class="summary">
+            <span class="tag-chip"><svg aria-hidden="true"><use href="#c-general"/></svg>3 categories</span>
+            <span class="tag-chip">Mixed</span><span class="tag-chip">10 Q</span><span class="tag-chip">20 s</span><span class="tag-chip">Family</span>
+            <button class="tag-chip edit"><svg aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button>
+          </div>
+
+          <p class="section-label">Players <b>5 / 12</b></p>
+          <ul class="players" data-host-view="1" data-slots="6" data-players='[["taro","Dad","host,you"],["hoot","Ama",""],["fizz","Kwesi_the_Great",""],["chip","Tobi","offline"],["mango","Zara",""]]'></ul>
+
+          <div class="bottom">
+            <button class="btn btn-primary btn-lg btn-block">Start brawl</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The code and QR are the biggest thing on screen: the host holds the phone up or reads the code out.</li>
+        <li>"Invite" opens the phone's share sheet with a join link; "Copy" copies the code.</li>
+        <li>Settings stay editable until the game starts.</li>
+        <li>Players appear live (Presence). The host can remove anyone, with a confirm.</li>
+        <li>Start needs 2+ players; with one it reads "Need 2 players". Offline players are skipped at start.</li>
+      </ul></div>
+    </section>
+
+    <!-- 5b LOBBY PLAYER -->
+    <section class="frame-col">
+      <h2 class="frame-label">5 · Lobby: player</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Leave room"><svg aria-hidden="true"><use href="#i-exit"/></svg></a><h1>Room K7RX4M</h1></div>
+          <div class="center" style="display:grid;justify-items:center;gap:10px;margin-top:6px">
+            <span class="avatar is-you" style="--s:96px"><img src="../assets/avatars/hoot.svg" alt=""></span>
+            <h2 class="title">You're in, Ama!</h2>
+          </div>
+          <div class="waiting" role="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Waiting for Dad to start</div>
+
+          <div class="summary" style="justify-content:center">
+            <span class="tag-chip"><svg aria-hidden="true"><use href="#c-general"/></svg>General, Music, Geography</span>
+            <span class="tag-chip">Mixed</span><span class="tag-chip">10 Q</span><span class="tag-chip">20 s</span>
+          </div>
+
+          <p class="section-label">Players <b>5 / 12</b></p>
+          <ul class="players" data-players='[["hoot","Ama","you"],["taro","Dad","host"],["fizz","Kwesi_the_Great",""],["chip","Tobi","offline"],["mango","Zara",""]]'></ul>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Your own Brawler, big: confirmation that you made it.</li>
+        <li>Players see the settings but can't change them.</li>
+        <li>Leaving asks for confirmation; your spot (and Brawler) is freed.</li>
+        <li>Screen stays awake (Wake Lock) so phones don't sleep in the lobby.</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>
