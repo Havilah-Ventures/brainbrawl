@@ -61,7 +61,17 @@ docs/                    Strategy, ADRs, design
 
 ## Commands
 
-_To be filled in when Phase 0 scaffolds the repo (pnpm + Turborepo)._
+Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by itself.
+
+| Command | Does |
+|---|---|
+| `pnpm install` | Install; refuses packages published in the last day and unapproved install scripts |
+| `pnpm check` | Format check, lint, typecheck, tests: run before every PR |
+| `pnpm lint` / `pnpm lint:fix` | ESLint over the whole repo, including the architecture rules |
+| `pnpm format` | Prettier (Markdown and `docs/` are formatted by hand) |
+| `pnpm typecheck` / `pnpm test` / `pnpm build` / `pnpm dev` | Through Turborepo |
+
+The full planned list is in `docs/tech/02-tooling-and-ci.md#scripts`; add rows here as they land.
 
 ## Environment notes
 

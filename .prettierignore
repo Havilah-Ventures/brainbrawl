@@ -1,0 +1,8 @@
+# Generated
+pnpm-lock.yaml
+**/database.types.ts
+**/styles/tokens.css
+
+# Hand-written prose and approved design references: formatted by hand
+*.md
+docs/

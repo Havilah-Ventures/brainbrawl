@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain guards (docs/tech/02-tooling-and-ci.md#toolchain)
+# Hold back versions published in the last day (minutes).
+minimumReleaseAge: 1440
+
+# Dependency install scripts are blocked unless listed here with `true`.
+allowBuilds: {}
