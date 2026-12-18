@@ -42,6 +42,12 @@ Run by `supabase test db` against a freshly reset local database, as several use
 
 Time-dependent tests use timestamps set relative to `now()` in the test transaction, so they don't need to sleep.
 
+`pnpm db:test` also runs integration tests in `supabase/integration` (Vitest, against the same database):
+
+- **Snapshot contract:** real `get_room_snapshot` output at each stage of a game parses with contracts `RoomSnapshot`.
+- **Full game:** create, join, plan, start, answer, close early and at the deadline, finish, vote and rematch, through the real write functions and the real engine. The stored scores equal the engine's, every `round.closed` message parses with contracts, and the rematch gets fresh questions.
+- **Simultaneous joins:** two connections take the 12th place at once; the second waits on the room lock and is refused.
+
 ## End-to-end test
 
 One Playwright test, as ADR-0013 specifies, on the production build against local Supabase:

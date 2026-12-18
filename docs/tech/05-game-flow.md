@@ -110,15 +110,17 @@ Commands are server actions that run the four steps in the [repository structure
 | `removePlayer(playerId)` | Host | — | `remove_player` | — |
 | `leaveRoom()` | Player | — | `leave_room` (passes the host on) | — |
 | `checkHost()` | Any member | — | `transfer_host_if_absent` | — |
-| `startGame()` | Host | `planGame` | `start_game` | `lobby.needPlayers` |
+| `startGame()` | Host | `planGame` | `load_game_start`, then `start_game` | `lobby.needPlayers` |
 | `submitAnswer(roundId, choice)` | Eligible player | `closeRound` if this was the last answer | `submit_answer`, then possibly `apply_round_result` | `question.tooLate` |
-| `closeRound(roundId)` | Any member | `closeRound` | `apply_round_result` | `too_early` (silent; the phone waits) |
+| `closeRound(roundId)` | Any member | `closeRound` | `load_round_for_close`, then `apply_round_result` | `too_early` (silent; the phone waits) |
 | `voteRematch()` | Game player, in results | — | `vote_rematch` | — |
 | `get_room_snapshot(code)` | Member (direct call) | — | — | not a member |
 | `get_round_question(roundId)` | Member (direct call) | — | — | `retryAfterMs` |
 | `heartbeat(roomId)` | Member (direct call, every 15 s) | — | `heartbeat` | — |
 
 All write functions are called with the server's secret key and the user id from the verified session; players can't execute them at all ([environments](03-environments-and-secrets.md#why-the-server-needs-the-secret-key-at-all-p7)).
+
+Functions raise errors as their message. A dotted message is a copy key the phone shows (`join.error.full`, `state.removed.title`). A snake_case message means the request doesn't fit the room's state, which a phone with a current snapshot never sends: `not_a_member`, `not_host`, `already_running`, `already_answered`, `not_in_results`, `cannot_remove_self`, `not_found`, `settings_locked`, `invalid_choice`, `plan_mismatch`. The phone fetches a snapshot and carries on, showing `state.error` only if that fails. `apply_round_result` returns `applied`, `closed` (already closed: a no-op), `too_early` or `stale` instead of raising.
 
 ## Engine API
 
@@ -238,7 +240,7 @@ One private channel per room, `room:{roomId}`, sent from inside the database fun
 |---|---|---|---|
 | `room.changed` | join, leave, remove, settings, host change | `{ stateVersion }` | Fetch a snapshot (lobby changes are rare and small) |
 | `round.answered` | `submit_answer` | `{ roundId, answered, eligible }` | Update "X of Y answered". No choice is ever included |
-| `round.closed` | `apply_round_result` | `RoundResult` + standings | Show the reveal at `closedAt` |
+| `round.closed` | `apply_round_result` | `{ stateVersion, closedAt, result: RoundResult, standings: StandingEntry[] }` | Show the reveal at `closedAt` |
 | `game.started` | `start_game` | `{ stateVersion }` | Fetch a snapshot |
 | `rematch.voted` | `vote_rematch` | `{ playerId, votes }` | Update the meter |
 | `player.removed` | `remove_player` | `{ playerId }` | That player's phone shows the removed screen |

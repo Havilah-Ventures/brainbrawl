@@ -111,14 +111,14 @@ isOneToOne: false
                   ]
                 },"games": {
                   Row: {
-                    "awards": Json | null,"finished_at": string | null,"id": string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at": string,"status": string
+                    "answer_grace_ms": number,"awards": Json | null,"finished_at": string | null,"id": string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at": string,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at"?: string,"status"?: string
+                    "answer_grace_ms"?: number,"awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at"?: string,"status"?: string
                   }
                   Update: {
-                    "awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing"?: NonNullable<Json>,"question_count"?: number,"room_id"?: string,"ruleset_id"?: string,"ruleset_version"?: number,"seed"?: number,"seq"?: number,"settings"?: NonNullable<Json>,"started_at"?: string,"status"?: string
+                    "answer_grace_ms"?: number,"awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing"?: NonNullable<Json>,"question_count"?: number,"room_id"?: string,"ruleset_id"?: string,"ruleset_version"?: number,"seed"?: number,"seq"?: number,"settings"?: NonNullable<Json>,"started_at"?: string,"status"?: string
                   }
                   Relationships: [
                     {
@@ -281,7 +281,16 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "get_room_snapshot":
+            "add_late_player":
+{ Args: { "p_first_round_no": number,"p_game_id": string,"p_player_id": string,"p_rank": number }; Returns: undefined
+                           },
+"apply_round_result":
+{ Args: { "p_answer_count": number,"p_latest_received_at": number,"p_outcome": Json,"p_round_id": string,"p_user_id": string }; Returns: Json
+                           },
+"create_room":
+{ Args: { "p_avatar": Json,"p_nickname": string,"p_nickname_key": string,"p_settings": Json,"p_user_id": string }; Returns: Json
+                           },
+"get_room_snapshot":
 { Args: { "p_code": string }; Returns: Json
                            },
 "get_round_question":
@@ -290,8 +299,41 @@ isOneToOne: false
 "heartbeat":
 { Args: { "p_room_id": string }; Returns: number
                            },
+"hit_rate_limit":
+{ Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
+                           },
 "is_room_member":
 { Args: { "p_room_id": string }; Returns: boolean
+                           },
+"join_room":
+{ Args: { "p_avatar": Json,"p_code": string,"p_nickname": string,"p_nickname_key": string,"p_user_id": string }; Returns: Json
+                           },
+"leave_room":
+{ Args: { "p_room_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"load_game_start":
+{ Args: { "p_room_id": string,"p_user_id": string }; Returns: Json
+                           },
+"load_round_for_close":
+{ Args: { "p_round_id": string,"p_user_id": string }; Returns: Json
+                           },
+"remove_player":
+{ Args: { "p_player_id": string,"p_room_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"start_game":
+{ Args: { "p_plan": Json,"p_room_id": string,"p_user_id": string }; Returns: Json
+                           },
+"submit_answer":
+{ Args: { "p_choice": number,"p_round_id": string,"p_user_id": string }; Returns: Json
+                           },
+"transfer_host_if_absent":
+{ Args: { "p_room_id": string,"p_user_id": string }; Returns: boolean
+                           },
+"update_settings":
+{ Args: { "p_room_id": string,"p_settings": Json,"p_user_id": string }; Returns: number
+                           },
+"vote_rematch":
+{ Args: { "p_room_id": string,"p_user_id": string }; Returns: number
                            }
           }
           Enums: {

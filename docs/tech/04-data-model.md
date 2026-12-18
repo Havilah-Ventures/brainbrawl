@@ -192,6 +192,7 @@ create table games (
   ruleset_version  smallint not null,           -- 1
   settings         jsonb not null,              -- frozen copy of rooms.settings at start
   pacing           jsonb not null,              -- the ruleset's pacing, copied so snapshots can carry it
+  answer_grace_ms  integer not null,            -- the ruleset's acceptance grace, enforced by submit_answer
   seed             bigint not null,             -- question order and option shuffles; replays exactly
   question_count   smallint not null,
   status           text not null default 'playing' check (status in ('playing', 'finished', 'abandoned')),

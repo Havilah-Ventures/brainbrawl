@@ -64,7 +64,7 @@ Every function is `security definer`, sets `search_path = ''` and uses fully qua
 | `heartbeat(room_id)` | Players | Member; updates only the caller's `last_seen_at` |
 | `create_room` · `join_room` · `leave_room` · `update_settings` · `remove_player` · `transfer_host_if_absent` · `add_late_player` · `vote_rematch` | Server | Takes the verified user id as an argument. Host-only actions check `host_player_id`. `join_room` locks the room row, so the 12-player limit holds under simultaneous joins |
 | `submit_answer` | Server | Member, eligible for the round, `revealed_at ≤ now() ≤ ends_at + 500 ms`, round `scheduled`; the unique constraint stops a second answer |
-| `load_round_for_close` | Server | Returns the round, its answers, game players and the correct slot (from `questions.correct_index` through `option_order`) for the engine |
+| `load_game_start` · `load_round_for_close` | Server | Return what the engine needs. The start: host only; settings, connected players and candidate questions with when the room's players last saw them. The close: member; the round, its answers, game players, who is eligible, whether it may close yet, and the correct slot (from `questions.correct_index` through `option_order`) |
 | `start_game` · `apply_round_result` | Server | Write engine output in one transaction with the event and the broadcast. `apply_round_result` is idempotent and rejects stale answer sets ([game flow](05-game-flow.md#why-the-close-is-safe)) |
 | `hit_rate_limit` | Server | |
 | Cleanup jobs | `pg_cron` only | [Retention](#retention) |
