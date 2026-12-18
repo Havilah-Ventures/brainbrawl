@@ -59,7 +59,7 @@ One Playwright test, as ADR-0013 specifies, on the production build against loca
 4. Checks along the way: every phone shows the same question number, the reveal shows the right slot, the leaderboard order matches the expected scores, the podium and awards appear.
 5. Both players vote for a rematch; the host starts it; round 1 of the new game appears with a different question.
 
-Steps 1–3 and the first three checks run today in `e2e/game.spec.ts` (milestone 1.4): the host picks all eight categories, since the local seed bank has only two questions in each; the right slot for each round is read from the local database; the final table, a plain list until the podium arrives, is checked against the scores the server stored. The podium, awards and rematch steps join it in milestone 1.5.
+Steps 1–3 and the first three checks run today in `e2e/game.spec.ts` (milestone 1.4): the host picks all eight categories, so the game mixes them; the right slot for each round is read from the local database; the final table, a plain list until the podium arrives, is checked against the scores the server stored. The podium, awards and rematch steps join it in milestone 1.5.
 
 A lobby test (`e2e/lobby.spec.ts`, milestone 1.3) covers the room: the host opens a room and sees the code card and QR code; one player joins through the invite link and one by typing the code; all three phones see each other live; the host removes one player behind a confirm, and that phone shows the removed screen; the other player leaves, and the host gets a toast and "Need 2 players" again. Each run first clears the local `rate_limits` table, so repeated runs from one machine don't trip the per-IP limits; it refuses any database that isn't local.
 
@@ -130,7 +130,7 @@ Exit: 4–8 real people finish a game on their own phones and ask for a rematch 
 | 1.5 | Finale | Podium, awards, final results, rematch vote and start, share card; the e2e test complete |
 | 1.6 | Resilience | Reconnect, late join, host transfer, every system state; the reconnect scenario |
 | 1.7 | Production readiness | Sentry, security headers and CSP, health check, release workflow, Supabase and Vercel production projects, privacy and terms pages |
-| 1.8 | Question bank | About 200 sourced questions, about 60 in General Knowledge, reviewed in PRs |
+| 1.8 | Question bank | About 200 sourced questions, about 60 in General Knowledge, reviewed in PRs. Brought forward after 1.4: 424 questions, at least 50 in every category (61 in General Knowledge), with every quote checked word for word against its source. Still to do: review the bank in its PR |
 | 1.9 | Family test and polish | Manual checks, sound, performance on older phones, fixes from the first real games |
 
 Milestones 1.1 and 1.2 can run in parallel with 1.8: the question bank is writing, not code.

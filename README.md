@@ -30,7 +30,7 @@ BrainBrawl is a multiplayer trivia party game for families and friends. One pers
 4. **After each question** comes the reveal and a live leaderboard.
 5. **At the end** there is a podium, awards (Brainiac, Speed Demon, Comeback King, Unlucky Genius), a shareable result card and a vote for a rematch.
 
-Phase 1 supports 2–12 players, about 200 curated questions and 8 categories.
+Phase 1 supports 2–12 players, 424 curated questions in 8 categories (at least 50 in each).
 
 ## Documentation
 

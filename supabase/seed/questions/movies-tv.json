@@ -26,5 +26,710 @@
     "difficulty": "easy",
     "ageRating": "all",
     "tags": ["animation"]
+  },
+  {
+    "ref": "tv-0003",
+    "text": "In Frozen, what is the name of Elsa's younger sister?",
+    "options": ["Ariel", "Belle", "Anna", "Rapunzel"],
+    "correct": 2,
+    "explanation": "Anna sets off to find Elsa after her powers trap the kingdom in winter.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
+      "quote": "The film follows Anna (Bell), a princess of Arendelle, who embarks on a journey with ice harvester Kristoff (Groff), his reindeer Sven, and a snowman named Olaf (Gad) to find her older sister Elsa (Menzel), whose magical powers have inadvertently plunged their kingdom into an eternal winter."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0004",
+    "text": "What is the name of the friendly snowman in Frozen?",
+    "options": ["Sven", "Olaf", "Kristoff", "Hans"],
+    "correct": 1,
+    "explanation": "Olaf is a snowman brought to life by Elsa's magic, and he loves warm hugs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Olaf_(Frozen)",
+      "quote": "At the beginning of Frozen, Olaf is an inanimate snowman created by Elsa and Anna in their childhood."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0005",
+    "text": "What kind of fish is Nemo in Finding Nemo?",
+    "options": ["A clownfish", "A goldfish", "A pufferfish", "A blue tang"],
+    "correct": 0,
+    "explanation": "Nemo's dad, Marlin, crosses the ocean to find him.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Finding_Nemo",
+      "quote": "It tells the story of an overprotective clownfish named Marlin (Brooks) who, along with a forgetful regal blue tang named Dory (DeGeneres), searches for his long-lost son Nemo (Gould)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0006",
+    "text": "In Finding Nemo, what kind of fish is the forgetful Dory?",
+    "options": ["A clownfish", "An angelfish", "A shark", "A blue tang"],
+    "correct": 3,
+    "explanation": "Dory helps Marlin search for Nemo, even though she keeps forgetting things.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Finding_Nemo",
+      "quote": "It tells the story of an overprotective clownfish named Marlin (Brooks) who, along with a forgetful regal blue tang named Dory (DeGeneres), searches for his long-lost son Nemo (Gould)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0007",
+    "text": "What kind of creature is Shrek?",
+    "options": ["A troll", "A giant", "An ogre", "A goblin"],
+    "correct": 2,
+    "explanation": "Shrek is a grumpy green ogre who likes being left alone in his swamp.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shrek",
+      "quote": "In the film, a reclusive ogre named Shrek (voiced by Myers) finds his home in the swamp overrun by fairy tale creatures banished by the tyrant Lord Farquaad (Lithgow)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation"]
+  },
+  {
+    "ref": "tv-0008",
+    "text": "Which talkative animal becomes Shrek's best friend?",
+    "options": ["Puss in Boots", "Donkey", "Dragon", "Gingy"],
+    "correct": 1,
+    "explanation": "Eddie Murphy voiced Donkey in the original film.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shrek",
+      "quote": "With the help of Donkey (Murphy), Shrek makes a deal with Farquaad to rescue Princess Fiona (Diaz) in exchange for his swamp back."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation"]
+  },
+  {
+    "ref": "tv-0009",
+    "text": "What is the name of the school Harry Potter attends?",
+    "options": ["Hogwarts", "Beauxbatons", "Durmstrang", "Nevermore"],
+    "correct": 0,
+    "explanation": "Hogwarts School of Witchcraft and Wizardry is hidden in the Scottish Highlands.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hogwarts",
+      "quote": "Hogwarts School of Witchcraft and Wizardry () is a fictional boarding school of magic in the Harry Potter series by J."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["fantasy"]
+  },
+  {
+    "ref": "tv-0010",
+    "text": "Which actor played Harry Potter in the films?",
+    "options": ["Rupert Grint", "Tom Felton", "Elijah Wood", "Daniel Radcliffe"],
+    "correct": 3,
+    "explanation": "Rupert Grint played Ron, and Tom Felton played Draco.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Daniel_Radcliffe",
+      "quote": "Daniel Jacob Radcliffe (born 23 July 1989) is an English actor best known for portraying Harry Potter in all eight films of the Harry Potter film series from 2001 to 2011."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["fantasy", "actors"]
+  },
+  {
+    "ref": "tv-0011",
+    "text": "Who created Star Wars?",
+    "options": ["Steven Spielberg", "James Cameron", "George Lucas", "Ridley Scott"],
+    "correct": 2,
+    "explanation": "The first Star Wars film came out in 1977.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Star_Wars",
+      "quote": "Star Wars is an American media franchise created by George Lucas."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["sci-fi"]
+  },
+  {
+    "ref": "tv-0012",
+    "text": "In Star Wars, who is revealed to be Luke Skywalker's father?",
+    "options": ["Obi-Wan Kenobi", "Darth Vader", "Emperor Palpatine", "Han Solo"],
+    "correct": 1,
+    "explanation": "Darth Vader was once the Jedi Anakin Skywalker.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Darth_Vader",
+      "quote": "Vader is the husband of Padmé Amidala, the father of Luke Skywalker and his twin sister Leia Organa, and the grandfather of Ben Solo."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["sci-fi"]
+  },
+  {
+    "ref": "tv-0013",
+    "text": "Who directed E.T. the Extra-Terrestrial?",
+    "options": ["Steven Spielberg", "George Lucas", "Tim Burton", "Robert Zemeckis"],
+    "correct": 0,
+    "explanation": "E.T. tells of a boy who befriends an alien stranded on Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+      "quote": "the Extra-Terrestrial (or simply E.T.) is a 1982 American science fiction film produced and directed by Steven Spielberg and written by Melissa Mathison."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["sci-fi", "directors"]
+  },
+  {
+    "ref": "tv-0014",
+    "text": "Which animals are brought back to life in Jurassic Park?",
+    "options": ["Mammoths", "Dodos", "Sabre-toothed cats", "Dinosaurs"],
+    "correct": 3,
+    "explanation": "In the film, scientists clone dinosaurs for a theme park.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jurassic_Park",
+      "quote": "Starring Sam Neill, Laura Dern, Jeff Goldblum, and Richard Attenborough, the film follows a group of visitors struggling to survive after sabotage disables the security systems of a dinosaur theme park, releasing the dinosaurs."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["sci-fi"]
+  },
+  {
+    "ref": "tv-0015",
+    "text": "What is the name of Dorothy's dog in The Wizard of Oz?",
+    "options": ["Rex", "Max", "Toto", "Bingo"],
+    "correct": 2,
+    "explanation": "Toto is a small terrier who goes with Dorothy to the Land of Oz.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz",
+      "quote": "Her dog Toto is seized by neighbor Almira Gulch, who has obtained a sheriff's order after being bitten by him."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["classics"]
+  },
+  {
+    "ref": "tv-0016",
+    "text": "In The Wizard of Oz film, what colour are Dorothy's magic slippers?",
+    "options": ["Silver", "Red", "Gold", "Blue"],
+    "correct": 1,
+    "explanation": "In the original book they were silver; the film made them ruby red.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ruby_slippers",
+      "quote": "The ruby slippers are a pair of magical shoes worn by Dorothy Gale as played by Judy Garland in the 1939 Metro-Goldwyn-Mayer musical film The Wizard of Oz."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["classics"]
+  },
+  {
+    "ref": "tv-0017",
+    "text": "Who created Mickey Mouse, with Ub Iwerks?",
+    "options": ["Walt Disney", "Jim Henson", "Walter Lantz", "Chuck Jones"],
+    "correct": 0,
+    "explanation": "Mickey Mouse became the mascot of the Walt Disney Company.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+      "quote": "Mickey Mouse is a cartoon character co-created in 1928 by Walt Disney and Ub Iwerks."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0018",
+    "text": "In which year did Mickey Mouse first appear in Steamboat Willie?",
+    "options": ["1918", "1937", "1950", "1928"],
+    "correct": 3,
+    "explanation": "Steamboat Willie was one of the first cartoons with synchronised sound.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Steamboat_Willie",
+      "quote": "Steamboat Willie is a 1928 American animated short film directed by Walt Disney and Ub Iwerks."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0019",
+    "text": "What was Disney's first full-length animated feature film?",
+    "options": ["Pinocchio", "Cinderella", "Snow White and the Seven Dwarfs", "Bambi"],
+    "correct": 2,
+    "explanation": "Snow White and the Seven Dwarfs came out in 1937.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(film)",
+      "quote": "It is the first animated feature film produced in the United States and the first cel animated feature film."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0020",
+    "text": "In which town do the Simpsons live?",
+    "options": ["Shelbyville", "Springfield", "Quahog", "South Park"],
+    "correct": 1,
+    "explanation": "Springfield's location is kept a running joke in the show.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Simpsons",
+      "quote": "Set in the fictional town of Springfield, in an unspecified location in the United States, it caricatures society, Western culture, television, and the human condition."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["tv", "animation"]
+  },
+  {
+    "ref": "tv-0021",
+    "text": "Who created The Simpsons?",
+    "options": ["Matt Groening", "Seth MacFarlane", "Mike Judge", "Trey Parker"],
+    "correct": 0,
+    "explanation": "Groening named the family after members of his own family.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Simpsons",
+      "quote": "The Simpsons is an American animated sitcom created by Matt Groening and developed by Groening, James L."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["tv", "animation"]
+  },
+  {
+    "ref": "tv-0022",
+    "text": "In the cartoon, what does SpongeBob SquarePants live in?",
+    "options": ["A coconut", "A seashell", "A watermelon", "A pineapple"],
+    "correct": 3,
+    "explanation": "SpongeBob's pineapple house sits under the sea in Bikini Bottom.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants",
+      "quote": "The series follows SpongeBob SquarePants—an energetic and optimistic sea sponge who lives in a submerged pineapple—and his aquatic friends."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["tv", "animation"]
+  },
+  {
+    "ref": "tv-0023",
+    "text": "What is the name of the underwater town where SpongeBob lives?",
+    "options": ["Coral Cove", "Atlantis", "Bikini Bottom", "Seaweed City"],
+    "correct": 2,
+    "explanation": "Bikini Bottom is home to SpongeBob, Patrick, Squidward and Mr. Krabs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants",
+      "quote": "It follows the adventures of SpongeBob SquarePants, an anthropomorphic yellow sea sponge, and his aquatic friends in the underwater city of Bikini Bottom."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["tv", "animation"]
+  },
+  {
+    "ref": "tv-0024",
+    "text": "What is the name of Peppa Pig's little brother?",
+    "options": ["Danny", "George", "Richard", "Freddy"],
+    "correct": 1,
+    "explanation": "George loves his toy dinosaur.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Peppa_Pig",
+      "quote": "She lives with her structural engineer father, Daddy Pig (voiced by Richard Ridings), her mother Mummy Pig (voiced by Morwenna Banks), who works from home, her two year old brother, George (voiced by Kira Monteith), and her baby sister Evie."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["tv", "animation"]
+  },
+  {
+    "ref": "tv-0025",
+    "text": "What colour is Big Bird on Sesame Street?",
+    "options": ["Yellow", "Blue", "Red", "Green"],
+    "correct": 0,
+    "explanation": "Big Bird is a tall yellow bird who lives on Sesame Street.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Big_Bird",
+      "quote": "An eight-foot-two-inch-tall (249 cm) anthropomorphic bright yellow flightless bird hence his name, he can roller skate, ice skate, dance, swim, sing, write poetry, draw, and ride a unicycle."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["tv", "puppets"]
+  },
+  {
+    "ref": "tv-0026",
+    "text": "Who created the Muppets?",
+    "options": ["Walt Disney", "Frank Oz", "Fred Rogers", "Jim Henson"],
+    "correct": 3,
+    "explanation": "Jim Henson also performed Kermit the Frog.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Muppets",
+      "quote": "Created by Jim Henson in 1955, the eponymous media franchise encompasses films, television, music, and other media associated with the characters."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["tv", "puppets"]
+  },
+  {
+    "ref": "tv-0027",
+    "text": "What breed of dog is Scooby-Doo?",
+    "options": ["A Labrador", "A Beagle", "A Great Dane", "A Dalmatian"],
+    "correct": 2,
+    "explanation": "Scooby-Doo solves mysteries with Shaggy and the Mystery Inc. gang.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Scooby-Doo_(character)",
+      "quote": "He is a male Great Dane and lifelong companion of amateur detective Shaggy Rogers, with whom he shares many personality traits."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["tv", "animation"]
+  },
+  {
+    "ref": "tv-0028",
+    "text": "In Tom and Jerry, what kind of animal is Tom?",
+    "options": ["A dog", "A cat", "A mouse", "A fox"],
+    "correct": 1,
+    "explanation": "Tom the cat is forever chasing Jerry the mouse.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tom_and_Jerry",
+      "quote": "Best known for its 161 theatrical short films produced and released by Metro-Goldwyn-Mayer, the series centers on the rivalry between a cat named Tom and a mouse named Jerry."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["tv", "animation"]
+  },
+  {
+    "ref": "tv-0029",
+    "text": "Pikachu is which type of Pokémon?",
+    "options": ["Electric", "Fire", "Water", "Grass"],
+    "correct": 0,
+    "explanation": "Pikachu stores electricity in its red cheeks.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pikachu",
+      "quote": "Classified as an Electric-type Pokémon, Pikachu is a large yellow mouse with a lightning bolt-shaped tail, and red sacs on its cheek which can generate large amounts of electricity."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "games"]
+  },
+  {
+    "ref": "tv-0030",
+    "text": "Which cowboy doll is the leader of the toys in Toy Story?",
+    "options": ["Buzz", "Jessie", "Bullseye", "Woody"],
+    "correct": 3,
+    "explanation": "Tom Hanks voiced Woody in the Toy Story films.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Woody_(Toy_Story)",
+      "quote": "Sheriff Woody Pride (or simply Woody) is a pull-string cowboy doll who appears in the Disney–Pixar Toy Story franchise."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0031",
+    "text": "Which Toy Story character's catchphrase is 'To infinity and beyond!'?",
+    "options": ["Woody", "Rex", "Buzz Lightyear", "Hamm"],
+    "correct": 2,
+    "explanation": "Buzz is a space ranger action figure.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Buzz_Lightyear",
+      "quote": "His catchphrase \"To infinity and beyond\" has been described as one of the greatest film quotes of all time and he has been referenced in popular culture, including song lyrics by Beyoncé and Justin Bieber."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0032",
+    "text": "In Pixar's Up, what lifts Carl's house into the sky?",
+    "options": ["A giant kite", "Thousands of balloons", "A rocket", "A hot-air balloon basket"],
+    "correct": 1,
+    "explanation": "Carl ties balloons to his house to fly to South America.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+      "quote": "Produced by Pixar Animation Studios for Walt Disney Pictures, the film centers on Carl Fredricksen (voiced by Ed Asner), an elderly widower who, by attaching numerous helium balloons to his house, travels to Venezuela with youngster Russell (voiced by Jordan Nagai) in order to fulfill a promise that he made to his late wife."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0033",
+    "text": "In Ratatouille, what kind of animal dreams of becoming a chef?",
+    "options": ["A rat", "A mouse", "A cat", "A rabbit"],
+    "correct": 0,
+    "explanation": "Remy the rat cooks in a Paris restaurant by steering a young chef.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+      "quote": "The title refers to the French dish ratatouille, and also references the species of the main character, a rat."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0034",
+    "text": "In Inside Out, the main characters are what?",
+    "options": [
+      "Toys in a bedroom",
+      "Monsters in a city",
+      "Cars on a racetrack",
+      "Emotions inside a girl's mind"
+    ],
+    "correct": 3,
+    "explanation": "Joy, Sadness, Anger, Fear and Disgust live inside Riley's head.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Inside_Out",
+      "quote": "Inside Out follows the inner workings of the mind of Riley, a young girl who adapts to her family's relocation as five personified emotions administer her thoughts and actions."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0035",
+    "text": "Pixar's Coco is set during which Mexican holiday?",
+    "options": ["Christmas", "Independence Day", "The Day of the Dead", "Carnival"],
+    "correct": 2,
+    "explanation": "The Day of the Dead honours family members who have died.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+      "quote": "The concept for Coco is inspired by the Mexican holiday Day of the Dead."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animation", "pixar"]
+  },
+  {
+    "ref": "tv-0036",
+    "text": "In Moana, what is the name of the shape-shifting demigod?",
+    "options": ["Tamatoa", "Maui", "Pua", "Heihei"],
+    "correct": 1,
+    "explanation": "Dwayne Johnson voiced Maui.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+      "quote": "When a blight threatens her island, she sets sail in search of Maui (Johnson), a legendary demigod, in hopes of saving her people."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0037",
+    "text": "What is the name of the mermaid in Disney's The Little Mermaid?",
+    "options": ["Ariel", "Aurora", "Jasmine", "Tiana"],
+    "correct": 0,
+    "explanation": "Ariel dreams of life on land with humans.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+      "quote": "The story follows a teenage mermaid princess named Ariel (Benson) who dreams of becoming human and falls in love with a human prince named Eric (Barnes), which leads her to forge an agreement with the sea witch Ursula (Carroll) to be with him."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0038",
+    "text": "Which comedian voiced the Genie in Disney's 1992 Aladdin?",
+    "options": ["Eddie Murphy", "Will Smith", "Jim Carrey", "Robin Williams"],
+    "correct": 3,
+    "explanation": "Will Smith played the Genie in the 2019 live-action remake.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
+      "quote": "Critics praised the animation and Williams' performance as the Genie, and it became the highest-grossing film of the year, with an earning of over $504 million worldwide."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0039",
+    "text": "What is the name of the heroine in Beauty and the Beast?",
+    "options": ["Cinderella", "Aurora", "Belle", "Mulan"],
+    "correct": 2,
+    "explanation": "Belle loves books and sees the good in the Beast.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)",
+      "quote": "Set in 18th-century France, a selfish prince is cursed to remain a beast forever unless he can earn the love of a spirited young woman named Belle before the final petal falls from his enchanted rose."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0040",
+    "text": "Black Panther is king of which fictional African nation?",
+    "options": ["Genovia", "Wakanda", "Zamunda", "Latveria"],
+    "correct": 1,
+    "explanation": "Wakanda is hidden from the world and powered by vibranium.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+      "quote": "In the film, T'Challa is crowned king of the African nation Wakanda following his father's death, but he is soon challenged for the throne by Killmonger (Jordan), who plans to abandon Wakanda's isolationist policies and use the country's resources to begin a global revolution."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["superheroes"]
+  },
+  {
+    "ref": "tv-0041",
+    "text": "What is Spider-Man's real name?",
+    "options": ["Peter Parker", "Bruce Wayne", "Clark Kent", "Tony Stark"],
+    "correct": 0,
+    "explanation": "Peter Parker got his powers from the bite of a special spider.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Spider-Man",
+      "quote": "Spider-Man's secret identity is Peter Benjamin Parker, who was raised by his Aunt May and Uncle Ben in Queens, New York City, after the death of his parents."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["superheroes"]
+  },
+  {
+    "ref": "tv-0042",
+    "text": "Which city does Batman protect?",
+    "options": ["Metropolis", "Star City", "Central City", "Gotham City"],
+    "correct": 3,
+    "explanation": "Metropolis is Superman's city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Batman",
+      "quote": "In the DC Universe, Batman is the alias of Bruce Wayne, a wealthy American playboy, philanthropist, and industrialist who resides in the fictional Gotham City."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["superheroes"]
+  },
+  {
+    "ref": "tv-0043",
+    "text": "Which planet is Superman originally from?",
+    "options": ["Mars", "Vulcan", "Krypton", "Tatooine"],
+    "correct": 2,
+    "explanation": "Superman was sent to Earth as a baby just before Krypton was destroyed.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Superman",
+      "quote": "Superman was born Kal-El, on the fictional planet Krypton."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["superheroes"]
+  },
+  {
+    "ref": "tv-0044",
+    "text": "Which businessman and engineer is secretly Iron Man?",
+    "options": ["Bruce Wayne", "Tony Stark", "Steve Rogers", "Bruce Banner"],
+    "correct": 1,
+    "explanation": "Tony Stark builds a powered suit of armour.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Iron_Man",
+      "quote": "Iron Man is the superhero persona of Anthony Edward \"Tony\" Stark, a businessman and engineer who runs the weapons manufacturing company Stark Industries."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["superheroes"]
+  },
+  {
+    "ref": "tv-0045",
+    "text": "What is the popular name for the Academy Awards?",
+    "options": ["The Oscars", "The Emmys", "The Grammys", "The Tonys"],
+    "correct": 0,
+    "explanation": "The Oscars honour achievements in film.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Academy_Awards",
+      "quote": "The Academy Awards, more commonly known as the Oscars, are awards based on artistic and technical merit in film."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["awards"]
+  },
+  {
+    "ref": "tv-0046",
+    "text": "Hollywood, the home of the American film industry, is part of which city?",
+    "options": ["San Francisco", "New York City", "Las Vegas", "Los Angeles"],
+    "correct": 3,
+    "explanation": "The famous HOLLYWOOD sign sits in the hills above Los Angeles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hollywood",
+      "quote": "Hollywood, Los Angeles, a neighborhood widely recognized as the center of the U.S."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["film-industry"]
+  },
+  {
+    "ref": "tv-0047",
+    "text": "In which city is Bollywood, the Hindi film industry, based?",
+    "options": ["Delhi", "Kolkata", "Mumbai", "Chennai"],
+    "correct": 2,
+    "explanation": "The name Bollywood blends Bombay, Mumbai's old name, with Hollywood.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hindi_cinema",
+      "quote": "Hindi cinema, popularly known as Bollywood, refers to India's Hindi-language film industry, based in Mumbai."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["film-industry"]
+  },
+  {
+    "ref": "tv-0048",
+    "text": "Nollywood is the film industry of which country?",
+    "options": ["Ghana", "Nigeria", "Kenya", "South Africa"],
+    "correct": 1,
+    "explanation": "Nollywood makes a huge number of films every year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cinema_of_Nigeria",
+      "quote": "The cinema of Nigeria, often called Nollywood, consists of films produced in Nigeria; its history dates back to as early as the late 19th century and into the colonial era in the early 20th century."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["film-industry"]
+  },
+  {
+    "ref": "tv-0049",
+    "text": "Which author created Mowgli, the boy from The Jungle Book?",
+    "options": ["Rudyard Kipling", "Lewis Carroll", "Roald Dahl", "J. M. Barrie"],
+    "correct": 0,
+    "explanation": "Kipling's Jungle Book stories were published in the 1890s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mowgli",
+      "quote": "Mowgli (, MOW-glee) is a fictional character and the protagonist of the Mowgli stories featured among Rudyard Kipling's The Jungle Book stories."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["classics", "books"]
+  },
+  {
+    "ref": "tv-0050",
+    "text": "Which villain wants to make a fur coat from the 101 Dalmatians?",
+    "options": ["Ursula", "Maleficent", "Lady Tremaine", "Cruella de Vil"],
+    "correct": 3,
+    "explanation": "Cruella de Vil first appeared in Dodie Smith's 1956 novel.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cruella_de_Vil",
+      "quote": "In most of her incarnations, Cruella kidnaps the 15 puppies of the main Dalmatian characters, Pongo and Perdita, intending to turn them into fur coats along with 84 other Dalmatian puppies she legally bought before."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animation", "disney"]
+  },
+  {
+    "ref": "tv-0051",
+    "text": "Paddington Bear comes from which country?",
+    "options": ["Canada", "Brazil", "Peru", "Russia"],
+    "correct": 2,
+    "explanation": "Paddington arrives at London's Paddington station with a note asking people to look after him.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paddington_Bear",
+      "quote": "Despite the character's upbringing in the jungles of Peru, Paddington Bear is widely considered one of Great Britain's national treasures."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["books", "classics"]
+  },
+  {
+    "ref": "tv-0052",
+    "text": "In Doctor Who, what is the name of the Doctor's time machine?",
+    "options": ["The DeLorean", "The TARDIS", "The Millennium Falcon", "The Enterprise"],
+    "correct": 1,
+    "explanation": "The TARDIS looks like a blue police box, but it's much bigger on the inside.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/TARDIS",
+      "quote": "The TARDIS (; acronym for \"Time And Relative Dimension(s) In Space\") is a fictional hybrid of a time machine and spacecraft that has, since 1963, appeared in the British science fiction television series Doctor Who and its various spin-offs."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["tv", "sci-fi"]
   }
 ]

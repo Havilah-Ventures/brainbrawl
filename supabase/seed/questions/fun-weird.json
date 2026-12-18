@@ -26,5 +26,756 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": ["animals", "words"]
+  },
+  {
+    "ref": "fw-0003",
+    "text": "Why are flamingos pink?",
+    "options": [
+      "They are born bright pink",
+      "They roll in pink mud",
+      "Because of pigments in the food they eat",
+      "Sunburn from standing in the sun"
+    ],
+    "correct": 2,
+    "explanation": "Flamingo chicks are grey; the pink comes from pigments in algae and shrimp they eat.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flamingo",
+      "quote": "Young flamingos hatch with greyish-red plumage, but adults range from light pink to bright red due to aqueous bacteria and beta-carotene obtained from their food supply."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0004",
+    "text": "What is a group of flamingos called?",
+    "options": ["A parade", "A flamboyance", "A blush", "A fancy"],
+    "correct": 1,
+    "explanation": "Flamboyance fits: it means showy and bright.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flamingo",
+      "quote": "In English venery, a group of flamingos is called a \"flamboyance\", or a \"stand\"."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals", "words"]
+  },
+  {
+    "ref": "fw-0005",
+    "text": "What is a group of owls called?",
+    "options": ["A parliament", "A council", "A library", "A hoot"],
+    "correct": 0,
+    "explanation": "The name comes from owls' reputation for wisdom.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Owl",
+      "quote": "A group of owls is called a \"parliament\" in English venery."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals", "words"]
+  },
+  {
+    "ref": "fw-0006",
+    "text": "Botanically speaking, what is a banana?",
+    "options": ["A nut", "A vegetable", "A herb", "A berry"],
+    "correct": 3,
+    "explanation": "Bananas count as berries to botanists, but strawberries don't.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Banana",
+      "quote": "A banana is an elongated, edible fruit that is botanically a berry produced by several kinds of large treelike herbaceous flowering plants in the genus Musa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["food", "plants"]
+  },
+  {
+    "ref": "fw-0007",
+    "text": "Where are a strawberry's seeds?",
+    "options": ["In the middle", "In the stalk", "On the outside", "Strawberries have no seeds"],
+    "correct": 2,
+    "explanation": "Each 'seed' on the outside is really a tiny fruit called an achene.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Strawberry",
+      "quote": "Each apparent 'seed' on the outside of the strawberry is actually an achene, a botanical fruit with a seed inside it."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["food", "plants"]
+  },
+  {
+    "ref": "fw-0008",
+    "text": "What is unusual about how the platypus has babies?",
+    "options": [
+      "It gives birth underwater",
+      "It lays eggs, though it's a mammal",
+      "The father carries the eggs",
+      "Its babies hatch from its back"
+    ],
+    "correct": 1,
+    "explanation": "The platypus and the echidnas are the only mammals that lay eggs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Platypus",
+      "quote": "The platypus (Ornithorhynchus anatinus), sometimes referred to as the duck-billed platypus, is a semiaquatic, egg-laying mammal endemic to eastern Australia, including Tasmania."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0009",
+    "text": "Which of these do jellyfish not have?",
+    "options": ["A brain", "Tentacles", "A mouth", "A bell-shaped body"],
+    "correct": 0,
+    "explanation": "Jellyfish use a simple network of nerves instead of a brain.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jellyfish",
+      "quote": "Although they lack a true brain, cnidarian jellyfish have a \"ring\" nervous system that plays a significant role in motor and sensory activity."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0010",
+    "text": "Koalas spend most of the day doing what?",
+    "options": ["Swimming", "Hunting insects", "Climbing mountains", "Sleeping"],
+    "correct": 3,
+    "explanation": "Their gum-leaf diet gives them little energy, so koalas sleep up to 20 hours a day.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Koala",
+      "quote": "Koalas are largely sedentary and sleep up to twenty hours a day."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0011",
+    "text": "What shape are wombat droppings?",
+    "options": ["Star-shaped", "Perfectly round", "Cube-shaped", "Flat discs"],
+    "correct": 2,
+    "explanation": "Wombats are the only animals known to make cube-shaped droppings.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wombat",
+      "quote": "Wombats leave distinctive cube-shaped faeces."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0012",
+    "text": "Which birds can hover and fly in any direction, even backwards?",
+    "options": ["Owls", "Hummingbirds", "Eagles", "Penguins"],
+    "correct": 1,
+    "explanation": "Hummingbirds beat their wings so fast that they hum.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hummingbird",
+      "quote": "Hummingbirds have compact bodies with relatively long, bladelike wings having anatomical structure enabling helicopter-like flight in any direction, including the ability to hover."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0013",
+    "text": "Which is the largest living bird?",
+    "options": ["The ostrich", "The emu", "The albatross", "The condor"],
+    "correct": 0,
+    "explanation": "Ostriches can't fly, but they can run very fast.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ostrich",
+      "quote": "They are the heaviest and largest living birds, with adult common ostriches weighing anywhere between 63.5–145 kg (140–320 lb), and laying the largest eggs of any living land animal."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0014",
+    "text": "The axolotl, a Mexican salamander, is famous for being able to do what?",
+    "options": [
+      "Glow in the dark",
+      "Change colour like a chameleon",
+      "Breathe fire",
+      "Regrow lost body parts"
+    ],
+    "correct": 3,
+    "explanation": "Axolotls can regrow limbs, and even parts of their heart and brain.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Axolotl",
+      "quote": "There currently exists a large captive population of axolotls, with specimens used extensively in scientific research because of their unusual ability to regenerate body parts, including limbs, gills and parts of their eyes and brains."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0015",
+    "text": "Which tiny animal, also called the water bear, can survive in outer space?",
+    "options": ["The ant", "The flea", "The tardigrade", "The krill"],
+    "correct": 2,
+    "explanation": "Tardigrades are less than a millimetre long and incredibly tough.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tardigrade",
+      "quote": "They have survived exposure to outer space."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals", "space"]
+  },
+  {
+    "ref": "fw-0016",
+    "text": "On which planet is a day longer than a year?",
+    "options": ["Mars", "Venus", "Jupiter", "Neptune"],
+    "correct": 1,
+    "explanation": "Venus spins so slowly that it orbits the Sun before turning once.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Therefore, Venusian sidereal day, 243 Earth days, lasts longer than a Venusian year, 224.7 Earth days."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "fw-0017",
+    "text": "Which planet is less dense than water?",
+    "options": ["Saturn", "Mars", "Earth", "Mercury"],
+    "correct": 0,
+    "explanation": "Saturn is mostly hydrogen and helium, making it the least dense planet.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Saturn",
+      "quote": "Saturn is the only planet of the Solar System that is less dense than water—about 30% less."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "fw-0018",
+    "text": "About how hot can the air around a lightning flash get?",
+    "options": ["300 °C", "3,000 °C", "300,000 °C", "30,000 °C"],
+    "correct": 3,
+    "explanation": "That is several times hotter than the surface of the Sun.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lightning",
+      "quote": "The air around the lightning flash rapidly heats to temperatures of about 30,000 °C (54,000 °F)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["weather"]
+  },
+  {
+    "ref": "fw-0019",
+    "text": "Do identical twins have the same fingerprints?",
+    "options": [
+      "Yes, always",
+      "Only on the thumbs",
+      "No, their fingerprints differ",
+      "Only until they are adults"
+    ],
+    "correct": 2,
+    "explanation": "Fingerprints form in the womb, with tiny differences even between identical twins.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fingerprint",
+      "quote": "Even identical twins (who share their DNA) do not have identical fingerprints."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["human-body"]
+  },
+  {
+    "ref": "fw-0020",
+    "text": "About a thousand years ago, carrots were usually which colour?",
+    "options": ["Blue", "Purple", "Green", "Pink"],
+    "correct": 1,
+    "explanation": "Orange carrots became common much later, in the 1600s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Carrot",
+      "quote": "In the 10th century, roots from West Asia, India and Europe were purple."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["food"]
+  },
+  {
+    "ref": "fw-0021",
+    "text": "What makes popcorn pop?",
+    "options": [
+      "Water inside the kernel turning to steam",
+      "Air pumped in by the machine",
+      "The oil exploding",
+      "Sugar melting inside"
+    ],
+    "correct": 0,
+    "explanation": "The steam builds up pressure until the kernel bursts open.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Popcorn",
+      "quote": "A popcorn kernel's strong hull contains the seed's hard, starchy shell endosperm with 14–20% moisture, which turns to steam as the kernel is heated."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["food", "science"]
+  },
+  {
+    "ref": "fw-0022",
+    "text": "Which treat is poisonous to dogs?",
+    "options": ["Carrots", "Plain rice", "Apples without seeds", "Chocolate"],
+    "correct": 3,
+    "explanation": "Chocolate contains theobromine, which dogs can't process well.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Theobromine_poisoning",
+      "quote": "The most common victims of theobromine poisoning are dogs, for whom it can be fatal."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals", "food"]
+  },
+  {
+    "ref": "fw-0023",
+    "text": "What is the dot over a lowercase i or j called?",
+    "options": ["A jot", "A speck", "A tittle", "A pip"],
+    "correct": 2,
+    "explanation": "Tittle comes from a Latin word meaning a small stroke.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tittle",
+      "quote": "The tittle or superscript dot is the dot on top of lowercase i and j."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["words"]
+  },
+  {
+    "ref": "fw-0024",
+    "text": "What is special about 'The quick brown fox jumps over the lazy dog'?",
+    "options": [
+      "It reads the same backwards",
+      "It uses every letter of the alphabet",
+      "It has no vowels",
+      "Every word has five letters"
+    ],
+    "correct": 1,
+    "explanation": "A sentence with every letter is called a pangram.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_quick_brown_fox_jumps_over_the_lazy_dog",
+      "quote": "In the January 10, 1903, issue of Pitman's Phonetic Journal, it is referred to as \"the well known memorized typing line embracing all the letters of the alphabet\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["words"]
+  },
+  {
+    "ref": "fw-0025",
+    "text": "What is a person who can use both hands equally well called?",
+    "options": ["Ambidextrous", "Bilingual", "Amphibious", "Bipedal"],
+    "correct": 0,
+    "explanation": "Truly ambidextrous people are quite rare.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ambidexterity",
+      "quote": "Ambidexterity is the ability to use both the right and left hand equally well."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["words", "human-body"]
+  },
+  {
+    "ref": "fw-0026",
+    "text": "The name Lego comes from Danish words meaning what?",
+    "options": ["Build high", "Little bricks", "Click together", "Play well"],
+    "correct": 3,
+    "explanation": "Lego comes from the Danish 'leg godt', meaning 'play well'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lego",
+      "quote": "In 1934, his company came to be called \"Lego\", derived from the Danish phrase leg godt [lɑjˀ ˈkʌt], which means 'play well'."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["toys", "words"]
+  },
+  {
+    "ref": "fw-0027",
+    "text": "The teddy bear is named after which US president?",
+    "options": [
+      "Abraham Lincoln",
+      "George Washington",
+      "Theodore Roosevelt",
+      "Franklin D. Roosevelt"
+    ],
+    "correct": 2,
+    "explanation": "Theodore 'Teddy' Roosevelt famously refused to shoot a captured bear.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Teddy_bear",
+      "quote": "The teddy bear was named by Morris Michtom after the 26th president of the United States, Theodore Roosevelt; it was developed apparently simultaneously in the first decade of the 20th century by two toymakers: Richard Steiff in Germany and Michtom in the United States."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["toys", "history"]
+  },
+  {
+    "ref": "fw-0028",
+    "text": "What was bubble wrap first invented as?",
+    "options": ["A swimming float", "Wallpaper", "A shoe insole", "A toy"],
+    "correct": 1,
+    "explanation": "When the wallpaper flopped, it found success as packing material.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bubble_wrap",
+      "quote": "In 1957, two inventors named Alfred Fielding and Marc Chavannes were attempting to create a three-dimensional plastic wallpaper."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["inventions"]
+  },
+  {
+    "ref": "fw-0029",
+    "text": "Play-Doh was originally made to clean what?",
+    "options": ["Wallpaper", "Windows", "Shoes", "Carpets"],
+    "correct": 0,
+    "explanation": "Play-Doh began as a putty for cleaning soot off wallpaper.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Play-Doh",
+      "quote": "The product was first manufactured in Cincinnati, Ohio, as a wallpaper cleaner in the 1930s."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["toys", "inventions"]
+  },
+  {
+    "ref": "fw-0030",
+    "text": "Why is the Statue of Liberty green?",
+    "options": [
+      "It was painted green",
+      "It's covered in moss",
+      "It's made of green glass",
+      "Its copper skin has weathered"
+    ],
+    "correct": 3,
+    "explanation": "The copper was once shiny brown; weathering turned it green.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "quote": "When built, the statue was reddish-brown and shiny, but within twenty years it had oxidized to its current green color through reactions with air, water and acidic pollution, forming a layer of verdigris which protects the copper from further corrosion."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["landmarks", "science"]
+  },
+  {
+    "ref": "fw-0031",
+    "text": "Octopus blood carries oxygen using a protein rich in which metal?",
+    "options": ["Iron", "Gold", "Copper", "Zinc"],
+    "correct": 2,
+    "explanation": "The copper-based protein makes octopus blood blue, not red.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Octopus",
+      "quote": "Octopus blood contains the copper-rich protein haemocyanin to transport oxygen."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0032",
+    "text": "What are sharks' skeletons made of?",
+    "options": ["Bone", "Cartilage", "Shell", "Coral"],
+    "correct": 1,
+    "explanation": "Cartilage is the bendy stuff in your nose and ears.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shark",
+      "quote": "Sharks and other cartilaginous fish (skates and rays) have skeletons made of cartilage and connective tissue."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0033",
+    "text": "What is special about each zebra's stripes?",
+    "options": [
+      "No two zebras have the same pattern",
+      "They glow in the dark",
+      "They change with the seasons",
+      "They are all exactly the same"
+    ],
+    "correct": 0,
+    "explanation": "Each zebra's stripe pattern is unique, a bit like a fingerprint.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zebra",
+      "quote": "Zebra stripes come in different patterns, unique to each individual."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0034",
+    "text": "What sometimes grows in a sloth's fur, giving it a greenish colour?",
+    "options": ["Moss", "Grass", "Mushrooms", "Algae"],
+    "correct": 3,
+    "explanation": "The green tint helps sloths blend into the trees.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sloth",
+      "quote": "The shaggy coat has grooved hair that is host to symbiotic green algae which camouflage sloths in the trees and provide it nutrients."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0035",
+    "text": "The Eiffel Tower is made mostly of which metal?",
+    "options": ["Steel", "Aluminium", "Iron", "Copper"],
+    "correct": 2,
+    "explanation": "The tower is made of wrought iron and was finished in 1889.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "quote": "Locally nicknamed \"La dame de fer\" (French for \"Iron Lady\") for its use of wrought iron, it was constructed as the centrepiece of the 1889 World's Fair, and to crown the centennial anniversary of the French Revolution."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["landmarks"]
+  },
+  {
+    "ref": "fw-0036",
+    "text": "Cats can't taste which flavour?",
+    "options": ["Salty", "Sweet", "Bitter", "Sour"],
+    "correct": 1,
+    "explanation": "Cats lack working sweet taste receptors.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cat",
+      "quote": "Domestic and wild cats share a taste receptor gene mutation that keeps their sweet taste buds from binding to sugary molecules, leaving them with no ability to taste sweetness."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0037",
+    "text": "Butterflies can taste with which part of their body?",
+    "options": ["Their feet", "Their wings", "Their antennae only", "Their eyes"],
+    "correct": 0,
+    "explanation": "Taste sensors on their feet help butterflies find the right plants.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Butterfly",
+      "quote": "Taste receptors are located on the palps and on the feet."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0038",
+    "text": "How do honey bees tell each other where to find flowers?",
+    "options": ["By singing", "By leaving footprints", "By changing colour", "By dancing"],
+    "correct": 3,
+    "explanation": "The 'waggle dance' shows the direction and distance to food.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Waggle_dance",
+      "quote": "By performing this dance, successful foragers can share information about the direction and distance to patches of flowers yielding nectar and pollen, to water sources, or to new nest-site locations with other members of the colony."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0039",
+    "text": "How do dolphins sleep?",
+    "options": [
+      "Upside down on the seabed",
+      "Only on land",
+      "With half their brain at a time",
+      "They never sleep"
+    ],
+    "correct": 2,
+    "explanation": "Resting one half of the brain lets them keep breathing and watching for danger.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dolphin",
+      "quote": "Generally, dolphins sleep with only one brain hemisphere in slow-wave sleep at a time, thus maintaining enough consciousness to breathe and to watch for possible predators and other threats."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0040",
+    "text": "Which of these animals can close its nostrils to keep out sand?",
+    "options": ["The horse", "The camel", "The giraffe", "The kangaroo"],
+    "correct": 1,
+    "explanation": "Camels also have long eyelashes to protect their eyes from blowing sand.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Camel",
+      "quote": "Long eyelashes and ear hairs, together with nostrils that can close, form a barrier against sand."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0041",
+    "text": "Which animal has the largest eyes in the animal kingdom?",
+    "options": ["The giant or colossal squid", "The blue whale", "The ostrich", "The owl"],
+    "correct": 0,
+    "explanation": "Their eyes can be as big as a dinner plate.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Giant_squid",
+      "quote": "It also has the largest eyes of any living creature except perhaps the colossal squid—up to at least 27 cm (11 in) in diameter, with a 9 cm (3+1⁄2 in) pupil (only the extinct ichthyosaurs are known to have had larger eyes)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0042",
+    "text": "The mantis shrimp is famous for which super-fast move?",
+    "options": ["Its swimming", "Its colour change", "Its bite", "Its club strike"],
+    "correct": 3,
+    "explanation": "Its club strikes so fast it can crack snail shells.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mantis_shrimp",
+      "quote": "The species Gonodactylus smithii has the fastest strikes reported for any species of mantis shrimp species, with a speed of 30.6 m/s (110 km/h; 68 mph) and an acceleration of 1.5×105 m/s2."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0043",
+    "text": "What do snails carry on their backs?",
+    "options": ["A leaf", "Their eggs", "A shell", "A spiky crest"],
+    "correct": 2,
+    "explanation": "A snail can pull its whole body into its shell for protection.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Snail",
+      "quote": "A snail is a shelled gastropod."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0044",
+    "text": "What makes the holes in Emmental cheese?",
+    "options": [
+      "Mice nibbling it",
+      "Gas bubbles made by bacteria",
+      "Air blown in by machines",
+      "Drilling by cheesemakers"
+    ],
+    "correct": 1,
+    "explanation": "Bacteria in the cheese give off carbon dioxide as it ages, leaving bubbles behind.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cheese",
+      "quote": "Swiss starter cultures include Propionibacterium freudenreichii, which produces propionic acid and carbon dioxide gas bubbles during aging, giving Emmental cheese its holes or eyes."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["food", "science"]
+  },
+  {
+    "ref": "fw-0045",
+    "text": "Which plant is one of the fastest-growing in the world?",
+    "options": ["Bamboo", "Oak", "Cactus", "Sunflower"],
+    "correct": 0,
+    "explanation": "Some bamboo can grow almost a metre in a single day.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bamboo",
+      "quote": "Bamboos include some of the fastest-growing plants in the world, due to a unique rhizome-dependent system."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["plants"]
+  },
+  {
+    "ref": "fw-0046",
+    "text": "What does the Venus flytrap eat?",
+    "options": ["Rainwater only", "Small fish", "Seeds", "Insects"],
+    "correct": 3,
+    "explanation": "Its leaves snap shut when an insect touches the tiny hairs inside.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Venus_flytrap",
+      "quote": "Dionaea catches its prey—chiefly insects and arachnids—with a \"jaw\"-like clamping structure, which is formed by the terminal portion of each of the plant's leaves; when an insect makes contact with the open leaves, vibrations from the prey's movements ultimately trigger the \"jaws\" to shut via tiny hairs (called \"trigger hairs\" or \"sensitive hairs\") on their inner surfaces."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["plants"]
+  },
+  {
+    "ref": "fw-0047",
+    "text": "What is unusual about many glass frogs?",
+    "options": [
+      "They are made of glass",
+      "They can fly",
+      "You can see their insides through their belly skin",
+      "They live in snow"
+    ],
+    "correct": 2,
+    "explanation": "On many glass frogs you can see the heart and organs through the belly.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Glass_frog",
+      "quote": "The general background coloration of most glass frogs is primarily lime green, while the abdominal skin of some members of this family is transparent and translucent, giving the glass frog its common name."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0048",
+    "text": "The narwhal's long 'tusk' is actually what?",
+    "options": ["A horn", "A tooth", "A bone in its nose", "A fin"],
+    "correct": 1,
+    "explanation": "The narwhal's tusk is a long, spiral tooth that grows through its upper lip.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Narwhal",
+      "quote": "Males of this species have a spiralled tusk, which is a protruding left canine, that is 1.5–3.0 m (4.9–9.8 ft) long and thought to function as a secondary sexual characteristic, a weapon, a tool for feeding, or a sensory organ."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0049",
+    "text": "In seahorses, which parent carries the eggs until they hatch?",
+    "options": [
+      "The father",
+      "The mother",
+      "Both parents take turns",
+      "Neither: they float freely"
+    ],
+    "correct": 0,
+    "explanation": "The male seahorse has a pouch where the babies develop.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Seahorse",
+      "quote": "The male carries the eggs for 9 to 45 days until the seahorses are released into the water fully developed, but very small."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "fw-0050",
+    "text": "Can you sneeze while you're asleep?",
+    "options": ["Yes, more than when awake", "Only when dreaming", "Only if you snore", "No"],
+    "correct": 3,
+    "explanation": "The nerves that trigger a sneeze are mostly switched off during sleep.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sneeze",
+      "quote": "Sneezing cannot occur during sleep due to REM atonia – a bodily state where motor neurons are not stimulated and reflex signals are not relayed to the brain."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["human-body"]
+  },
+  {
+    "ref": "fw-0051",
+    "text": "What is the medical name for hiccups?",
+    "options": ["Sternutation", "Eructation", "Singultus", "Pandiculation"],
+    "correct": 2,
+    "explanation": "Sternutation is sneezing, eructation is burping and pandiculation is yawning and stretching.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hiccup",
+      "quote": "A hiccup (scientific name singultus, from Latin for 'sob, hiccup'; also spelled hiccough) is an involuntary contraction (myoclonic jerk) of the diaphragm that may repeat several times per minute."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["human-body", "words"]
   }
 ]

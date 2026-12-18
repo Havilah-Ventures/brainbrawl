@@ -7,7 +7,7 @@
     "explanation": "A hexagon is a six-sided polygon. Its name comes from the Greek word for six.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Hexagon",
-      "quote": "In geometry, a hexagon is a six-sided polygon."
+      "quote": "In geometry, a hexagon (from Greek ἕξ, hex, meaning \"six\", and γωνία, gonía, meaning \"corner, angle\") is a six-sided polygon."
     },
     "difficulty": "easy",
     "ageRating": "all",
@@ -26,5 +26,846 @@
     "difficulty": "easy",
     "ageRating": "all",
     "tags": ["space"]
+  },
+  {
+    "ref": "gk-0003",
+    "text": "How many days are there in a leap year?",
+    "options": ["364", "366", "365", "367"],
+    "correct": 1,
+    "explanation": "A leap year adds an extra day, 29 February, to keep the calendar in step with the seasons.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Leap_year",
+      "quote": "The historic Julian calendar has three common years of 365 days followed by a leap year of 366 days, by extending February to 29 days rather than the common 28."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["calendar"]
+  },
+  {
+    "ref": "gk-0004",
+    "text": "How many legs does a spider have?",
+    "options": ["Eight", "Six", "Ten", "Twelve"],
+    "correct": 0,
+    "explanation": "Spiders are arachnids, not insects: insects have six legs, but spiders have eight.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Spider",
+      "quote": "Each of the eight legs of a spider consists of seven distinct parts."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "gk-0005",
+    "text": "Which is the largest planet in our Solar System?",
+    "options": ["Saturn", "Neptune", "Earth", "Jupiter"],
+    "correct": 3,
+    "explanation": "Jupiter is so big that more than 1,300 Earths could fit inside it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "quote": "It is the largest planet in the Solar System, with a diameter of 142,976 km (88,841 mi) at its equator, giving it a volume 1,321 times that of the Earth."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "gk-0006",
+    "text": "Which insects make honey?",
+    "options": ["Ants", "Butterflies", "Bees", "Wasps"],
+    "correct": 2,
+    "explanation": "Bees make honey from the sugary nectar of flowers and store it in their hives.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Honey",
+      "quote": "Honey is a sweet and viscous foodstuff made by several species of bees, the best-known of which are honey bees."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals", "food"]
+  },
+  {
+    "ref": "gk-0007",
+    "text": "Which is the tallest living land animal?",
+    "options": ["Elephant", "Giraffe", "Camel", "Moose"],
+    "correct": 1,
+    "explanation": "Giraffes can grow taller than a double-decker bus, thanks mostly to their long necks and legs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Giraffe",
+      "quote": "They are the tallest living terrestrial animals and the largest ruminants on Earth."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "gk-0008",
+    "text": "Which is the largest animal known to have ever lived?",
+    "options": ["Blue whale", "African elephant", "Tyrannosaurus rex", "Whale shark"],
+    "correct": 0,
+    "explanation": "The blue whale is bigger than any dinosaur we know of, growing up to about 30 metres long.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "quote": "The blue whale is the largest animal known ever to have existed."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "gk-0009",
+    "text": "Which is the fastest land animal?",
+    "options": ["Lion", "Horse", "Greyhound", "Cheetah"],
+    "correct": 3,
+    "explanation": "A cheetah can sprint at around 100 km/h, but only for short bursts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cheetah",
+      "quote": "The cheetah is the fastest land animal, capable of overtaking pronghorns and fast antelopes, even when they have a 137 m (449 ft) head start."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "gk-0010",
+    "text": "What does a giant panda eat most of the time?",
+    "options": ["Fish", "Honey", "Bamboo", "Berries"],
+    "correct": 2,
+    "explanation": "Bamboo makes up almost all of a giant panda's diet, so it spends much of the day eating.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Giant_panda",
+      "quote": "It can digest starch and is mostly herbivorous with a diet consisting almost entirely of bamboo and bamboo shoots."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "gk-0011",
+    "text": "What is a baby kangaroo called?",
+    "options": ["A kit", "A joey", "A cub", "A calf"],
+    "correct": 1,
+    "explanation": "A joey grows up in its mother's pouch before it is ready to hop about on its own.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kangaroo",
+      "quote": "Male kangaroos are called bucks, boomers, jacks, or old men; females are does, flyers, or jills; and the young ones are joeys."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals", "words"]
+  },
+  {
+    "ref": "gk-0012",
+    "text": "What is a group of lions called?",
+    "options": ["A pride", "A pack", "A herd", "A troop"],
+    "correct": 0,
+    "explanation": "Lions are the most social big cats, living together in groups called prides.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lion",
+      "quote": "It is a social species, forming groups called prides."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals", "words"]
+  },
+  {
+    "ref": "gk-0013",
+    "text": "In which half of the world do almost all wild penguins live?",
+    "options": [
+      "The Northern Hemisphere",
+      "The Arctic",
+      "Along the equator only",
+      "The Southern Hemisphere"
+    ],
+    "correct": 3,
+    "explanation": "Wild penguins live almost only south of the equator; there are none at the North Pole.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Penguin",
+      "quote": "Penguins are a group of flightless semi-aquatic sea birds which live almost exclusively in the Southern Hemisphere."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals"]
+  },
+  {
+    "ref": "gk-0014",
+    "text": "What does a camel store in its hump?",
+    "options": ["Water", "Milk", "Fat", "Air"],
+    "correct": 2,
+    "explanation": "It's a common myth that the hump holds water: it's fatty tissue the camel can use for energy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Camel",
+      "quote": "It is a common myth that a camel stores water in its hump, but the humps in fact are reservoirs of fatty tissue, which can be used as a reserve source of calories, not water."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["animals", "myths"]
+  },
+  {
+    "ref": "gk-0015",
+    "text": "What do the three angles inside a triangle always add up to?",
+    "options": ["90 degrees", "180 degrees", "270 degrees", "360 degrees"],
+    "correct": 1,
+    "explanation": "However a flat triangle is drawn, its three inside angles always total 180 degrees.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Triangle",
+      "quote": "The sum of the measures of the interior angles of a triangle in Euclidean space is always 180 degrees."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["shapes", "maths"]
+  },
+  {
+    "ref": "gk-0016",
+    "text": "What number does the Roman numeral X stand for?",
+    "options": ["10", "5", "50", "100"],
+    "correct": 0,
+    "explanation": "Roman numerals use letters for numbers: I is 1, V is 5 and X is 10.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Roman_numerals",
+      "quote": "The modern style of Roman numerals uses only seven letters from the Latin alphabet as symbols: I meaning 1, V meaning 5, X meaning 10, L meaning 50, C meaning 100, D meaning 500, and M meaning 1000."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["numbers"]
+  },
+  {
+    "ref": "gk-0017",
+    "text": "What number does the Roman numeral L stand for?",
+    "options": ["5", "100", "500", "50"],
+    "correct": 3,
+    "explanation": "In Roman numerals, L is 50, so XL is 40 and LX is 60.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Roman_numerals",
+      "quote": "The modern style of Roman numerals uses only seven letters from the Latin alphabet as symbols: I meaning 1, V meaning 5, X meaning 10, L meaning 50, C meaning 100, D meaning 500, and M meaning 1000."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["numbers"]
+  },
+  {
+    "ref": "gk-0018",
+    "text": "How many things are in a dozen?",
+    "options": ["10", "13", "12", "20"],
+    "correct": 2,
+    "explanation": "A dozen is twelve, which is why eggs are often sold in boxes of six or twelve.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dozen",
+      "quote": "A dozen (commonly abbreviated doz or dz) is a grouping of twelve."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["numbers", "words"]
+  },
+  {
+    "ref": "gk-0019",
+    "text": "How many things are in a baker's dozen?",
+    "options": ["11", "13", "12", "14"],
+    "correct": 1,
+    "explanation": "A baker's dozen is one more than an ordinary dozen.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dozen",
+      "quote": "A baker's dozen, devil's dozen, or long dozen is 13, one more than a standard dozen."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["numbers", "words"]
+  },
+  {
+    "ref": "gk-0020",
+    "text": "How many permanent teeth does an adult human usually have?",
+    "options": ["32", "20", "28", "36"],
+    "correct": 0,
+    "explanation": "Children have 20 baby teeth, which are replaced by 32 adult teeth, wisdom teeth included.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Human_tooth",
+      "quote": "Humans usually have 20 primary (deciduous, \"baby\" or \"milk\") teeth and 32 permanent (adult) teeth."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["human-body"]
+  },
+  {
+    "ref": "gk-0021",
+    "text": "About how many bones are in an adult human body?",
+    "options": ["106", "306", "406", "206"],
+    "correct": 3,
+    "explanation": "Babies are born with around 270 bones; some fuse together as they grow, leaving about 206.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Human_skeleton",
+      "quote": "It is composed of around 270 bones at birth – this total decreases to around 206 bones by adulthood after some bones fuse together, not counting accessory bones."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["human-body"]
+  },
+  {
+    "ref": "gk-0022",
+    "text": "What is the longest bone in the human body?",
+    "options": [
+      "The tibia (shin bone)",
+      "The humerus (upper arm bone)",
+      "The femur (thigh bone)",
+      "The spine"
+    ],
+    "correct": 2,
+    "explanation": "The femur runs from the hip to the knee and is the body's longest and one of its strongest bones.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Femur",
+      "quote": "The femur is the only bone in the upper leg and the longest bone in the human body."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["human-body"]
+  },
+  {
+    "ref": "gk-0023",
+    "text": "Where in the body is the smallest bone found?",
+    "options": ["In the nose", "In the ear", "In the little toe", "In the finger"],
+    "correct": 1,
+    "explanation": "The stapes, a tiny bone in the middle ear shaped like a stirrup, is the smallest bone in the body.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Stapes",
+      "quote": "The stapes is the third bone of the three ossicles in the middle ear and the smallest in the human body."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["human-body"]
+  },
+  {
+    "ref": "gk-0024",
+    "text": "How many chambers does the human heart have?",
+    "options": ["Four", "Two", "Three", "Six"],
+    "correct": 0,
+    "explanation": "The heart has two upper chambers, the atria, and two lower chambers, the ventricles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Heart",
+      "quote": "In humans, the heart is divided into four chambers: upper left and right atria and lower left and right ventricles."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["human-body"]
+  },
+  {
+    "ref": "gk-0025",
+    "text": "How many letters are in the English alphabet?",
+    "options": ["24", "25", "28", "26"],
+    "correct": 3,
+    "explanation": "The English alphabet runs from A to Z with 26 letters, each with a capital and a small form.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/English_alphabet",
+      "quote": "Modern English is written with a Latin-script alphabet consisting of 26 letters, with each having both uppercase and lowercase forms."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["words"]
+  },
+  {
+    "ref": "gk-0026",
+    "text": "What is a word like \"racecar\", which reads the same backwards as forwards, called?",
+    "options": ["An anagram", "An acronym", "A palindrome", "A homophone"],
+    "correct": 2,
+    "explanation": "Palindromes read the same both ways, like \"madam\", \"level\" and \"racecar\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Palindrome",
+      "quote": "A palindrome () is a word, number, phrase, or other sequence of symbols that reads the same backwards as forwards, such as madam or racecar, the date \"22/02/2022\", or the sentence \"A man, a plan, a canal – Panama\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["words"]
+  },
+  {
+    "ref": "gk-0027",
+    "text": "A haiku is a short poem from which country?",
+    "options": ["China", "Japan", "Korea", "India"],
+    "correct": 1,
+    "explanation": "Traditional Japanese haiku have three phrases of 5, 7 and 5 sound units, often with a seasonal word.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Haiku",
+      "quote": "Traditional Japanese haiku consist of three phrases composed of 17 morae (called on in Japanese) in a 5, 7, 5 pattern that include a kireji or \"cutting word\" and a kigo or seasonal reference."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["poetry"]
+  },
+  {
+    "ref": "gk-0028",
+    "text": "How many lines does a traditional sonnet have?",
+    "options": ["14", "10", "12", "16"],
+    "correct": 0,
+    "explanation": "A sonnet is a poem of fourteen lines that follows a set rhyme scheme.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sonnet",
+      "quote": "A sonnet is a fixed poetic form with a structure traditionally consisting of fourteen lines adhering to a set rhyming scheme."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["poetry"]
+  },
+  {
+    "ref": "gk-0029",
+    "text": "How many rings are on the Olympic flag?",
+    "options": ["Four", "Six", "Seven", "Five"],
+    "correct": 3,
+    "explanation": "The five rings are blue, yellow, black, green and red on a white background.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Olympic_symbols",
+      "quote": "The Olympic rings consist of five interlocking rings, coloured blue, yellow, black, green, and red on a white field."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["sport", "symbols"]
+  },
+  {
+    "ref": "gk-0030",
+    "text": "How many squares are on a chessboard?",
+    "options": ["36", "49", "64", "81"],
+    "correct": 2,
+    "explanation": "A chessboard has 8 rows of 8 squares: 8 times 8 makes 64.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chessboard",
+      "quote": "It consists of 64 squares, 8 rows by 8 columns, on which the chess pieces are placed."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["games"]
+  },
+  {
+    "ref": "gk-0031",
+    "text": "Which chess piece moves in an L shape?",
+    "options": ["The bishop", "The knight", "The rook", "The queen"],
+    "correct": 1,
+    "explanation": "The knight moves two squares one way and one square to the side, and it can jump over other pieces.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Knight_(chess)",
+      "quote": "Compared to other chess pieces, the knight's movement is unique: it moves two squares vertically and one square horizontally, or two squares horizontally and one square vertically (with both forming the shape of a capital L)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["games"]
+  },
+  {
+    "ref": "gk-0032",
+    "text": "On a standard die, what do the numbers on opposite faces add up to?",
+    "options": ["Seven", "Six", "Eight", "Twelve"],
+    "correct": 0,
+    "explanation": "1 is opposite 6, 2 is opposite 5, and 3 is opposite 4: each pair makes seven.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dice",
+      "quote": "Opposite sides of a modern die traditionally add up to seven, requiring the one (), two (), and three () faces to share a vertex."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["games", "numbers"]
+  },
+  {
+    "ref": "gk-0033",
+    "text": "Without jokers, how many cards are in a standard deck of playing cards?",
+    "options": ["48", "50", "54", "52"],
+    "correct": 3,
+    "explanation": "A standard deck has four suits of 13 cards each: 4 times 13 makes 52.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Standard_52-card_deck",
+      "quote": "Some decks also include one or more Jokers, although these are not part of the standard 52 cards and are used only in games that specifically require them."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["games"]
+  },
+  {
+    "ref": "gk-0034",
+    "text": "The Rubik's Cube was invented in 1974 by a professor from which country?",
+    "options": ["Japan", "Germany", "Hungary", "Russia"],
+    "correct": 2,
+    "explanation": "Hungarian sculptor and architecture professor Ernő Rubik invented the cube and first called it the Magic Cube.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rubik's_Cube",
+      "quote": "The Rubik's Cube (Hungarian: Rubik-kocka) is a 3D combination puzzle invented in 1974 by Hungarian sculptor and professor of architecture Ernő Rubik."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["games", "inventions"]
+  },
+  {
+    "ref": "gk-0035",
+    "text": "Which fruit is the main ingredient of guacamole?",
+    "options": ["Lime", "Avocado", "Tomato", "Mango"],
+    "correct": 1,
+    "explanation": "Guacamole comes from Mexico; its name means \"avocado sauce\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Guacamole",
+      "quote": "Guacamole (Spanish: [ɡwakaˈmole] ), sometimes informally shortened to guac in the United States, is an avocado-based dip, spread, or salad first developed in Mexico."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["food"]
+  },
+  {
+    "ref": "gk-0036",
+    "text": "Sushi is a traditional dish from which country?",
+    "options": ["Japan", "China", "Thailand", "Korea"],
+    "correct": 0,
+    "explanation": "Sushi is made with vinegared rice combined with ingredients such as seafood or vegetables.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sushi",
+      "quote": "Sushi (すし, 寿司, 鮨, 鮓; pronounced [sɯɕiꜜ] or [sɯꜜɕi] ) is a traditional Japanese dish made with vinegared rice (鮨飯, sushi-meshi), typically seasoned with sugar and salt, and combined with a variety of ingredients (ねた, neta), such as seafood, vegetables, or meat;"
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["food"]
+  },
+  {
+    "ref": "gk-0037",
+    "text": "Paella, a rice dish, originally comes from which country?",
+    "options": ["Italy", "Portugal", "Mexico", "Spain"],
+    "correct": 3,
+    "explanation": "Paella comes from the Valencia region on Spain's east coast.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paella",
+      "quote": "Paella ( py-EL-ə,  pah-AY-yə; Valencian: [paˈeʎa]; Spanish: [paˈeʎa] or [paˈeʝa]) is a rice dish originally from the Valencian Community."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["food"]
+  },
+  {
+    "ref": "gk-0038",
+    "text": "We cook tomatoes like vegetables, but what are they, botanically?",
+    "options": ["Roots", "Leaves", "Fruit", "Stems"],
+    "correct": 2,
+    "explanation": "A tomato grows from the plant's flower and holds its seeds, which makes it a fruit: a berry, in fact.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tomato",
+      "quote": "The tomato (US: , UK: ; Solanum lycopersicum) is a plant whose fruit is an edible berry that is eaten as a vegetable."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["food", "plants"]
+  },
+  {
+    "ref": "gk-0039",
+    "text": "Despite its name, the peanut isn't a true nut. What kind of plant is it?",
+    "options": [
+      "A cereal, like wheat",
+      "A legume, like peas and beans",
+      "A root vegetable, like carrots",
+      "A tree fruit, like walnuts"
+    ],
+    "correct": 1,
+    "explanation": "Peanuts grow in pods underground and belong to the same family as peas and beans.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Peanut",
+      "quote": "The peanut (Arachis hypogaea), also known as the groundnut, goober (US, via Kikongo), goober pea, pindar (US, via Kikongo) or monkey nut (UK), is a legume crop grown mainly for its edible seeds, contained in underground pods."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["food", "plants"]
+  },
+  {
+    "ref": "gk-0040",
+    "text": "Chocolate is made from the seeds of which tree?",
+    "options": ["The cacao tree", "The coffee tree", "The vanilla tree", "The coconut palm"],
+    "correct": 0,
+    "explanation": "Cocoa beans, the seeds of the cacao tree, are roasted and ground to make chocolate.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chocolate",
+      "quote": "Cocoa beans are the processed seeds of the cacao tree (Theobroma cacao)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["food", "plants"]
+  },
+  {
+    "ref": "gk-0041",
+    "text": "Which month has only 28 days in a common year?",
+    "options": ["January", "April", "November", "February"],
+    "correct": 3,
+    "explanation": "February has 28 days, or 29 in a leap year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/February",
+      "quote": "Having only 28 days in common years, February is the only month of the year that can pass without a single full moon."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["calendar"]
+  },
+  {
+    "ref": "gk-0042",
+    "text": "Johannes Gutenberg is famous for which invention?",
+    "options": ["The telescope", "The steam engine", "The printing press", "The compass"],
+    "correct": 2,
+    "explanation": "Gutenberg's movable-type printing press, from the 1400s, made books far faster and cheaper to produce.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Johannes_Gutenberg",
+      "quote": "Though movable type was already in use in East Asia, Gutenberg's invention of the printing press enabled a much faster rate of printing."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["inventions"]
+  },
+  {
+    "ref": "gk-0043",
+    "text": "In which year did the Wright brothers make the first powered aeroplane flight?",
+    "options": ["1869", "1903", "1914", "1927"],
+    "correct": 1,
+    "explanation": "Orville and Wilbur Wright first flew their Wright Flyer near Kitty Hawk, North Carolina, in December 1903.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wright_brothers",
+      "quote": "They made the first controlled, sustained flight of an engine-powered, heavier-than-air aircraft with the Wright Flyer on December 17, 1903, four miles (6 km) south of Kitty Hawk, North Carolina, at what is now known as Kill Devil Hills."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["inventions"]
+  },
+  {
+    "ref": "gk-0044",
+    "text": "Who painted the Mona Lisa?",
+    "options": ["Leonardo da Vinci", "Michelangelo", "Raphael", "Vincent van Gogh"],
+    "correct": 0,
+    "explanation": "Leonardo da Vinci, the Italian artist and inventor, painted the Mona Lisa in the early 1500s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "quote": "The Mona Lisa is a half-length portrait painting by the Italian artist Leonardo da Vinci."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["art"]
+  },
+  {
+    "ref": "gk-0045",
+    "text": "Who painted The Starry Night?",
+    "options": ["Claude Monet", "Pablo Picasso", "Salvador Dalí", "Vincent van Gogh"],
+    "correct": 3,
+    "explanation": "Van Gogh painted it in 1889, inspired by the view from his bedroom window.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "The Starry Night is an oil-on-canvas painting by the Dutch Post-Impressionist painter Vincent van Gogh."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["art"]
+  },
+  {
+    "ref": "gk-0046",
+    "text": "Who painted the ceiling of the Sistine Chapel in Rome?",
+    "options": ["Leonardo da Vinci", "Raphael", "Michelangelo", "Donatello"],
+    "correct": 2,
+    "explanation": "Michelangelo painted the ceiling between 1508 and 1512.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling",
+      "quote": "The Sistine Chapel ceiling (Italian: Soffitto della Cappella Sistina), painted in fresco by Michelangelo between 1508 and 1512, is a cornerstone work of High Renaissance art."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["art"]
+  },
+  {
+    "ref": "gk-0047",
+    "text": "Who wrote the play Romeo and Juliet?",
+    "options": ["Charles Dickens", "William Shakespeare", "Jane Austen", "Oscar Wilde"],
+    "correct": 1,
+    "explanation": "Shakespeare's tragedy tells of two young lovers from feuding families in Verona.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
+      "quote": "The Tragedy of Romeo and Juliet, often shortened to Romeo and Juliet, is a tragedy written by William Shakespeare about the romance between two young Italians from feuding families."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["books"]
+  },
+  {
+    "ref": "gk-0048",
+    "text": "Which author created the detective Sherlock Holmes?",
+    "options": ["Arthur Conan Doyle", "Agatha Christie", "Charles Dickens", "Roald Dahl"],
+    "correct": 0,
+    "explanation": "Arthur Conan Doyle wrote the Sherlock Holmes stories, starting in 1887.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sherlock_Holmes",
+      "quote": "Sherlock Holmes () is a fictional detective created by British author Arthur Conan Doyle."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["books"]
+  },
+  {
+    "ref": "gk-0049",
+    "text": "What happens to Pinocchio's nose when he tells a lie?",
+    "options": ["It turns red", "It shrinks", "It falls off", "It grows longer"],
+    "correct": 3,
+    "explanation": "Pinocchio, the wooden puppet carved by Geppetto, is famous for his nose that grows when he lies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pinocchio",
+      "quote": "He is known for his long nose, which grows when he lies."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["books"]
+  },
+  {
+    "ref": "gk-0050",
+    "text": "What is the currency of Japan?",
+    "options": ["The won", "The yuan", "The yen", "The baht"],
+    "correct": 2,
+    "explanation": "The yen, written ¥, is Japan's money. The won is Korea's and the yuan is China's.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Japanese_yen",
+      "quote": "The yen (Japanese: 円; symbol: ¥; code: JPY) is the official currency of Japan."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["money"]
+  },
+  {
+    "ref": "gk-0051",
+    "text": "The Statue of Liberty was a gift to the United States from the people of which country?",
+    "options": ["England", "France", "Spain", "Italy"],
+    "correct": 1,
+    "explanation": "French sculptor Frédéric Auguste Bartholdi designed it, and Gustave Eiffel built its metal frame.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "quote": "The copper-clad statue, a gift to the United States from the people of France, was designed by French sculptor Frédéric Auguste Bartholdi, and its metal framework built by Gustave Eiffel."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["landmarks"]
+  },
+  {
+    "ref": "gk-0052",
+    "text": "In which country is the Taj Mahal?",
+    "options": ["India", "Pakistan", "Egypt", "Turkey"],
+    "correct": 0,
+    "explanation": "The Taj Mahal is a white marble tomb in the city of Agra, in northern India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+      "quote": "'Crown of the Palace') is an ivory-white marble mausoleum on the right bank of the river Yamuna in Agra, Uttar Pradesh, India."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["landmarks"]
+  },
+  {
+    "ref": "gk-0053",
+    "text": "Braille is a writing system read using which sense?",
+    "options": ["Hearing", "Sight", "Smell", "Touch"],
+    "correct": 3,
+    "explanation": "Braille uses patterns of raised dots that blind and visually impaired people read with their fingertips.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Braille",
+      "quote": "Braille ( BRAYL; French: [bʁaj] ) is a tactile writing system used by blind or visually impaired people."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["words"]
+  },
+  {
+    "ref": "gk-0054",
+    "text": "Someone with arachnophobia is afraid of what?",
+    "options": ["Heights", "Water", "Spiders", "Small spaces"],
+    "correct": 2,
+    "explanation": "Arachnophobia is the fear of spiders and their relatives, such as scorpions.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Arachnophobia",
+      "quote": "Arachnophobia is the fear of spiders and other arachnids, such as scorpions and ticks."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["words"]
+  },
+  {
+    "ref": "gk-0055",
+    "text": "What does a philatelist study and collect?",
+    "options": ["Coins", "Postage stamps", "Old maps", "Butterflies"],
+    "correct": 1,
+    "explanation": "Philately is the study of stamps; people who collect coins are numismatists.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Philately",
+      "quote": "Philately (; fih-LAT-ə-lee) is the study of postage stamps and postal history."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["words", "hobbies"]
+  },
+  {
+    "ref": "gk-0056",
+    "text": "Origami is the Japanese art of folding what?",
+    "options": ["Paper", "Cloth", "Metal", "Leaves"],
+    "correct": 0,
+    "explanation": "Origami turns a single sheet of paper into shapes such as cranes and boats.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Origami",
+      "quote": "Origami (折り紙) is the art and technique of folding paper."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["art", "hobbies"]
+  },
+  {
+    "ref": "gk-0057",
+    "text": "Which planet is closest to the Sun?",
+    "options": ["Venus", "Mars", "Earth", "Mercury"],
+    "correct": 3,
+    "explanation": "Mercury is closest to the Sun, but Venus is hotter because its thick atmosphere traps heat.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+      "quote": "Despite being the closest planet to the Sun, it is only the second hottest, after Venus, because it lacks an atmosphere that traps heat."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["space"]
+  },
+  {
+    "ref": "gk-0058",
+    "text": "In the fairy tale, what does Jack trade for a handful of magic beans?",
+    "options": ["His shoes", "A golden egg", "The family cow", "His mother's ring"],
+    "correct": 2,
+    "explanation": "Jack's mother is dismayed, until the beans grow into a beanstalk that reaches a giant's castle.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jack_and_the_Beanstalk",
+      "quote": "Jack, a poor country boy, trades the family cow for a handful of magic beans, much to the dismay of his widowed mother."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["books"]
+  },
+  {
+    "ref": "gk-0059",
+    "text": "In which year did the Titanic sink after hitting an iceberg?",
+    "options": ["1898", "1912", "1921", "1939"],
+    "correct": 1,
+    "explanation": "The Titanic sank on its first voyage, from Southampton to New York, in April 1912.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Titanic",
+      "quote": "RMS Titanic was a British ocean liner that sank in the early hours of 15 April 1912 after striking an iceberg on her maiden voyage from Southampton, England, to New York City."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["history"]
+  },
+  {
+    "ref": "gk-0060",
+    "text": "What is the name of the imaginary line at 0 degrees latitude?",
+    "options": ["The equator", "The Prime Meridian", "The Tropic of Cancer", "The Arctic Circle"],
+    "correct": 0,
+    "explanation": "The equator runs around the middle of the Earth, halfway between the North and South Poles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Equator",
+      "quote": "It is an imaginary line located at 0 degrees latitude, about 21,639 nautical miles (40,075 kilometres; 24,902 miles) in circumference, located halfway between the North and South Poles."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["geography"]
+  },
+  {
+    "ref": "gk-0061",
+    "text": "How many years of marriage does a golden wedding anniversary celebrate?",
+    "options": ["25", "40", "60", "50"],
+    "correct": 3,
+    "explanation": "A golden anniversary marks 50 years of marriage; 25 years is a silver anniversary.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+      "quote": "In some cultures, traditional names exist for milestone anniversaries; for instance, fifty years of marriage may be known variously as a \"golden wedding anniversary\", \"golden anniversary\" or \"golden wedding\"."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["numbers"]
   }
 ]

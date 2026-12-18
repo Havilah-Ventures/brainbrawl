@@ -49,7 +49,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
 
   const host = await phone(browser);
   const code = await createRoom(host, 'Ada', async (page) => {
-    // The local bank has two questions per category: take them all, five quick ones.
+    // Every category, so the game mixes them; five quick questions.
     await page.getByRole('button', { name: 'Select all' }).click();
     await page.getByText('5', { exact: true }).click();
     await page.getByText('10 s', { exact: true }).click();

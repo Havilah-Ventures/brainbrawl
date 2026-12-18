@@ -7,7 +7,7 @@
     "explanation": "Football is played between two teams of 11 players each.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Association_football",
-      "quote": "Association football, commonly known as football or soccer, is a team sport played between two teams of 11 players each who mostly use their feet to kick an inflated ball around a pitch."
+      "quote": "Association football, commonly known as football or soccer, is a team sport played between two teams of 11 players each who mostly use their feet to kick an inflated ball around a pitch (playing field)."
     },
     "difficulty": "easy",
     "ageRating": "all",
@@ -26,5 +26,725 @@
     "difficulty": "easy",
     "ageRating": "all",
     "tags": ["basketball"]
+  },
+  {
+    "ref": "sp-0003",
+    "text": "How many players from each team are on a basketball court at once?",
+    "options": ["Four", "Six", "Five", "Seven"],
+    "correct": 2,
+    "explanation": "Each basketball team has five players on the court at a time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Basketball",
+      "quote": "Basketball is a team sport in which two teams of five players each (excluding substitutes) oppose one another on a rectangular court."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["basketball", "rules"]
+  },
+  {
+    "ref": "sp-0004",
+    "text": "How many players does each team have on a volleyball court?",
+    "options": ["Five", "Six", "Seven", "Nine"],
+    "correct": 1,
+    "explanation": "Volleyball teams have six players, who rotate positions during the game.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Volleyball",
+      "quote": "Volleyball is a team sport in which two teams of six players are separated by a net."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["volleyball", "rules"]
+  },
+  {
+    "ref": "sp-0005",
+    "text": "How many players does each rugby union team have on the field?",
+    "options": ["15", "11", "13", "18"],
+    "correct": 0,
+    "explanation": "Rugby league uses 13 players; rugby union uses 15.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rugby_union",
+      "quote": "In its most common form, the game is played between two teams of 15 players each, using an oval-shaped ball on a rectangular field called a pitch."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["rugby", "rules"]
+  },
+  {
+    "ref": "sp-0006",
+    "text": "How many players are in a cricket team?",
+    "options": ["9", "12", "15", "11"],
+    "correct": 3,
+    "explanation": "Two teams of eleven take turns to bat and to bowl.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cricket",
+      "quote": "Cricket is a bat-and-ball game that is played between two teams of eleven players on a field, at the centre of which is a 22-yard (20-metre; 66-foot) pitch with a wicket at each end, each comprising two bails (small sticks) balanced on three stumps."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["cricket", "rules"]
+  },
+  {
+    "ref": "sp-0007",
+    "text": "In tennis, what does the score 'love' mean?",
+    "options": ["Fifteen", "A tie", "Zero", "Game point"],
+    "correct": 2,
+    "explanation": "Nobody is sure where 'love' comes from, but it means no points.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tennis_scoring_system",
+      "quote": "In the USTA rule book (but not the ITF rules), there is the following comment: \" 'Zero', 'one', 'two', and 'three' may be substituted for 'Love', '15', '30', and '40'."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["tennis", "rules"]
+  },
+  {
+    "ref": "sp-0008",
+    "text": "Which tennis Grand Slam tournament is played on grass?",
+    "options": ["The French Open", "Wimbledon", "The US Open", "The Australian Open"],
+    "correct": 1,
+    "explanation": "Wimbledon, in London, is the oldest tennis tournament in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wimbledon_Championships",
+      "quote": "Wimbledon has been held since 1877 and is played on outdoor grass courts; it is the only tennis major still played on grass, the traditional surface."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["tennis"]
+  },
+  {
+    "ref": "sp-0009",
+    "text": "How long is a marathon?",
+    "options": ["42.195 km", "21.1 km", "26.2 km", "50 km"],
+    "correct": 0,
+    "explanation": "A marathon is 42.195 km, or about 26.2 miles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Marathon",
+      "quote": "The marathon is a long-distance foot race with a distance of 42.195 kilometres (c."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["athletics"]
+  },
+  {
+    "ref": "sp-0010",
+    "text": "The marathon is named after a legend about a messenger running from which battlefield?",
+    "options": ["Troy", "Sparta", "Thermopylae", "Marathon"],
+    "correct": 3,
+    "explanation": "Legend says the messenger Pheidippides ran from Marathon to Athens with news of victory.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Marathon",
+      "quote": "The name Marathon comes from the legend of Pheidippides, the Greek messenger."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["athletics", "history"]
+  },
+  {
+    "ref": "sp-0011",
+    "text": "Which country won the first FIFA World Cup in 1930?",
+    "options": ["Brazil", "Argentina", "Uruguay", "Italy"],
+    "correct": 2,
+    "explanation": "Uruguay hosted the first World Cup and beat Argentina in the final.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+      "quote": "In the final, hosts and pre-tournament favourites Uruguay defeated Argentina 4–2 in front of 68,346 people to become the first nation to win the World Cup."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["football", "history"]
+  },
+  {
+    "ref": "sp-0012",
+    "text": "How often is the men's FIFA World Cup held?",
+    "options": ["Every year", "Every four years", "Every two years", "Every five years"],
+    "correct": 1,
+    "explanation": "The World Cup has been held every four years since 1930, except during World War II.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "quote": "The tournament was founded by Jules Rimet and has been held every four years since the inaugural tournament in 1930, with the exception of 1942 and 1946 during and shortly after World War II."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["football"]
+  },
+  {
+    "ref": "sp-0013",
+    "text": "How many red balls are used at the start of a game of snooker?",
+    "options": ["15", "10", "12", "21"],
+    "correct": 0,
+    "explanation": "Snooker uses 15 reds and six other coloured balls.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Snooker",
+      "quote": "First played by British Army officers stationed in India in the second half of the 19th century, the game is played with 22 balls: a white cue ball, 15 reds and six colours – yellow, green, brown, blue, pink and black."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["snooker", "rules"]
+  },
+  {
+    "ref": "sp-0014",
+    "text": "What is hit over the net in badminton?",
+    "options": ["A puck", "A small rubber ball", "A beanbag", "A shuttlecock"],
+    "correct": 3,
+    "explanation": "A shuttlecock has feathers or a plastic skirt that makes it fly in a special way.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Badminton",
+      "quote": "Badminton is a racquet sport played using racquets to hit a shuttlecock across a net."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["badminton"]
+  },
+  {
+    "ref": "sp-0015",
+    "text": "Sumo wrestling comes from which country?",
+    "options": ["China", "Mongolia", "Japan", "Korea"],
+    "correct": 2,
+    "explanation": "Sumo is Japan's national sport, with traditions going back centuries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sumo",
+      "quote": "Sumo originated in Japan, the only country where it is practised professionally and where it is considered the national sport."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["martial-arts"]
+  },
+  {
+    "ref": "sp-0016",
+    "text": "The martial art judo was created in which country?",
+    "options": ["China", "Japan", "Korea", "Thailand"],
+    "correct": 1,
+    "explanation": "Judo was created in 1882 by Kanō Jigorō.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Judo",
+      "quote": "'gentle way') is an unarmed modern Japanese martial art, combat sport, Olympic sport (since 1964), Paralympic sport (since 1988) and Commonwealth Games sport (since 1990)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["martial-arts"]
+  },
+  {
+    "ref": "sp-0017",
+    "text": "The martial art taekwondo comes from which country?",
+    "options": ["Korea", "Japan", "China", "Vietnam"],
+    "correct": 0,
+    "explanation": "Taekwondo is famous for its high, fast kicks.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Taekwondo",
+      "quote": "Taekwondo (; Korean: 태권도; [t̪ʰɛ.k͈wʌ̹n.d̪o] ) is a Korean martial art and combat sport involving primarily kicking techniques and punching."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["martial-arts"]
+  },
+  {
+    "ref": "sp-0018",
+    "text": "What do ice hockey players hit with their sticks?",
+    "options": ["A ball", "A shuttlecock", "A disc called a stone", "A puck"],
+    "correct": 3,
+    "explanation": "A puck is a hard, flat rubber disc.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ice_hockey",
+      "quote": "The two opposing teams score by using their sticks to control and advance a vulcanized rubber hockey puck, and then shooting it into the net of the other team."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["hockey"]
+  },
+  {
+    "ref": "sp-0019",
+    "text": "In which sport can a player hit a home run?",
+    "options": ["Cricket", "Golf", "Baseball", "Tennis"],
+    "correct": 2,
+    "explanation": "A home run lets the batter round all the bases and score in one hit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Home_run",
+      "quote": "In baseball, a home run (abbreviated HR) is scored when the ball is hit in such a way that the batter is able to circle the bases and reach home plate safely in one play without any errors being committed by the defensive team."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["baseball"]
+  },
+  {
+    "ref": "sp-0020",
+    "text": "How many points is a touchdown worth in American football?",
+    "options": ["Three", "Six", "Five", "Seven"],
+    "correct": 1,
+    "explanation": "A team can then try for one or two extra points.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Touchdown",
+      "quote": "In American football and Canadian football, a touchdown is worth six points and is followed by an extra point or two-point conversion attempt."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["american-football", "rules"]
+  },
+  {
+    "ref": "sp-0021",
+    "text": "The Tour de France is a famous race in which sport?",
+    "options": ["Cycling", "Running", "Motor racing", "Horse racing"],
+    "correct": 0,
+    "explanation": "The Tour de France covers about 3,500 km over three weeks.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tour_de_France",
+      "quote": "'Tour of France') is an annual men's multiple-stage road cycling race held primarily in France."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["cycling"]
+  },
+  {
+    "ref": "sp-0022",
+    "text": "In the Tour de France, what does the overall race leader wear?",
+    "options": ["A green jersey", "A red jersey", "A white jersey", "A yellow jersey"],
+    "correct": 3,
+    "explanation": "The yellow jersey marks the rider with the lowest total time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yellow_jersey_statistics",
+      "quote": "Since 1919, the race leader following each stage has been awarded the yellow jersey (French: Maillot jaune)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["cycling"]
+  },
+  {
+    "ref": "sp-0023",
+    "text": "Formula One is the top level of which sport?",
+    "options": ["Cycling", "Sailing", "Motor racing", "Horse racing"],
+    "correct": 2,
+    "explanation": "F1 cars race on circuits all around the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Formula_One",
+      "quote": "Formula One (F1) is the highest class of worldwide racing for open-wheel, single-seater formula racing cars run by the Formula One Group and sanctioned by the Fédération Internationale de l'Automobile (FIA)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["motorsport"]
+  },
+  {
+    "ref": "sp-0024",
+    "text": "Which country does sprinter Usain Bolt come from?",
+    "options": ["the United States", "Jamaica", "Trinidad and Tobago", "Kenya"],
+    "correct": 1,
+    "explanation": "Usain Bolt won the 100 m and 200 m at three Olympic Games.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+      "quote": "Leo Bolt ( YOO-sayn; born 21 August 1986) is a Jamaican retired sprinter."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["athletics", "people"]
+  },
+  {
+    "ref": "sp-0025",
+    "text": "Football legend Pelé played for which national team?",
+    "options": ["Brazil", "Argentina", "Portugal", "Uruguay"],
+    "correct": 0,
+    "explanation": "Pelé won three World Cups with Brazil.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pelé",
+      "quote": "Edson Arantes do Nascimento (23 October 1940 – 29 December 2022), better known by his nickname Pelé, was a Brazilian professional footballer who played as a forward."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["football", "people"]
+  },
+  {
+    "ref": "sp-0026",
+    "text": "Muhammad Ali was a champion in which sport?",
+    "options": ["Wrestling", "Tennis", "Basketball", "Boxing"],
+    "correct": 3,
+    "explanation": "Ali was famous for saying he could 'float like a butterfly, sting like a bee'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+      "quote": "Muhammad Ali ( ah-LEE; born Cassius Marcellus Clay Jr.; January 17, 1942 – June 3, 2016) was an American professional boxer and activist."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["boxing", "people"]
+  },
+  {
+    "ref": "sp-0027",
+    "text": "Serena Williams is a champion in which sport?",
+    "options": ["Golf", "Athletics", "Tennis", "Swimming"],
+    "correct": 2,
+    "explanation": "Serena Williams won 23 Grand Slam singles titles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Serena_Williams",
+      "quote": "Serena Jameka Williams (born September 26, 1981) is an American professional tennis player."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["tennis", "people"]
+  },
+  {
+    "ref": "sp-0028",
+    "text": "Michael Phelps won many Olympic medals in which sport?",
+    "options": ["Gymnastics", "Swimming", "Athletics", "Rowing"],
+    "correct": 1,
+    "explanation": "Phelps won 28 Olympic medals, 23 of them gold.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+      "quote": "Michael Fred Phelps II (born June 30, 1985) is an American former competitive swimmer."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["swimming", "people"]
+  },
+  {
+    "ref": "sp-0029",
+    "text": "Simone Biles is famous in which sport?",
+    "options": ["Gymnastics", "Figure skating", "Diving", "Tennis"],
+    "correct": 0,
+    "explanation": "Several gymnastics moves are named after Simone Biles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Simone_Biles",
+      "quote": "Simone Arianne Biles Owens (née  Biles; born March 14, 1997) is an American artistic gymnast."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["gymnastics", "people"]
+  },
+  {
+    "ref": "sp-0030",
+    "text": "Tiger Woods is famous for which sport?",
+    "options": ["Tennis", "Baseball", "Cricket", "Golf"],
+    "correct": 3,
+    "explanation": "Tiger Woods won the Masters for the first time in 1997, at age 21.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tiger_Woods",
+      "quote": "Eldrick Tont \"Tiger\" Woods (born December 30, 1975) is an American professional golfer."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["golf", "people"]
+  },
+  {
+    "ref": "sp-0031",
+    "text": "How high above the floor is a basketball hoop?",
+    "options": ["8 feet (2.44 m)", "12 feet (3.66 m)", "10 feet (3.05 m)", "9 feet (2.74 m)"],
+    "correct": 2,
+    "explanation": "The rim is 10 feet, about 3.05 metres, above the court.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Basketball",
+      "quote": "At almost all levels of competition, the top of the rim is exactly 10 feet (3.05 meters) above the court and 4 feet (1.22 meters) inside the baseline."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["basketball", "rules"]
+  },
+  {
+    "ref": "sp-0032",
+    "text": "How far from the goal line is the penalty spot in football?",
+    "options": [
+      "9 metres (10 yards)",
+      "11 metres (12 yards)",
+      "16 metres (18 yards)",
+      "20 metres (22 yards)"
+    ],
+    "correct": 1,
+    "explanation": "The penalty spot is 12 yards, about 11 metres, from the goal line.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)",
+      "quote": "The shot is taken from the penalty spot, which is 12 yards (11 metres) from the goal line, and centered between the touch lines."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["football", "rules"]
+  },
+  {
+    "ref": "sp-0033",
+    "text": "How long is a normal professional football match, not counting stoppage time?",
+    "options": ["90 minutes", "60 minutes", "80 minutes", "100 minutes"],
+    "correct": 0,
+    "explanation": "A match has two halves of 45 minutes each.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Association_football",
+      "quote": "Traditionally, the game has been played over two 45-minute halves, for a total match time of 90 minutes."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["football", "rules"]
+  },
+  {
+    "ref": "sp-0034",
+    "text": "In cricket, how many runs are scored when the ball is hit over the boundary without bouncing?",
+    "options": ["Four", "Five", "Eight", "Six"],
+    "correct": 3,
+    "explanation": "If it bounces or rolls over the boundary first, it's worth four.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Boundary_(cricket)",
+      "quote": "Briefly, if the ball is struck by the batter and rolls or bounces over the boundary (or just touches it) it is known as a \"four\", and scores four runs, whereas if it flies over (or touches) the boundary, without touching the ground before that, it is called a \"six\", and scores six runs."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["cricket", "rules"]
+  },
+  {
+    "ref": "sp-0035",
+    "text": "How many stumps make up a cricket wicket?",
+    "options": ["Two", "Four", "Three", "Five"],
+    "correct": 2,
+    "explanation": "Two small bails sit on top of the three stumps.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wicket",
+      "quote": "It is either of the two sets of three stumps and two bails at each end of the pitch."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["cricket", "rules"]
+  },
+  {
+    "ref": "sp-0036",
+    "text": "What is the highest score possible with three darts?",
+    "options": ["150", "180", "160", "200"],
+    "correct": 1,
+    "explanation": "Three treble 20s score 3 × 60 = 180.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Darts",
+      "quote": "The highest score possible with three darts is 180, commonly known as a \"ton 80\" (100 points is called a ton), obtained when all three darts land in the triple 20."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["darts", "rules"]
+  },
+  {
+    "ref": "sp-0037",
+    "text": "In ten-pin bowling, what is it called when you knock down all the pins with your first ball?",
+    "options": ["A strike", "A spare", "A split", "A gutter"],
+    "correct": 0,
+    "explanation": "Knocking all the pins down with two balls is a spare.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tenpin_bowling",
+      "quote": "The goal is to knock down all ten pins on the first delivery (a strike), or failing that, on the second delivery (a spare)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["bowling", "rules"]
+  },
+  {
+    "ref": "sp-0038",
+    "text": "Which swimming stroke is usually the fastest?",
+    "options": ["Breaststroke", "Backstroke", "Butterfly", "Front crawl"],
+    "correct": 3,
+    "explanation": "Most swimmers choose front crawl in freestyle races because it's the fastest.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Front_crawl",
+      "quote": "The front crawl or forward crawl, also known as the Australian crawl or American crawl, is a swimming stroke usually regarded as the fastest of the four front primary strokes."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["swimming"]
+  },
+  {
+    "ref": "sp-0039",
+    "text": "Which sport is also known as ping-pong?",
+    "options": ["Badminton", "Squash", "Table tennis", "Paddle tennis"],
+    "correct": 2,
+    "explanation": "Table tennis is played with small paddles and a light ball on a table.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Table_tennis",
+      "quote": "Table tennis (also known as ping-pong) is a racket sport derived from tennis but distinguished by its playing surface being atop a stationary table, rather than the court on which players stand."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["table-tennis"]
+  },
+  {
+    "ref": "sp-0040",
+    "text": "How many holes does a standard round of golf have?",
+    "options": ["9", "18", "12", "21"],
+    "correct": 1,
+    "explanation": "A full round of golf is 18 holes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Golf_course",
+      "quote": "A standard round of golf consists of 18 holes, and as such most courses contain 18 distinct holes; however, there are many 9-hole courses and some that have holes with shared fairways or greens."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["golf", "rules"]
+  },
+  {
+    "ref": "sp-0041",
+    "text": "In which sport do competitors use swords such as the foil and épée?",
+    "options": ["Fencing", "Archery", "Judo", "Polo"],
+    "correct": 0,
+    "explanation": "Fencing has three weapons: the foil, the épée and the sabre.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fencing",
+      "quote": "It consists of three primary disciplines: foil, épée, and sabre (also spelled saber), each with its own blade and set of rules."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["fencing"]
+  },
+  {
+    "ref": "sp-0042",
+    "text": "Polo is a team sport played riding which animal?",
+    "options": ["A camel", "An elephant", "A donkey", "A horse"],
+    "correct": 3,
+    "explanation": "Polo players use long mallets to hit a ball while riding horses.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Polo",
+      "quote": "Polo is an equestrian team sport played with a mallet and ball."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["polo"]
+  },
+  {
+    "ref": "sp-0043",
+    "text": "How many players does each netball team have on the court?",
+    "options": ["Five", "Six", "Seven", "Nine"],
+    "correct": 2,
+    "explanation": "Each netball player has a position that limits where they can go on the court.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Netball",
+      "quote": "Netball is a ball sport played on a rectangular court by two teams of seven players."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["netball", "rules"]
+  },
+  {
+    "ref": "sp-0044",
+    "text": "The Super Bowl is the championship game of which sport?",
+    "options": ["Baseball", "American football", "Basketball", "Ice hockey"],
+    "correct": 1,
+    "explanation": "The Super Bowl is one of the most-watched TV events in the United States.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Super_Bowl",
+      "quote": "The Super Bowl is the league championship final game of the National Football League (NFL) of the United States."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["american-football"]
+  },
+  {
+    "ref": "sp-0045",
+    "text": "The Stanley Cup is the championship trophy of which sport?",
+    "options": ["Ice hockey", "Baseball", "Golf", "Basketball"],
+    "correct": 0,
+    "explanation": "The Stanley Cup is the oldest professional sports trophy in North America.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Stanley_Cup",
+      "quote": "The Stanley Cup (French: La Coupe Stanley) is the championship trophy awarded annually to the National Hockey League (NHL) playoff champion."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["hockey"]
+  },
+  {
+    "ref": "sp-0046",
+    "text": "The Ryder Cup is a team competition in which sport?",
+    "options": ["Tennis", "Sailing", "Cricket", "Golf"],
+    "correct": 3,
+    "explanation": "Teams from Europe and the United States compete for the Ryder Cup.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ryder_Cup",
+      "quote": "The Ryder Cup is a biennial men's golf competition between teams from Europe and the United States, with hosting duties alternating between venues in Europe and the United States for each edition."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": ["golf"]
+  },
+  {
+    "ref": "sp-0047",
+    "text": "What colour medal is awarded for second place at the Olympics?",
+    "options": ["Gold", "Bronze", "Silver", "Copper"],
+    "correct": 2,
+    "explanation": "Gold is for first, silver for second and bronze for third.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Olympic_medal",
+      "quote": "There are three classes of medal to be won: gold, silver, and bronze, awarded to first, second, and third place, respectively."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["olympics"]
+  },
+  {
+    "ref": "sp-0048",
+    "text": "In which Olympic Games would you see ski jumping and figure skating?",
+    "options": [
+      "The Summer Olympics",
+      "The Winter Olympics",
+      "The Paralympic Summer Games",
+      "The Commonwealth Games"
+    ],
+    "correct": 1,
+    "explanation": "The Winter Olympics are for sports on snow and ice.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Winter_Olympic_Games",
+      "quote": "The Winter Olympic Games (French: Jeux olympiques d'hiver), also known as the Olympic Winter Games or simply the Winter Olympics, are a major international multi-sport event held once every four years for sports practiced on snow and ice."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["olympics"]
+  },
+  {
+    "ref": "sp-0049",
+    "text": "What is the major international multi-sport event for athletes with disabilities?",
+    "options": [
+      "The Paralympic Games",
+      "The Commonwealth Games",
+      "The World Games",
+      "The Goodwill Games"
+    ],
+    "correct": 0,
+    "explanation": "The Paralympics are held after the Olympics, in the same host city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paralympic_Games",
+      "quote": "The Paralympic Games or Paralympics is a periodic series of international multisport events involving athletes with a range of disabilities."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["olympics"]
+  },
+  {
+    "ref": "sp-0050",
+    "text": "In football, what is it called when one player scores three goals in a game?",
+    "options": ["A treble", "A triple play", "A clean sheet", "A hat-trick"],
+    "correct": 3,
+    "explanation": "The term began in cricket before spreading to other sports.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hat-trick",
+      "quote": "A \"hat-trick\" occurs in association football when a player scores three goals in a single game, while two goals in a single match is called a \"brace\"."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": ["football", "words"]
+  },
+  {
+    "ref": "sp-0051",
+    "text": "Which football rule stops attackers from waiting close to the goal ahead of the ball?",
+    "options": ["Handball", "Free kick", "Offside", "Throw-in"],
+    "correct": 2,
+    "explanation": "The offside rule is one of the Laws of the Game.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Offside_(association_football)",
+      "quote": "Offside  is one of the laws in association football, codified in Law 11 of the Laws of the Game."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["football", "rules"]
+  },
+  {
+    "ref": "sp-0052",
+    "text": "Which three sports make up a triathlon?",
+    "options": [
+      "Running, rowing and cycling",
+      "Swimming, cycling and running",
+      "Swimming, running and archery",
+      "Cycling, skiing and running"
+    ],
+    "correct": 1,
+    "explanation": "Triathletes race the three legs one after another without stopping.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Triathlon",
+      "quote": "A triathlon is an endurance multisport race consisting of swimming, cycling, and running over various distances."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["multisport"]
   }
 ]
