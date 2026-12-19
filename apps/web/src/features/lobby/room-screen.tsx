@@ -19,6 +19,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
 import overlayStyles from '@/components/ui/overlay.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
+import { SoundStylePicker } from '@/components/ui/sound-style-picker';
 import { SoundToggle } from '@/components/ui/sound-toggle';
 import { StateScreen } from '@/components/ui/state-screen';
 import { Toaster, useToasts } from '@/components/ui/toaster';
@@ -324,6 +325,8 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
               : undefined
           }
         />
+
+        <SoundStylePicker />
 
         <section className="grid gap-3" aria-labelledby="players-label">
           <h2 id="players-label" className={formStyles.sectionLabel}>

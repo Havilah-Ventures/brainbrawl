@@ -24,6 +24,14 @@ test('a host and two players gather; the host removes one, the other leaves', as
   await expect(sound).toHaveAttribute('aria-pressed', 'false');
   await sound.click();
 
+  // Each phone picks its own sound style; Classic until changed, and remembered.
+  const style = host.getByRole('group', { name: 'Sound style' });
+  await expect(style.getByRole('radio', { name: 'Classic' })).toBeChecked();
+  await style.getByText('Arcade').click();
+  await expect(style.getByRole('radio', { name: 'Arcade' })).toBeChecked();
+  await host.reload();
+  await expect(style.getByRole('radio', { name: 'Arcade' })).toBeChecked();
+
   const sam = await phone(browser);
   await joinRoom(sam, code, 'Sam', 'link');
   await expect(sam.getByText('Waiting for Ada to start')).toBeVisible();

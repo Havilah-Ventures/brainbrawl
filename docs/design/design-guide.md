@@ -435,7 +435,7 @@ Mockup: [`flow-host.html`](mockups/flow-host.html)
 - **Purpose:** get everyone in, then start.
 - **Host view:** a code card (code, Copy, Invite, QR) → settings summary with *Edit* → "Players n / 12" grid → *Start brawl*.
 - **Player view:** your Brawler, big → "You're in, {name}!" → "Waiting for {host} to start" → settings summary (read-only) → player grid. A *Leave* icon sits top-left, behind a confirm.
-- **Sound:** a speaker button sits top-right for everyone (`sound.label` "Sound", pressed = on). The question's top bar carries a small one too, so a player can mute mid-game.
+- **Sound:** a speaker button sits top-right for everyone (`sound.label` "Sound", pressed = on). Below the settings, a *Sound style* choice (Classic, Arcade, Soft) is open to everyone, for their own phone only. The question's top bar carries a small one too, so a player can mute mid-game.
 - **Realtime:** Presence drives the grid and the Reconnecting tags. Joins and leaves show toasts. Snapshot on load and on reconnect (ADR-0004).
 - **Rules:** Start needs ≥ 2 connected players ("Need 2 players" otherwise). Offline players at start are skipped, and can join late. The host can remove anyone except themselves, through a confirm dialog.
 - **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}!" · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / 12" · `lobby.start` "Start brawl" · `lobby.edit` "Edit" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
@@ -523,7 +523,7 @@ Approved with this guide on 2026-12-17. Award rules and pacing get stored in the
 | Rematch | A player vote with a host start; same room, players and settings, fresh questions. Votes are logged as the rematch metric |
 | Leaderboard moments | One per round, picked by the engine: everyone correct → biggest climb (≥ 2) → longest streak (≥ 3) |
 | Share card | Drawn in the browser (no server image service). Domain line added once a domain exists |
-| Sound | Built after Playtest 1 asked for it (2026-12-19): synthesised in the browser with the Web Audio API, so it is original and costs no download (ADR-0010). Round intro (a rising whoosh), a tick each second of the last 5 (sharper in the last 3), lock (two quick notes, plus a short vibration on Android), correct (a rising chime), wrong or missed (two soft falling notes), podium fanfare, and sparkles on the champion's phone. On by default, but silent until the first tap, as browsers require; one toggle per device, remembered. On iPhone it follows the silent switch. Never the only signal |
+| Sound | Built after Playtest 1 asked for it (2026-12-19): synthesised in the browser with the Web Audio API, so it is original and costs no download (ADR-0010). Round intro (a rising whoosh), a tick each second of the last 5 (sharper in the last 3), lock (two quick notes, plus a short vibration on Android), correct (a rising chime), wrong or missed (two soft falling notes), podium fanfare, and sparkles on the champion's phone. On by default, but silent until the first tap, as browsers require; one toggle per device, remembered. On iPhone it follows the silent switch. Three styles, chosen per device in the lobby (`sound.style`) and remembered: Classic (the set above), Arcade (filtered square-wave bleeps) and Soft (quiet mallet tones); choosing one plays a sample. Never the only signal |
 
 ## 15. Working with the tokens
 

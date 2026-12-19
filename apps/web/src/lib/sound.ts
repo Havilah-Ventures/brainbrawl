@@ -6,7 +6,12 @@
 export type SoundName =
   'intro' | 'tick' | 'tickUrgent' | 'lock' | 'correct' | 'wrong' | 'fanfare' | 'champion';
 
+/** How the sounds are voiced, chosen per device (design guide §14). */
+export const SOUND_STYLES = ['classic', 'arcade', 'soft'] as const;
+export type SoundStyle = (typeof SOUND_STYLES)[number];
+
 const STORAGE_KEY = 'bb.sound';
+const STYLE_KEY = 'bb.soundStyle';
 const VOLUME = 0.5;
 
 let ctx: AudioContext | null = null;
@@ -33,6 +38,28 @@ export function setSoundOn(on: boolean): void {
     unlock();
     play('lock'); // a quiet confirmation that sound is back
   }
+}
+
+/** Classic unless the player chose another style on this device. */
+export function soundStyle(): SoundStyle {
+  try {
+    const stored = window.localStorage.getItem(STYLE_KEY);
+    return SOUND_STYLES.find((style) => style === stored) ?? 'classic';
+  } catch {
+    return 'classic';
+  }
+}
+
+/** Remembers the style and plays a short sample of it, so the player hears what they picked. */
+export function setSoundStyle(style: SoundStyle): void {
+  try {
+    window.localStorage.setItem(STYLE_KEY, style);
+  } catch {
+    // Not remembered; the choice still holds until the page reloads.
+  }
+  for (const listener of listeners) listener();
+  unlock();
+  play('correct');
 }
 
 export function subscribeSound(listener: () => void): () => void {
@@ -72,7 +99,7 @@ export function buzz(ms = 15): void {
 
 export function play(name: SoundName): void {
   if (!ctx || !master || ctx.state !== 'running' || document.hidden || !soundOn()) return;
-  RECIPES[name](ctx, master, ctx.currentTime + 0.01);
+  STYLES[soundStyle()][name](ctx, master, ctx.currentTime + 0.01);
 }
 
 function unlock(): void {
@@ -150,10 +177,27 @@ const C6 = 1046.5;
 const E6 = 1318.51;
 const G6 = 1567.98;
 const G4 = 392;
+const A4 = 440;
+const D5 = 587.33;
+const A5 = 880;
 
 type Recipe = (ac: AudioContext, out: AudioNode, start: number) => void;
 
-const RECIPES: Record<SoundName, Recipe> = {
+/** A soft mallet: a sine with a quiet octave on top that dies away quickly, like a marimba. */
+function mallet(
+  ac: AudioContext,
+  out: AudioNode,
+  s: number,
+  freq: number,
+  at: number,
+  vol = 0.22,
+): void {
+  tone(ac, out, s, { freq, at, dur: 0.35, vol });
+  tone(ac, out, s, { freq: freq * 4, at, dur: 0.08, vol: vol * 0.25 });
+}
+
+// Classic: the original game-show set.
+const CLASSIC: Record<SoundName, Recipe> = {
   // A rising whoosh: the question is coming.
   intro: (ac, out, s) => {
     tone(ac, out, s, { freq: 240, to: 960, at: 0, dur: 0.45, vol: 0.12 });
@@ -212,4 +256,96 @@ const RECIPES: Record<SoundName, Recipe> = {
       tone(ac, out, s, { freq, at: i * 0.07, dur: 0.18, type: 'triangle', vol: 0.16 });
     });
   },
+};
+
+// Arcade: square-wave bleeps and quick runs, like an old games console. Filtered so they never
+// get shrill.
+const ARCADE: Record<SoundName, Recipe> = {
+  intro: (ac, out, s) => {
+    [C5, E5, G5, C6].forEach((freq, i) => {
+      tone(ac, out, s, { freq, at: i * 0.06, dur: 0.07, type: 'square', vol: 0.1, cutoff: 3000 });
+    });
+  },
+  tick: (ac, out, s) => {
+    tone(ac, out, s, { freq: 880, at: 0, dur: 0.04, type: 'square', vol: 0.08, cutoff: 2500 });
+  },
+  tickUrgent: (ac, out, s) => {
+    tone(ac, out, s, { freq: 1320, at: 0, dur: 0.06, type: 'square', vol: 0.12, cutoff: 3000 });
+  },
+  lock: (ac, out, s) => {
+    tone(ac, out, s, { freq: 660, at: 0, dur: 0.05, type: 'square', vol: 0.12, cutoff: 2800 });
+    tone(ac, out, s, { freq: 990, at: 0.05, dur: 0.08, type: 'square', vol: 0.12, cutoff: 2800 });
+  },
+  correct: (ac, out, s) => {
+    [C5, E5, G5, C6, G5, C6].forEach((freq, i) => {
+      tone(ac, out, s, { freq, at: i * 0.05, dur: 0.07, type: 'square', vol: 0.11, cutoff: 3200 });
+    });
+  },
+  wrong: (ac, out, s) => {
+    tone(ac, out, s, {
+      freq: 300,
+      to: 120,
+      at: 0,
+      dur: 0.45,
+      type: 'square',
+      vol: 0.1,
+      cutoff: 1200,
+    });
+  },
+  fanfare: (ac, out, s) => {
+    [G4, C5, E5, G5, E5, G5].forEach((freq, i) => {
+      tone(ac, out, s, { freq, at: i * 0.1, dur: 0.11, type: 'square', vol: 0.1, cutoff: 3000 });
+    });
+    tone(ac, out, s, { freq: C6, at: 0.62, dur: 0.8, type: 'square', vol: 0.1, cutoff: 3000 });
+  },
+  champion: (ac, out, s) => {
+    [C6, G6, E6, C6 * 2].forEach((freq, i) => {
+      tone(ac, out, s, { freq, at: i * 0.06, dur: 0.08, type: 'square', vol: 0.07, cutoff: 4000 });
+    });
+  },
+};
+
+// Soft: gentle mallet notes, quieter and rounder, for a calm room.
+const SOFT: Record<SoundName, Recipe> = {
+  intro: (ac, out, s) => {
+    mallet(ac, out, s, G4, 0, 0.16);
+    mallet(ac, out, s, D5, 0.12, 0.16);
+  },
+  tick: (ac, out, s) => {
+    tone(ac, out, s, { freq: 900, at: 0, dur: 0.04, vol: 0.08 });
+  },
+  tickUrgent: (ac, out, s) => {
+    tone(ac, out, s, { freq: 1200, at: 0, dur: 0.05, vol: 0.12 });
+  },
+  lock: (ac, out, s) => {
+    mallet(ac, out, s, A4, 0, 0.18);
+  },
+  correct: (ac, out, s) => {
+    [C5, E5, A5].forEach((freq, i) => {
+      mallet(ac, out, s, freq, i * 0.1, 0.18);
+    });
+  },
+  wrong: (ac, out, s) => {
+    mallet(ac, out, s, E5, 0, 0.14);
+    mallet(ac, out, s, C5, 0.16, 0.14);
+  },
+  fanfare: (ac, out, s) => {
+    [C5, E5, G5, C6].forEach((freq, i) => {
+      mallet(ac, out, s, freq, i * 0.14, 0.18);
+    });
+    [C5, G5].forEach((freq) => {
+      tone(ac, out, s, { freq, at: 0.6, dur: 1.2, vol: 0.08 });
+    });
+  },
+  champion: (ac, out, s) => {
+    [G5, C6, E6, G6].forEach((freq, i) => {
+      mallet(ac, out, s, freq, i * 0.08, 0.1);
+    });
+  },
+};
+
+const STYLES: Record<SoundStyle, Record<SoundName, Recipe>> = {
+  classic: CLASSIC,
+  arcade: ARCADE,
+  soft: SOFT,
 };
