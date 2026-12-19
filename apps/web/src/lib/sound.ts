@@ -42,16 +42,21 @@ export function subscribeSound(listener: () => void): () => void {
   };
 }
 
-/** Starts audio on the next tap or key press, as browsers require. Returns a cleanup. */
+/**
+ * Browsers start audio only inside a real gesture. On a touch screen that is the finger lifting
+ * (pointerup, touchend, click), not touching down; with a mouse or keyboard it is mousedown or
+ * keydown. Listening to all of them covers every phone. They stay on, because a phone that locks
+ * or takes a call suspends audio, and the next tap has to start it again. Returns a cleanup.
+ */
+const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'] as const;
+
 export function installSoundUnlock(): () => void {
   const onGesture = () => {
     unlock();
   };
-  window.addEventListener('pointerdown', onGesture, { capture: true });
-  window.addEventListener('keydown', onGesture, { capture: true });
+  for (const type of GESTURES) window.addEventListener(type, onGesture, { capture: true });
   return () => {
-    window.removeEventListener('pointerdown', onGesture, { capture: true });
-    window.removeEventListener('keydown', onGesture, { capture: true });
+    for (const type of GESTURES) window.removeEventListener(type, onGesture, { capture: true });
   };
 }
 
@@ -88,7 +93,15 @@ function unlock(): void {
     master.gain.value = VOLUME;
     master.connect(ctx.destination);
   }
-  if (ctx.state === 'suspended') void ctx.resume().catch(() => undefined);
+  // "suspended" before the first gesture; "interrupted" on iPhone after a lock or a call.
+  if ((ctx.state as string) !== 'running') {
+    void ctx.resume().catch(() => undefined);
+    // Older iPhones also need a sound to start inside the gesture: one silent sample.
+    const blank = ctx.createBufferSource();
+    blank.buffer = ctx.createBuffer(1, 1, 22050);
+    blank.connect(ctx.destination);
+    blank.start(0);
+  }
 }
 
 interface Tone {
