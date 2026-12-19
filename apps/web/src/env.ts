@@ -6,6 +6,14 @@ import { z } from 'zod';
 const ClientEnv = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.url({ protocol: /^https?$/ }),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().startsWith('sb_publishable_'),
+  /**
+   * The game's permanent public address, for invite links and QR codes. Unset locally, where
+   * links use the address the page was opened on (a phone on the same Wi-Fi needs that).
+   */
+  NEXT_PUBLIC_SITE_URL: z
+    .url({ protocol: /^https?$/ })
+    .transform((url) => url.replace(/\/+$/, ''))
+    .optional(),
 });
 
 const ServerEnv = ClientEnv.extend({
@@ -42,6 +50,9 @@ export function clientEnv(): ClientEnv {
     {
       NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+      // An empty value (as in .env.example) means unset.
+      NEXT_PUBLIC_SITE_URL:
+        process.env.NEXT_PUBLIC_SITE_URL === '' ? undefined : process.env.NEXT_PUBLIC_SITE_URL,
     },
     'client',
   );

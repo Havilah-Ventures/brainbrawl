@@ -3,6 +3,7 @@
 import { Copy, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
+import { clientEnv } from '@/env';
 import styles from './lobby.module.css';
 import { QrCode } from './qr-code';
 
@@ -13,7 +14,9 @@ interface CodeCardProps {
 
 /** The host's code card: the biggest thing on screen, to read out or scan (design guide §13.5). */
 export function CodeCard({ code, onNotice }: CodeCardProps) {
-  const link = `${window.location.origin}/join/${code}`;
+  // Always the permanent address, even when the host opened one of Vercel's per-deploy ones,
+  // which friends can't open.
+  const link = `${clientEnv().NEXT_PUBLIC_SITE_URL ?? window.location.origin}/join/${code}`;
 
   async function copy(text: string, notice: string) {
     try {
