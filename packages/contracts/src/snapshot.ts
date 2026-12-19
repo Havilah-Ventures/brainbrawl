@@ -29,6 +29,9 @@ export const StandingEntry = z.strictObject({
   prevRank: z.int().positive().nullable(),
   score: count,
   streak: count,
+  /** Correct answers and the best streak this game, for the final results card. */
+  rightAnswers: count,
+  bestStreak: count,
 });
 export type StandingEntry = z.infer<typeof StandingEntry>;
 

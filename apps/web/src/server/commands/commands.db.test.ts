@@ -11,7 +11,7 @@ import type { CommandContext } from './context';
 import { createRoom } from './create-room';
 import { closeRound, startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
-import { checkHost, leaveRoom, removePlayer, updateSettings } from './lobby';
+import { checkHost, leaveRoom, removePlayer, updateSettings, voteRematch } from './lobby';
 import { peekRoom } from './peek-room';
 
 const status = Object.fromEntries(
@@ -483,6 +483,55 @@ describe('game commands', () => {
       ok: false,
       error: 'stale',
     });
+  });
+
+  it('finishes, takes rematch votes once each, and starts the rematch with new questions', async () => {
+    const { host, sam, roomId, gameId } = await twoPlayerGame();
+    expect(await voteRematch(sam, { roomId })).toEqual({ ok: false, error: 'stale' });
+
+    for (let no = 1; no <= settings.questionCount; no++) {
+      const round = await currentRound(gameId);
+      await revealed(round.id, 2000);
+      await submitAnswer(host, { roundId: round.id, choice: round.correct });
+      // Sam misses the first question only, so the final card has something to count.
+      await submitAnswer(sam, {
+        roundId: round.id,
+        choice: no === 1 ? round.wrong : round.correct,
+      });
+    }
+
+    const { data: game } = await db
+      .from('games')
+      .select('status, awards')
+      .eq('id', gameId)
+      .single()
+      .throwOnError();
+    expect(game.status).toBe('finished');
+    expect(game.awards).toContainEqual(expect.objectContaining({ kind: 'brainiac' }));
+    const { data: stats } = await db
+      .from('game_players')
+      .select('correct_count, best_streak, room_players(nickname)')
+      .eq('game_id', gameId)
+      .order('rank')
+      .throwOnError();
+    expect(stats.map((p) => [p.room_players.nickname, p.correct_count, p.best_streak])).toEqual([
+      ['Ada', 5, 5],
+      ['Sam', 4, 4],
+    ]);
+
+    expect(await voteRematch(sam, { roomId })).toEqual({ ok: true, value: { votes: 1 } });
+    expect(await voteRematch(sam, { roomId })).toEqual({ ok: true, value: { votes: 1 } });
+    expect(await voteRematch(host, { roomId })).toEqual({ ok: true, value: { votes: 2 } });
+    expect(await voteRematch(await player(), { roomId })).toEqual({ ok: false, error: 'stale' });
+
+    const rematch = await startGame(host, { roomId });
+    if (!rematch.ok) throw new Error(rematch.error);
+    const questionIds = async (id: string) =>
+      (await db.from('rounds').select('question_id').eq('game_id', id).throwOnError()).data.map(
+        (r) => r.question_id,
+      );
+    const first = new Set(await questionIds(gameId));
+    expect((await questionIds(rematch.value.gameId)).filter((q) => first.has(q))).toEqual([]);
   });
 
   it('refuses input the UI never sends', async () => {

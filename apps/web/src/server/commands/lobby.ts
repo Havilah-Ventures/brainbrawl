@@ -55,6 +55,21 @@ export async function leaveRoom(ctx: CommandContext, raw: unknown): Promise<Comm
   return error ? dbFailure('leave_room', error) : ok(null);
 }
 
+/** "I want a rematch" (design guide §13.13): the Phase 1 success metric, logged by the database. */
+export async function voteRematch(
+  ctx: CommandContext,
+  raw: unknown,
+): Promise<CommandResult<{ votes: number }>> {
+  const input = RoomInput.safeParse(raw);
+  if (!input.success) return badInput('voteRematch');
+  if (await overLimit(ctx.db, 'command', ctx)) return fail('join.error.rateLimited');
+  const { data, error } = await ctx.db.rpc('vote_rematch', {
+    p_user_id: ctx.userId,
+    p_room_id: input.data.roomId,
+  });
+  return error ? dbFailure('vote_rematch', error) : ok({ votes: data });
+}
+
 /** A member's phone has seen the host absent for 30 s; the server's heartbeat decides. */
 export async function checkHost(
   ctx: CommandContext,

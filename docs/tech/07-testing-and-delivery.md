@@ -59,7 +59,7 @@ One Playwright test, as ADR-0013 specifies, on the production build against loca
 4. Checks along the way: every phone shows the same question number, the reveal shows the right slot, the leaderboard order matches the expected scores, the podium and awards appear.
 5. Both players vote for a rematch; the host starts it; round 1 of the new game appears with a different question.
 
-Steps 1–3 and the first three checks run today in `e2e/game.spec.ts` (milestone 1.4): the host picks all eight categories, so the game mixes them; the right slot for each round is read from the local database; the final table, a plain list until the podium arrives, is checked against the scores the server stored. The podium, awards and rematch steps join it in milestone 1.5.
+All five steps run in `e2e/game.spec.ts` (milestones 1.4 and 1.5a): the host picks all eight categories, so the game mixes them; the right slot for each round is read from the local database; each phone shows "Locked" before the next one answers, since the last answer closes the round at once; the podium's winner, the Brainiac award and the final standings are checked against the scores the server stored; and the rematch's questions are checked against the first game's in the database.
 
 A lobby test (`e2e/lobby.spec.ts`, milestone 1.3) covers the room: the host opens a room and sees the code card and QR code; one player joins through the invite link and one by typing the code; all three phones see each other live; the host removes one player behind a confirm, and that phone shows the removed screen; the other player leaves, and the host gets a toast and "Need 2 players" again. Each run first clears the local `rate_limits` table, so repeated runs from one machine don't trip the per-IP limits; it refuses any database that isn't local.
 
@@ -127,7 +127,7 @@ Exit: 4–8 real people finish a game on their own phones and ask for a rematch 
 | 1.2 | Schema and functions | All tables, write and read functions, Realtime policies, retention jobs; every pgTAP group above |
 | 1.3 | Rooms | Anonymous sign-in, create and join, player setup, nickname filter, rate limits, lobby with Presence and heartbeat, host settings and removal |
 | 1.4 | The game loop | 1.4a: the start, answer and close commands and the clock estimate, with command and unit tests. 1.4b: intro, question, answer, reveal and leaderboard screens; broadcasts and snapshots; the e2e test's first half |
-| 1.5 | Finale | Podium, awards, final results, rematch vote and start, share card; the e2e test complete |
+| 1.5 | Finale | 1.5a: podium, awards, final results, rematch vote and start; the e2e test complete. 1.5b: the share card |
 | 1.6 | Resilience | Reconnect, late join, host transfer, every system state; the reconnect scenario |
 | 1.7 | Production readiness | Sentry, security headers and CSP, health check, release workflow, Supabase and Vercel production projects, privacy and terms pages |
 | 1.8 | Question bank | About 200 sourced questions, about 60 in General Knowledge, reviewed in PRs. Brought forward after 1.4: 424 questions, at least 50 in every category (61 in General Knowledge), with every quote checked word for word against its source. Still to do: review the bank in its PR |

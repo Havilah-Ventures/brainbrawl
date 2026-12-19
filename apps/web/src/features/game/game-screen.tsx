@@ -2,18 +2,14 @@
 
 import type { RoomSnapshot } from '@brainbrawl/contracts';
 import { Clock } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
-import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
-import { errorText } from '@/features/entry/error-text';
-import { startGameAction } from '@/features/lobby/actions';
-import { cn } from '@/lib/cn';
-import { formatPoints } from '@/lib/format';
+import { AwardsScreen } from '@/features/finale/awards-screen';
+import { PodiumScreen } from '@/features/finale/podium-screen';
+import { ResultsScreen } from '@/features/finale/results-screen';
 import type { useGame } from '@/room/use-game';
+import type { SettingsOptions } from '@/server/ruleset';
 import { BoardScreen } from './board-screen';
-import styles from './game.module.css';
 import { myScore, playerMap } from './parts';
 import { QuestionScreen } from './question-screen';
 import { RevealScreen } from './reveal-screen';
@@ -25,6 +21,9 @@ interface GameScreenProps {
   snapshot: RoomSnapshot;
   game: Game;
   showToast: (text: string, tone?: 'info' | 'error') => void;
+  /** For the host's "Change settings" on the final results. */
+  options: SettingsOptions;
+  onLeft: () => void;
 }
 
 /** What this phone remembers of the round in play, for the reveal that follows it. */
@@ -35,7 +34,7 @@ interface Seen {
 }
 
 /** The game: one screen per beat, all driven by the snapshot and the server clock (docs/tech/05). */
-export function GameScreen({ snapshot, game, showToast }: GameScreenProps) {
+export function GameScreen({ snapshot, game, showToast, options, onLeft }: GameScreenProps) {
   const { stage, now, questions, answers, submit, answeredCount } = game;
   const meId = snapshot.me?.playerId ?? '';
   const total = snapshot.game?.questionCount ?? 0;
@@ -134,7 +133,39 @@ export function GameScreen({ snapshot, game, showToast }: GameScreenProps) {
     );
   }
 
-  return <FinalStandings snapshot={snapshot} showToast={showToast} />;
+  const players = playerMap(snapshot);
+  const standings = snapshot.game?.standings ?? [];
+  const awards = snapshot.game?.final?.awards ?? [];
+  const pacing = snapshot.game?.pacing;
+  if (stage.beat === 'podium' && pacing) {
+    return (
+      <PodiumScreen
+        standings={standings}
+        players={players}
+        meId={meId}
+        awardsNext={awards.length > 0}
+        endsAt={stage.endsAt}
+        now={now}
+        startedAt={(stage.endsAt ?? now) - pacing.podiumMs}
+      />
+    );
+  }
+  if (stage.beat === 'awards' && pacing) {
+    return (
+      <AwardsScreen
+        awards={awards}
+        players={players}
+        meId={meId}
+        awardMs={pacing.awardMs}
+        endsAt={stage.endsAt}
+        now={now}
+        startedAt={(stage.endsAt ?? now) - pacing.awardMs * awards.length}
+      />
+    );
+  }
+  return (
+    <ResultsScreen snapshot={snapshot} options={options} showToast={showToast} onLeft={onLeft} />
+  );
 }
 
 function Waiting({ title, body }: { title: string; body: string }) {
@@ -143,68 +174,6 @@ function Waiting({ title, body }: { title: string; body: string }) {
       <Clock className="size-12 text-accent-highlight" aria-hidden="true" />
       <h1 className="type-display-s text-balance">{title}</h1>
       <p className="text-text-secondary text-balance">{body}</p>
-    </div>
-  );
-}
-
-/** A plain final table until the podium, awards and rematch arrive (milestone 1.5). */
-function FinalStandings({ snapshot, showToast }: Pick<GameScreenProps, 'snapshot' | 'showToast'>) {
-  const [busy, setBusy] = useState(false);
-  const meId = snapshot.me?.playerId ?? '';
-  const players = playerMap(snapshot);
-  return (
-    <div className={styles.screen}>
-      <h1 className="type-display-m">{t('final.title')}</h1>
-      <ol className={styles.board} aria-label={t('final.title')}>
-        {(snapshot.game?.standings ?? []).map((s) => {
-          const player = players.get(s.playerId);
-          if (!player) return null;
-          const you = s.playerId === meId;
-          return (
-            <li
-              key={s.playerId}
-              className={cn(styles.row, you && styles.isYou, s.rank === 1 && styles.isFirst)}
-            >
-              <span className={styles.rank}>{s.rank}</span>
-              <span />
-              <BrawlerAvatar id={player.avatar.presetId} size={40} you={you} decorative />
-              <span className={styles.name}>
-                {you ? t('board.you', { name: player.nickname }) : player.nickname}
-              </span>
-              <span className={styles.rowScore}>{formatPoints(s.score)}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="text-text-secondary">{t('final.soon')}</p>
-      <div className="mt-auto grid gap-3 pt-3">
-        {snapshot.me?.isHost ? (
-          <Button
-            type="button"
-            size="lg"
-            block
-            disabled={busy}
-            onClick={() => {
-              setBusy(true);
-              startGameAction({ roomId: snapshot.room.id })
-                .then((result) => {
-                  if (!result.ok) showToast(errorText(result.error), 'error');
-                })
-                .catch(() => {
-                  showToast(t('state.error.title'), 'error');
-                })
-                .finally(() => {
-                  setBusy(false);
-                });
-            }}
-          >
-            {t('final.playAgain')}
-          </Button>
-        ) : null}
-        <Button asChild variant="ghost" block>
-          <Link href="/">{t('state.home')}</Link>
-        </Button>
-      </div>
     </div>
   );
 }
