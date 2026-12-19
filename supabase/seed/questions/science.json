@@ -736,5 +736,589 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": ["physics"]
+  },
+  {
+    "ref": "sc-0053",
+    "text": "What is the name of our galaxy?",
+    "options": ["Andromeda", "The Whirlpool", "The Milky Way", "Orion"],
+    "correct": 2,
+    "explanation": "Our Solar System sits in one of its spiral arms.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Milky_Way",
+      "quote": "The Milky Way or Milky Way Galaxy, or simply the Galaxy, is the galaxy that includes the Solar System, with the name describing the galaxy's appearance from Earth: a hazy band of light seen in the night sky formed by stars in other arms of the galaxy, which are so far away that they cannot be individually distinguished by the naked eye."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0054",
+    "text": "About how long does sunlight take to reach Earth?",
+    "options": ["About 8 seconds", "About 8 minutes", "About 8 hours", "About 1 day"],
+    "correct": 1,
+    "explanation": "The Sun is about 150 million kilometres away.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sunlight",
+      "quote": "Sunlight takes about 8.3 minutes to reach Earth from the surface of the Sun."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0055",
+    "text": "What is a light-year a measure of?",
+    "options": ["Time", "Brightness", "Speed", "Distance"],
+    "correct": 3,
+    "explanation": "It is how far light travels in one year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Light-year",
+      "quote": "A light-year, alternatively spelled light year (ly or lyr), is a unit of length used to express astronomical distances and is equal to exactly 9460730472580.8 km, which is approximately 9.46 trillion kilometres or 5.88 trillion miles."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0056",
+    "text": "What is the chemical symbol for silver?",
+    "options": ["Si", "Sv", "Au", "Ag"],
+    "correct": 3,
+    "explanation": "Ag comes from the Latin word argentum.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Silver",
+      "quote": "Silver is a chemical element; it has symbol Ag (from Latin  argentum) and atomic number 47."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0057",
+    "text": "What is the chemical symbol for potassium?",
+    "options": ["P", "K", "Po", "Pt"],
+    "correct": 1,
+    "explanation": "K comes from the Latin kalium.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Potassium",
+      "quote": "Potassium is a chemical element; it has symbol K (from Neo-Latin kalium) and atomic number 19."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0058",
+    "text": "Which element has the chemical symbol O?",
+    "options": ["Osmium", "Gold", "Oganesson", "Oxygen"],
+    "correct": 3,
+    "explanation": "Oxygen is the third most abundant element in the universe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Oxygen",
+      "quote": "Oxygen is a chemical element; it has the symbol O and its atomic number is 8."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0059",
+    "text": "Which element, with symbol C, is found in all known life?",
+    "options": ["Carbon", "Calcium", "Chlorine", "Copper"],
+    "correct": 0,
+    "explanation": "Carbon forms more compounds than any other element.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Carbon",
+      "quote": "Carbon's abundance, its unique diversity of organic compounds, and its unusual ability to form polymers at the temperatures commonly encountered on Earth, enables it to serve as the common element of all known life."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0060",
+    "text": "Which metal is liquid at room temperature?",
+    "options": ["Lead", "Tin", "Aluminium", "Mercury"],
+    "correct": 3,
+    "explanation": "Mercury was once used in most thermometers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mercury_(element)",
+      "quote": "A heavy, silvery d-block element, mercury is the only metallic element that is known to be liquid at standard temperature and pressure."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0061",
+    "text": "What is the pH of pure water?",
+    "options": ["0", "1", "14", "7"],
+    "correct": 3,
+    "explanation": "Below 7 is acidic and above 7 is alkaline.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/PH",
+      "quote": "Solutions with a pH of 7 at 25 °C are neutral (i.e."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0062",
+    "text": "What is the common name for sodium chloride?",
+    "options": ["Baking soda", "Chalk", "Vinegar", "Table salt"],
+    "correct": 3,
+    "explanation": "Its chemical formula is NaCl.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sodium_chloride",
+      "quote": "In its edible form, common table salt, it is commonly used as a condiment and food preservative."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0063",
+    "text": "Which gas do we breathe out as a waste product?",
+    "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
+    "correct": 1,
+    "explanation": "Cells make carbon dioxide when they release energy from food.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Carbon_dioxide",
+      "quote": "In turn, oxygen is consumed and CO2 is released as waste by all aerobic organisms when they metabolize organic compounds to produce energy by respiration."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0064",
+    "text": "Which blood vessels carry blood away from the heart?",
+    "options": ["Veins", "Capillaries", "Arteries", "Nerves"],
+    "correct": 2,
+    "explanation": "Veins carry blood back to the heart.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Artery",
+      "quote": "An artery (from Greek  ἀρτηρία (artēríā)) is a blood vessel in humans and most other animals that takes oxygenated blood away from the heart in the systemic circulation to one or more parts of the body."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0065",
+    "text": "Which part of the eye controls how much light gets in?",
+    "options": ["The lens", "The iris", "The retina", "The cornea"],
+    "correct": 1,
+    "explanation": "The iris is the coloured part of the eye.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Iris_(anatomy)",
+      "quote": "The iris (pl.: irides or irises) is a thin, ring-shaped structure in the eye in most mammals and birds that is responsible for controlling the diameter and size of the pupil, and thus the amount of light reaching the retina."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0066",
+    "text": "Which disease, spread by mosquitoes, is caused by a parasite called Plasmodium?",
+    "options": ["Typhoid", "Cholera", "Measles", "Malaria"],
+    "correct": 3,
+    "explanation": "Mosquito nets help prevent malaria.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Malaria",
+      "quote": "Malaria is caused by single-celled parasites of the genus Plasmodium, generally spread through the bites of an infected female Anopheles mosquito."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0067",
+    "text": "Which disease was declared wiped out worldwide in 1980?",
+    "options": ["Polio", "Measles", "Smallpox", "Malaria"],
+    "correct": 2,
+    "explanation": "Smallpox is the only human disease ever eradicated.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Smallpox",
+      "quote": "The last naturally occurring case was diagnosed in October 1977, and the World Health Organization certified the global eradication of the disease in 1980, making smallpox the only human disease to have been eradicated."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0068",
+    "text": "What do we call animals that eat only plants?",
+    "options": ["Carnivores", "Omnivores", "Insectivores", "Herbivores"],
+    "correct": 3,
+    "explanation": "Cows, giraffes and rabbits are herbivores.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Herbivore",
+      "quote": "A herbivore is an animal anatomically or physiologically evolved to feed on plants, especially upon vascular tissues such as foliage, fruits or seeds, as the main component of its diet."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0069",
+    "text": "Spiders belong to which group of animals?",
+    "options": ["Insects", "Crustaceans", "Arachnids", "Reptiles"],
+    "correct": 2,
+    "explanation": "Unlike insects, spiders have eight legs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Arachnid",
+      "quote": "Arachnida includes, among others, spiders, scorpions, ticks, mites, pseudoscorpions, harvestmen, camel spiders, whip spiders and vinegaroons."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0070",
+    "text": "What do bees make from flower nectar?",
+    "options": ["Wax only", "Honey", "Pollen", "Silk"],
+    "correct": 1,
+    "explanation": "Bees store honey as food for the winter.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Honey",
+      "quote": "Bees produce honey by gathering and then refining the sugary secretions of plants (primarily floral nectar) or the secretions of other insects, like the honeydew of aphids."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0071",
+    "text": "Which part of a plant takes in water from the soil?",
+    "options": ["The leaves", "The flowers", "The roots", "The stem"],
+    "correct": 2,
+    "explanation": "Roots also hold the plant in the ground.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Root",
+      "quote": "In vascular plants, the roots are the organs of a plant that are modified to provide anchorage for the plant and take in water and nutrients into the plant body, which allows plants to grow taller and faster."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0072",
+    "text": "What is the process by which plants make food from sunlight called?",
+    "options": ["Respiration", "Photosynthesis", "Digestion", "Germination"],
+    "correct": 1,
+    "explanation": "Photosynthesis releases oxygen.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+      "quote": "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel their metabolism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0073",
+    "text": "Which layer of the Earth do we live on?",
+    "options": ["The mantle", "The outer core", "The crust", "The inner core"],
+    "correct": 2,
+    "explanation": "The crust is the thinnest layer.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Crust_(geology)",
+      "quote": "In geology, the crust is the outermost solid shell of a planet, dwarf planet, or natural satellite."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0074",
+    "text": "What are the three main types of rock?",
+    "options": [
+      "Hard, soft and liquid",
+      "Granite, marble and chalk",
+      "Lava, sand and clay",
+      "Igneous, sedimentary and metamorphic"
+    ],
+    "correct": 3,
+    "explanation": "Rocks change from one type to another in the rock cycle.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rock_(geology)",
+      "quote": "Rocks are usually grouped into three main groups: igneous rocks, sedimentary rocks, and metamorphic rocks."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0075",
+    "text": "What scale is used to measure how hard a mineral is?",
+    "options": ["The Richter scale", "The Beaufort scale", "The Kelvin scale", "The Mohs scale"],
+    "correct": 3,
+    "explanation": "Talc is 1 and diamond is 10.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+      "quote": "The Mohs scale (  MOHZ) of mineral hardness is a qualitative ordinal scale, from 1 to 10, characterizing scratch resistance of minerals through the ability of harder material to scratch softer material."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0076",
+    "text": "What does the Beaufort scale measure?",
+    "options": ["Earthquakes", "Wind speed", "Temperature", "Rainfall"],
+    "correct": 1,
+    "explanation": "It runs from 0 (calm) to 12 (hurricane force).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Beaufort_scale",
+      "quote": "The Beaufort scale ( BOH-fərt) is an empirical measure that relates wind speed to observed conditions at sea or on land."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0077",
+    "text": "At what temperature does water boil at sea level, in Celsius?",
+    "options": ["90 °C", "100 °C", "50 °C", "212 °C"],
+    "correct": 1,
+    "explanation": "212 is the boiling point in Fahrenheit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Boiling_point",
+      "quote": "Because of this, water boils at 100 °C, rounded from scientific precision of 99.97 °C (211.95 °F), under standard pressure at sea level, but at 93.4 °C (200.1 °F) at 1,905 metres (6,250 ft) altitude."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0078",
+    "text": "What kind of energy does a moving object have?",
+    "options": ["Potential energy", "Kinetic energy", "Nuclear energy", "Chemical energy"],
+    "correct": 1,
+    "explanation": "The faster it moves, the more kinetic energy it has.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kinetic_energy",
+      "quote": "In physics, the kinetic energy of an object is the form of energy that it possesses due to its motion."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0079",
+    "text": "What do we call a material that lets electricity flow through it easily?",
+    "options": ["An insulator", "A magnet", "A resistor", "A conductor"],
+    "correct": 3,
+    "explanation": "Copper is a good conductor and is used in wires.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Electrical_conductor",
+      "quote": "In physics and electrical engineering, an electrical conductor is an object or type of material that readily allows the flow of charge (electric current) in one or more directions."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0080",
+    "text": "What does a prism do to white light?",
+    "options": [
+      "Makes it brighter",
+      "Splits it into colours",
+      "Turns it into heat",
+      "Makes it invisible"
+    ],
+    "correct": 1,
+    "explanation": "Isaac Newton studied light with prisms.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Prism_(optics)",
+      "quote": "A dispersive prism can be used to break white light up into its constituent spectral colors (the colors of the rainbow) to form a spectrum as described in the following section."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0081",
+    "text": "Who invented the first practical telephone, in 1876?",
+    "options": ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Guglielmo Marconi"],
+    "correct": 1,
+    "explanation": "Bell's first words on it were to his assistant, Watson.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+      "quote": "Alexander Graham Bell ( ; born Alexander Bell; March 3, 1847 – August 2, 1922) was a  Scottish-born Canadian-American inventor, scientist, and engineer who is credited with patenting the first practical telephone."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0082",
+    "text": "Which is the farthest known planet from the Sun?",
+    "options": ["Uranus", "Saturn", "Pluto", "Neptune"],
+    "correct": 3,
+    "explanation": "Pluto was reclassified as a dwarf planet in 2006.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Neptune",
+      "quote": "Neptune is the eighth and farthest known planet orbiting the Sun."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0083",
+    "text": "What is the name for a region of space where gravity is so strong that not even light can escape?",
+    "options": ["A nebula", "A quasar", "A wormhole", "A black hole"],
+    "correct": 3,
+    "explanation": "Black holes can form when very large stars collapse.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Black_hole",
+      "quote": "Objects whose gravitational fields are too strong for light to escape were first considered in the 18th century."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0084",
+    "text": "Which hormone did Frederick Banting and Charles Best first isolate in 1921?",
+    "options": ["Insulin", "Adrenaline", "Oestrogen", "Melatonin"],
+    "correct": 0,
+    "explanation": "Insulin treatment changed life for people with diabetes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Insulin",
+      "quote": "Frederick Banting and Charles Best, working in the laboratory of John Macleod at the University of Toronto, were the first to isolate insulin from dog pancreas in 1921."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0085",
+    "text": "Which bean-shaped organs filter the blood to make urine?",
+    "options": ["The lungs", "The kidneys", "The liver", "The spleen"],
+    "correct": 1,
+    "explanation": "Most people have two kidneys.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kidney",
+      "quote": "The human kidneys are two reddish-brown bean-shaped blood-filtering organs that are a multilobar, multipapillary form of mammalian kidneys, usually without signs of external lobulation."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0086",
+    "text": "In which organ is most of the goodness from food absorbed into the body?",
+    "options": ["The stomach", "The large intestine", "The liver", "The small intestine"],
+    "correct": 3,
+    "explanation": "Despite its name, the small intestine is several metres long.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Small_intestine",
+      "quote": "The small intestine or small bowel is an organ in the gastrointestinal tract where most of the absorption of nutrients from food takes place."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0087",
+    "text": "The Great Red Spot is a giant storm on which planet?",
+    "options": ["Mars", "Jupiter", "Saturn", "Neptune"],
+    "correct": 1,
+    "explanation": "The storm is wider than the Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Great_Red_Spot",
+      "quote": "The Great Red Spot is a persistent, elliptical high-pressure region in the atmosphere of the planet Jupiter, producing the largest anticyclonic storm in the Solar System."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0088",
+    "text": "What is the scientific study of the weather called?",
+    "options": ["Meteorology", "Geology", "Astronomy", "Ecology"],
+    "correct": 0,
+    "explanation": "Meteorologists make weather forecasts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Meteorology",
+      "quote": "Meteorology is the scientific study of the Earth's atmosphere and short-term atmospheric phenomena (i.e., weather), with a focus on weather forecasting."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0089",
+    "text": "Through which of these does sound travel fastest?",
+    "options": ["Water", "Air", "Iron", "A vacuum"],
+    "correct": 2,
+    "explanation": "Sound travels about 15 times faster in iron than in air.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+      "quote": "For example, while sound travels at 343 m/s in air, it travels in fresh water at 1481 m/s at a temperature of 20 °C (68 °F) (slightly more than 4.3 times as fast) and at 5120 m/s in iron (almost 15 times as fast)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0090",
+    "text": "About how often does Halley's Comet return to view from Earth?",
+    "options": ["Every 10 years", "Every 76 years", "Every 200 years", "Every year"],
+    "correct": 1,
+    "explanation": "It was last seen from Earth in 1986.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Halley's_Comet",
+      "quote": "Halley thus concluded that all three comets were the same object returning about every 76 years, a period that has since been found to vary between 72 and 80 years."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0091",
+    "text": "Ozone is a form of which element, with the formula O3?",
+    "options": ["Nitrogen", "Hydrogen", "Carbon", "Oxygen"],
+    "correct": 3,
+    "explanation": "Ozone high in the atmosphere blocks much of the Sun's ultraviolet light.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ozone",
+      "quote": "Ozone ( ), also called trioxygen, is an inorganic molecule with the chemical formula O3."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0092",
+    "text": "Which of these planets has no moons?",
+    "options": ["Venus", "Mars", "Earth", "Jupiter"],
+    "correct": 0,
+    "explanation": "Mercury has no moons either.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "quote": "Venus has no moons and a very slow retrograde rotation about its axis, a result of competing forces of solar tidal locking and differential heating of Venus's massive atmosphere."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0093",
+    "text": "Bacteria are tiny living things made of how many cells?",
+    "options": ["Usually just one", "Thousands", "Exactly two", "Millions"],
+    "correct": 0,
+    "explanation": "Unlike our cells, bacteria have no nucleus.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bacteria",
+      "quote": "Most bacterial species exist as single cells; others associate in characteristic patterns: Neisseria forms diploids (pairs), streptococci form chains, and staphylococci group together in \"bunch of grapes\" clusters."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

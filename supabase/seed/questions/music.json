@@ -761,5 +761,645 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": ["instruments"]
+  },
+  {
+    "ref": "mu-0053",
+    "text": "Which album won Burna Boy his first Grammy Award, in 2021?",
+    "options": ["African Giant", "Made in Lagos", "Love, Damini", "Twice as Tall"],
+    "correct": 3,
+    "explanation": "It won at the 63rd Grammys, after African Giant had been nominated the year before.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Burna_Boy",
+      "quote": "In 2020, Burna Boy won African Artist of the Year at the Ghana Music Awards, and released his fifth studio album Twice as Tall, which won Best World Music Album at the 63rd Annual Grammy Awards."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0054",
+    "text": "Which Wizkid song, featuring Tems, became a global hit in 2021?",
+    "options": ["Ojuelegba", "Last Last", "Essence", "Calm Down"],
+    "correct": 2,
+    "explanation": "Justin Bieber later joined a remix of \"Essence\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Essence_(Wizkid_song)",
+      "quote": "\"Essence\" is a song by Nigerian singer and songwriter Wizkid, featuring fellow Nigerian singer Tems."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0055",
+    "text": "Which Nigerian singer had a worldwide hit with \"Calm Down\", remixed with Selena Gomez?",
+    "options": ["Davido", "Fireboy DML", "Rema", "Ckay"],
+    "correct": 2,
+    "explanation": "The remix became one of the most-streamed African songs ever.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Calm_Down_(Rema_song)",
+      "quote": "A remix of \"Calm Down\" with American singer Selena Gomez was released on 25 August 2022."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0056",
+    "text": "\"Fall\" (2017) was a breakthrough international hit for which Nigerian singer?",
+    "options": ["Wizkid", "Burna Boy", "Davido", "Olamide"],
+    "correct": 2,
+    "explanation": "The video became one of the most viewed Nigerian music videos on YouTube.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fall_(Davido_song)",
+      "quote": "\"Fall\" is a song by Nigerian singer Davido."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0057",
+    "text": "Which South African singer was known as \"Mama Africa\"?",
+    "options": ["Brenda Fassie", "Miriam Makeba", "Yvonne Chaka Chaka", "Angélique Kidjo"],
+    "correct": 1,
+    "explanation": "Makeba's hits included \"Pata Pata\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Miriam_Makeba",
+      "quote": "Zenzile Miriam Makeba ( mə-KAY-bə, Xhosa: [máˈkʼêːɓà̤] ; 4 March 1932 – 9 November 2008), nicknamed Mama Africa, was a South African singer, songwriter, actress, and civil rights activist."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0058",
+    "text": "Which Beninese singer has won several Grammy awards and sings in Fon and Yoruba?",
+    "options": ["Angélique Kidjo", "Miriam Makeba", "Oumou Sangaré", "Cesária Évora"],
+    "correct": 0,
+    "explanation": "Kidjo has won five Grammy Awards.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ang%C3%A9lique_Kidjo",
+      "quote": "Kidjo has won five Grammy Awards and a Polar Music Prize."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0059",
+    "text": "Youssou N'Dour is a famous singer from which country?",
+    "options": ["Senegal", "Mali", "Ghana", "Ivory Coast"],
+    "correct": 0,
+    "explanation": "He helped make mbalax music known around the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Youssou_N'Dour",
+      "quote": "Youssou \"Madjiguène\" N'Dour (also Ndour, French: [jusu (ɛ)nduʁ]; Wolof: Yuusu \"Maajigéen\" Nduur [juːsu ⁿd̺uːɾ]; born 1 October 1959) is a Senegalese singer, songwriter, musician, composer, and politician."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0060",
+    "text": "King Sunny Adé is a star of which Nigerian music style?",
+    "options": ["Highlife", "Fuji", "Jùjú", "Apala"],
+    "correct": 2,
+    "explanation": "He brought pedal steel guitar into jùjú music.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/King_Sunny_Ad%C3%A9",
+      "quote": "Chief Sunday Adeniyi Adegeye   (Yoruba: Sunday Adéníyì Adégẹyè; born 22 September 1946), known professionally as King Sunny Adé, is a Nigerian jùjú singer, songwriter, and multi-instrumentalist."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0061",
+    "text": "Highlife music began in which country?",
+    "options": ["Ghana", "South Africa", "Kenya", "Ethiopia"],
+    "correct": 0,
+    "explanation": "Highlife began in coastal Ghana in the 19th century, mixing local rhythms with Western instruments.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Highlife",
+      "quote": "Highlife is a Ghanaian music genre that originated along the coastal cities of present-day Ghana in the 19th century, during its history as a colony of the British and through its trade routes in coastal areas."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0062",
+    "text": "Amapiano is a style of house music that began in which country?",
+    "options": ["Nigeria", "Angola", "Tanzania", "South Africa"],
+    "correct": 3,
+    "explanation": "Amapiano grew from townships around Johannesburg and Pretoria in the 2010s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amapiano",
+      "quote": "Amapiano is a genre of music from South Africa that became popular in the early 2020s."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0063",
+    "text": "Bongo Flava is popular music from which country?",
+    "options": ["Ghana", "Zimbabwe", "Tanzania", "Morocco"],
+    "correct": 2,
+    "explanation": "It mixes hip hop, R&B and local Tanzanian sounds.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bongo_Flava",
+      "quote": "Bongo Flava is a nickname for Tanzanian music."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0064",
+    "text": "Soukous, a dance music with fast guitars, comes from which region?",
+    "options": ["West Africa's Sahel", "The Horn of Africa", "The Congo", "North Africa"],
+    "correct": 2,
+    "explanation": "Soukous grew out of Congolese rumba.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Soukous",
+      "quote": "Soukous (from French secousse, \"shock, jolt, jerk\") is a genre of dance music originating from the Democratic Republic of the Congo (formerly Zaire) and the Republic of the Congo (formerly French Congo and the People's Republic of the Congo)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0065",
+    "text": "The kora, a harp with about 21 strings, is played by griots in which part of Africa?",
+    "options": ["East Africa", "Southern Africa", "West Africa", "North Africa"],
+    "correct": 2,
+    "explanation": "Kora players accompany stories, praise songs and history.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kora_(instrument)",
+      "quote": "The kora (Manding languages: ߞߐߙߊ kɔra) is a stringed instrument used extensively in West Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0066",
+    "text": "What is the Yoruba \"talking drum\" able to copy?",
+    "options": ["Bird song", "Thunder", "Running water", "The tones of speech"],
+    "correct": 3,
+    "explanation": "By squeezing the drum's cords, a player changes its pitch like spoken words.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Talking_drum",
+      "quote": "Originating from the 18th century, talking drum players used tones to disseminate messages, such as news of ceremonies and commands, over 4–5-mile (6.4–8.0 km) distances."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0067",
+    "text": "Which Jamaican singer was the lead voice of the Wailers?",
+    "options": ["Bob Marley", "Peter Tosh", "Jimmy Cliff", "Burning Spear"],
+    "correct": 0,
+    "explanation": "Bob Marley and the Wailers' songs include \"One Love\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bob_Marley_and_the_Wailers",
+      "quote": "Bob Marley and the Wailers (previously known as the Wailers and prior to that the Wailing Rudeboys, the Wailing Wailers and the Teenagers) were a Jamaican ska, rocksteady and reggae band."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0068",
+    "text": "Which singer released the album \"21\" in 2011, featuring \"Rolling in the Deep\"?",
+    "options": ["Rihanna", "Beyoncé", "Amy Winehouse", "Adele"],
+    "correct": 3,
+    "explanation": "\"21\" is one of the best-selling albums of the 21st century.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/21_(Adele_album)",
+      "quote": "In addition, three of the five singles released in its promotion – \"Rolling in the Deep\", \"Someone like You\", and \"Set Fire to the Rain\" – became international number-one songs, while \"Rumour Has It\" charted in the top 20 in countries across Europe and North America."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0069",
+    "text": "Which Barbadian singer had hits including \"Umbrella\" and \"Diamonds\"?",
+    "options": ["Rihanna", "Beyoncé", "Shakira", "Nicki Minaj"],
+    "correct": 0,
+    "explanation": "\"Umbrella\" won a Grammy in 2008.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rihanna",
+      "quote": "Robyn Rihanna Fenty (  ree-AN-ə; born February 20, 1988) is a Barbadian singer, songwriter, businesswoman, and actress."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0070",
+    "text": "Which singer is known as the \"Queen of Soul\"?",
+    "options": ["Whitney Houston", "Diana Ross", "Tina Turner", "Aretha Franklin"],
+    "correct": 3,
+    "explanation": "Her hits include \"Respect\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aretha_Franklin",
+      "quote": "Regarded as the \"Queen of Soul\", she was twice named by Rolling Stone magazine as the greatest singer of all time."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0071",
+    "text": "Which singer recorded \"I Will Always Love You\" for the film The Bodyguard?",
+    "options": ["Whitney Houston", "Mariah Carey", "Celine Dion", "Dolly Parton"],
+    "correct": 0,
+    "explanation": "Dolly Parton wrote and first recorded the song.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/I_Will_Always_Love_You",
+      "quote": "Whitney Houston recorded a pop-ballad arrangement of the song for the 1992 film The Bodyguard."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0072",
+    "text": "Which Canadian singer sang \"My Heart Will Go On\" from the film Titanic?",
+    "options": ["Celine Dion", "Shania Twain", "Alanis Morissette", "Avril Lavigne"],
+    "correct": 0,
+    "explanation": "The song won the Academy Award for Best Original Song.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On",
+      "quote": "\"My Heart Will Go On\" is a song recorded by the Canadian singer Celine Dion as the theme for the 1997 film Titanic."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0073",
+    "text": "Which British band sang \"Yellow\" and \"Viva la Vida\"?",
+    "options": ["Radiohead", "Oasis", "Coldplay", "U2"],
+    "correct": 2,
+    "explanation": "Coldplay formed in London in 1997.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coldplay",
+      "quote": "X&Y (2005) concluded what Coldplay viewed as a trilogy, and their fourth album, Viva la Vida or Death and All His Friends (2008), won a Grammy Award for Best Rock Album; both releases topped the charts in over 30 countries, becoming the best-sellers of their respective years worldwide."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0074",
+    "text": "Which Irish band is fronted by the singer Bono?",
+    "options": ["U2", "The Cranberries", "Westlife", "Coldplay"],
+    "correct": 0,
+    "explanation": "U2 formed in Dublin in 1976.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/U2",
+      "quote": "They comprise Bono (lead vocals), the Edge (lead guitar, keyboards, and vocals), Adam Clayton (bass guitar), and Larry Mullen Jr."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0075",
+    "text": "Which singer released the album \"1989\" and \"Shake It Off\"?",
+    "options": ["Katy Perry", "Taylor Swift", "Lady Gaga", "Ariana Grande"],
+    "correct": 1,
+    "explanation": "\"1989\" won the Grammy for Album of the Year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1989_(album)",
+      "quote": "1989 is the fifth studio album by the American singer-songwriter Taylor Swift."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0076",
+    "text": "Which Colombian singer had hits with \"Hips Don't Lie\" and \"Waka Waka\"?",
+    "options": ["Jennifer Lopez", "Shakira", "Gloria Estefan", "Karol G"],
+    "correct": 1,
+    "explanation": "\"Waka Waka\" was the official song of the 2010 World Cup in South Africa.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Waka_Waka_(This_Time_for_Africa)",
+      "quote": "\"Waka Waka (This Time for Africa)\" is a song by Colombian singer Shakira, featuring the South African band Freshlyground."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0077",
+    "text": "Which Korean band had a worldwide hit with \"Dynamite\" in 2020?",
+    "options": ["BTS", "Blackpink", "EXO", "Twice"],
+    "correct": 0,
+    "explanation": "\"Dynamite\" was BTS's first song sung fully in English.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)",
+      "quote": "\"Dynamite\" is a song recorded by South Korean boy band BTS, released on August 21, 2020, through Big Hit Entertainment and Sony Music Entertainment."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0078",
+    "text": "\"Gangnam Style\" (2012), the first YouTube video to reach a billion views, is by which artist?",
+    "options": ["BTS", "Rain", "Psy", "G-Dragon"],
+    "correct": 2,
+    "explanation": "The song is named after Gangnam, a district of Seoul.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gangnam_Style",
+      "quote": "On December 21, 2012, \"Gangnam Style\" became the first YouTube video to reach a billion views."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0079",
+    "text": "Which rapper's real name is Marshall Mathers?",
+    "options": ["Jay-Z", "Drake", "Kanye West", "Eminem"],
+    "correct": 3,
+    "explanation": "Eminem's alter ego is \"Slim Shady\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Eminem",
+      "quote": "Marshall Bruce Mathers III (born October 17, 1972), known professionally as Eminem, is an American rapper, songwriter, record producer, and record executive."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0080",
+    "text": "Which composer wrote the \"Moonlight\" Sonata?",
+    "options": [
+      "Ludwig van Beethoven",
+      "Frédéric Chopin",
+      "Franz Schubert",
+      "Johann Sebastian Bach"
+    ],
+    "correct": 0,
+    "explanation": "Its real title is Piano Sonata No. 14.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Piano_Sonata_No._14_(Beethoven)",
+      "quote": "Although known throughout the world as the Moonlight Sonata (German: Mondscheinsonate), it was not Beethoven who named it so."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0081",
+    "text": "Which composer wrote \"The Blue Danube\" waltz?",
+    "options": ["Johann Strauss II", "Wolfgang Amadeus Mozart", "Joseph Haydn", "Richard Wagner"],
+    "correct": 0,
+    "explanation": "Strauss II was known as \"the Waltz King\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Blue_Danube",
+      "quote": "314) is a waltz by the Austrian composer Johann Strauss II, composed in 1866."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0082",
+    "text": "Which Polish-born composer wrote mostly for solo piano, including many nocturnes?",
+    "options": ["Frédéric Chopin", "Franz Liszt", "Johannes Brahms", "Robert Schumann"],
+    "correct": 0,
+    "explanation": "Chopin was born near Warsaw in 1810.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin",
+      "quote": "Frédéric François Chopin (born Fryderyk Franciszek Chopin; 1 March 1810 – 17 October 1849) was a Polish composer and virtuoso pianist of the early Romantic period who wrote primarily for solo piano."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0083",
+    "text": "Which Italian composer wrote the operas \"La traviata\" and \"Aida\"?",
+    "options": ["Giacomo Puccini", "Gioachino Rossini", "Antonio Vivaldi", "Giuseppe Verdi"],
+    "correct": 3,
+    "explanation": "\"Aida\" was first performed in Cairo in 1871.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Giuseppe_Verdi",
+      "quote": "He surprised the musical world by returning, after his success with the opera Aida (1871), with three late masterpieces: his Requiem (1874), and the operas Otello (1887) and Falstaff (1893)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0084",
+    "text": "Who composed the opera \"Madama Butterfly\"?",
+    "options": ["Giuseppe Verdi", "Giacomo Puccini", "Richard Wagner", "Georges Bizet"],
+    "correct": 1,
+    "explanation": "It premiered at La Scala, Milan, in 1904.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Madama_Butterfly",
+      "quote": "Madama Butterfly (Italian pronunciation: [maˈdaːma ˈbatterflai]; Madame Butterfly) is an opera in three acts (originally two) by Giacomo Puccini, with an Italian libretto by Luigi Illica and Giuseppe Giacosa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0085",
+    "text": "Which composer wrote the opera \"Carmen\"?",
+    "options": ["Giuseppe Verdi", "Claude Debussy", "Georges Bizet", "Maurice Ravel"],
+    "correct": 2,
+    "explanation": "\"Carmen\" is set in Seville, in Spain.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Carmen",
+      "quote": "Carmen (French: [kaʁmɛn] ) is an opera in four acts by the French composer Georges Bizet."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0086",
+    "text": "Handel's \"Messiah\" is famous for which chorus?",
+    "options": ["Ode to Joy", "Ave Maria", "Hallelujah", "Amazing Grace"],
+    "correct": 2,
+    "explanation": "Audiences often stand for the \"Hallelujah\" chorus.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Messiah_(Handel)",
+      "quote": "In Part II, Handel concentrates on the Passion of Jesus and ends with the Hallelujah chorus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0087",
+    "text": "\"Ode to Joy\" comes from which Beethoven symphony?",
+    "options": ["The Fifth", "The Third", "The Ninth", "The Seventh"],
+    "correct": 2,
+    "explanation": "It is the anthem of the European Union.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+      "quote": "The final (4th) movement of the symphony, commonly known as the Ode to Joy, features four vocal soloists and a chorus in the parallel key of D major."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0088",
+    "text": "How many beats are in a bar of music in 4/4 time?",
+    "options": ["Two", "Three", "Four", "Six"],
+    "correct": 2,
+    "explanation": "4/4 is so common that it is also called \"common time\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Time_signature",
+      "quote": "In a music score the time signature appears as two stacked numerals, such as 44 (spoken as four–four time), or a time symbol, such as  or  (spoken as common time or cut time, respectively)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0089",
+    "text": "What is a group of three notes played together, like C, E and G, called?",
+    "options": ["An octave", "A scale", "An interval", "A triad"],
+    "correct": 3,
+    "explanation": "A major triad is built on a root, a third and a fifth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Triad_(music)",
+      "quote": "In music, a triad is a set of three notes (or \"pitch classes\") that can be stacked vertically in thirds."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0090",
+    "text": "What does \"a cappella\" mean?",
+    "options": [
+      "Singing very loudly",
+      "Singing in a church",
+      "Singing without instruments",
+      "Singing in Italian"
+    ],
+    "correct": 2,
+    "explanation": "The phrase is Italian for \"in the manner of the chapel\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/A_cappella",
+      "quote": "In the Byzantine Rite of the Eastern Orthodox Church, Eastern Lutheran Churches and the Eastern Catholic Churches, the music performed in the liturgies is exclusively sung without instrumental accompaniment."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0091",
+    "text": "Which instrument has 47 strings and seven pedals in its concert form?",
+    "options": ["The piano", "The harp", "The cello", "The zither"],
+    "correct": 1,
+    "explanation": "Harpists use the pedals to change key.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+      "quote": "It typically has 47 strings with seven strings per octave, giving a range of six and a half octaves."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0092",
+    "text": "The sousaphone is a large type of which brass instrument?",
+    "options": ["Tuba", "Trumpet", "Trombone", "French horn"],
+    "correct": 0,
+    "explanation": "It wraps around the player's body, for marching bands.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sousaphone",
+      "quote": "The sousaphone ( SOO-zə-fohn) is a brass musical instrument in the tuba family."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0093",
+    "text": "Which wind instrument does a jazz musician like John Coltrane play?",
+    "options": ["The trumpet", "The saxophone", "The clarinet", "The trombone"],
+    "correct": 1,
+    "explanation": "Coltrane's album \"A Love Supreme\" is a jazz landmark.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/John_Coltrane",
+      "quote": "John William Coltrane (September 23, 1926 – July 17, 1967) was an American jazz saxophonist, bandleader, and composer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0094",
+    "text": "Which jazz trumpeter made the 1959 album \"Kind of Blue\"?",
+    "options": ["Louis Armstrong", "Dizzy Gillespie", "Miles Davis", "Chet Baker"],
+    "correct": 2,
+    "explanation": "It is one of the best-selling jazz albums of all time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
+      "quote": "Kind of Blue is a studio album by the American jazz musician Miles Davis, released on August 17, 1959, through Columbia Records."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0095",
+    "text": "Which band recorded \"Hotel California\"?",
+    "options": ["Fleetwood Mac", "The Eagles", "The Doors", "Led Zeppelin"],
+    "correct": 1,
+    "explanation": "\"Hotel California\" was released in 1976.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hotel_California",
+      "quote": "\"Hotel California\" is a song by the American rock band Eagles, released as the second single of their 1976 album Hotel California on February 22, 1977."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0096",
+    "text": "Which singer was the lead voice of the band Nirvana?",
+    "options": ["Dave Grohl", "Eddie Vedder", "Kurt Cobain", "Chris Cornell"],
+    "correct": 2,
+    "explanation": "Nirvana's album \"Nevermind\" includes \"Smells Like Teen Spirit\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nirvana_(band)",
+      "quote": "Founded by lead singer and guitarist Kurt Cobain and bassist Krist Novoselic, the band went through a succession of drummers, most notably Chad Channing, before recruiting Dave Grohl in 1990."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0097",
+    "text": "Which reggae singer recorded \"Many Rivers to Cross\" and starred in \"The Harder They Come\"?",
+    "options": ["Bob Marley", "Toots Hibbert", "Jimmy Cliff", "Dennis Brown"],
+    "correct": 2,
+    "explanation": "\"The Harder They Come\" helped spread reggae around the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Cliff",
+      "quote": "Cliff starred in The Harder They Come (1972), the first major commercial film from Jamaica."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

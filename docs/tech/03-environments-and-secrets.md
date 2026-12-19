@@ -71,8 +71,9 @@ So **every write function is executable only by the server** (`revoke execute â€
 
 Production went live before the release workflow below was built, so for now:
 
-- **Vercel deploys from GitHub on every merge to `main`** (Git integration; preview deployments off). Project `brainbrawl` in the `havilah-ventures-projects` team, root `apps/web`, functions in London (`lhr1`), at <https://brainbrawl-havilah-ventures-projects.vercel.app>.
+- **Vercel deploys from GitHub on every merge to `main`** (Git integration; preview deployments off). Project `brainbrawl` in the `havilah-ventures-projects` team, root `apps/web`, functions in London (`lhr1`), at <https://brainbrawl-psi.vercel.app> (the address to share; invite links use it through `NEXT_PUBLIC_SITE_URL`).
 - **The database is updated by hand, before the merge.** Vercel deploys the moment a PR merges, so a PR that adds a migration must have it applied to production first: `supabase db push --remote` (the linked project, `brainbrawl` in London, `eu-west-2`). "Expand, then contract" keeps the old app working against the new schema in between.
+- **Question bank changes are loaded the same way, before the merge**: `supabase db push --remote --include-seed`. The CLI remembers the seed file in `supabase_migrations.seed_files`, and when the file changes it only updates that record ("Updating seed hash") without running it. So first delete the record (`delete from supabase_migrations.seed_files where path = 'supabase/seed/seed.sql'`), then push, and check the per-category counts afterwards. The seed upserts by `ref`, so running it again is safe.
 - **Settings** were set once: anonymous sign-ins turned on by pushing a config that declares only that setting (a full `supabase config push` would copy local-only values to production), and the two secrets added to Vercel as sensitive variables straight from the CLI, never printed.
 
 When `release.yml` lands (milestone 1.7), the Git integration is switched off and the flow below replaces this section.

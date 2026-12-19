@@ -746,5 +746,640 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": ["multisport"]
+  },
+  {
+    "ref": "sp-0053",
+    "text": "Which country won the first Africa Cup of Nations, in 1957?",
+    "options": ["Ghana", "Nigeria", "Cameroon", "Egypt"],
+    "correct": 3,
+    "explanation": "Only three teams took part in the first tournament, held in Sudan.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1957_African_Cup_of_Nations",
+      "quote": "Only three teams took part in the first edition of the tournament: Egypt, Ethiopia and Sudan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0054",
+    "text": "Which country has won the Africa Cup of Nations the most times?",
+    "options": ["Cameroon", "Egypt", "Ghana", "Nigeria"],
+    "correct": 1,
+    "explanation": "Egypt's Pharaohs have won the tournament seven times.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations",
+      "quote": "Egypt is the most successful nation in the cup's history, winning the tournament seven times, with Cameroon winning five times and Ghana four times."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0055",
+    "text": "What is the nickname of Nigeria's men's national football team?",
+    "options": ["The Super Eagles", "The Black Stars", "The Indomitable Lions", "The Pharaohs"],
+    "correct": 0,
+    "explanation": "The Super Eagles have won the Africa Cup of Nations three times.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nigeria_national_football_team",
+      "quote": "With a new squad and distinctive pastel green kits, the Super Eagles were expected to build on its strong performances in the 2000 and 2002 African Cup of Nations."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0056",
+    "text": "What is the nickname of Ghana's men's national football team?",
+    "options": ["The Super Eagles", "The Black Stars", "The Lions of Teranga", "The Elephants"],
+    "correct": 1,
+    "explanation": "The team is named after the black star on Ghana's flag.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ghana_national_football_team",
+      "quote": "It is nicknamed the Black Stars after the Black Star of Africa in the flag of Ghana."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0057",
+    "text": "In which year did Nigeria's men's football team win Olympic gold?",
+    "options": ["1996", "2000", "1984", "2008"],
+    "correct": 0,
+    "explanation": "The \"Dream Team\" beat Argentina in the final in Atlanta.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nigeria_national_under-23_football_team",
+      "quote": "In four appearances at the Olympic Games, the team has won gold in 1996, silver in 2008 and bronze in 2016."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0058",
+    "text": "Which country hosted the first FIFA World Cup held in Africa, in 2010?",
+    "options": ["Nigeria", "Egypt", "Morocco", "South Africa"],
+    "correct": 3,
+    "explanation": "Spain won the tournament, beating the Netherlands in the final.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+      "quote": "It took place in South Africa from 11 June to 11 July 2010."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0059",
+    "text": "In 2022, which became the first African team to reach a men's World Cup semi-final?",
+    "options": ["Senegal", "Morocco", "Cameroon", "Ghana"],
+    "correct": 1,
+    "explanation": "Morocco beat Spain and Portugal before losing to France.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+      "quote": "Morocco made history by becoming the first African nation to reach the semi-final of a World Cup, falling short 0–2 against France."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0060",
+    "text": "Which Kenyan runner first broke two hours for the marathon distance, in 2019?",
+    "options": ["Eliud Kipchoge", "David Rudisha", "Haile Gebrselassie", "Paul Tergat"],
+    "correct": 0,
+    "explanation": "His 1:59:40 run in Vienna was a special event, so it is not an official record.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Eliud_Kipchoge",
+      "quote": "On 12 October 2019, Kipchoge ran the marathon distance for the Ineos 1:59 Challenge in Vienna, achieving a time of 1:59:40.2, becoming the first person in recorded history to do a sub-two-hour marathon."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0061",
+    "text": "Which Ethiopian, running barefoot, won the 1960 Olympic marathon in Rome?",
+    "options": ["Haile Gebrselassie", "Kenenisa Bekele", "Miruts Yifter", "Abebe Bikila"],
+    "correct": 3,
+    "explanation": "He was the first Black African to win an Olympic gold medal.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Abebe_Bikila",
+      "quote": "He was the first Ethiopian Olympic gold medalist, winning his first gold medal at the 1960 Summer Olympics in Rome while running barefoot."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0062",
+    "text": "Which Nigerian sprinter won Commonwealth gold and set a world record in the 100 m hurdles in 2022?",
+    "options": ["Blessing Okagbare", "Chioma Ajunwa", "Falilat Ogunkoya", "Tobi Amusan"],
+    "correct": 3,
+    "explanation": "Tobi Amusan ran 12.12 seconds at the 2022 World Championships.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tobi_Amusan",
+      "quote": "Amusan was the world record holder in the 100 metres hurdles with a time of 12.12 seconds, between July 2022 and August 2026."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0063",
+    "text": "Chioma Ajunwa won Nigeria's first Olympic gold medal, in 1996, in which event?",
+    "options": ["100 metres", "Shot put", "Boxing", "Long jump"],
+    "correct": 3,
+    "explanation": "Her win at Atlanta 1996 was Nigeria's first Olympic gold in any sport.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chioma_Ajunwa",
+      "quote": "Chioma Ajunwa-Opara, née Chioma Ajunwa,  (25 December 1970) is a Nigerian former track and field athlete and football player, notable for being the first Nigerian to win Olympic gold at the 1996 Summer Olympics in Atlanta, and the first black African woman to win an Olympic gold medal in a field event."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0064",
+    "text": "What is the maximum number of players on the field for one team in rugby league?",
+    "options": ["13", "15", "11", "7"],
+    "correct": 0,
+    "explanation": "Rugby league uses 13 players, rugby union 15.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rugby_league",
+      "quote": "Rugby league football, commonly known as rugby league, is a full-contact sport played by two teams of thirteen players on a rectangular field measuring 68 m (74 yd) wide and 112–122 m (122–133 yd) long with H-shaped posts at both ends."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0065",
+    "text": "In which country were the 2024 Summer Olympics held?",
+    "options": ["Japan", "Brazil", "France", "Australia"],
+    "correct": 2,
+    "explanation": "The 2024 Games were held in Paris and around France.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
+      "quote": "The 2024 Summer Olympics (French: Les Jeux Olympiques d'été de 2024), officially the Games of the XXXIII Olympiad (French: Jeux de la XXXIIIe olympiade de l'ère moderne) and branded as Paris 2024, were an international multi-sport event held in France from 26 July to 11 August 2024, with several events starting from 24 July."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0066",
+    "text": "Which city hosted the 2012 Summer Olympics?",
+    "options": ["Beijing", "Rio de Janeiro", "Athens", "London"],
+    "correct": 3,
+    "explanation": "London became the first city to host the modern Summer Games three times.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2012_Summer_Olympics",
+      "quote": "The 2012 Summer Olympics, officially the Games of the XXX Olympiad and also known as London 2012, were an international multi-sport event held from 27 July to 12 August 2012 in London, England."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0067",
+    "text": "Which city hosted the first Olympics held in South America, in 2016?",
+    "options": ["Rio de Janeiro", "Buenos Aires", "São Paulo", "Lima"],
+    "correct": 0,
+    "explanation": "The 2016 Games were the first held in South America.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2016_Summer_Olympics",
+      "quote": "These were the first Olympic Games to be held in South America, as well as the first to be held in a Portuguese-speaking country, the first summer edition to be held entirely in the host country's winter season, the first since 1968 to be held in Latin America, and the first since 2000 to be held in the Southern Hemisphere."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0068",
+    "text": "How often are the Summer Olympic Games usually held?",
+    "options": ["Every four years", "Every two years", "Every year", "Every five years"],
+    "correct": 0,
+    "explanation": "The Summer and Winter Games alternate, two years apart.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Summer_Olympic_Games",
+      "quote": "The Summer Olympic Games, also known as the Summer Olympics or the Games of the Olympiad, are a major international multi-sport event normally held once every four years."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0069",
+    "text": "What do the five Olympic rings represent?",
+    "options": [
+      "Five sports",
+      "Five founding countries",
+      "The five inhabited continents",
+      "Five colours of medals"
+    ],
+    "correct": 2,
+    "explanation": "The rings were designed by Pierre de Coubertin in 1913.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Olympic_symbols",
+      "quote": "The five rings on the flag represent the inhabited continents of the world (the Americas considered as one continent)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0070",
+    "text": "Who founded the International Olympic Committee and revived the modern Games?",
+    "options": ["Avery Brundage", "Juan Antonio Samaranch", "Pierre de Coubertin", "Jesse Owens"],
+    "correct": 2,
+    "explanation": "De Coubertin founded the IOC in 1894.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pierre_de_Coubertin",
+      "quote": "Charles Pierre de Frédy, Baron de Coubertin (French: [ʃaʁl pjɛʁ də fʁedi baʁɔ̃ də kubɛʁtɛ̃]; born Pierre de Frédy; 1 January 1863 – 2 September 1937), also known as Pierre de Coubertin and Baron de Coubertin, was a French educator and historian, co-founder of the International Olympic Committee (IOC), and its second president."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0071",
+    "text": "Jesse Owens won four gold medals at which Olympics?",
+    "options": ["Berlin 1936", "London 1948", "Paris 1924", "Los Angeles 1932"],
+    "correct": 0,
+    "explanation": "He won the 100 m, 200 m, long jump and 4 × 100 m relay.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jesse_Owens",
+      "quote": "He made history at the 1936 Olympic Games by winning four gold medals, setting individual Olympic records in each event, plus another as a member of the 400-meter relay."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0072",
+    "text": "Which Nigerian-British boxer won Olympic gold in 2012 and later held the unified heavyweight title?",
+    "options": ["Anthony Joshua", "Lennox Lewis", "Tyson Fury", "Samuel Peter"],
+    "correct": 0,
+    "explanation": "Joshua won his Olympic gold at London 2012.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Anthony_Joshua",
+      "quote": "He previously held the unified heavyweight championship twice between 2017 and 2021."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0073",
+    "text": "Which NBA legend, born in Lagos, was named league MVP with the Houston Rockets?",
+    "options": ["Giannis Antetokounmpo", "Joel Embiid", "Dikembe Mutombo", "Hakeem Olajuwon"],
+    "correct": 3,
+    "explanation": "Hakeem \"the Dream\" Olajuwon won two NBA titles with the Houston Rockets.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+      "quote": "Olajuwon was crowned league MVP for the 1993–94 season as he led the Rockets to a 58–24 record, making him the first foreign-born player to win the league's MVP award."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0074",
+    "text": "Giannis Antetokounmpo, an NBA champion, was born in which country to Nigerian parents?",
+    "options": ["Nigeria", "France", "Italy", "Greece"],
+    "correct": 3,
+    "explanation": "He grew up in Athens and won the 2021 NBA title with the Milwaukee Bucks.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+      "quote": "Giannis Sina Ougko Antetokounmpo (born Giannis Sina Ugo Adetokunbo, December 6, 1994) is a Greek-Nigerian professional basketball player for the Miami Heat of the National Basketball Association (NBA)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0075",
+    "text": "Which footballer has won the most Ballon d'Or awards?",
+    "options": ["Cristiano Ronaldo", "Pelé", "Michel Platini", "Lionel Messi"],
+    "correct": 3,
+    "explanation": "The Ballon d'Or is given to the best player of the year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+      "quote": "On 30 October 2023, following his World Cup win with Argentina and Ligue 1 trophy with Paris Saint-Germain, Messi was awarded a record eighth Ballon d'Or."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0076",
+    "text": "Which Liberian won the Ballon d'Or in 1995, the only African to do so?",
+    "options": ["Samuel Eto'o", "George Weah", "Didier Drogba", "Abedi Pelé"],
+    "correct": 1,
+    "explanation": "George Weah later became President of Liberia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/George_Weah",
+      "quote": "Weah is the first African former professional footballer to become a head of state, and the only African Ballon d'Or and FIFA World Player of the Year winner in history, winning both awards in 1995."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0077",
+    "text": "Which Cameroonian striker won four African Player of the Year awards?",
+    "options": ["Roger Milla", "Didier Drogba", "Yaya Touré", "Samuel Eto'o"],
+    "correct": 3,
+    "explanation": "Eto'o won the award in 2003, 2004, 2005 and 2010.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Samuel_Eto'o",
+      "quote": "He won the African Player of the Year a record four times, winning in 2003, 2004, 2005, and 2010."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0078",
+    "text": "Which English club did Egypt's Mohamed Salah join from Roma in 2017?",
+    "options": ["Chelsea", "Arsenal", "Liverpool", "Manchester City"],
+    "correct": 2,
+    "explanation": "Salah had played for Chelsea earlier, before moving to Italy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mohamed_Salah",
+      "quote": "In 2017, Salah moved to Liverpool for £36.9 million, a club record at the time."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0079",
+    "text": "In football, how many points does a team get for a win in most leagues?",
+    "options": ["Two", "Three", "One", "Four"],
+    "correct": 1,
+    "explanation": "Three points for a win became standard in the 1990s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Three_points_for_a_win",
+      "quote": "Three points for a win is a standard used in many sports leagues and group tournaments, especially in association football, in which 3 points are awarded to the team winning a match, with 0 points awarded to the losing team."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0080",
+    "text": "In basketball, how many points is a shot from beyond the arc worth?",
+    "options": ["Three", "Two", "Four", "One"],
+    "correct": 0,
+    "explanation": "The three-point line was added to the NBA in 1979.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+      "quote": "A successful basket is worth three points, in contrast to the two points awarded for field goals made within the three-point line and the one point for each made free throw."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0081",
+    "text": "In tennis, what is the term for a score of 40–40?",
+    "options": ["Love", "Advantage", "Set point", "Deuce"],
+    "correct": 3,
+    "explanation": "From deuce, a player must win two points in a row to take the game.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Glossary_of_tennis_terms",
+      "quote": "When both players are at 40, the preferred term is deuce."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0082",
+    "text": "Which tennis Grand Slam is played on clay?",
+    "options": ["The French Open", "Wimbledon", "The US Open", "The Australian Open"],
+    "correct": 0,
+    "explanation": "The French Open is played at Roland Garros in Paris.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/French_Open",
+      "quote": "The French Open is the premier clay court tournament in the world and the only Grand Slam tournament currently held on this surface."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0083",
+    "text": "Who has won the most men's singles titles at the French Open?",
+    "options": ["Rafael Nadal", "Roger Federer", "Novak Djokovic", "Björn Borg"],
+    "correct": 0,
+    "explanation": "Nadal won 14 French Open titles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rafael_Nadal",
+      "quote": "Nadal won 92 ATP Tour–level singles titles, with 22 major titles—including a record 14 French Open titles—as well as 36 Masters titles and two Olympic gold medals."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0084",
+    "text": "Which country won the first men's Cricket World Cup, in 1975?",
+    "options": ["England", "Australia", "West Indies", "India"],
+    "correct": 2,
+    "explanation": "Clive Lloyd's West Indies won the first two World Cups.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1975_Cricket_World_Cup",
+      "quote": "After Australia defeated England and the West Indies defeated New Zealand in the semi-finals, the West Indies which came into the tournament as favourites, defeated Australia in the final at Lord's by 17 runs to become the first World Cup winners."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0085",
+    "text": "In golf, what is a score of one under par on a hole called?",
+    "options": ["An eagle", "A bogey", "A birdie", "An albatross"],
+    "correct": 2,
+    "explanation": "An eagle is two under par; a bogey is one over.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Par_(score)",
+      "quote": "A hole score of one stroke fewer than par (one under par, −1) is known as a birdie, e.g."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0086",
+    "text": "In snooker, which ball is worth the most points?",
+    "options": ["The pink", "The black", "The blue", "The red"],
+    "correct": 1,
+    "explanation": "The black ball is worth seven points.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Snooker",
+      "quote": "yellow first (worth two points), then green (three points), brown (four points), blue (five points), pink (six points), and finally black (seven points); at this stage of the game, each colour remains in the pocket after being potted."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0087",
+    "text": "In which sport do you use a cue to hit balls into pockets?",
+    "options": ["Snooker", "Croquet", "Curling", "Bowls"],
+    "correct": 0,
+    "explanation": "Pool and billiards are played the same way.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cue_sports",
+      "quote": "Cue sports are a wide variety of games of skill played with a cue stick, which is used to strike billiard balls and thereby cause them to move around a table covered in cloth (usually baize), bounded by elastic bumpers known as cushions."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0088",
+    "text": "In which winter sport do players slide stones towards a target called the house?",
+    "options": ["Bobsleigh", "Curling", "Biathlon", "Luge"],
+    "correct": 1,
+    "explanation": "Teammates sweep the ice to guide the stone.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Curling",
+      "quote": "Two teams, each with four players, take turns sliding heavy, polished granite stones, also called rocks, across the ice curling sheet towards the house, a circular target marked on the ice."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0089",
+    "text": "Which sport combines cross-country skiing and rifle shooting?",
+    "options": ["Triathlon", "Biathlon", "Pentathlon", "Decathlon"],
+    "correct": 1,
+    "explanation": "Biathletes ski between shooting ranges.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Biathlon",
+      "quote": "Biathlon is a winter sport that combines cross-country skiing and rifle shooting."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0090",
+    "text": "How many events are there in a men's decathlon?",
+    "options": ["Seven", "Eight", "Ten", "Twelve"],
+    "correct": 2,
+    "explanation": "The decathlon takes place over two days.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Decathlon",
+      "quote": "The decathlon is a combined event in athletics consisting of 10 track and field events."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0091",
+    "text": "How many events make up a women's heptathlon?",
+    "options": ["Five", "Ten", "Seven", "Six"],
+    "correct": 2,
+    "explanation": "It includes hurdles, high jump, shot put, 200 m, long jump, javelin and 800 m.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Heptathlon",
+      "quote": "A heptathlon is a track and field combined events contest made up of seven events."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0092",
+    "text": "What is the length of an Olympic swimming pool?",
+    "options": ["25 metres", "100 metres", "75 metres", "50 metres"],
+    "correct": 3,
+    "explanation": "Olympic, or \"long course\", pools are 50 m long.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+      "quote": "Less onerous breadth and depth regulations exist for lesser swimming competitions, but any \"long course\" event requires a course length of 50 metres (164 ft 0.5 in), as distinct from \"short course\" which applies to competitions in pools that are 25 metres (82 ft 0 in) in length (or 75 feet (22.9 m) in the United States)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0093",
+    "text": "In which sport is the Davis Cup contested between nations?",
+    "options": ["Golf", "Cricket", "Rugby", "Tennis"],
+    "correct": 3,
+    "explanation": "The Davis Cup began in 1900.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Davis_Cup",
+      "quote": "The Davis Cup is the premier international team event in men's tennis."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0094",
+    "text": "Which country won the first Rugby World Cup, in 1987?",
+    "options": ["New Zealand", "Australia", "South Africa", "England"],
+    "correct": 0,
+    "explanation": "The All Blacks won at home, beating France in the final.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1987_Rugby_World_Cup",
+      "quote": "The tournament was won by New Zealand, who were the strong favourites and won all their matches comfortably."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0095",
+    "text": "Which country has won the Rugby World Cup the most times?",
+    "options": ["New Zealand", "Australia", "England", "South Africa"],
+    "correct": 3,
+    "explanation": "South Africa's Springboks have won four titles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rugby_World_Cup",
+      "quote": "Four countries have won the trophy; South Africa four times, New Zealand three times, Australia twice, and England once."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0096",
+    "text": "What is the name of New Zealand's national rugby union team?",
+    "options": ["The Wallabies", "The Springboks", "The Lions", "The All Blacks"],
+    "correct": 3,
+    "explanation": "They perform the haka before matches.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/New_Zealand_national_rugby_union_team",
+      "quote": "The New Zealand national rugby union team, known as the All Blacks (Māori: Ōpango [ɔːpaŋɔ]), represents New Zealand in men's rugby union, which is considered the country's national sport."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0097",
+    "text": "What is the traditional Māori dance performed by the All Blacks before games?",
+    "options": ["The siva", "The hula", "The haka", "The tango"],
+    "correct": 2,
+    "explanation": "The best-known haka is \"Ka Mate\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Haka",
+      "quote": "Haka (; singular and plural haka, in both Māori and New Zealand English) are a variety of ceremonial dances in Maoli, Maohi, and Māori culture."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

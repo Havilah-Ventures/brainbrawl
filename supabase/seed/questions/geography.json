@@ -741,5 +741,598 @@
     "difficulty": "easy",
     "ageRating": "all",
     "tags": ["landmarks", "oceania"]
+  },
+  {
+    "ref": "geo-0053",
+    "text": "What is the capital of South Africa's executive branch, where the president's offices are?",
+    "options": ["Cape Town", "Pretoria", "Johannesburg", "Durban"],
+    "correct": 1,
+    "explanation": "South Africa has three capitals: Pretoria, Cape Town and Bloemfontein.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pretoria",
+      "quote": "Pretoria ( prih-TOR-ee-ə, pree-; Afrikaans: [prəˈtʉəria] ) is the executive capital of South Africa, serving as the seat of the executive branch of government, and as the host to all foreign embassies to the country."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0054",
+    "text": "What is the capital of Ethiopia?",
+    "options": ["Asmara", "Nairobi", "Khartoum", "Addis Ababa"],
+    "correct": 3,
+    "explanation": "Addis Ababa is also home to the African Union.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Addis_Ababa",
+      "quote": "Addis Ababa (  AD-iss AB-ə-bə; Amharic: አዲስ አበባ [adˈdis ˈaβəβa] , lit. 'new flower'; Oromo: Finfinnee, lit. 'fountain of hot mineral water') is the capital and largest city of Ethiopia."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0055",
+    "text": "What is the capital of Senegal?",
+    "options": ["Bamako", "Banjul", "Dakar", "Conakry"],
+    "correct": 2,
+    "explanation": "Dakar sits on the westernmost point of mainland Africa.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dakar",
+      "quote": "Dakar (  da(h)-KAR, UK also   DAK-ar; French: [dakaʁ]; Wolof: Ndakaaru or ندَكَارُ/ڎَكَارُ) is the capital and largest city of Senegal."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0056",
+    "text": "What is the capital of Morocco?",
+    "options": ["Rabat", "Casablanca", "Marrakesh", "Fez"],
+    "correct": 0,
+    "explanation": "Casablanca is Morocco's largest city, but Rabat is the capital.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rabat",
+      "quote": "Rabat is the capital city of Morocco, located on the northwestern Atlantic coast."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0057",
+    "text": "What is the capital of Tanzania?",
+    "options": ["Dar es Salaam", "Dodoma", "Arusha", "Zanzibar City"],
+    "correct": 1,
+    "explanation": "Dar es Salaam is the largest city; Dodoma became the official capital.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dodoma",
+      "quote": "Dodoma  (lit. 'It has sunk' in Gogo), officially Dodoma City (Jiji Kuu la Dodoma, in Swahili), is the capital city of Tanzania."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0058",
+    "text": "What is the capital of Côte d'Ivoire?",
+    "options": ["Abidjan", "Yamoussoukro", "Bouaké", "Accra"],
+    "correct": 1,
+    "explanation": "Abidjan is the largest city and economic centre.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yamoussoukro",
+      "quote": "Yamoussoukro (; French pronunciation: [jamusukʁo] , locally [jamsokʁo]) is the capital city of Ivory Coast and an autonomous district."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0059",
+    "text": "What is the capital of Cameroon?",
+    "options": ["Douala", "Yaoundé", "Lagos", "Libreville"],
+    "correct": 1,
+    "explanation": "Douala is Cameroon's largest city and main port.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yaound%C3%A9",
+      "quote": "Yaoundé (UK: ; US: , French pronunciation: [ja.unde]) is the capital city of Cameroon."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0060",
+    "text": "What is the capital of Uganda?",
+    "options": ["Entebbe", "Kigali", "Kampala", "Juba"],
+    "correct": 2,
+    "explanation": "Kampala lies near the northern shore of Lake Victoria.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kampala",
+      "quote": "Kampala (UK: , US:  ) is the capital and largest city of Uganda."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0061",
+    "text": "What is the capital of Rwanda?",
+    "options": ["Bujumbura", "Kampala", "Goma", "Kigali"],
+    "correct": 3,
+    "explanation": "Kigali sits on hills in the centre of the country.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kigali",
+      "quote": "Kigali (Kinyarwanda pronunciation: [ki.ɡɑ́.ɾi]), officially the City of Kigali and also known as Kigali City (abbreviated as KGL), is the capital, largest city, and a province-level administrative unit of Rwanda."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0062",
+    "text": "What is the capital of Zimbabwe?",
+    "options": ["Bulawayo", "Lusaka", "Gaborone", "Harare"],
+    "correct": 3,
+    "explanation": "Harare was called Salisbury until 1982.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Harare",
+      "quote": "Harare ( hə-RAR-eh) is the capital and largest city of Zimbabwe."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0063",
+    "text": "What is the capital of Angola?",
+    "options": ["Maputo", "Lobito", "Windhoek", "Luanda"],
+    "correct": 3,
+    "explanation": "Luanda is a port on the Atlantic coast.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Luanda",
+      "quote": "Luanda is the capital and largest city of Angola."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0064",
+    "text": "What is the capital of the Democratic Republic of the Congo?",
+    "options": ["Kinshasa", "Brazzaville", "Lubumbashi", "Bangui"],
+    "correct": 0,
+    "explanation": "Kinshasa faces Brazzaville across the Congo River.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kinshasa",
+      "quote": "Kinshasa (; French: [kinʃasa]; Lingala: Kinsásá), formerly named Léopoldville (Dutch: Leopoldstad) from 1881 to 1966, is the capital and largest city of the Democratic Republic of the Congo."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0065",
+    "text": "What is the capital of India?",
+    "options": ["Mumbai", "Kolkata", "New Delhi", "Bangalore"],
+    "correct": 2,
+    "explanation": "New Delhi is part of the larger city of Delhi.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/New_Delhi",
+      "quote": "New Delhi is the capital and a city of India, part of the National Capital Territory of Delhi (NCT)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0066",
+    "text": "What is the capital of China?",
+    "options": ["Shanghai", "Beijing", "Hong Kong", "Guangzhou"],
+    "correct": 1,
+    "explanation": "Beijing is home to the Forbidden City.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Beijing",
+      "quote": "Beijing, previously romanized as Peking, is the capital city of China."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0067",
+    "text": "What is the capital of the United States?",
+    "options": ["Washington, D.C.", "New York City", "Los Angeles", "Chicago"],
+    "correct": 0,
+    "explanation": "\"D.C.\" stands for District of Columbia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Washington,_D.C.",
+      "quote": "Washington, D.C., officially the District of Columbia and commonly shortened to Washington or DC, is the capital city of the United States, and its only federal district."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0068",
+    "text": "What is the capital of the United Kingdom?",
+    "options": ["Edinburgh", "Manchester", "Cardiff", "London"],
+    "correct": 3,
+    "explanation": "London stands on the River Thames.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/London",
+      "quote": "London is the capital and largest city of England and the United Kingdom, with a population of 9.14 million people in 2025."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0069",
+    "text": "What is the capital of Russia?",
+    "options": ["Saint Petersburg", "Kyiv", "Minsk", "Moscow"],
+    "correct": 3,
+    "explanation": "The Kremlin is in Moscow.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Moscow",
+      "quote": "Moscow is the capital and largest city of Russia, situated on the Moskva River in Central Russia."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0070",
+    "text": "What is the capital of Saudi Arabia?",
+    "options": ["Riyadh", "Jeddah", "Mecca", "Dubai"],
+    "correct": 0,
+    "explanation": "Riyadh is in the centre of the Arabian Peninsula.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Riyadh",
+      "quote": "Riyadh is the capital and largest city of Saudi Arabia, as well as the largest city on the Arabian Peninsula."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0071",
+    "text": "What is the capital of Pakistan?",
+    "options": ["Karachi", "Lahore", "Kabul", "Islamabad"],
+    "correct": 3,
+    "explanation": "Islamabad was built as a planned capital in the 1960s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Islamabad",
+      "quote": "Islamabad is the capital city of Pakistan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0072",
+    "text": "What is the capital of Indonesia?",
+    "options": ["Jakarta", "Bali", "Surabaya", "Kuala Lumpur"],
+    "correct": 0,
+    "explanation": "Jakarta is on the island of Java.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jakarta",
+      "quote": "Jakarta, officially the Special Capital Region of Jakarta, is the capital and largest city of Indonesia, a country in Southeast Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0073",
+    "text": "What is the capital of Mexico?",
+    "options": ["Guadalajara", "Cancún", "Monterrey", "Mexico City"],
+    "correct": 3,
+    "explanation": "Mexico City was built on the site of the Aztec city of Tenochtitlan.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mexico_City",
+      "quote": "It began as Tenochtitlan, a Mexica city built around 1325 on islands in Lake Texcoco."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0074",
+    "text": "What is the capital of Jamaica?",
+    "options": ["Montego Bay", "Port of Spain", "Kingston", "Nassau"],
+    "correct": 2,
+    "explanation": "Kingston is on Jamaica's south-east coast.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kingston,_Jamaica",
+      "quote": "Kingston is the capital and largest city of Jamaica, located on the southeastern coast of the island."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0075",
+    "text": "What is the longest river in Africa?",
+    "options": ["The Congo", "The Niger", "The Nile", "The Zambezi"],
+    "correct": 2,
+    "explanation": "The Nile flows north into the Mediterranean Sea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nile",
+      "quote": "At 7,088 kilometers (4,404 mi) long, it is the longest river in the world, although the volume of water it carries is much smaller than other major rivers such as the Amazon or the Congo."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0076",
+    "text": "Which river gives Nigeria and Niger their names?",
+    "options": ["The Niger", "The Benue", "The Volta", "The Senegal"],
+    "correct": 0,
+    "explanation": "The Niger is West Africa's main river.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Niger_River",
+      "quote": "The Niger River ( NY-jər; French: (le) fleuve Niger [(lə) flœv niʒɛʁ]) is the main river of West Africa, extending about 4,180 kilometres (2,600 miles)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0077",
+    "text": "Which river is the deepest in the world?",
+    "options": ["The Congo", "The Nile", "The Amazon", "The Yangtze"],
+    "correct": 0,
+    "explanation": "Parts of the Congo River are more than 220 metres deep.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Congo_River",
+      "quote": "It is the world's deepest recorded river, with measured depths of around 220 m (720 ft)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0078",
+    "text": "Where do the Niger and Benue rivers meet, in Nigeria?",
+    "options": ["Onitsha", "Makurdi", "Lokoja", "Abuja"],
+    "correct": 2,
+    "explanation": "Lokoja sits at the confluence, in Kogi State.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lokoja",
+      "quote": "It lies at the confluence of the Niger and Benue rivers and is the capital city of Kogi State."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0079",
+    "text": "Lake Volta, one of the world's largest artificial lakes, is in which country?",
+    "options": ["Ghana", "Nigeria", "Togo", "Burkina Faso"],
+    "correct": 0,
+    "explanation": "It was created by the Akosombo Dam in 1965.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lake_Volta",
+      "quote": "Lake Volta (French: Lac Volta), the largest artificial reservoir in the world by surface area, is contained behind the Akosombo Dam which generates a substantial amount of Ghana's electricity."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0080",
+    "text": "Mount Kenya, Africa's second-highest mountain, gave its name to which country?",
+    "options": ["Kenya", "Uganda", "Ethiopia", "Tanzania"],
+    "correct": 0,
+    "explanation": "Only Kilimanjaro, in Tanzania, is higher in Africa.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mount_Kenya",
+      "quote": "Mount Kenya  (Meru: Kĩrĩmaara, Kikuyu: Kĩrĩmanyaga, or \"Kīrī-nyaga\", Kamba: Ki nyaa, Embu: Kĩ nyaga, or \"Kirinyaga\") is the second highest mountain in Africa and the namesake of the country Kenya."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0081",
+    "text": "The Great Rift Valley runs through which part of Africa?",
+    "options": ["West Africa", "North Africa", "Central Africa only", "East Africa"],
+    "correct": 3,
+    "explanation": "The rift is slowly pulling the African plate apart.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Great_Rift_Valley",
+      "quote": "Great Rift Valley is also often used to refer to valleys, such as the Kenyan Rift Valley, within the East African Rift system."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0082",
+    "text": "Table Mountain overlooks which South African city?",
+    "options": ["Durban", "Cape Town", "Johannesburg", "Port Elizabeth"],
+    "correct": 1,
+    "explanation": "Its flat top is often covered by a \"tablecloth\" of cloud.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Table_Mountain",
+      "quote": "Table Mountain (Khoekhoe: Huriǂoaxa, lit. 'sea-emerging'; Afrikaans: Tafelberg) is a flat-topped mountain forming a prominent landmark overlooking the city of Cape Town in South Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0083",
+    "text": "What is Africa's largest country by area?",
+    "options": ["Algeria", "Nigeria", "The Democratic Republic of the Congo", "Sudan"],
+    "correct": 0,
+    "explanation": "Algeria became the largest after South Sudan split from Sudan in 2011.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Algeria",
+      "quote": "Algeria is the largest country in Africa and the Mediterranean basin."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0084",
+    "text": "What is Africa's most populous country?",
+    "options": ["Ethiopia", "Egypt", "Nigeria", "South Africa"],
+    "correct": 2,
+    "explanation": "Nigeria has more than 200 million people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nigeria",
+      "quote": "With a population of more than 242 million, it is the most populous country in Africa, and the world's sixth-most populous country."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0085",
+    "text": "The island of Zanzibar belongs to which country?",
+    "options": ["Kenya", "Mozambique", "Tanzania", "Madagascar"],
+    "correct": 2,
+    "explanation": "Zanzibar is famous for spices and Stone Town.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zanzibar",
+      "quote": "Zanzibar is a Tanzanian semi-autonomous region off the coast of East Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0086",
+    "text": "Which country is completely surrounded by South Africa?",
+    "options": ["Eswatini", "Lesotho", "Botswana", "Namibia"],
+    "correct": 1,
+    "explanation": "Lesotho is a high mountain kingdom.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lesotho",
+      "quote": "Surrounded by South Africa, it is the largest of the three sovereign, non-exclave enclaves in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0087",
+    "text": "The Okavango Delta, a huge inland delta, is in which country?",
+    "options": ["Zambia", "Namibia", "Angola", "Botswana"],
+    "correct": 3,
+    "explanation": "Its waters spread into the Kalahari Desert.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Okavango_Delta",
+      "quote": "The Okavango Delta or Okavango Grassland is a vast inland delta in Botswana formed where the Okavango River reaches a tectonic trough at an elevation of 930–1,000 m (3,050–3,280 ft) in the central part of the endorheic basin of the Kalahari Desert."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0088",
+    "text": "The Namib, one of the oldest deserts in the world, is on which coast of Africa?",
+    "options": [
+      "The Indian Ocean coast",
+      "The Red Sea coast",
+      "The Mediterranean coast",
+      "The Atlantic coast"
+    ],
+    "correct": 3,
+    "explanation": "The Namib runs along the coasts of Namibia and Angola.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Namib",
+      "quote": "According to the broadest definition, the Namib stretches for more than 2,000 kilometres (1,200 mi) along the Atlantic coasts of Angola, Namibia, and northwest South Africa, extending southward from the Carunjamba River in Angola, through Namibia and to the Olifants River in Western Cape, South Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0089",
+    "text": "What is the longest river in South America?",
+    "options": ["The Amazon", "The Paraná", "The Orinoco", "The Magdalena"],
+    "correct": 0,
+    "explanation": "The Amazon carries more water than any other river.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amazon_River",
+      "quote": "The Amazon River in South America is the largest river in the world by discharge volume of water, and the second-longest or longest river system in the world, a title which is disputed with the Nile."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0090",
+    "text": "Which is the longest river in China, and the third-longest in the world?",
+    "options": ["The Yellow River", "The Mekong", "The Yangtze", "The Pearl River"],
+    "correct": 2,
+    "explanation": "Only the Nile and the Amazon are longer.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yangtze",
+      "quote": "The Yangtze River, Yangzi River or Chang Jiang is the longest river of China and the third-longest river in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0091",
+    "text": "Which mountain range separates Europe and Asia in Russia?",
+    "options": ["The Alps", "The Ural Mountains", "The Himalayas", "The Andes"],
+    "correct": 1,
+    "explanation": "The Urals run from the Arctic Ocean towards Kazakhstan.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ural_Mountains",
+      "quote": "The mountain range forms part of the conventional boundary between the continents of Europe and Asia, marking the separation between European Russia and Siberia."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0092",
+    "text": "Which is the driest desert in the world, outside the polar regions?",
+    "options": ["The Sahara", "The Gobi", "The Kalahari", "The Atacama"],
+    "correct": 3,
+    "explanation": "The Atacama is in Chile.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Atacama_Desert",
+      "quote": "The Atacama Desert is the driest nonpolar desert in the world, and the second driest overall, behind some specific spots within the McMurdo Dry Valleys."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0093",
+    "text": "The Mariana Trench, the deepest part of the ocean, is in which ocean?",
+    "options": ["The Atlantic", "The Pacific", "The Indian", "The Arctic"],
+    "correct": 1,
+    "explanation": "Its deepest point is the Challenger Deep.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+      "quote": "The Mariana Trench is the deepest oceanic trench on Earth, located in the western Pacific Ocean, about 200 kilometers (124 mi) east of the Mariana Islands."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0094",
+    "text": "Which country is both in Europe and Asia, with Istanbul on both sides?",
+    "options": ["Greece", "Turkey", "Egypt", "Iran"],
+    "correct": 1,
+    "explanation": "Istanbul straddles the Bosphorus strait.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Istanbul",
+      "quote": "Istanbul is located in northwestern Turkey, straddling the economically significant Bosphorus Strait between the Sea of Marmara and the Black Sea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]
