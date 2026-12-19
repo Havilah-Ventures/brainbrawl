@@ -386,6 +386,14 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 - **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
 - **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–12 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.resume` "Back to your game in {code}"
 
+### 1b. How to play
+No mockup: built from the step-card and button components (approved with the copy on 2026-12-18).
+
+- **Purpose:** the whole game in under a minute, before or between games.
+- **Layout:** header with back to Home → six step cards in an ordered list, each with an icon, its number on a gold badge, a title and one or two sentences → the late-join note → *Create game* (gold) and *Join game* (purple).
+- **Rules:** the scoring text matches the ruleset (ADR-0005): 1,000 points for a right answer, up to 500 for speed, a streak bonus up to +500, nothing lost for a wrong or missed answer. Change the copy whenever a new ruleset changes these.
+- **Copy:** `howto.title` "How to play" · `howto.{gather,pick,answer,score,board,win}.title` "Gather your people", "Pick a name and a Brawler", "Answer fast", "Score big", "Climb the board", "Win the brawl" · the same keys with `.body` · `howto.late` "Joining late? You'll jump in at the next question. Missed questions just score 0."
+
 ### 2. Join
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 

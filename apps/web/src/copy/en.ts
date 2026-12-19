@@ -16,6 +16,24 @@ export const en = {
   'home.join': 'Join game',
   'home.fine': '2–12 players · no app, no sign-up',
   'home.howTo': 'How to play',
+  'howto.title': 'How to play',
+  'howto.gather.title': 'Gather your people',
+  'howto.gather.body':
+    'One person hosts on their phone and gets a six-character code. Everyone else joins on their own phone with the code or by scanning the QR code. No app and no sign-up for players. 2 to 12 can play.',
+  'howto.pick.title': 'Pick a name and a Brawler',
+  'howto.pick.body': 'Nicknames only, please. No real names needed.',
+  'howto.answer.title': 'Answer fast',
+  'howto.answer.body':
+    "Everyone sees the same question at the same moment. Tap one of four answers before the timer runs out. You can't change it once it's locked.",
+  'howto.score.title': 'Score big',
+  'howto.score.body':
+    'A right answer is worth 1,000 points, plus up to 500 more the faster you are. Get several right in a row for a streak bonus of up to +500. Wrong or missed answers score nothing and end your streak, but you never lose points.',
+  'howto.board.title': 'Climb the board',
+  'howto.board.body': "After each question you'll see the answer and the leaderboard.",
+  'howto.win.title': 'Win the brawl',
+  'howto.win.body':
+    'The top three take the podium, awards go to the Brainiac, the Speed Demon, the Comeback King and the Unlucky Genius, and then you can vote for a rematch.',
+  'howto.late': "Joining late? You'll jump in at the next question. Missed questions just score 0.",
   'home.privacy': 'Privacy',
   'home.resume': 'Back to your game in {code}',
 

@@ -1,0 +1,69 @@
+/* How to play (design guide §13.1b): numbered step cards. */
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid var(--bb-semantic-border-subtle);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-semantic-bg-surface);
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bb-semantic-bg-raised);
+  color: var(--bb-semantic-accent-electric);
+}
+
+.badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* The step number on the icon: the order never relies on the icon alone. */
+.no {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: var(--bb-radius-pill);
+  background: var(--bb-semantic-accent-highlight);
+  color: var(--bb-semantic-text-onAccent);
+  font: var(--bb-typography-caption);
+  font-weight: 800;
+}
+
+.step h2 {
+  font: var(--bb-typography-displayS);
+  letter-spacing: var(--bb-typography-displayS-tracking);
+}
+
+.step p {
+  margin-top: 4px;
+  color: var(--bb-semantic-text-secondary);
+}
+
+.late {
+  margin: 4px 0 0;
+  color: var(--bb-semantic-text-secondary);
+  font: var(--bb-typography-caption);
+  text-align: center;
+}
