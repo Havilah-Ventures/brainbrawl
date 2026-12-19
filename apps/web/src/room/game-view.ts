@@ -26,7 +26,12 @@ export type Stage =
       endsAt: number;
       nextNo: number | null;
     }
-  | { kind: 'final' };
+  /** After the last leaderboard: the podium, the awards, then the final results, which stay. */
+  | { kind: 'finale'; beat: FinaleBeat; endsAt: number | null };
+
+export type FinaleBeat = 'podium' | 'awards' | 'results';
+
+const RESULTS: Stage = { kind: 'finale', beat: 'results', endsAt: null };
 
 /** When a closed round closed: its reveal and leaderboard run from then. */
 export function closedAt(result: RoundResult, pacing: Pacing): number {
@@ -40,7 +45,7 @@ export function stageAt(snapshot: RoomSnapshot, now: number): Stage {
   if (!game || game.status === 'abandoned' || snapshot.room.status === 'lobby')
     return { kind: 'lobby' };
   const me = snapshot.me;
-  if (!me?.inGame) return game.status === 'playing' ? { kind: 'nextGame' } : { kind: 'final' };
+  if (!me?.inGame) return game.status === 'playing' ? { kind: 'nextGame' } : RESULTS;
 
   const total = game.questionCount;
   const firstRoundNo = me.firstRoundNo ?? 1;
@@ -71,7 +76,9 @@ export function stageAt(snapshot: RoomSnapshot, now: number): Stage {
         nextNo: result.no < total ? result.no + 1 : null,
       };
     }
-    if (at.beat !== 'next') return { kind: 'final' };
+    if (at.beat === 'podium' || at.beat === 'awards' || at.beat === 'results') {
+      return { kind: 'finale', beat: at.beat, endsAt: at.endsAt };
+    }
   }
 
   const round = game.round;
@@ -90,7 +97,7 @@ export function stageAt(snapshot: RoomSnapshot, now: number): Stage {
   // Between a close and the snapshot that follows it: hold the last screen's place.
   return game.status === 'playing' && round
     ? { kind: 'round', beat: 'timesUp', round, endsAt: null }
-    : { kind: 'final' };
+    : RESULTS;
 }
 
 /** Rows shown before the leaderboard pins your row under the top 5 (design guide §13.10). */

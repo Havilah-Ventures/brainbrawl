@@ -218,7 +218,7 @@ type RoomSnapshot = {
       myChoice: number | null;
     };
     result: RoundResult | null;       // the latest closed round
-    standings: Standing[];
+    standings: Standing[];            // rank, prevRank, score, streak, rightAnswers, bestStreak
     final: null | { awards: Award[] };
     rematchVotes: PlayerId[];
   };

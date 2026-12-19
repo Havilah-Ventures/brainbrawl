@@ -143,7 +143,46 @@ describe('stageAt', () => {
     );
     expect(stageAt(s, 61_000)).toMatchObject({ kind: 'result', beat: 'reveal', nextNo: null });
     expect(stageAt(s, 66_000)).toMatchObject({ kind: 'result', beat: 'board' });
-    expect(stageAt(s, 71_000)).toEqual({ kind: 'final' });
+    // No awards: the podium (6 s), then the results, which stay.
+    expect(stageAt(s, 71_000)).toEqual({ kind: 'finale', beat: 'podium', endsAt: 76_000 });
+    expect(stageAt(s, 77_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
+  });
+
+  it('shows one award beat per award between the podium and the results', () => {
+    const base = snapshot(
+      {
+        round: round(R2, 2, 40_000, 60_000),
+        result: result(2, { finishedAt: 60_000 }),
+        status: 'finished',
+      },
+      {},
+      'results',
+    );
+    const game = base.game ?? expect.unreachable();
+    const s = {
+      ...base,
+      game: {
+        ...game,
+        final: {
+          awards: [
+            { kind: 'brainiac' as const, playerId: ADA, score: 1300 },
+            { kind: 'speed' as const, playerId: ADA, avgTMs: 2000 },
+          ],
+        },
+      },
+    };
+    // Board ends at 70 s, podium at 76 s, two awards at 1.5 s each until 79 s.
+    expect(stageAt(s, 77_000)).toEqual({ kind: 'finale', beat: 'awards', endsAt: 79_000 });
+    expect(stageAt(s, 79_500)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
+  });
+
+  it('shows the results to a room member who sat this game out', () => {
+    const s = snapshot(
+      { round: round(R2, 2, 40_000, 60_000), result: null, status: 'finished' },
+      { inGame: false },
+      'results',
+    );
+    expect(stageAt(s, 61_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
   });
 
   it('keeps a late joiner waiting until their first round', () => {
@@ -186,7 +225,17 @@ describe('applyRoundClosed', () => {
       stateVersion,
       closedAt: 30_000,
       result: { ...result(1, { introAt: 40_000 }), roundId },
-      standings: [{ playerId: ADA, rank: 1, prevRank: null, score: 1300, streak: 1 }],
+      standings: [
+        {
+          playerId: ADA,
+          rank: 1,
+          prevRank: null,
+          score: 1300,
+          streak: 1,
+          rightAnswers: 1,
+          bestStreak: 1,
+        },
+      ],
     });
 
   it('shows the reveal straight from the next state', () => {

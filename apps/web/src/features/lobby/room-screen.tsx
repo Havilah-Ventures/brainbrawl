@@ -58,6 +58,12 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
     if (view.at === 'removed') forgetLastRoom();
   }, [view.at, code, router]);
 
+  const leave = useCallback(() => {
+    leftRef.current = true;
+    forgetLastRoom();
+    router.replace('/');
+  }, [router]);
+
   let content;
   if (view.at === 'room' && game.stage && game.stage.kind !== 'lobby') {
     content = (
@@ -69,7 +75,13 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
             connection === 'reconnecting' && overlayStyles.frozen,
           )}
         >
-          <GameScreen snapshot={view.snapshot} game={game} showToast={show} />
+          <GameScreen
+            snapshot={view.snapshot}
+            game={game}
+            showToast={show}
+            options={options}
+            onLeft={leave}
+          />
         </div>
       </div>
     );
@@ -81,11 +93,7 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
         connection={connection}
         options={options}
         showToast={show}
-        onLeft={() => {
-          leftRef.current = true;
-          forgetLastRoom();
-          router.replace('/');
-        }}
+        onLeft={leave}
       />
     );
   } else if (view.at === 'removed') {

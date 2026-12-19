@@ -1,7 +1,13 @@
 'use server';
 
 import { closeRound, startGame, submitAnswer } from '@/server/commands/game';
-import { checkHost, leaveRoom, removePlayer, updateSettings } from '@/server/commands/lobby';
+import {
+  checkHost,
+  leaveRoom,
+  removePlayer,
+  updateSettings,
+  voteRematch,
+} from '@/server/commands/lobby';
 import { runCommand } from '@/server/request';
 
 // Server actions for the lobby (docs/tech/05#commands). Input is untrusted: each command parses
@@ -33,4 +39,8 @@ export async function submitAnswerAction(input: unknown) {
 
 export async function closeRoundAction(input: unknown) {
   return runCommand(closeRound, input);
+}
+
+export async function voteRematchAction(input: unknown) {
+  return runCommand(voteRematch, input);
 }
