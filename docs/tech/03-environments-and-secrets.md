@@ -39,6 +39,7 @@ Checked again at Phase 0 and before any public launch (ADR-0011).
 |---|---|---|---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | No | Browser + server | `.env.local` (from `supabase status`) | Set by the job | Vercel env |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | No (public by design; RLS protects data) | Browser + server | `.env.local` | Set by the job | Vercel env |
+| `NEXT_PUBLIC_SITE_URL` | No | Browser: invite links and QR codes | Leave unset (links use the opened address) | Unset | Vercel env: `https://brainbrawl-psi.vercel.app` |
 | `SUPABASE_SECRET_KEY` | **Yes** | Server only: `server/supabase.ts` | `.env.local` | Set by the job | Vercel env (sensitive) |
 | `RATE_LIMIT_SECRET` | **Yes** | Server only: keys IP addresses for rate limits so raw IPs are never stored | `.env.local` (any random value) | Set by the job | Vercel env (sensitive) |
 | `NEXT_PUBLIC_SENTRY_DSN` | No | Browser + server | Unset (Sentry off) | Unset | Vercel env |

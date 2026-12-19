@@ -34,6 +34,15 @@ describe('env', () => {
     expect(() => env.serverEnv()).not.toThrow('eyJ');
   });
 
+  it('takes the public address without a trailing slash, and leaves it out when unset', async () => {
+    let env = await freshEnv({});
+    expect(env.clientEnv().NEXT_PUBLIC_SITE_URL).toBeUndefined();
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://brainbrawl-psi.vercel.app/');
+    vi.resetModules();
+    env = await import('./env');
+    expect(env.clientEnv().NEXT_PUBLIC_SITE_URL).toBe('https://brainbrawl-psi.vercel.app');
+  });
+
   it('rejects a publishable key in the wrong slot', async () => {
     const env = await freshEnv({ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_secret_oops' });
     expect(() => env.clientEnv()).toThrow('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
