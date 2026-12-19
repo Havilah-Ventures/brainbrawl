@@ -42,6 +42,8 @@ export function useGame(
   clock: ServerClock,
   refresh: () => Promise<void>,
   broadcastCount: AnsweredCount | null,
+  /** The answer never reached the server (network down): the phone says so, and it can be tapped again. */
+  onSendFailed: () => void,
 ) {
   const playing = snapshot?.game != null && snapshot.room.status !== 'lobby';
   const [now, setNow] = useState(() => clock.now());
@@ -153,10 +155,11 @@ export function useGame(
         },
         () => {
           setAnswers((all) => without(all, id));
+          onSendFailed();
         },
       );
     },
-    [round, beat, answers, clock, refresh],
+    [round, beat, answers, clock, refresh, onSendFailed],
   );
 
   /** "X of Y answered": the highest count heard, from the snapshot, broadcasts or our receipt. */

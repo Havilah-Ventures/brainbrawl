@@ -134,6 +134,7 @@ export const en = {
   'state.error.body': "We couldn't load the game. Check your connection and try again.",
   'lobby.needPlayers': 'Need {n} players',
   'question.tooLate': 'Too late',
+  'question.sendFailed': "Your answer didn't send. Tap it again.",
   'question.counter': 'Q {n}/{total}',
   'question.meta': 'Question {n} · {difficulty}',
   'question.progress': '{answered} of {total} answered',

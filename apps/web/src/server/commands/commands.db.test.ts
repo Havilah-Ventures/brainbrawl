@@ -534,6 +534,56 @@ describe('game commands', () => {
     expect((await questionIds(rematch.value.gameId)).filter((q) => first.has(q))).toEqual([]);
   });
 
+  it('hands the host to the next player when the host goes quiet mid-game, and play goes on', async () => {
+    const room = await hostRoom();
+    const sam = await player();
+    const kim = await player();
+    const samJoin = await joinRoom(sam, {
+      code: room.code,
+      nickname: 'Sam',
+      avatar: brawler('hoot'),
+    });
+    await joinRoom(kim, { code: room.code, nickname: 'Kim', avatar: brawler('pip') });
+    const started = await startGame(room.host, { roomId: room.roomId });
+    if (!started.ok || !samJoin.ok) throw new Error('setup failed');
+    const round = await currentRound(started.value.gameId);
+    await revealed(round.id, 2000);
+
+    // A fresh heartbeat keeps the host, whatever Presence says.
+    expect(await checkHost(sam, { roomId: room.roomId })).toEqual({
+      ok: true,
+      value: { transferred: false },
+    });
+
+    // The host's phone dies: no heartbeat for 46 s.
+    await db
+      .from('room_players')
+      .update({ last_seen_at: new Date(Date.now() - 46_000).toISOString() })
+      .eq('id', room.playerId);
+    expect(await checkHost(kim, { roomId: room.roomId })).toEqual({
+      ok: true,
+      value: { transferred: true },
+    });
+    const { data: after } = await db
+      .from('rooms')
+      .select('host_player_id')
+      .eq('id', room.roomId)
+      .single();
+    expect(after?.host_player_id).toBe(samJoin.value.playerId);
+
+    // The old host no longer counts as connected, so the two left close the round between them.
+    expect(await submitAnswer(sam, { roundId: round.id, choice: round.correct })).toMatchObject({
+      ok: true,
+      value: { closed: false },
+    });
+    expect(await submitAnswer(kim, { roundId: round.id, choice: round.wrong })).toMatchObject({
+      ok: true,
+      value: { closed: true },
+    });
+    const next = await currentRound(started.value.gameId);
+    expect(next.no).toBe(2);
+  });
+
   it('refuses input the UI never sends', async () => {
     const { host, gameId } = await twoPlayerGame();
     const round = await currentRound(gameId);
