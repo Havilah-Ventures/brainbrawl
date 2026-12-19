@@ -840,5 +840,505 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "fb-0059",
+    "text": "What is the first book of the Bible?",
+    "options": ["Exodus", "Genesis", "Psalms", "Matthew"],
+    "correct": 1,
+    "explanation": "Genesis begins with the story of creation.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Book_of_Genesis",
+      "quote": "The Book of Genesis (from Greek Γένεσις, Génesis, 'Origin'; Biblical Hebrew: בְּרֵאשִׁית, romanized: Bərēʾšīṯ, lit. 'In [the] Beginning'; Latin: Liber Genesis) is the first book of the Hebrew Bible and the Christian Old Testament."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0060",
+    "text": "In the Bible, who was the mother of Jesus?",
+    "options": ["Martha", "Elizabeth", "Sarah", "Mary"],
+    "correct": 3,
+    "explanation": "Christians also call her the Virgin Mary.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mary,_mother_of_Jesus",
+      "quote": "Mary was a first-century Jewish woman of Nazareth, the wife of Joseph and the mother of Jesus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0061",
+    "text": "Before following Jesus, what was the apostle Peter's job?",
+    "options": ["Carpenter", "Tax collector", "Shepherd", "Fisherman"],
+    "correct": 3,
+    "explanation": "Peter fished on the Sea of Galilee with his brother Andrew.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Saint_Peter",
+      "quote": "Peter was a Jewish fisherman born in Bethsaida."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0062",
+    "text": "Which book of the Bible is a collection of 150 songs and prayers?",
+    "options": ["Psalms", "Proverbs", "Genesis", "Revelation"],
+    "correct": 0,
+    "explanation": "Many psalms are traditionally linked to King David.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Psalms",
+      "quote": "In the Jewish and Western Christian traditions, there are 150 psalms, and several more in the Eastern Christian churches."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0063",
+    "text": "Which prayer, taught by Jesus, begins \"Our Father\"?",
+    "options": ["The Hail Mary", "The Lord's Prayer", "The Creed", "The Magnificat"],
+    "correct": 1,
+    "explanation": "It appears in the Gospels of Matthew and Luke.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lord's_Prayer",
+      "quote": "The Lord's Prayer, also known by its incipit Our Father (Greek: Πάτερ ἡμῶν, romanized: Páter ēmôn; Latin: Pater Noster), is a central Christian prayer attributed to Jesus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0064",
+    "text": "What do Christians remember on Good Friday?",
+    "options": [
+      "The birth of Jesus",
+      "The crucifixion of Jesus",
+      "The coming of the Holy Spirit",
+      "The baptism of Jesus"
+    ],
+    "correct": 1,
+    "explanation": "Good Friday falls two days before Easter Sunday.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Good_Friday",
+      "quote": "Good Friday, also known as Holy Friday, Great Friday, Great and Holy Friday, or Friday of the Passion of the Lord, is a solemn Christian holy day commemorating the crucifixion of Jesus and his death at Calvary (Golgotha), part of the Passion of Jesus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0065",
+    "text": "Advent is the Christian season of waiting before which festival?",
+    "options": ["Christmas", "Easter", "Pentecost", "Lent"],
+    "correct": 0,
+    "explanation": "Advent usually begins four Sundays before Christmas.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Advent",
+      "quote": "Advent is a season observed in most Christian denominations as a time of waiting and preparation for both the celebration of Jesus's birth at Christmas and Jesus's return at the Second Coming."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0066",
+    "text": "In the Gospels, who baptised Jesus in the River Jordan?",
+    "options": ["Peter", "John the Baptist", "Paul", "Andrew"],
+    "correct": 1,
+    "explanation": "John baptised people in the River Jordan as a sign of repentance.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/John_the_Baptist",
+      "quote": "The majority of biblical scholars agree that John baptized Jesus, and several New Testament accounts report that some of Jesus's early followers had previously been followers of John."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0067",
+    "text": "Which is the largest Christian church, or denomination, in the world?",
+    "options": [
+      "The Church of England",
+      "The Catholic Church",
+      "The Eastern Orthodox Church",
+      "The Baptist churches"
+    ],
+    "correct": 1,
+    "explanation": "It has more than a billion baptised members.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Catholic_Church",
+      "quote": "The Catholic Church (Latin: Ecclesia Catholica), also called the Roman Catholic Church (Latin: Ecclesia Catholica Romana), is the largest Christian denomination, with an estimated 1.28 to 1.41 billion baptized members worldwide as of 2026."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0068",
+    "text": "The rock-cut churches of Lalibela are in which country?",
+    "options": ["Egypt", "Eritrea", "Ethiopia", "Sudan"],
+    "correct": 2,
+    "explanation": "The churches were carved downwards out of solid rock.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lalibela",
+      "quote": "Lalibela (Amharic: ላሊበላ, romanized: Lalibäla) is a town in the Amhara Region of Ethiopia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0069",
+    "text": "In which language was the Quran revealed?",
+    "options": ["Persian", "Hebrew", "Arabic", "Urdu"],
+    "correct": 2,
+    "explanation": "Muslims recite the Quran in Arabic around the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Quran",
+      "quote": "The Quran (Arabic: الْقُرْآن, lit. 'the recitation' or 'the lecture'), also romanized Qur'an or Koran, is the central religious text of Islam, and is believed by Muslims to be a revelation directly from God (Allāh)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0070",
+    "text": "How many chapters, or surahs, are in the Quran?",
+    "options": ["114", "99", "150", "66"],
+    "correct": 0,
+    "explanation": "The chapters are called surahs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Surah",
+      "quote": "There are 114 surahs in the Quran, each divided into verses (Arabic: آيات, romanized: āyāt, lit. 'signs')."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0071",
+    "text": "What is the name of the opening chapter of the Quran?",
+    "options": ["Al-Fatiha", "Al-Baqarah", "Yasin", "Al-Ikhlas"],
+    "correct": 0,
+    "explanation": "It is recited in every unit of the daily prayers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Al-Fatiha",
+      "quote": "Al-Fātiḥah (Arabic: ٱلۡفَاتِحَةِ, romanized: Al-Fātiḥah, lit. 'The Opening') is the first chapter (Surah) of the Quran."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0072",
+    "text": "How many times a day are Muslims asked to pray?",
+    "options": ["Three", "Five", "Seven", "Two"],
+    "correct": 1,
+    "explanation": "The daily prayers are called salah.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Salah",
+      "quote": "The term salah may denote worship in general or specifically refer to the obligatory prayers performed by Muslims five times daily, or in some traditions, three times daily."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0073",
+    "text": "What is the special congregational prayer Muslims hold on Fridays called?",
+    "options": ["Tarawih", "Eid", "Jumu'ah", "Iftar"],
+    "correct": 2,
+    "explanation": "It replaces the midday prayer on Fridays.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Friday_prayer",
+      "quote": "Friday prayer, or congregational prayer (Arabic: صلاة الجمعة, romanized: ṣalāt al-jumuʿa), is the meeting together of Muslims for communal prayer and a service at midday every Friday."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0074",
+    "text": "What is the meal that breaks the daily fast during Ramadan called?",
+    "options": ["Suhur", "Eid", "Iftar", "Zakat"],
+    "correct": 2,
+    "explanation": "Suhur is the meal before dawn.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Iftar",
+      "quote": "Iftar (Arabic: إفطار, romanized: ifṭār; IPA: [ʔif.tˤaːr]) is the fast-breaking evening meal of Muslims in Ramadan at the time of adhan (call to prayer) of the Maghrib prayer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0075",
+    "text": "Eid al-Adha remembers the willingness of which prophet to obey God?",
+    "options": ["Ibrahim (Abraham)", "Musa (Moses)", "Nuh (Noah)", "Yusuf (Joseph)"],
+    "correct": 0,
+    "explanation": "It falls during the Hajj season.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Eid_al-Adha",
+      "quote": "In Islamic tradition, it honours the willingness of Abraham to sacrifice his son as an act of obedience to God's command."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0076",
+    "text": "In which city is the Prophet's Mosque, Islam's second-holiest site?",
+    "options": ["Medina", "Mecca", "Jerusalem", "Cairo"],
+    "correct": 0,
+    "explanation": "The mosque was first built by Muhammad himself.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Prophet's_Mosque",
+      "quote": "The Prophet's Mosque (Arabic: ٱلْمَسْجِد ٱلنَّبَوِي, romanized: al-Masjid al-Nabawī, lit. 'Mosque of the Prophet') is the second mosque built by the Islamic prophet Muhammad in Medina, after the Quba Mosque, as well as the second largest mosque and holiest site in Islam, after the Masjid al-Haram in Mecca, in the Saudi region of the Hejaz."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0077",
+    "text": "What is the person who leads prayers in a mosque called?",
+    "options": ["An imam", "A rabbi", "A priest", "A guru"],
+    "correct": 0,
+    "explanation": "In Sunni Islam the word often simply means prayer leader.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Imam",
+      "quote": "In Sunni Islam, an imam generally refers to a religious leader, scholar, or the person who leads Muslims in prayer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0078",
+    "text": "What is the Jewish New Year called?",
+    "options": ["Yom Kippur", "Rosh Hashanah", "Hanukkah", "Shavuot"],
+    "correct": 1,
+    "explanation": "It is marked by blowing a ram's horn called a shofar.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rosh_Hashanah",
+      "quote": "Rosh Hashanah (pronounced [ˌʁoʃ haʃaˈna]; Hebrew: רֹאשׁ הַשָּׁנָה, romanized: rôš haššānāh, lit. 'head of the year') is the New Year in Judaism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0079",
+    "text": "What word describes food that follows Jewish dietary laws?",
+    "options": ["Halal", "Kosher", "Pareve", "Matzah"],
+    "correct": 1,
+    "explanation": "Halal is the word for food permitted in Islam.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kashrut",
+      "quote": "Foods that may be consumed are deemed kosher (  in English, Yiddish: כּשר), from the Ashkenazi pronunciation of the term that in Sephardi or Modern Hebrew is pronounced kashér (כָּשֵׁר), meaning \"fit\" (in this context, \"fit for consumption\")."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0080",
+    "text": "What is the first part of the Hebrew Bible, the five books of Moses, called?",
+    "options": ["The Talmud", "The Psalms", "The Torah", "The Mishnah"],
+    "correct": 2,
+    "explanation": "A Torah scroll is kept in every synagogue.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Torah",
+      "quote": "\"instruction\", \"teaching\", or \"law\") is the compilation of the first five books of the Hebrew Bible, namely the books of Genesis, Exodus, Leviticus, Numbers and Deuteronomy."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0081",
+    "text": "What are the oldest scriptures of Hinduism called?",
+    "options": ["The Upanishads", "The Vedas", "The Puranas", "The Ramayana"],
+    "correct": 1,
+    "explanation": "The Vedas were composed in Sanskrit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Vedas",
+      "quote": "Composed in Vedic Sanskrit, the texts constitute the oldest layer of Sanskrit literature and the oldest scriptures of Hinduism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0082",
+    "text": "Which sacred sound and symbol is important in Hinduism, Buddhism and Jainism?",
+    "options": ["Amen", "Shalom", "Ankh", "Om"],
+    "correct": 3,
+    "explanation": "It is often chanted at the start of prayers and meditation.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Om",
+      "quote": "Om (or Aum; ; Sanskrit: ॐ, ओं, ओम्, romanized: Oṃ, ISO 15919: Ōṁ) is a polysemous symbol, a sacred sound, seed syllable, mantra, and invocation in Buddhism, Hinduism, Jainism and Sikhism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0083",
+    "text": "In Hinduism and Buddhism, what is the idea that actions have consequences in this or future lives?",
+    "options": ["Dharma", "Moksha", "Karma", "Samsara"],
+    "correct": 2,
+    "explanation": "The word means \"action\" in Sanskrit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Karma",
+      "quote": "Karma (, from Sanskrit: कर्म, IPA: [ˈkɐɾmɐ] ; Pali: kamma) is an ancient Indian concept that refers to an action, work, or deed, and its effect or consequences."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0084",
+    "text": "Which Hindu festival, held at river meeting points, is one of the largest gatherings on Earth?",
+    "options": ["Diwali", "Navaratri", "Pongal", "Kumbh Mela"],
+    "correct": 3,
+    "explanation": "About 660 million people attended in 2025.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kumbh_Mela",
+      "quote": "About 660 million attended the Kumbh Mela in 2025, up from 240 million in 2019, making it the largest gathering in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0085",
+    "text": "In which present-day country was the Buddha born, at Lumbini?",
+    "options": ["India", "Sri Lanka", "Nepal", "Tibet"],
+    "correct": 2,
+    "explanation": "Lumbini is a UNESCO World Heritage Site.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lumbini",
+      "quote": "Lumbini (pronounced [/lʊmˈbiːni/] , \"the lovely\" or \"beautiful garden\") is a Buddhist pilgrimage site in the Rupandehi District of Lumbini Province in Nepal."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0086",
+    "text": "In Buddhism, the Four Noble Truths begin with the truth of what?",
+    "options": ["Happiness", "Wealth", "Suffering", "Rebirth"],
+    "correct": 2,
+    "explanation": "The fourth truth is the path that ends suffering.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Four_Noble_Truths",
+      "quote": "Now this, bhikkhus, is the noble truth of suffering ['the unreliable', 'the Uncontrollable', precarity]: birth is suffering ['unreliable', 'uncontrollable', precarious], aging is suffering ['unreliable', 'uncontrollable', precarious], illness is suffering ['unreliable', 'uncontrollable', precarious],"
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0087",
+    "text": "What is the free community kitchen at every gurdwara called?",
+    "options": ["Seva", "Langar", "Kirtan", "Sangat"],
+    "correct": 1,
+    "explanation": "Everyone eats together, whatever their background.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Langar_(Sikhism)",
+      "quote": "In Sikhism, a langar (Punjabi: ਲੰਗਰ, pronunciation: [lʌŋɾ], 'kitchen') is the community kitchen of a gurdwara, which serves meals to all free of charge, regardless of religion, caste, gender, economic status, or ethnicity."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0088",
+    "text": "Sikhs keep five articles of faith. What are they known as?",
+    "options": ["The Five Pillars", "The Five Precepts", "The Five Ks", "The Five Books"],
+    "correct": 2,
+    "explanation": "They include uncut hair (kesh) and a steel bracelet (kara).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Five_Ks",
+      "quote": "In Sikhism, the Five Ks (Punjabi: ਪੰਜ ਕਕਾਰ, Pañj Kakār, Punjabi pronunciation: [ˈpənd͡ʒ.ˈkəˌka:ɾ]) are five items that Guru Gobind Singh, in 1699, commanded Khalsa Sikhs to wear at all times."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0089",
+    "text": "The Baháʼí Faith was founded in the 19th century by whom?",
+    "options": ["Baháʼu'lláh", "Zoroaster", "Guru Nanak", "Mani"],
+    "correct": 0,
+    "explanation": "The Baháʼí World Centre is in Haifa, Israel.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bah%C3%A1%CA%BC%C3%AD_Faith",
+      "quote": "The Baháʼí Faith is a religion, established by Baháʼu'lláh in the 19th century that teaches the essential worth of all religions and the unity of all people."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0090",
+    "text": "The Rastafari movement began in which country in the 1930s?",
+    "options": ["Ethiopia", "Jamaica", "Trinidad and Tobago", "Barbados"],
+    "correct": 1,
+    "explanation": "Rastafari honours Haile Selassie, Emperor of Ethiopia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rastafari",
+      "quote": "Rastafari is an Abrahamic religion that developed in Jamaica during the 1930s."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0091",
+    "text": "Vodun (Voodoo) is a traditional religion with deep roots in which West African country?",
+    "options": ["Benin", "Senegal", "Kenya", "Liberia"],
+    "correct": 0,
+    "explanation": "Benin has held a National Vodún Day every 10 January since 1993.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/West_African_Vod%C3%BAn",
+      "quote": "Vodún, Vodu, or vodunsinsen (Fon: vodúnsínsɛ́n) is an African traditional religion practiced by the Aja, Ewe, and Fon peoples of Benin, Togo, Ghana, and Nigeria."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0092",
+    "text": "What is the traditional gateway at the entrance of a Shinto shrine called?",
+    "options": ["A pagoda", "A stupa", "A torii", "A minaret"],
+    "correct": 2,
+    "explanation": "Torii are often painted bright orange-red.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Torii",
+      "quote": "A torii (Japanese: 鳥居; [to.ɾi.i]) is a traditional Japanese gate most commonly found at the entrance of, or within, a Shinto shrine, where it symbolically marks the transition from the mundane to the sacred, and a spot where kami are welcomed and thought to travel through."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0093",
+    "text": "What is the tall tower of a mosque, from which the call to prayer is given, called?",
+    "options": ["A dome", "A steeple", "A pagoda", "A minaret"],
+    "correct": 3,
+    "explanation": "The call is the adhan.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Minaret",
+      "quote": "Minarets are generally used to project the Muslim call to prayer (adhan) from a muezzin, but they also served as landmarks and symbols of Islam's presence."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

@@ -832,5 +832,483 @@
     "difficulty": "hard",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "te-0057",
+    "text": "Which early US computer network, built from 1969, helped lay the foundations of the internet?",
+    "options": ["ETHERNET", "INTRANET", "SATNET", "ARPANET"],
+    "correct": 3,
+    "explanation": "It was one of the first networks to use the TCP/IP protocols.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/ARPANET",
+      "quote": "The Advanced Research Projects Agency Network (ARPANET) was the first wide-area packet-switched network with distributed control and one of the first computer networks to implement the TCP/IP protocol suite."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0058",
+    "text": "Which Finnish company was the world's biggest seller of mobile phones from 1998?",
+    "options": ["Ericsson", "Motorola", "Siemens", "Nokia"],
+    "correct": 3,
+    "explanation": "Nokia's \"Snake\" game was famous on its phones.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nokia",
+      "quote": "For a decade beginning in 1998, Nokia was the largest worldwide vendor of mobile phones and smartphones."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0059",
+    "text": "Samsung, a giant maker of phones and electronics, comes from which country?",
+    "options": ["South Korea", "Japan", "China", "Taiwan"],
+    "correct": 0,
+    "explanation": "Samsung was founded in 1938.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Samsung",
+      "quote": "Samsung Group  (Korean: 삼성; pronounced [sʰamsɔŋ]; stylised as SΛMSUNG) is a South Korean multinational manufacturing conglomerate headquartered in the Samsung Town office complex in Seoul."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0060",
+    "text": "Which programming language is named after a British comedy group?",
+    "options": ["Java", "Ruby", "Swift", "Python"],
+    "correct": 3,
+    "explanation": "Its creator, Guido van Rossum, was a fan of Monty Python.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+      "quote": "The name Python derives from the British comedy series Monty Python's Flying Circus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0061",
+    "text": "Computers store information using which two digits?",
+    "options": ["1 and 2", "0 and 1", "0 and 9", "1 and 10"],
+    "correct": 1,
+    "explanation": "This is called binary.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Binary_number",
+      "quote": "A binary number is a number expressed in the base-2 numeral system or binary numeral system, a method for representing numbers that uses only two symbols for the natural numbers: typically 0 (zero) and 1 (one)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0062",
+    "text": "What does \"RAM\" stand for in a computer?",
+    "options": [
+      "Read and modify",
+      "Rapid application memory",
+      "Remote access machine",
+      "Random-access memory"
+    ],
+    "correct": 3,
+    "explanation": "RAM holds the data a computer is working on right now.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Random-access_memory",
+      "quote": "Random-access memory (RAM; ) is a form of electronic computer memory that can be read and changed in any order, typically used to store working data and machine code."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0063",
+    "text": "What does \"URL\" stand for?",
+    "options": [
+      "Universal Remote Link",
+      "User Registered Login",
+      "Uniform Resource Locator",
+      "Unified Routing Line"
+    ],
+    "correct": 2,
+    "explanation": "A URL is a web address.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/URL",
+      "quote": "A uniform resource locator (URL), colloquially known as a web address, is a reference to a resource on the World Wide Web."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0064",
+    "text": "Which company created the PDF file format?",
+    "options": ["Microsoft", "Adobe", "Apple", "IBM"],
+    "correct": 1,
+    "explanation": "PDF stands for Portable Document Format.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/PDF",
+      "quote": "Portable Document Format (PDF), standardized as ISO 32000, is a file format developed by Adobe in 1993 used to present documents, including text formatting and images, in a manner independent of application software, hardware, and operating systems."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0065",
+    "text": "Who sent the first network email and chose the @ sign for addresses?",
+    "options": ["Ray Tomlinson", "Tim Berners-Lee", "Bill Gates", "Steve Wozniak"],
+    "correct": 0,
+    "explanation": "He sent it in 1971.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson",
+      "quote": "To achieve this, he used the @ sign to separate the username from the name of their machine, a scheme which has been used in email addresses ever since."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0066",
+    "text": "Which operating system kernel did Linus Torvalds create in 1991?",
+    "options": ["Linux", "Unix", "Windows", "macOS"],
+    "correct": 0,
+    "explanation": "Linux is free and open source.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+      "quote": "Linus Benedict Torvalds (born 28 December 1969) is a Finnish and American software engineer who is the creator and lead developer of the Linux kernel since 1991."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0067",
+    "text": "Bluetooth is named after a king of which country?",
+    "options": ["Norway", "Sweden", "Denmark", "England"],
+    "correct": 2,
+    "explanation": "Harald Bluetooth united Danish tribes in the 10th century.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bluetooth",
+      "quote": "Bengtsson's The Long Ships, a historical novel about Vikings and the 10th-century Danish king Harald Bluetooth."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0068",
+    "text": "What does \"CAPTCHA\" test, when a website asks you to pick out traffic lights?",
+    "options": [
+      "Your eyesight",
+      "Your typing speed",
+      "Your internet speed",
+      "Whether you are a human"
+    ],
+    "correct": 3,
+    "explanation": "It stands for a \"Completely Automated Public Turing test\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/CAPTCHA",
+      "quote": "It attempts to deter  bot attacks and  spam by determining whether a  user is a human."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0069",
+    "text": "What is \"phishing\"?",
+    "options": [
+      "Tricking people into giving away passwords or details",
+      "A kind of computer game",
+      "A way to speed up the internet",
+      "Fishing with a drone"
+    ],
+    "correct": 0,
+    "explanation": "Phishing messages often pretend to come from a bank.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Phishing",
+      "quote": "Phishing is a form of social engineering and a scam in which attackers deceive people into revealing sensitive information or installing malware."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0070",
+    "text": "Which IBM computer beat world chess champion Garry Kasparov in 1997?",
+    "options": ["Watson", "Deep Blue", "Big Blue", "AlphaZero"],
+    "correct": 1,
+    "explanation": "Kasparov had beaten it in their first match, in 1996.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)",
+      "quote": "In 1997, it underwent an upgrade, and in a six-game rematch it defeated Kasparov by winning two games and drawing three."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0071",
+    "text": "Which program by DeepMind beat a top professional at the board game Go in 2016?",
+    "options": ["Deep Blue", "Watson", "Stockfish", "AlphaGo"],
+    "correct": 3,
+    "explanation": "It beat Lee Sedol 4 games to 1.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/AlphaGo",
+      "quote": "In March 2016, it beat Lee Sedol in a five-game match, the first time a computer Go program has beaten a 9-dan professional without handicap."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0072",
+    "text": "Where was the term \"artificial intelligence\" introduced, at a 1956 workshop?",
+    "options": ["MIT", "Stanford University", "Cambridge University", "Dartmouth College"],
+    "correct": 3,
+    "explanation": "The Dartmouth workshop is seen as AI's founding event.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop",
+      "quote": "The Dartmouth Summer Research Project on Artificial Intelligence was a 1956 summer workshop widely considered to be the founding event of artificial intelligence as a field."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0073",
+    "text": "Which Nigerian payments company was bought by Stripe in 2020?",
+    "options": ["Paystack", "Flutterwave", "Interswitch", "Opay"],
+    "correct": 0,
+    "explanation": "The deal was one of the largest for an African startup at the time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paystack",
+      "quote": "In October 2020, Paystack was acquired by Stripe for over $200 million."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0074",
+    "text": "Which Nigerian communications satellite was launched by China in 2007?",
+    "options": ["NigeriaSat-1", "NigComSat-1", "SpaceNaija", "AfriSat-1"],
+    "correct": 1,
+    "explanation": "It went up on a Chinese Long March rocket.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/NigComSat-1",
+      "quote": "It was launched in China by Nasrda and became the third African geosynchronous communication satellite, when it was launched at 16:01 UTC on 13 May 2007, aboard a Chinese Long March 3B carrier rocket, from the Xichang Satellite Launch Centre in China."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0075",
+    "text": "Which supersonic passenger plane flew from 1976 to 2003?",
+    "options": ["The Boeing 747", "The Airbus A380", "The Tupolev Tu-144", "Concorde"],
+    "correct": 3,
+    "explanation": "Concorde could cross the Atlantic in about three and a half hours.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Concorde",
+      "quote": "The remaining aircraft were retired in 2003, 27 years after commercial operations had begun."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0076",
+    "text": "Japan's high-speed \"bullet train\" network is called what?",
+    "options": ["Shinkansen", "Maglev", "TGV", "Eurostar"],
+    "correct": 0,
+    "explanation": "The first line opened in 1964, in time for the Tokyo Olympics.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shinkansen",
+      "quote": "The first line, the Tōkaidō Shinkansen, opened shortly before the 1964 Tokyo Summer Olympics."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0077",
+    "text": "Which Italian scientist invented the first electric battery, around 1800?",
+    "options": ["Alessandro Volta", "Luigi Galvani", "Galileo Galilei", "Enrico Fermi"],
+    "correct": 0,
+    "explanation": "The unit of voltage, the volt, is named after him.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Alessandro_Volta",
+      "quote": "Alessandro Giuseppe Antonio Anastasio Volta (18 February 1745 – 5 March 1827) was an Italian chemist and physicist who was a pioneer of electricity and power, and is credited as the inventor of the electric battery and the discoverer of methane."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0078",
+    "text": "Where was the transistor invented, in 1947?",
+    "options": ["Bell Labs", "IBM", "Intel", "Xerox PARC"],
+    "correct": 0,
+    "explanation": "Transistors are the switches inside every computer chip.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Transistor",
+      "quote": "The first working device was a point-contact transistor invented in 1947 by physicists John Bardeen, Walter Brattain, and William Shockley at Bell Labs who shared the 1956 Nobel Prize in Physics for their achievement."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0079",
+    "text": "Moore's law predicted that the number of transistors on a chip would double roughly how often?",
+    "options": ["Every ten years", "Every two years", "Every month", "Every 50 years"],
+    "correct": 1,
+    "explanation": "It is named after Gordon Moore, a co-founder of Intel.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Moore's_law",
+      "quote": "Moore's law is the observation that the number of transistors in an integrated circuit (IC) doubles about every two years, with minimal increase in cost."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0080",
+    "text": "Which company makes the iPad and the Mac?",
+    "options": ["Samsung", "Apple", "Microsoft", "Google"],
+    "correct": 1,
+    "explanation": "The first iPad came out in 2010.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/IPad",
+      "quote": "The iPad is a brand of tablet computers developed and marketed by Apple since 2010."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0081",
+    "text": "Which company owns Instagram and WhatsApp?",
+    "options": ["Google", "Microsoft", "Meta", "Apple"],
+    "correct": 2,
+    "explanation": "Meta was formerly called Facebook, Inc.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Meta_Platforms",
+      "quote": "Meta owns and operates several prominent social media platforms and communication services, including Facebook, Instagram, WhatsApp, Messenger, and Threads."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0082",
+    "text": "Which company owns the video app TikTok?",
+    "options": ["Tencent", "Alibaba", "Meta", "ByteDance"],
+    "correct": 3,
+    "explanation": "ByteDance is based in China.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/TikTok",
+      "quote": "Its parent company, Beijing-based ByteDance, is owned by founders and Chinese investors, other global investors, and employees."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0083",
+    "text": "Which company makes the Xbox games console?",
+    "options": ["Sony", "Nintendo", "Sega", "Microsoft"],
+    "correct": 3,
+    "explanation": "The first Xbox came out in 2001.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Xbox",
+      "quote": "The brand is owned by the namesake division of Microsoft."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0084",
+    "text": "Which Japanese company makes the Switch games console and created Mario?",
+    "options": ["Nintendo", "Sony", "Sega", "Capcom"],
+    "correct": 0,
+    "explanation": "Nintendo began in 1889 making playing cards.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nintendo",
+      "quote": "The history of Nintendo began when craftsman Fusajiro Yamauchi founded the company in 1889 to produce handmade hanafuda playing cards."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0085",
+    "text": "What is the name for software whose code anyone can see, change and share?",
+    "options": ["Open source", "Freeware", "Shareware", "Closed source"],
+    "correct": 0,
+    "explanation": "Linux and Wikipedia's software are open source.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Open_source",
+      "quote": "Open source is the practice of publishing digital resources publicly alongside their source code or source files, enabling use, study, modification, and redistribution."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0086",
+    "text": "What is a computer virus?",
+    "options": [
+      "A broken screen",
+      "A slow internet connection",
+      "A program that spreads and damages computers",
+      "A cold caught from a keyboard"
+    ],
+    "correct": 2,
+    "explanation": "Antivirus software helps protect against viruses.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Computer_virus",
+      "quote": "A computer virus is a type of malware that, when executed, replicates itself by modifying other computer programs and inserting its own code into those programs."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0087",
+    "text": "What does a firewall do on a computer network?",
+    "options": [
+      "Blocks unwanted network traffic",
+      "Cools the computer down",
+      "Speeds up downloads",
+      "Saves files to the cloud"
+    ],
+    "correct": 0,
+    "explanation": "A firewall checks traffic against security rules.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Firewall_(computing)",
+      "quote": "In computing, a firewall is a network security system that monitors and controls incoming and outgoing network traffic based on configurable security rules."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0088",
+    "text": "Which kind of energy do wind turbines turn into electricity?",
+    "options": ["Heat from the ground", "Sunlight", "Ocean tides", "The energy of moving air"],
+    "correct": 3,
+    "explanation": "Wind farms can be on land or at sea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wind_turbine",
+      "quote": "A wind turbine is a device that converts the kinetic energy of wind into electrical energy."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]
