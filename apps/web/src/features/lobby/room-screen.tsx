@@ -19,6 +19,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
 import overlayStyles from '@/components/ui/overlay.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
+import { SoundToggle } from '@/components/ui/sound-toggle';
 import { StateScreen } from '@/components/ui/state-screen';
 import { Toaster, useToasts } from '@/components/ui/toaster';
 import { t } from '@/copy';
@@ -28,6 +29,7 @@ import { forgetLastRoom } from '@/features/entry/profile';
 import { GameScreen } from '@/features/game/game-screen';
 import { HostSetup } from '@/features/host/host-setup';
 import { cn } from '@/lib/cn';
+import { installSoundUnlock } from '@/lib/sound';
 import { useWakeLock } from '@/lib/wake-lock';
 import { RELOAD_AFTER_MS, onlineIds, type Notice, type PresenceView } from '@/room/decide';
 import { useGame } from '@/room/use-game';
@@ -70,6 +72,8 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
   const leftRef = useRef(false);
 
   useWakeLock(view.at === 'room');
+  // Browsers allow sound only after a tap; every tap in the room counts.
+  useEffect(() => installSoundUnlock(), []);
 
   useEffect(() => {
     if (view.at === 'notMember' && !leftRef.current) router.replace(`/join/${code}`);
@@ -283,6 +287,7 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
           }}
           icon={<LogOut aria-hidden="true" />}
           backLabel={t('lobby.leave.label')}
+          action={<SoundToggle />}
         />
 
         {isHost ? (

@@ -1,12 +1,14 @@
 import type { StandingEntry } from '@brainbrawl/contracts';
-import { type CSSProperties, useState } from 'react';
+import { type CSSProperties, useEffect, useState } from 'react';
 import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import { formatPlace, formatPoints } from '@/lib/format';
+import { play } from '@/lib/sound';
 import type { Player } from '@/features/game/parts';
 import { secondsUntil } from '@/features/game/parts';
 import { podiumPlaces } from '@/room/finale-view';
+import { Confetti } from './confetti';
 import styles from './finale.module.css';
 
 /** When each pedestal rises, in ms from the podium's start: 3rd, then 2nd, a pause, then 1st. */
@@ -34,10 +36,41 @@ export function PodiumScreen(props: PodiumScreenProps) {
   const winnerName = players.get(winners[0]?.playerId ?? '')?.nickname ?? '';
   const seconds = endsAt === null ? 0 : secondsUntil(endsAt, now);
   const at = (rank: 1 | 2 | 3) => `${String(RISE_AT[rank] - elapsedMs)}ms`;
+  const iWon = winners.some((s) => s.playerId === meId);
+
+  // The fanfare as the champion's pedestal rises; sparkles on the champion's own phone. A phone
+  // that arrives after that moment stays quiet rather than playing it late.
+  useEffect(() => {
+    const wait = RISE_AT[1] - elapsedMs;
+    if (wait < -500) return;
+    const fanfare = setTimeout(
+      () => {
+        play('fanfare');
+      },
+      Math.max(0, wait),
+    );
+    const sparkle = setTimeout(
+      () => {
+        if (iWon) play('champion');
+      },
+      Math.max(0, wait) + 1100,
+    );
+    return () => {
+      clearTimeout(fanfare);
+      clearTimeout(sparkle);
+    };
+  }, [elapsedMs, iWon]);
 
   return (
     <div className={styles.screen} style={{ '--first-at': at(1) } as CSSProperties}>
       <div className={styles.sparks} aria-hidden="true" />
+      <Confetti />
+      {iWon ? (
+        <div className={styles.champSplash} aria-hidden="true">
+          <Crown />
+          <p>{winners.length > 1 ? t('podium.shared') : t('podium.champion')}</p>
+        </div>
+      ) : null}
       <div className={styles.podiumTitle}>
         <p>{t('podium.kicker')}</p>
         <h1 className="type-display-l">

@@ -11,6 +11,8 @@ interface ScreenHeaderProps {
   /** Replaces the back icon, e.g. Leave in the lobby. */
   icon?: ReactNode;
   backLabel?: string;
+  /** Shown at the right end, e.g. the sound toggle in the lobby. */
+  action?: ReactNode;
 }
 
 /** Back button and screen title (design guide §12). */
@@ -19,6 +21,7 @@ export function ScreenHeader({
   back,
   icon,
   backLabel = t('common.back'),
+  action,
 }: ScreenHeaderProps) {
   const content = icon ?? <ArrowLeft aria-hidden="true" />;
   return (
@@ -33,6 +36,7 @@ export function ScreenHeader({
         </Button>
       )}
       <h1 className="type-display-s flex-1">{title}</h1>
+      {action}
     </header>
   );
 }
