@@ -38,6 +38,11 @@ function palette(): Palette {
   };
 }
 
+/** '"Unbounded", "Unbounded Fallback", system-ui' → '"Unbounded"'. */
+function firstFamily(stack: string): string {
+  return stack.split(',')[0]?.trim() ?? stack;
+}
+
 function loadImage(src: string): Promise<HTMLImageElement> {
   const image = new Image();
   image.src = src;
@@ -99,11 +104,16 @@ function crown(ctx: CanvasRenderingContext2D, x: number, y: number, width: numbe
 /** Draws the card and returns it as a PNG. Waits for the fonts and pictures it uses. */
 export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
   const p = palette();
-  await Promise.all([
-    document.fonts.load(`800 46px ${p.display}`),
-    document.fonts.load(`700 40px ${p.display}`),
-    document.fonts.load(`600 44px ${p.ui}`),
-    document.fonts.load(`500 34px ${p.ui}`),
+  // Only the first family of each stack: next/font's fallback face points at a local Arial, and
+  // where there's none (Linux, many Android phones) loading the whole stack rejects. A font that
+  // still fails to load just leaves the card in the fallback font.
+  const display = firstFamily(p.display);
+  const ui = firstFamily(p.ui);
+  await Promise.allSettled([
+    document.fonts.load(`800 46px ${display}`),
+    document.fonts.load(`700 40px ${display}`),
+    document.fonts.load(`600 44px ${ui}`),
+    document.fonts.load(`500 34px ${ui}`),
   ]);
   const brawlers = new Set<BrawlerId>([
     ...card.champions.map((c) => c.brawler),
