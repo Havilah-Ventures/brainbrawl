@@ -893,5 +893,526 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "cv-0061",
+    "text": "What was the name of the international body set up after the First World War, before the UN?",
+    "options": [
+      "The Commonwealth",
+      "The Council of Europe",
+      "The Warsaw Pact",
+      "The League of Nations"
+    ],
+    "correct": 3,
+    "explanation": "The League of Nations was founded in 1920.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/League_of_Nations",
+      "quote": "It was founded on 10 January 1920 by the Paris Peace Conference that ended the First World War."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0062",
+    "text": "Which body sets rules for trade between countries and settles trade disputes?",
+    "options": ["The World Bank", "The World Trade Organization", "The IMF", "UNESCO"],
+    "correct": 1,
+    "explanation": "It is based in Geneva.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Trade_Organization",
+      "quote": "The World Trade Organization (WTO) is an intergovernmental organization that regulates and facilitates international trade."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0063",
+    "text": "Which international court, based in The Hague, tries people for genocide and war crimes?",
+    "options": [
+      "The International Criminal Court",
+      "The International Court of Justice",
+      "The European Court of Human Rights",
+      "The Supreme Court"
+    ],
+    "correct": 0,
+    "explanation": "It was set up by the Rome Statute.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Criminal_Court",
+      "quote": "Established in 2002 under the multilateral Rome Statute, the ICC is the first and only permanent international court with jurisdiction to prosecute individuals for the international crimes of genocide, crimes against humanity, war crimes, and the crime of aggression."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0064",
+    "text": "What is the name of the EU's directly elected parliament's main seat city, in France?",
+    "options": ["Paris", "Lyon", "Lille", "Strasbourg"],
+    "correct": 3,
+    "explanation": "The European Parliament also meets in Brussels.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/European_Parliament",
+      "quote": "The Parliament's headquarters are officially in Strasbourg, France, and has its administrative offices in Luxembourg City."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0065",
+    "text": "What is the name of the British parliament's upper house?",
+    "options": ["The House of Lords", "The Senate", "The House of Commons", "The Upper Chamber"],
+    "correct": 0,
+    "explanation": "Most of its members are appointed rather than elected.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/House_of_Lords",
+      "quote": "The House of Lords is the upper house of the Parliament of the United Kingdom."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0066",
+    "text": "How many senators does each US state have?",
+    "options": ["One", "Four", "It depends on population", "Two"],
+    "correct": 3,
+    "explanation": "The House of Representatives is based on population.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_States_Senate",
+      "quote": "Each of the 50 states is represented by two senators who serve staggered six-year terms, for a total of 100 members."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0067",
+    "text": "What is the name of India's lower house of parliament?",
+    "options": ["The Lok Sabha", "The Rajya Sabha", "The Knesset", "The Diet"],
+    "correct": 0,
+    "explanation": "Lok Sabha means \"House of the People\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lok_Sabha",
+      "quote": "The Lok Sabha (Hindi: [loːk səbʰaː]), also known as the House of the People, is the lower house of the bicameral Parliament of India, where the upper house is Rajya Sabha."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0068",
+    "text": "What are the two houses of Nigeria's National Assembly?",
+    "options": [
+      "The Lords and the Commons",
+      "The Council and the Assembly",
+      "The Diet and the Duma",
+      "The Senate and the House of Representatives"
+    ],
+    "correct": 3,
+    "explanation": "The House of Representatives has 360 members.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/National_Assembly_(Nigeria)",
+      "quote": "The body consists of 109 members of the Senate and 360 members from the House of Representatives; There are three senators from each of the States of Nigeria and one senator representing the Federal Capital Territory and single-member district, plurality voting in the House of Representatives."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0069",
+    "text": "How many senators does Nigeria's Senate have?",
+    "options": ["109", "36", "360", "74"],
+    "correct": 0,
+    "explanation": "Each state elects three senators and the Federal Capital Territory one.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Senate_of_Nigeria",
+      "quote": "The Senate consists of 109 senators."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0070",
+    "text": "On what date does Nigeria celebrate Independence Day?",
+    "options": ["12 June", "29 May", "1 October", "27 May"],
+    "correct": 2,
+    "explanation": "Nigeria became independent from Britain on 1 October 1960.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Independence_Day_(Nigeria)",
+      "quote": "Independence Day, known colloquially as October 1, is an official national holiday in Nigeria, celebrated on 1 October."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0071",
+    "text": "Which country was the first in sub-Saharan Africa to gain independence from colonial rule, in 1957?",
+    "options": ["Nigeria", "Kenya", "Senegal", "Ghana"],
+    "correct": 3,
+    "explanation": "Kwame Nkrumah led the country to independence.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ghana",
+      "quote": "On 6 March 1957, Ghana became the first colony in Sub-Saharan Africa to achieve sovereignty."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0072",
+    "text": "Which country's first president after independence in 1960 was Léopold Sédar Senghor, also a famous poet?",
+    "options": ["Mali", "Ivory Coast", "Senegal", "Guinea"],
+    "correct": 2,
+    "explanation": "Senghor wrote poetry in French.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/L%C3%A9opold_S%C3%A9dar_Senghor",
+      "quote": "Léopold Sédar Senghor ( song-GOR, French: [leɔpɔl sedaʁ sɑ̃ɡɔʁ], Wolof: Léwopóol Sedaar Seŋoor; 9 October 1906 – 20 December 2001) was a Senegalese politician, cultural theorist and poet who served as the first president of Senegal from 1960 to 1980."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0073",
+    "text": "Which country, never colonised except for a brief occupation, is one of Africa's oldest independent states?",
+    "options": ["Ethiopia", "Ghana", "Nigeria", "Kenya"],
+    "correct": 0,
+    "explanation": "Italy occupied Ethiopia from 1936 to 1941.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ethiopia",
+      "quote": "Under Emperor Menelik II, it also expanded its territory, remaining independent during the Scramble for Africa and establishing its current borders."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0074",
+    "text": "In which year did most of the 17 African countries in the \"Year of Africa\" gain independence?",
+    "options": ["1957", "1960", "1975", "1990"],
+    "correct": 1,
+    "explanation": "Nigeria, Senegal and Madagascar were among them.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Year_of_Africa",
+      "quote": "The Year of Africa refers to a series of events that took place during the year 1960—mainly the independence of seventeen African nations—that highlighted the growing pan-African sentiments in the continent."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0075",
+    "text": "Which country was the last in Africa to gain independence from colonial rule, in 1990?",
+    "options": ["Zimbabwe", "Angola", "Namibia", "Eritrea"],
+    "correct": 2,
+    "explanation": "Namibia had been ruled by South Africa.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Namibia",
+      "quote": "Namibia gained independence from South Africa in March 1990, following the South African Border War."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0076",
+    "text": "What is Africa's newest country, independent since 2011?",
+    "options": ["Eritrea", "South Sudan", "Namibia", "Western Sahara"],
+    "correct": 1,
+    "explanation": "Its capital is Juba.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/South_Sudan",
+      "quote": "South Sudan became an independent state on 9 July 2011, following 98.8% support for independence in a January 2011 referendum."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0077",
+    "text": "Which document was signed in 1215 and limited the power of the English king?",
+    "options": ["The Bill of Rights", "The Petition of Right", "Magna Carta", "The Act of Union"],
+    "correct": 2,
+    "explanation": "Its name is Latin for \"Great Charter\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Magna_Carta",
+      "quote": "Magna Carta (Medieval Latin for \"Great Charter\"), sometimes spelled Magna Charta, is a royal charter of rights sealed by King John of England at Runnymede, near Windsor, on 15 June 1215."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0078",
+    "text": "What are the first ten amendments to the US Constitution called?",
+    "options": ["The Articles", "The Bill of Rights", "The Federalist Papers", "The Declaration"],
+    "correct": 1,
+    "explanation": "They were ratified in 1791.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_States_Bill_of_Rights",
+      "quote": "The United States Bill of Rights comprises the first ten amendments to the United States Constitution."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0079",
+    "text": "What is the head of government of Germany called?",
+    "options": ["The Chancellor", "The Prime Minister", "The President", "The Premier"],
+    "correct": 0,
+    "explanation": "Germany also has a president, as head of state.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chancellor_of_Germany",
+      "quote": "The chancellor of Germany, officially the federal chancellor of the Federal Republic of Germany, is the head of government of Germany."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0080",
+    "text": "Where is the European Central Bank, which manages the euro, based?",
+    "options": ["Brussels", "Frankfurt", "Paris", "Amsterdam"],
+    "correct": 1,
+    "explanation": "It was set up in 1998.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/European_Central_Bank",
+      "quote": "Seated in Frankfurt, Germany, the bank formerly occupied the Eurotower prior to the construction of its new seat."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0081",
+    "text": "What is the main purpose of a central bank?",
+    "options": [
+      "Collecting taxes",
+      "Managing a country's money and interest rates",
+      "Running elections",
+      "Printing newspapers"
+    ],
+    "correct": 1,
+    "explanation": "Nigeria's central bank is the Central Bank of Nigeria.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Central_bank",
+      "quote": "A central bank, reserve bank, national bank, state bank, or monetary authority is a financial institution that manages the monetary policy of a country or monetary union."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0082",
+    "text": "What is inflation?",
+    "options": [
+      "A fall in unemployment",
+      "A government's yearly budget",
+      "A general rise in prices over time",
+      "A tax on imports"
+    ],
+    "correct": 2,
+    "explanation": "High inflation means money buys less.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Inflation",
+      "quote": "When the general price level rises, each unit of currency buys fewer goods and services; consequently, inflation corresponds to a reduction in the purchasing power of money."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0083",
+    "text": "What is a tax on goods brought into a country called?",
+    "options": ["A VAT", "An excise", "A tariff", "A toll"],
+    "correct": 2,
+    "explanation": "Tariffs make imports more expensive.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tariff",
+      "quote": "A tariff, or import tax, is a duty imposed by a national government, customs territory, or supranational union on imports of goods and is paid by the importer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0084",
+    "text": "What do we call the money a government plans to spend and raise in a year?",
+    "options": ["The census", "The treasury", "The manifesto", "The budget"],
+    "correct": 3,
+    "explanation": "Finance ministers usually present it to parliament.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Government_budget",
+      "quote": "A  government budget is a projection of the government's revenues and expenditure for a particular period, often referred to as a financial or fiscal year, which may or may not correspond with the calendar year."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0085",
+    "text": "What is a census?",
+    "options": [
+      "A vote on one question",
+      "A list of laws",
+      "A yearly budget",
+      "An official count of a country's population"
+    ],
+    "correct": 3,
+    "explanation": "Many countries hold one every ten years.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Census",
+      "quote": "A census (from the Latin censere, 'to assess') is the procedure of systematically acquiring, recording, and calculating information about the members of a given population, which is then usually presented through statistics."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0086",
+    "text": "What does an ombudsman do?",
+    "options": [
+      "Investigates complaints against public bodies",
+      "Leads the army",
+      "Writes the constitution",
+      "Runs elections"
+    ],
+    "correct": 0,
+    "explanation": "The word comes from Swedish.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ombudsman",
+      "quote": "An ombudsman ( OM-buudz-mən, also US:  -⁠bədz-, -⁠budz-), ombudswoman or ombudsperson is a government official who investigates and tries to resolve complaints, usually through recommendations (binding or not) or mediation."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0087",
+    "text": "What is the right of a president to reject a law passed by parliament called?",
+    "options": ["A referendum", "An amendment", "An impeachment", "A veto"],
+    "correct": 3,
+    "explanation": "\"Veto\" is Latin for \"I forbid\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Veto",
+      "quote": "The word \"veto\" comes from the Latin for \"I forbid\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0088",
+    "text": "What is it called when a legislature formally charges an official with wrongdoing?",
+    "options": ["Abdication", "Ratification", "Prorogation", "Impeachment"],
+    "correct": 3,
+    "explanation": "Impeachment can lead to removal from office.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Impeachment",
+      "quote": "Impeachment is a process by which a legislative body or other legally constituted tribunal initiates charges against a public official for misconduct."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0089",
+    "text": "What is a country called when it is ruled by a single person with total power?",
+    "options": ["A democracy", "A federation", "A dictatorship", "A republic"],
+    "correct": 2,
+    "explanation": "Dictators often rule without free elections.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dictatorship",
+      "quote": "A dictatorship is a form of government which is characterized by a leader who holds absolute or near-absolute political power."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0090",
+    "text": "What is a federation, like Nigeria, Germany or the US?",
+    "options": [
+      "A union of states with shared and separate powers",
+      "A country with no states",
+      "A group of monarchies",
+      "A military alliance"
+    ],
+    "correct": 0,
+    "explanation": "In a federation, power is shared between national and state governments.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Federation",
+      "quote": "A federation (also called a federal state) is a union of partially self-governing provinces, states, or other regions under a federal government (federalism)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0091",
+    "text": "What is the name of the UN's main body where every member state has one vote?",
+    "options": [
+      "The Security Council",
+      "The Secretariat",
+      "The General Assembly",
+      "The Trusteeship Council"
+    ],
+    "correct": 2,
+    "explanation": "The General Assembly meets in New York every September.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations_General_Assembly",
+      "quote": "Each member country has one vote."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0092",
+    "text": "Which organisation, founded in 1960, coordinates oil policy among oil-exporting countries?",
+    "options": ["NATO", "ECOWAS", "OPEC", "The WTO"],
+    "correct": 2,
+    "explanation": "Nigeria joined OPEC in 1971.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/OPEC",
+      "quote": "It was founded on 14 September 1960 in Baghdad by the first five members: Iran, Iraq, Kuwait, Saudi Arabia and Venezuela."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0093",
+    "text": "Which international police organisation helps police forces in different countries work together?",
+    "options": ["Europol", "The FBI", "The ICC", "Interpol"],
+    "correct": 3,
+    "explanation": "Interpol is based in Lyon, France.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Interpol",
+      "quote": "The International Criminal Police Organization – INTERPOL (ICPO–INTERPOL), commonly known as Interpol (UK:  IN-tər-pol, US:  -⁠pohl; stylized in all caps), is an international organization that facilitates worldwide police cooperation and crime control."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0094",
+    "text": "Which agency of the UN fights hunger with food aid around the world?",
+    "options": ["UNICEF", "UNESCO", "The WHO", "The World Food Programme"],
+    "correct": 3,
+    "explanation": "It won the Nobel Peace Prize in 2020.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Food_Programme",
+      "quote": "The World Food Programme was awarded the Nobel Peace Prize in 2020 for its efforts to provide food assistance in areas of conflict and to prevent the use of food as a weapon of war and conflict."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

@@ -1423,5 +1423,482 @@
     "difficulty": "hard",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "gk-0101",
+    "text": "Who wrote the novel \"Things Fall Apart\" (1958)?",
+    "options": ["Wole Soyinka", "Ngũgĩ wa Thiong'o", "Chinua Achebe", "Chimamanda Ngozi Adichie"],
+    "correct": 2,
+    "explanation": "It is one of the most widely read African novels.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Things_Fall_Apart",
+      "quote": "Things Fall Apart is the 1958 debut novel by Nigerian author Chinua Achebe."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0102",
+    "text": "Which Nigerian author wrote \"Half of a Yellow Sun\" and \"Americanah\"?",
+    "options": ["Buchi Emecheta", "Chinua Achebe", "Ben Okri", "Chimamanda Ngozi Adichie"],
+    "correct": 3,
+    "explanation": "\"Half of a Yellow Sun\" is set during the Nigerian Civil War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Half_of_a_Yellow_Sun",
+      "quote": "Half of a Yellow Sun is a 2006 novel by Nigerian writer Chimamanda Ngozi Adichie."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0103",
+    "text": "Who wrote the novel \"Nineteen Eighty-Four\", about \"Big Brother\"?",
+    "options": ["George Orwell", "Aldous Huxley", "H. G. Wells", "Ray Bradbury"],
+    "correct": 0,
+    "explanation": "Orwell also wrote \"Animal Farm\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+      "quote": "Nineteen Eighty-Four (also published as 1984) is a dystopian and speculative fiction novel by the English writer George Orwell."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0104",
+    "text": "Which language, widely spoken in Tanzania and Kenya, is a working language of the African Union?",
+    "options": ["Swahili", "Amharic", "Zulu", "Somali"],
+    "correct": 0,
+    "explanation": "Swahili is a Bantu language that began on the East African coast.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Swahili",
+      "quote": "Swahili is also one of the working languages of the African Union and of the Southern African Development Community."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0105",
+    "text": "What are the three primary colours of paint, in the traditional model?",
+    "options": [
+      "Red, green and blue",
+      "Black, white and grey",
+      "Orange, green and purple",
+      "Red, yellow and blue"
+    ],
+    "correct": 3,
+    "explanation": "Mixing two primaries makes a secondary colour.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Primary_color",
+      "quote": "Red, yellow, and blue are also commonly taught as primary colors (usually in the context of subtractive color mixing as opposed to additive color mixing), despite some criticism due to its lack of scientific basis."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0106",
+    "text": "How many colours are traditionally named in a rainbow?",
+    "options": ["Five", "Six", "Seven", "Nine"],
+    "correct": 2,
+    "explanation": "Red, orange, yellow, green, blue, indigo and violet.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rainbow",
+      "quote": "For colours seen by the human eye, the most commonly cited and remembered sequence is Isaac Newton's sevenfold red, orange, yellow, green, blue, indigo and violet, remembered by the mnemonic Richard Of York Gave Battle In Vain, or as the name of a fictional person (Roy G."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0107",
+    "text": "What are the colours of the Nigerian flag?",
+    "options": ["Green and white", "Red and white", "Green and yellow", "Green, white and red"],
+    "correct": 0,
+    "explanation": "Green stands for agriculture, and white for peace and unity.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flag_of_Nigeria",
+      "quote": "The flag is a vertical bicolour green-white-green design, with green representing agriculture and white representing peace and unity."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0108",
+    "text": "What is shown in the centre of the flag of Japan?",
+    "options": ["A red circle", "A white star", "A blue moon", "A yellow sun with rays"],
+    "correct": 0,
+    "explanation": "The flag is called the Hinomaru, \"circle of the sun\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flag_of_Japan",
+      "quote": "The red disc, which represents the sun, was calculated to be three-fifths of the hoist width."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0109",
+    "text": "Which country's flag has a red maple leaf?",
+    "options": ["Switzerland", "Canada", "Lebanon", "Austria"],
+    "correct": 1,
+    "explanation": "The maple leaf flag was adopted in 1965.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flag_of_Canada",
+      "quote": "The national flag of Canada consists of two vertical red fields and a central white square bearing one stylized red 11-point maple leaf charged in the centre."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0110",
+    "text": "What is the value of pi to two decimal places?",
+    "options": ["3.41", "2.14", "3.14", "3.12"],
+    "correct": 2,
+    "explanation": "Pi is the ratio of a circle's circumference to its diameter.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pi",
+      "quote": "The number π ( ; spelled out as pi) is a mathematical constant, approximately equal to 3.14159, that is the ratio of a circle's circumference to its diameter."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0111",
+    "text": "What do we call a number that can only be divided evenly by 1 and itself?",
+    "options": ["A prime number", "An even number", "A square number", "A fraction"],
+    "correct": 0,
+    "explanation": "2, 3, 5, 7 and 11 are prime numbers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Prime_number",
+      "quote": "For example, 5 is prime because the only ways of writing it as a product, 1 × 5 or 5 × 1, involve 5 itself."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0112",
+    "text": "How many sides does an octagon have?",
+    "options": ["Eight", "Six", "Ten", "Seven"],
+    "correct": 0,
+    "explanation": "Stop signs are often octagons.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Octagon",
+      "quote": "In geometry, an octagon (from Ancient Greek  ὀκτάγωνον (oktágōnon) 'eight angles') is an eight-sided polygon or 8-gon."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0113",
+    "text": "How many hours are in a week?",
+    "options": ["168", "144", "172", "120"],
+    "correct": 0,
+    "explanation": "7 days of 24 hours makes 168.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Week",
+      "quote": "1 week = 7 days = 168 hours = 10,080 minutes = 604,800 seconds."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0114",
+    "text": "How many metres are in a kilometre?",
+    "options": ["100", "1,000", "10,000", "500"],
+    "correct": 1,
+    "explanation": "\"Kilo\" means a thousand.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kilometre",
+      "quote": "The kilometre (SI symbol: km;  or ), spelt kilometer in American English, is a unit of length in the International System of Units (SI), equal to one thousand metres (kilo- being the SI prefix for 1000)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0115",
+    "text": "In Morse code, which famous distress signal is \"dot dot dot, dash dash dash, dot dot dot\"?",
+    "options": ["SOS", "MAYDAY", "HELP", "CQD"],
+    "correct": 0,
+    "explanation": "SOS was chosen because it is easy to send and recognise.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/SOS",
+      "quote": "SOS is a Morse code distress signal ( ▄ ▄ ▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄ ▄ ▄ ), used internationally, originally established for maritime use."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0116",
+    "text": "What is the largest organ of the human body?",
+    "options": ["The skin", "The liver", "The brain", "The intestines"],
+    "correct": 0,
+    "explanation": "An adult's skin weighs about 4 kilograms.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Human_skin",
+      "quote": "The human skin is the outer covering of the body and is the largest organ of the integumentary system."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0117",
+    "text": "What is the name for a scientist who studies earthquakes?",
+    "options": ["A volcanologist", "A meteorologist", "A seismologist", "A geologist only"],
+    "correct": 2,
+    "explanation": "They use seismometers to record the shaking.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Seismology",
+      "quote": "Seismology (; from Ancient Greek σεισμός (seismós), meaning 'earthquake', and -λογία (-logía), meaning 'study of') is the scientific study of earthquakes (or generally, quakes) and the generation and propagation of elastic waves through planetary bodies."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0118",
+    "text": "What is the study of the past through objects people left behind called?",
+    "options": ["Archaeology", "Anthropology", "Astrology", "Palaeontology"],
+    "correct": 0,
+    "explanation": "Archaeologists dig carefully at excavation sites.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Archaeology",
+      "quote": "Archaeology or archeology is the study of human activity through the recovery and analysis of material culture."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0119",
+    "text": "What does a cartographer make?",
+    "options": ["Cartoons", "Carts", "Cards", "Maps"],
+    "correct": 3,
+    "explanation": "The word comes from the French \"carte\", meaning map.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cartography",
+      "quote": "Cartography () is the study and practice of making and using maps."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0120",
+    "text": "How many players are in a traditional game of chess?",
+    "options": ["Three", "Two", "Four", "One"],
+    "correct": 1,
+    "explanation": "Each player commands 16 pieces.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chess",
+      "quote": "Chess is a board game for two players, played on a square board consisting of 64 squares arranged in an 8×8 grid."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0121",
+    "text": "Which ocean lies between Africa and Australia?",
+    "options": [
+      "The Pacific Ocean",
+      "The Indian Ocean",
+      "The Atlantic Ocean",
+      "The Southern Ocean"
+    ],
+    "correct": 1,
+    "explanation": "It is the third-largest ocean.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Indian_Ocean",
+      "quote": "It is bounded by Asia to the north, Africa to the west and Australia to the east."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0122",
+    "text": "Which is the smallest of the seven continents?",
+    "options": ["Europe", "Antarctica", "Australia (Oceania)", "South America"],
+    "correct": 2,
+    "explanation": "The continent is often called Oceania when nearby islands are included.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Continent",
+      "quote": "In order from largest to smallest in area, these seven are Asia, Africa, North America, South America, Antarctica, Europe, and Oceania."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0123",
+    "text": "What is the biggest desert in the world, counting cold deserts?",
+    "options": ["The Sahara", "Antarctica", "The Arabian Desert", "The Gobi"],
+    "correct": 1,
+    "explanation": "A desert is a place with very little rain or snow, not just a hot place.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Desert",
+      "quote": "Antarctica is the world's largest cold desert (composed of about 98% thick continental ice sheet and 2% barren rock)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0124",
+    "text": "Who was the first woman to fly solo across the Atlantic Ocean?",
+    "options": ["Amelia Earhart", "Bessie Coleman", "Amy Johnson", "Valentina Tereshkova"],
+    "correct": 0,
+    "explanation": "She made the flight in 1932.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amelia_Earhart",
+      "quote": "In 1932, she became the first woman to make a nonstop solo transatlantic flight, and was awarded the Distinguished Flying Cross for her achievement."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0125",
+    "text": "Who was the first woman to travel into space, in 1963?",
+    "options": ["Sally Ride", "Mae Jemison", "Valentina Tereshkova", "Amelia Earhart"],
+    "correct": 2,
+    "explanation": "She orbited the Earth 48 times.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Valentina_Tereshkova",
+      "quote": "She was the first woman in space, having flown a solo mission on Vostok 6 on 16 June 1963."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0126",
+    "text": "For how many years was Nelson Mandela imprisoned?",
+    "options": ["10", "18", "27", "35"],
+    "correct": 2,
+    "explanation": "He was released in 1990.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+      "quote": "Mandela served 27 years in prison, initially on Robben Island, and later in Pollsmoor Prison and Victor Verster Prison."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0127",
+    "text": "Which bird is a symbol of peace?",
+    "options": ["The eagle", "The owl", "The dove", "The crow"],
+    "correct": 2,
+    "explanation": "Doves are often shown carrying an olive branch.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Doves_as_symbols",
+      "quote": "Doves, typically domestic pigeons white in plumage, are used in many settings as symbols of peace, freedom, or love."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0128",
+    "text": "What do we call a word that means the opposite of another, like \"hot\" and \"cold\"?",
+    "options": ["An antonym", "A synonym", "A homonym", "An acronym"],
+    "correct": 0,
+    "explanation": "A synonym means the same.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Opposite",
+      "quote": "The term antonym (and the related antonymy) is commonly taken to be synonymous with opposite, but antonym also has other more restricted meanings."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0129",
+    "text": "What is the plural of \"mouse\", the animal?",
+    "options": ["Mouses", "Meese", "Mousen", "Mice"],
+    "correct": 3,
+    "explanation": "The computer mouse plural can be \"mice\" too.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mouse",
+      "quote": "A mouse (pl. mice) is a small rodent, characteristically known to have a pointed snout, small rounded ears, a body-length scaly tail, and a high breeding rate."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0130",
+    "text": "What is a \"polyglot\"?",
+    "options": [
+      "A person who speaks many languages",
+      "A many-sided shape",
+      "A type of parrot",
+      "A famous poem"
+    ],
+    "correct": 0,
+    "explanation": "The word comes from Greek for \"many tongues\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Multilingualism",
+      "quote": "People who speak several languages are also called polyglots."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0131",
+    "text": "What is the \"Big Apple\" a nickname for?",
+    "options": ["Los Angeles", "New York City", "London", "Chicago"],
+    "correct": 1,
+    "explanation": "The nickname became popular in the 1970s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Big_Apple",
+      "quote": "\"The Big Apple\" is a nickname for New York City."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0132",
+    "text": "Which city is known as the \"City of Light\"?",
+    "options": ["Rome", "Paris", "Las Vegas", "Lagos"],
+    "correct": 1,
+    "explanation": "The name links to its early street lighting and its role in the Enlightenment.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paris",
+      "quote": "Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0133",
+    "text": "What is the Yoruba name for the city of Lagos?",
+    "options": ["Ìbàdàn", "Ọ̀yọ́", "Abẹ́òkúta", "Èkó"],
+    "correct": 3,
+    "explanation": "Lagos is Nigeria's largest city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lagos",
+      "quote": "Lagos (;  LAY-goss; Yoruba: Èkó [èkó]), or Lagos City, is a large metropolitan port city in southwestern Nigeria."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]
