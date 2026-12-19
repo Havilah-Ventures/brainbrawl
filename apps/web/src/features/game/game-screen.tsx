@@ -1,8 +1,9 @@
 'use client';
 
-import type { RoomSnapshot } from '@brainbrawl/contracts';
+import type { BrawlerId, RoomSnapshot } from '@brainbrawl/contracts';
 import { Clock } from 'lucide-react';
 import { useState } from 'react';
+import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
 import { t } from '@/copy';
 import { AwardsScreen } from '@/features/finale/awards-screen';
 import { PodiumScreen } from '@/features/finale/podium-screen';
@@ -51,12 +52,16 @@ export function GameScreen({ snapshot, game, showToast, options, onLeft }: GameS
 
   if (!stage || stage.kind === 'lobby') return null;
 
+  const myBrawler = snapshot.players.find((p) => p.id === meId)?.avatar.presetId;
   if (stage.kind === 'nextGame') {
-    return <Waiting title={t('state.late.title')} body={t('state.late.nextGame')} />;
+    return (
+      <Waiting brawler={myBrawler} title={t('state.late.title')} body={t('state.late.nextGame')} />
+    );
   }
   if (stage.kind === 'late') {
     return (
       <Waiting
+        brawler={myBrawler}
         title={t('state.late.title')}
         body={`${t('state.late.at', { n: stage.firstRoundNo, total: stage.total })} ${t('state.late.missed')}`}
       />
@@ -168,10 +173,14 @@ export function GameScreen({ snapshot, game, showToast, options, onLeft }: GameS
   );
 }
 
-function Waiting({ title, body }: { title: string; body: string }) {
+function Waiting({ title, body, brawler }: { title: string; body: string; brawler?: BrawlerId }) {
   return (
     <div className="m-auto grid justify-items-center gap-4 text-center" role="status">
-      <Clock className="size-12 text-accent-highlight" aria-hidden="true" />
+      {brawler ? (
+        <BrawlerAvatar id={brawler} size={96} you decorative />
+      ) : (
+        <Clock className="size-12 text-accent-highlight" aria-hidden="true" />
+      )}
       <h1 className="type-display-s text-balance">{title}</h1>
       <p className="text-text-secondary text-balance">{body}</p>
     </div>

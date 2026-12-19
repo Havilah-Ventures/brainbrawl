@@ -48,7 +48,16 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
     [show],
   );
   const { view, presence, connection, refresh, clock, answered } = useRoom(code, onNotice);
-  const game = useGame(view.at === 'room' ? view.snapshot : null, clock, refresh, answered);
+  const onSendFailed = useCallback(() => {
+    show(t('question.sendFailed'), 'error');
+  }, [show]);
+  const game = useGame(
+    view.at === 'room' ? view.snapshot : null,
+    clock,
+    refresh,
+    answered,
+    onSendFailed,
+  );
   const leftRef = useRef(false);
 
   useWakeLock(view.at === 'room');

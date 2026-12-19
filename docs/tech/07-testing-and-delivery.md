@@ -36,7 +36,7 @@ Run by `supabase test db` against a freshly reset local database, as several use
 | **Joining** | The 13th player is refused, also when two join at the same moment; duplicate nickname (case and spacing ignored) refused; duplicate Brawler refused; rejoining returns the same player; a removed player can't rejoin until a later game |
 | **Answers** | A second answer refused; an answer before `revealed_at` refused; at `ends_at + 499 ms` accepted; at `+ 501 ms` refused; an answer from a non-eligible late joiner refused |
 | **Closing** | Closing twice is a no-op; a stale answer set returns `stale`; closing before the deadline without all answers returns `too_early`; a close writes results, the next round's times, one event and one broadcast in one transaction |
-| **Host** | `transfer_host_if_absent` does nothing while the host's heartbeat is fresh, and transfers to the earliest connected player once it is 45 s old |
+| **Host** | `transfer_host_if_absent` does nothing while the host's heartbeat is fresh, and transfers to the earliest connected player once it is 45 s old. A command test does it mid-game: the two players left then close the round between them |
 | **Retention** | Idle rooms close and their games are abandoned; 30-day deletion removes rooms and anonymous users and cascades; the metrics roll-up counts correctly and contains no user ids |
 | **Events** | Nobody can update or delete `game_events` |
 
@@ -63,7 +63,7 @@ All five steps run in `e2e/game.spec.ts` (milestones 1.4 and 1.5a): the host pic
 
 A lobby test (`e2e/lobby.spec.ts`, milestone 1.3) covers the room: the host opens a room and sees the code card and QR code; one player joins through the invite link and one by typing the code; all three phones see each other live; the host removes one player behind a confirm, and that phone shows the removed screen; the other player leaves, and the host gets a toast and "Need 2 players" again. Each run first clears the local `rate_limits` table, so repeated runs from one machine don't trip the per-IP limits; it refuses any database that isn't local.
 
-Failures keep a trace and a video. A second scenario (reconnect: close a player's page mid-question and reopen it) is added in the resilience milestone; it stays within the CI time budget.
+Failures keep a trace and a video. A second scenario, `resilience.spec.ts` (added in 1.6a), covers the rest: an answer that never reaches the server shows a toast and can be tapped again, a player's page closes mid-question and reopens into the same round with their score, and a late joiner waits for the next question, then plays to the final standings. Each scenario stays under the 3-minute target.
 
 ## Manual checks before each family test
 
@@ -128,7 +128,7 @@ Exit: 4–8 real people finish a game on their own phones and ask for a rematch 
 | 1.3 | Rooms | Anonymous sign-in, create and join, player setup, nickname filter, rate limits, lobby with Presence and heartbeat, host settings and removal |
 | 1.4 | The game loop | 1.4a: the start, answer and close commands and the clock estimate, with command and unit tests. 1.4b: intro, question, answer, reveal and leaderboard screens; broadcasts and snapshots; the e2e test's first half |
 | 1.5 | Finale | 1.5a: podium, awards, final results, rematch vote and start; the e2e test complete. 1.5b: the share card (a PNG drawn in the browser; the e2e test checks the download) |
-| 1.6 | Resilience | Reconnect, late join, host transfer, every system state; the reconnect scenario |
+| 1.6 | Resilience | 1.6a: reconnect, late join, a failed answer, host transfer mid-game; the reconnect scenario. 1.6b: idle rooms close (`pg_cron`), the room-closed and offline screens. The error screen's reference id comes with Sentry in 1.7 |
 | 1.7 | Production readiness | Sentry, security headers and CSP, health check, release workflow, Supabase and Vercel production projects, privacy and terms pages |
 | 1.8 | Question bank | About 200 sourced questions, about 60 in General Knowledge, reviewed in PRs. Brought forward after 1.4: 424 questions, at least 50 in every category (61 in General Knowledge), with every quote checked word for word against its source. Still to do: review the bank in its PR |
 | 1.9 | Family test and polish | Manual checks, sound, performance on older phones, fixes from the first real games |

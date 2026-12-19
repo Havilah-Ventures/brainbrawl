@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { localDb } from './db';
 import { createRoom, joinRoom, phone } from './phones';
+import { answer, correctSlot, revealedAnswer } from './rounds';
 
 // A whole game with a host and two players (docs/tech/07#e2e): everyone sees the same question,
 // the reveal marks the right answer, the leaderboard follows the scores, the podium, awards and
@@ -9,28 +10,12 @@ import { createRoom, joinRoom, phone } from './phones';
 // starts with new questions. Every round closes early because everyone answers, so the test
 // doesn't wait out the timer.
 
-const LETTERS = ['A', 'B', 'C', 'D'] as const;
 const QUESTIONS = 5;
 
 const sql = localDb();
 test.afterAll(async () => {
   await sql.end();
 });
-
-/** The slot (0–3) holding the right answer in round `no`, as the phones show it. */
-async function correctSlot(code: string, no: number): Promise<number> {
-  const [row] = await sql<{ slot: number }[]>`
-    select array_position(r.option_order, q.correct_index) - 1 as slot
-    from public.rounds r
-    join public.games g on g.id = r.game_id
-    join public.rooms m on m.id = g.room_id
-    join public.questions q on q.id = r.question_id
-    where m.code = ${code} and r.round_no = ${no}
-    order by g.seq desc
-    limit 1`;
-  if (!row) throw new Error(`No round ${String(no)} in room ${code}`);
-  return row.slot;
-}
 
 /** Final scores, best first, as the database has them. */
 async function scores(code: string): Promise<{ nickname: string; score: number }[]> {
@@ -43,9 +28,6 @@ async function scores(code: string): Promise<{ nickname: string; score: number }
     where m.code = ${code}
     order by gp.score desc, gp.rank`;
 }
-
-const answer = (page: Page, slot: number) =>
-  page.getByRole('button', { name: new RegExp(`^Answer ${LETTERS[slot] ?? 'A'}:`) });
 
 test('a host and two players play a whole game', async ({ browser }) => {
   test.setTimeout(180_000);
@@ -72,7 +54,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
         timeout: 15_000,
       });
     }
-    const right = await correctSlot(code, no);
+    const right = await correctSlot(sql, code, no);
     const wrong = (right + 1) % 4;
 
     // Each answer locks before the next phone answers: the last one closes the round at once,
@@ -86,11 +68,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
 
     // The reveal marks the right slot on every phone.
     for (const page of phones) {
-      await expect(
-        page.getByRole('button', {
-          name: new RegExp(`^Answer ${LETTERS[right] ?? 'A'}:.*correct answer`),
-        }),
-      ).toBeVisible();
+      await expect(revealedAnswer(page, right)).toBeVisible();
     }
     await expect(kim.getByText(no === 2 ? 'Not this time' : 'Correct!')).toBeVisible();
     if (no === 2) await expect(kim.getByText('2 of 3 got it right')).toBeVisible();
