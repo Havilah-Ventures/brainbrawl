@@ -3,6 +3,7 @@
 import { parseRoomEvent, roomTopic, type RoomSnapshot } from '@brainbrawl/contracts';
 import { REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { peekRoomAction } from '@/features/entry/actions';
 import { checkHostAction } from '@/features/lobby/actions';
 import { loadSnapshot, type SnapshotResult } from '@/features/lobby/load-snapshot';
 import { browserClient } from '@/lib/supabase-browser';
@@ -21,8 +22,10 @@ import {
 export type RoomView =
   | { at: 'loading' }
   | { at: 'error' }
+  | { at: 'offline' }
   | { at: 'notMember' }
   | { at: 'removed' }
+  | { at: 'closed' }
   | { at: 'room'; snapshot: RoomSnapshot };
 
 export type Connection = 'connecting' | 'live' | 'reconnecting';
@@ -54,12 +57,29 @@ export function useRoom(code: string, onNotice: (notice: Notice) => void) {
   const apply = useCallback(
     (result: SnapshotResult) => {
       if (result.kind === 'notMember') {
-        setView({ at: 'notMember' });
+        // The database says the same for every "no", so codes can't be probed. The Join check
+        // tells this player more: the room closed, or they were removed.
+        void peekRoomAction({ code }).then(
+          (peek) => {
+            setView(
+              peek.ok
+                ? { at: 'notMember' }
+                : peek.error === 'join.error.ended'
+                  ? { at: 'closed' }
+                  : peek.error === 'state.removed.title'
+                    ? { at: 'removed' }
+                    : { at: 'notMember' },
+            );
+          },
+          () => {
+            setView({ at: navigator.onLine ? 'notMember' : 'offline' });
+          },
+        );
         return;
       }
       if (result.kind === 'error') {
         // Keep showing what we have; the next hint or heartbeat tries again.
-        if (!snapshotRef.current) setView({ at: 'error' });
+        if (!snapshotRef.current) setView({ at: navigator.onLine ? 'error' : 'offline' });
         return;
       }
       clock.record({
@@ -74,14 +94,31 @@ export function useRoom(code: string, onNotice: (notice: Notice) => void) {
       if (prev) for (const notice of rosterChanges(prev, next)) noticeRef.current(notice);
       setView({ at: 'room', snapshot: next });
     },
-    [clock],
+    [clock, code],
   );
 
-  const refresh = useCallback(() => loadSnapshot(code).then(apply), [code, apply]);
+  const refresh = useCallback(
+    () =>
+      loadSnapshot(code).then(apply, () => {
+        apply({ kind: 'error' });
+      }),
+    [code, apply],
+  );
 
   useEffect(() => {
-    void loadSnapshot(code).then(apply);
-  }, [code, apply]);
+    void refresh();
+  }, [refresh]);
+
+  // Back online: try again straight away (the offline screen also has a button for it).
+  useEffect(() => {
+    const online = () => {
+      void refresh();
+    };
+    window.addEventListener('online', online);
+    return () => {
+      window.removeEventListener('online', online);
+    };
+  }, [refresh]);
 
   const snapshot = view.at === 'room' ? view.snapshot : null;
   const roomId = snapshot?.room.id ?? null;

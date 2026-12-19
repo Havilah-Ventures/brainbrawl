@@ -130,6 +130,11 @@ export const en = {
   'state.removed.body':
     'The host removed you from this game. You can start your own game or join another one.',
   'state.late.nextGame': "This game's nearly over. You'll play in the next one.",
+  'state.closed.title': 'This room has closed',
+  'state.closed.body':
+    'Rooms close after two hours without a game. Start a new one, or ask your host for a new code.',
+  'state.offline.title': "You're offline",
+  'state.offline.body': "Check your Wi-Fi or mobile data. We'll try again as soon as you're back.",
   'state.error.title': 'Something went wrong',
   'state.error.body': "We couldn't load the game. Check your connection and try again.",
   'lobby.needPlayers': 'Need {n} players',

@@ -1,7 +1,15 @@
 'use client';
 
 import type { CommandResult, GameSettings, RoomSnapshot } from '@brainbrawl/contracts';
-import { LoaderCircle, LogOut, WifiOff } from 'lucide-react';
+import {
+  DoorClosed,
+  House,
+  LoaderCircle,
+  LogOut,
+  RefreshCw,
+  TriangleAlert,
+  WifiOff,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -11,6 +19,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
 import overlayStyles from '@/components/ui/overlay.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
+import { StateScreen } from '@/components/ui/state-screen';
 import { Toaster, useToasts } from '@/components/ui/toaster';
 import { t } from '@/copy';
 import { errorText } from '@/features/entry/error-text';
@@ -64,7 +73,7 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
 
   useEffect(() => {
     if (view.at === 'notMember' && !leftRef.current) router.replace(`/join/${code}`);
-    if (view.at === 'removed') forgetLastRoom();
+    if (view.at === 'removed' || view.at === 'closed') forgetLastRoom();
   }, [view.at, code, router]);
 
   const leave = useCallback(() => {
@@ -105,35 +114,68 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
         onLeft={leave}
       />
     );
-  } else if (view.at === 'removed') {
+  } else if (view.at === 'removed' || view.at === 'closed') {
+    const removed = view.at === 'removed';
     content = (
-      <div className="m-auto grid justify-items-center gap-4 text-center" role="alert">
-        <h1 className="type-display-s text-balance">{t('state.removed.title')}</h1>
-        <p className="text-text-secondary">{t('state.removed.body')}</p>
-        <div className="grid w-full gap-3">
-          <Button asChild size="lg" block>
-            <Link href="/host">{t('home.create')}</Link>
-          </Button>
-          <Button asChild variant="ghost" block>
-            <Link href="/">{t('state.home')}</Link>
-          </Button>
-        </div>
-      </div>
+      <StateScreen
+        icon={removed ? LogOut : DoorClosed}
+        tone="warn"
+        title={t(removed ? 'state.removed.title' : 'state.closed.title')}
+        body={t(removed ? 'state.removed.body' : 'state.closed.body')}
+      >
+        <Button asChild size="lg" block>
+          <Link href="/host">{t('home.create')}</Link>
+        </Button>
+        <Button asChild variant="ghost" size="lg" block>
+          <Link href="/">
+            <House aria-hidden="true" />
+            {t('state.home')}
+          </Link>
+        </Button>
+      </StateScreen>
+    );
+  } else if (view.at === 'offline') {
+    content = (
+      <StateScreen icon={WifiOff} title={t('state.offline.title')} body={t('state.offline.body')}>
+        <Button
+          type="button"
+          size="lg"
+          block
+          onClick={() => {
+            void refresh();
+          }}
+        >
+          <RefreshCw aria-hidden="true" />
+          {t('common.tryAgain')}
+        </Button>
+      </StateScreen>
     );
   } else if (view.at === 'error') {
     content = (
-      <div className="m-auto grid justify-items-center gap-4 text-center" role="alert">
-        <h1 className="type-display-s">{t('state.error.title')}</h1>
-        <p className="text-text-secondary">{t('state.error.body')}</p>
+      <StateScreen
+        icon={TriangleAlert}
+        tone="bad"
+        title={t('state.error.title')}
+        body={t('state.error.body')}
+      >
         <Button
           type="button"
+          size="lg"
+          block
           onClick={() => {
             window.location.reload();
           }}
         >
+          <RefreshCw aria-hidden="true" />
           {t('common.tryAgain')}
         </Button>
-      </div>
+        <Button asChild variant="ghost" size="lg" block>
+          <Link href="/">
+            <House aria-hidden="true" />
+            {t('state.home')}
+          </Link>
+        </Button>
+      </StateScreen>
     );
   } else {
     content = (

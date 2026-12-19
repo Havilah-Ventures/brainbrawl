@@ -1,0 +1,58 @@
+/* Full-screen system states (design guide §14, mockup states.html): one layout for every dead end. */
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: auto 0;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.state h1 {
+  font: var(--bb-typography-displayM);
+  text-wrap: balance;
+}
+
+.state p {
+  max-width: 30ch;
+  color: var(--bb-semantic-text-secondary);
+}
+
+.icon {
+  display: grid;
+  place-content: center;
+  width: 104px;
+  height: 104px;
+  border: 2px solid var(--bb-semantic-border-strong);
+  border-radius: 50%;
+  background: var(--bb-semantic-bg-raised);
+  color: var(--bb-semantic-accent-electric);
+  box-shadow: var(--bb-shadow-glowCyan);
+}
+
+.icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.warn {
+  color: var(--bb-semantic-accent-highlight);
+  box-shadow: var(--bb-shadow-glowGold);
+}
+
+.bad {
+  color: var(--bb-semantic-feedback-wrong);
+  box-shadow: var(--bb-shadow-glowWrong);
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+}
