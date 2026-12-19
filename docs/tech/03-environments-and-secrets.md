@@ -21,6 +21,7 @@ Implements [ADR-0003](../adr/0003-technology-stack.md), [ADR-0011](../adr/0011-c
 Phones on the same Wi-Fi can play a local game:
 
 - Run `next dev` bound to the network (`-H 0.0.0.0`) and set `NEXT_PUBLIC_SUPABASE_URL` to the PC's LAN address (for example `http://192.168.1.20:54321`), not `localhost`.
+- Set `DEV_ORIGIN` to the same address (for example `192.168.1.20`) in `apps/web/.env.development.local`. `next.config.ts` then allows that origin, which Next.js otherwise blocks for pages loaded from another device.
 - Plain HTTP on a LAN address is not a secure context, so the Wake Lock API and clipboard sharing don't work there. The app already treats both as optional (design guide ยง13), and real-phone checks of those happen on production.
 - Windows Firewall must allow the two ports on private networks; Phase 0 documents the exact commands.
 
@@ -64,6 +65,18 @@ So **every write function is executable only by the server** (`revoke execute โ€
 6. **Rotated** if one ever appears in a commit, a log or a chat, even briefly: rotate first, then clean up.
 
 ## Release flow
+
+### Today (since Playtest 1, 2026-12-19)
+
+Production went live before the release workflow below was built, so for now:
+
+- **Vercel deploys from GitHub on every merge to `main`** (Git integration; preview deployments off). Project `brainbrawl` in the `havilah-ventures-projects` team, root `apps/web`, functions in London (`lhr1`), at <https://brainbrawl-havilah-ventures-projects.vercel.app>.
+- **The database is updated by hand, before the merge.** Vercel deploys the moment a PR merges, so a PR that adds a migration must have it applied to production first: `supabase db push --remote` (the linked project, `brainbrawl` in London, `eu-west-2`). "Expand, then contract" keeps the old app working against the new schema in between.
+- **Settings** were set once: anonymous sign-ins turned on by pushing a config that declares only that setting (a full `supabase config push` would copy local-only values to production), and the two secrets added to Vercel as sensitive variables straight from the CLI, never printed.
+
+When `release.yml` lands (milestone 1.7), the Git integration is switched off and the flow below replaces this section.
+
+### Planned
 
 One workflow, `.github/workflows/release.yml`, runs after CI passes on `main` (and can also be started by hand).
 

@@ -7,6 +7,8 @@ const config: NextConfig = {
   // Next 16.5 writes an AGENTS.md on `next dev`; this repo's agent instructions live in CLAUDE.md.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // Phones on the Wi-Fi load the dev server by the computer's address (DEV_ORIGIN in a local env file).
+  ...(process.env.DEV_ORIGIN ? { allowedDevOrigins: [process.env.DEV_ORIGIN] } : {}),
 };
 
 export default config;
