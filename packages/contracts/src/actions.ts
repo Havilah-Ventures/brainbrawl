@@ -57,3 +57,24 @@ export type SubmitAnswerInput = z.infer<typeof SubmitAnswerInput>;
 /** Ask the server to close a round whose time is up. */
 export const CloseRoundInput = z.strictObject({ roundId: RoundId });
 export type CloseRoundInput = z.infer<typeof CloseRoundInput>;
+
+/** The longest "best or worst moment" a player can type after a game. */
+export const FEEDBACK_MOMENT_MAX = 280;
+
+/**
+ * The rating after a game (Playtest 1): how fun it was (1–5), whether they'd play again with
+ * this group, and an optional moment. Private to the BrainBrawl team; deleted with the room.
+ */
+export const SubmitFeedbackInput = z.strictObject({
+  gameId: z.uuid(),
+  fun: z.int().min(1).max(5),
+  playAgain: z.boolean(),
+  moment: z
+    .string()
+    .trim()
+    .max(FEEDBACK_MOMENT_MAX)
+    .transform((s) => (s === '' ? null : s))
+    .nullable()
+    .default(null),
+});
+export type SubmitFeedbackInput = z.infer<typeof SubmitFeedbackInput>;

@@ -6,6 +6,7 @@ import {
   JoinRoomInput,
   RemovePlayerInput,
   SubmitAnswerInput,
+  SubmitFeedbackInput,
 } from '../src';
 
 const settings = {
@@ -71,5 +72,25 @@ describe('game inputs', () => {
   it('takes only a round id to close a round', () => {
     expect(CloseRoundInput.safeParse({ roundId }).success).toBe(true);
     expect(CloseRoundInput.safeParse({ roundId: 'r1' }).success).toBe(false);
+  });
+
+  it('takes a rating from 1 to 5, a yes or no, and an optional moment', () => {
+    const gameId = roundId;
+    const parse = (input: object) => SubmitFeedbackInput.safeParse({ gameId, ...input });
+    expect(parse({ fun: 5, playAgain: true }).data).toEqual({
+      gameId,
+      fun: 5,
+      playAgain: true,
+      moment: null,
+    });
+    expect(parse({ fun: 1, playAgain: false, moment: '  The tie!  ' }).data?.moment).toBe(
+      'The tie!',
+    );
+    expect(parse({ fun: 3, playAgain: true, moment: '   ' }).data?.moment).toBeNull();
+    expect(parse({ fun: 3, playAgain: true, moment: 'x'.repeat(281) }).success).toBe(false);
+    expect(parse({ fun: 0, playAgain: true }).success).toBe(false);
+    expect(parse({ fun: 6, playAgain: true }).success).toBe(false);
+    expect(parse({ fun: 4 }).success).toBe(false);
+    expect(parse({ fun: 4, playAgain: true, playerId: gameId }).success).toBe(false);
   });
 });

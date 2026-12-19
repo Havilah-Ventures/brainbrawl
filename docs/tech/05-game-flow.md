@@ -115,6 +115,7 @@ Commands are server actions that run the four steps in the [repository structure
 | `submitAnswer(roundId, choice)` | Eligible player | `closeRound` if this was the last answer | `submit_answer`, then possibly `apply_round_result` | `question.tooLate` |
 | `closeRound(roundId)` | Any member | `closeRound` | `load_round_for_close`, then `apply_round_result`; on `stale` it loads and scores again, up to 3 times | none: returns `applied`, `closed` (already closed) or `too_early` (the phone waits) |
 | `voteRematch()` | Game player, in results | — | `vote_rematch` | — |
+| `submitFeedback()` | Game player, after the game finished | — | `submit_feedback` | — |
 | `get_room_snapshot(code)` | Member (direct call) | — | — | not a member |
 | `get_round_question(roundId)` | Member (direct call) | — | — | `retryAfterMs` |
 | `heartbeat(roomId)` | Member (direct call, every 15 s) | — | `heartbeat` | — |

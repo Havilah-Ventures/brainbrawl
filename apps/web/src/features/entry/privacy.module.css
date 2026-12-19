@@ -1,0 +1,28 @@
+/* Privacy (design guide §13.1c): short, plain sections on the page background. */
+.intro {
+  margin-top: 4px;
+  color: var(--bb-semantic-text-secondary);
+}
+
+.section {
+  padding: 14px;
+  border: 1px solid var(--bb-semantic-border-subtle);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-semantic-bg-surface);
+}
+
+.section h2 {
+  font: var(--bb-typography-displayS);
+  letter-spacing: var(--bb-typography-displayS-tracking);
+}
+
+.section p {
+  margin-top: 4px;
+  color: var(--bb-semantic-text-secondary);
+}
+
+.updated {
+  color: var(--bb-semantic-text-muted);
+  font: var(--bb-typography-caption);
+  text-align: center;
+}

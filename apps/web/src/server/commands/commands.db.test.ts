@@ -9,6 +9,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import type { Database } from '../database.types';
 import type { CommandContext } from './context';
 import { createRoom } from './create-room';
+import { submitFeedback } from './feedback';
 import { closeRound, startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
 import { checkHost, leaveRoom, removePlayer, updateSettings, voteRematch } from './lobby';
@@ -488,6 +489,8 @@ describe('game commands', () => {
   it('finishes, takes rematch votes once each, and starts the rematch with new questions', async () => {
     const { host, sam, roomId, gameId } = await twoPlayerGame();
     expect(await voteRematch(sam, { roomId })).toEqual({ ok: false, error: 'stale' });
+    const rate = { gameId, fun: 4, playAgain: true };
+    expect(await submitFeedback(sam, rate)).toEqual({ ok: false, error: 'stale' });
 
     for (let no = 1; no <= settings.questionCount; no++) {
       const round = await currentRound(gameId);
@@ -524,8 +527,35 @@ describe('game commands', () => {
     expect(await voteRematch(host, { roomId })).toEqual({ ok: true, value: { votes: 2 } });
     expect(await voteRematch(await player(), { roomId })).toEqual({ ok: false, error: 'stale' });
 
+    // Each player rates the game once; sending again replaces it, and outsiders can't.
+    expect(await submitFeedback(sam, { ...rate, moment: 'The tie!' })).toEqual({
+      ok: true,
+      value: null,
+    });
+    expect(await submitFeedback(sam, { ...rate, fun: 5, moment: '  ' })).toEqual({
+      ok: true,
+      value: null,
+    });
+    expect(await submitFeedback(await player(), rate)).toEqual({ ok: false, error: 'stale' });
+
     const rematch = await startGame(host, { roomId });
     if (!rematch.ok) throw new Error(rematch.error);
+
+    // A rating still counts once the rematch has started.
+    expect(await submitFeedback(host, { gameId, fun: 3, playAgain: false })).toEqual({
+      ok: true,
+      value: null,
+    });
+    const { data: ratings } = await db
+      .from('game_feedback')
+      .select('fun, play_again, moment, room_players(nickname)')
+      .eq('game_id', gameId)
+      .order('fun')
+      .throwOnError();
+    expect(ratings.map((r) => [r.room_players.nickname, r.fun, r.play_again, r.moment])).toEqual([
+      ['Ada', 3, false, null],
+      ['Sam', 5, true, null],
+    ]);
     const questionIds = async (id: string) =>
       (await db.from('rounds').select('question_id').eq('game_id', id).throwOnError()).data.map(
         (r) => r.question_id,

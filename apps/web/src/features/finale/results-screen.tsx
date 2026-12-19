@@ -20,6 +20,7 @@ import { formatPlace, formatPoints } from '@/lib/format';
 import { RESULTS_TOP, reactionFor } from '@/room/finale-view';
 import { type ShareCardContent, shareCardContent } from '@/room/share-card';
 import type { SettingsOptions } from '@/server/ruleset';
+import { FeedbackCard } from './feedback-card';
 import styles from './finale.module.css';
 import { drawShareCard, shareCard } from './share-card-canvas';
 
@@ -194,6 +195,8 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
             : t('final.seeAll', { n: standings.length })}
         </button>
       ) : null}
+
+      {mine && game ? <FeedbackCard key={game.id} gameId={game.id} showToast={showToast} /> : null}
 
       <div className={styles.bottom}>
         <div className={styles.meter} role="status">

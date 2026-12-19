@@ -35,6 +35,34 @@ export const en = {
     'The top three take the podium, awards go to the Brainiac, the Speed Demon, the Comeback King and the Unlucky Genius, and then you can vote for a rematch.',
   'howto.late': "Joining late? You'll jump in at the next question. Missed questions just score 0.",
   'home.privacy': 'Privacy',
+  'privacy.title': 'Privacy',
+  'privacy.updated': 'Updated 18 December 2026',
+  'privacy.intro':
+    "BrainBrawl is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
+  'privacy.keep.title': 'What we keep',
+  'privacy.keep.body':
+    'Your nickname and Brawler, your answers and scores, and when you played. We never ask for your real name, email, location or contacts, and our database never stores your IP address.',
+  'privacy.feedback.title': 'Your feedback',
+  'privacy.feedback.body':
+    'If you rate a game, we keep your rating and anything you type. Only the BrainBrawl team reads it. Please leave out real names and personal details.',
+  'privacy.room.title': 'Who sees what',
+  'privacy.room.body':
+    'Players in your room see your nickname, Brawler and score. A shared result card shows the same, nothing more.',
+  'privacy.delete.title': 'How long we keep it',
+  'privacy.delete.body':
+    'Rooms, games and feedback are deleted 30 days after the room was last used. After that we keep only daily totals, like how many games were played, with nothing that points to you.',
+  'privacy.phone.title': 'On your phone',
+  'privacy.phone.body':
+    'Your phone keeps a sign-in token, your nickname and your Brawler, so you can get back into a game. No ads and no tracking cookies.',
+  'privacy.services.title': 'Who runs it',
+  'privacy.services.body':
+    'The game is hosted by Vercel, and the data is stored by Supabase. They store it for us and nothing else.',
+  'privacy.kids.title': 'Kids',
+  'privacy.kids.body':
+    'Everyone plays as a guest. Nicknames are checked for rude words, and the host can remove a player. There is no chat.',
+  'privacy.ask.title': 'Questions or deleting sooner',
+  'privacy.ask.body':
+    "Ask the person who invited you to the game, and they'll pass it on to us. We'll delete your data sooner if you ask.",
   'home.resume': 'Back to your game in {code}',
 
   'common.back': 'Back',
@@ -258,6 +286,18 @@ export const en = {
   'final.leave': 'Leave',
   'final.share': 'Share',
   'final.shareFailed': "Couldn't make the result card. Try again.",
+  'feedback.title': 'Quick question',
+  'feedback.fun': 'How fun was that?',
+  'feedback.funLow': 'Meh',
+  'feedback.funHigh': 'Loved it',
+  'feedback.again': 'Would you play again with this group?',
+  'feedback.yes': 'Yes',
+  'feedback.no': 'No',
+  'feedback.moment': 'What was the best or worst moment?',
+  'feedback.momentHint': 'Optional. Please leave out real names and personal details.',
+  'feedback.send': 'Send',
+  'feedback.thanks': 'Thanks! That helps us make BrainBrawl better.',
+  'feedback.private': 'Only the BrainBrawl team reads this.',
   'share.champion': 'Champion',
   'share.champions': 'Champions',
   'share.points': '{points} pts',

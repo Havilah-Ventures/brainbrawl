@@ -394,6 +394,14 @@ No mockup: built from the step-card and button components (approved with the cop
 - **Rules:** the scoring text matches the ruleset (ADR-0005): 1,000 points for a right answer, up to 500 for speed, a streak bonus up to +500, nothing lost for a wrong or missed answer. Change the copy whenever a new ruleset changes these.
 - **Copy:** `howto.title` "How to play" · `howto.{gather,pick,answer,score,board,win}.title` "Gather your people", "Pick a name and a Brawler", "Answer fast", "Score big", "Climb the board", "Win the brawl" · the same keys with `.body` · `howto.late` "Joining late? You'll jump in at the next question. Missed questions just score 0."
 
+### 1c. Privacy
+No mockup: built from the step-card styles, like How to play (Playtest 1, 2026-12-18).
+
+- **Purpose:** what we keep, who sees it and when it's deleted, in plain words, before anyone outside the family plays (ADR-0009).
+- **Layout:** header with back to Home → one intro line → eight short sections, each a card with a title and one or two sentences → the date it was last updated.
+- **Rules:** every sentence must stay true of the running app. Change the copy in the same PR as any change to what we keep or for how long. A legal review comes before any commercial launch (ADR-0009).
+- **Copy:** `privacy.title` "Privacy" · `privacy.intro` · `privacy.{keep,feedback,room,delete,phone,services,kids,ask}.title` "What we keep", "Your feedback", "Who sees what", "How long we keep it", "On your phone", "Who runs it", "Kids", "Questions or deleting sooner" · the same keys with `.body` · `privacy.updated`
+
 ### 2. Join
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 
@@ -475,8 +483,9 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 - **Your card:** place ("2nd of 8"), a one-line reaction ("So close. 1,730 behind Zara." / "Champion!" / "Great game!"), then points · correct · best streak.
 - **Standings:** top 4, plus "See all {n}".
 - **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The host's primary button reads *Start rematch ({n} ready)*, with *Change settings* beside it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
+- **Feedback (Playtest 1):** under the standings, for everyone who played, a quiet card with three questions: *How fun was that?* (1–5, "Meh" to "Loved it"), *Would you play again with this group?* (Yes / No) and an optional *What was the best or worst moment?* (280 characters, with a hint to leave out real names). *Send* waits for the first two answers; the card then becomes a one-line thank-you, also after a reload. A rating still saves once the rematch has started. A link opens Privacy in a new tab, so the room stays open.
 - **Share:** a 1080 × 1350 PNG drawn in the browser from the same tokens: the champion, the top 4 with Brawlers and scores, the sharer's row ringed, and the game's length and categories. Nicknames, Brawlers and scores only (ADR-0009). Shared through the Web Share API, with download as the fallback.
-- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.share` "Share" · `final.leave` "Leave"
+- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.share` "Share" · `final.leave` "Leave" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make BrainBrawl better." · `feedback.private` "Only the BrainBrawl team reads this."
 
 ### 14. System states
 Mockup: [`states.html`](mockups/states.html)

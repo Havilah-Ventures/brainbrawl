@@ -83,6 +83,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"game_feedback": {
+                  Row: {
+                    "fun": number,"game_id": string,"moment": string | null,"play_again": boolean,"player_id": string,"sent_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "fun": number,"game_id": string,"moment"?: string | null,"play_again": boolean,"player_id": string,"sent_at"?: string
+                  }
+                  Update: {
+                    "fun"?: number,"game_id"?: string,"moment"?: string | null,"play_again"?: boolean,"player_id"?: string,"sent_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_feedback_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "games"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_feedback_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "room_players"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"game_players": {
                   Row: {
                     "best_streak": number,"correct_count": number,"correct_t_ms": number,"first_round_no": number,"game_id": string,"halftime_rank": number | null,"player_id": string,"prev_rank": number | null,"rank": number,"score": number,"streak": number
@@ -325,6 +351,9 @@ isOneToOne: false
                            },
 "submit_answer":
 { Args: { "p_choice": number,"p_round_id": string,"p_user_id": string }; Returns: Json
+                           },
+"submit_feedback":
+{ Args: { "p_fun": number,"p_game_id": string,"p_moment": string,"p_play_again": boolean,"p_user_id": string }; Returns: undefined
                            },
 "transfer_host_if_absent":
 { Args: { "p_room_id": string,"p_user_id": string }; Returns: boolean
