@@ -1334,5 +1334,538 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "geo-0095",
+    "text": "What is the capital of Thailand?",
+    "options": ["Hanoi", "Kuala Lumpur", "Bangkok", "Manila"],
+    "correct": 2,
+    "explanation": "Bangkok's full ceremonial name is one of the longest place names in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bangkok",
+      "quote": "Bangkok, known in Thai as Krung Thep Maha Nakhon and colloquially as Krung Thep, is the capital and largest city of Thailand."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0096",
+    "text": "What is the capital of the Philippines?",
+    "options": ["Cebu City", "Jakarta", "Davao", "Manila"],
+    "correct": 3,
+    "explanation": "Manila sits on Manila Bay, on the island of Luzon.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Manila",
+      "quote": "Manila, officially the City of Manila, is the capital and second-most populous city of the Philippines after Quezon City."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0097",
+    "text": "What is the capital of Vietnam?",
+    "options": ["Ho Chi Minh City", "Da Nang", "Hanoi", "Phnom Penh"],
+    "correct": 2,
+    "explanation": "Ho Chi Minh City is the largest city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hanoi",
+      "quote": "Hanoi ( ha-NOY; Vietnamese: Hà Nội, pronounced [haː˨˩ noj˧˨ʔ] ) is the capital and second-most populous centrally-governed city of Vietnam."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0098",
+    "text": "What is the capital of Malaysia?",
+    "options": ["Singapore", "Penang", "Jakarta", "Kuala Lumpur"],
+    "correct": 3,
+    "explanation": "The Petronas Towers stand in Kuala Lumpur.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kuala_Lumpur",
+      "quote": "Kuala Lumpur (KL), officially the Federal Territory of Kuala Lumpur, is the capital city and a federal territory of Malaysia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0099",
+    "text": "What is the capital of Bangladesh?",
+    "options": ["Chittagong", "Dhaka", "Kolkata", "Kathmandu"],
+    "correct": 1,
+    "explanation": "Dhaka is one of the most densely populated cities on Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dhaka",
+      "quote": "Dhaka (  DAH-kə or   DAK-ə; Bengali: ঢাকা, romanized: Ḍhākā, pronounced [ˈɖʱaka] ), formerly spelled as Dacca, is the capital and largest city of Bangladesh."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0100",
+    "text": "What is the capital of Nepal?",
+    "options": ["Pokhara", "Thimphu", "Kathmandu", "Lhasa"],
+    "correct": 2,
+    "explanation": "Kathmandu lies in a valley in the Himalayas.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kathmandu",
+      "quote": "Kathmandu is the capital and largest city of Nepal, situated in the central part of the country within the Kathmandu Valley."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0101",
+    "text": "What is the capital of Iran?",
+    "options": ["Isfahan", "Baghdad", "Tehran", "Shiraz"],
+    "correct": 2,
+    "explanation": "Tehran sits below the Alborz mountains.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tehran",
+      "quote": "Tehran is the capital and largest city of Iran."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0102",
+    "text": "What is the capital of Iraq?",
+    "options": ["Basra", "Mosul", "Damascus", "Baghdad"],
+    "correct": 3,
+    "explanation": "Baghdad stands on the River Tigris.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Baghdad",
+      "quote": "Baghdad is the capital and largest city of Iraq."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0103",
+    "text": "What is the capital of the United Arab Emirates?",
+    "options": ["Dubai", "Abu Dhabi", "Sharjah", "Doha"],
+    "correct": 1,
+    "explanation": "Dubai is the largest city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Abu_Dhabi",
+      "quote": "Abu Dhabi is the capital city of the United Arab Emirates (UAE), and of the Emirate of Abu Dhabi, the seat of the Abu Dhabi Central Capital District and the UAE's second-most populous city, after Dubai."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0104",
+    "text": "What is the capital of Peru?",
+    "options": ["Cusco", "Quito", "Lima", "La Paz"],
+    "correct": 2,
+    "explanation": "Lima was founded by the Spanish in 1535.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lima",
+      "quote": "Lima is the capital and largest city of Peru, as well as a primate city."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0105",
+    "text": "What is the capital of Colombia?",
+    "options": ["Medellín", "Cali", "Caracas", "Bogotá"],
+    "correct": 3,
+    "explanation": "Bogotá sits high in the Andes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bogot%C3%A1",
+      "quote": "Bogotá (, also UK: , US: , Spanish pronunciation: [boɣoˈta] ) is the capital and largest city of Colombia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0106",
+    "text": "What is the capital of Chile?",
+    "options": ["Valparaíso", "Lima", "Santiago", "Montevideo"],
+    "correct": 2,
+    "explanation": "Santiago lies in a valley below the Andes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Santiago",
+      "quote": "Santiago ( SAN-tee-AH-goh, US also  SAHN-; Spanish: [sanˈtjaɣo]), also known as Santiago de Chile (Spanish: [sanˈtjaɣo ðe ˈtʃile] ), is the capital and largest city of Chile and one of the largest cities in the Americas."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0107",
+    "text": "What is the capital of Cuba?",
+    "options": ["Havana", "Santiago de Cuba", "Kingston", "San Juan"],
+    "correct": 0,
+    "explanation": "Havana's old town is a UNESCO World Heritage Site.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Havana",
+      "quote": "Havana ( hə-VAN-ə, US also  hə-VAH-nə; Spanish: La Habana [la aˈβana] ) is the capital and largest city of Cuba."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0108",
+    "text": "What is the capital of Poland?",
+    "options": ["Kraków", "Gdańsk", "Warsaw", "Prague"],
+    "correct": 2,
+    "explanation": "Warsaw stands on the River Vistula.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Warsaw",
+      "quote": "Warsaw, officially the Capital City of Warsaw, is the capital and most populous city of Poland."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0109",
+    "text": "What is the capital of Sweden?",
+    "options": ["Stockholm", "Oslo", "Gothenburg", "Copenhagen"],
+    "correct": 0,
+    "explanation": "Stockholm is built on 14 islands.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Stockholm",
+      "quote": "Stockholm (; Swedish: [ˈstɔ̂kː(h)ɔlm] ) is the capital and most populous city of Sweden, as well as the largest urban area in the Nordic countries."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0110",
+    "text": "What is the capital of Norway?",
+    "options": ["Oslo", "Bergen", "Stockholm", "Helsinki"],
+    "correct": 0,
+    "explanation": "Oslo sits at the head of the Oslofjord.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Oslo",
+      "quote": "Oslo is the capital and largest city of Norway."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0111",
+    "text": "What is the capital of Portugal?",
+    "options": ["Porto", "Madrid", "Faro", "Lisbon"],
+    "correct": 3,
+    "explanation": "Lisbon is one of the oldest cities in Western Europe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lisbon",
+      "quote": "Lisbon (  LIZ-bən; Portuguese: Lisboa [liʒˈβoɐ] ) is the capital and most populous city of Portugal, with an estimated population of 658,236 as of 2025, within its administrative limits and 3,353,000 within the metropolis, as of 2025."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0112",
+    "text": "What is the capital of Greece?",
+    "options": ["Athens", "Thessaloniki", "Sparta", "Corinth"],
+    "correct": 0,
+    "explanation": "The Acropolis overlooks Athens.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Athens",
+      "quote": "Athens is the capital and largest city of Greece."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0113",
+    "text": "What is the capital of Ukraine?",
+    "options": ["Lviv", "Kyiv", "Odesa", "Kharkiv"],
+    "correct": 1,
+    "explanation": "Kyiv lies on the Dnieper River.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kyiv",
+      "quote": "Kyiv, also spelt Kiev, is the capital and most populous city of Ukraine."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0114",
+    "text": "What is the capital of Fiji?",
+    "options": ["Suva", "Nadi", "Apia", "Port Moresby"],
+    "correct": 0,
+    "explanation": "Suva is on Fiji's largest island, Viti Levu.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Suva",
+      "quote": "Suva (Fijian: [ˈsuβa]  SOO-vuh, Fiji Hindi: सुवा) is the capital and most populous settlement of Fiji."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0115",
+    "text": "What is the capital of Papua New Guinea?",
+    "options": ["Lae", "Port Moresby", "Suva", "Honiara"],
+    "correct": 1,
+    "explanation": "More than 800 languages are spoken in Papua New Guinea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Port_Moresby",
+      "quote": "Port Moresby ( ; Tok Pisin: Pot Mosbi), also referred to as Pom City or simply Moresby, is the capital and largest city of Papua New Guinea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0116",
+    "text": "Which South American country has two capitals, La Paz and Sucre?",
+    "options": ["Peru", "Ecuador", "Paraguay", "Bolivia"],
+    "correct": 3,
+    "explanation": "Sucre is the constitutional capital.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bolivia",
+      "quote": "The seat of government is La Paz, which contains the executive, legislative, and electoral branches of government, while the constitutional capital is Sucre, the seat of the judiciary."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0117",
+    "text": "Which country has the most people in the world?",
+    "options": ["China", "The United States", "Indonesia", "India"],
+    "correct": 3,
+    "explanation": "India passed China around 2023.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/India",
+      "quote": "It is the world's seventh-largest country by area and its most populous."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0118",
+    "text": "Lake Baikal, the world's deepest lake, is in which country?",
+    "options": ["Russia", "Mongolia", "Kazakhstan", "China"],
+    "correct": 0,
+    "explanation": "It holds about a fifth of the world's unfrozen fresh water.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+      "quote": "Lake Baikal is a rift lake and the deepest lake in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0119",
+    "text": "Which is the largest lake in South America by volume, on the border of Peru and Bolivia?",
+    "options": ["Lake Maracaibo", "Lake Nicaragua", "Lake Poopó", "Lake Titicaca"],
+    "correct": 3,
+    "explanation": "It lies about 3,800 metres above sea level.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lake_Titicaca",
+      "quote": "Titicaca is the largest lake in South America, both in terms of the volume of water and surface area."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0120",
+    "text": "What is the highest mountain in South America?",
+    "options": ["Chimborazo", "Aconcagua", "Huascarán", "Ojos del Salado"],
+    "correct": 1,
+    "explanation": "Aconcagua is in Argentina, in the Andes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aconcagua",
+      "quote": "With a summit elevation of 6,967.15 metres (22,858.1 feet), it is the highest mountain outside Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0121",
+    "text": "What is the highest mountain in North America?",
+    "options": ["Mount Logan", "Denali", "Mount Whitney", "Pico de Orizaba"],
+    "correct": 1,
+    "explanation": "It was formerly called Mount McKinley.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Denali",
+      "quote": "Denali ( də-NAH-lee; Koyukon: Deenaalee), federally designated as Mount McKinley, is the highest mountain peak in North America, with a summit elevation of 20,310 feet (6,190 m) above sea level."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0122",
+    "text": "Which giant rock in central Australia is sacred to its Aboriginal owners?",
+    "options": ["Uluru", "Kata Tjuta", "Ayers Peak", "Mount Kosciuszko"],
+    "correct": 0,
+    "explanation": "It was also called Ayers Rock.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Uluru",
+      "quote": "Uluru is sacred to the Pitjantjatjara, the Aboriginal people of the area, one of the groups collectively known as the Aṉangu."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0123",
+    "text": "Which strait separates Europe from Africa at its narrowest point?",
+    "options": [
+      "The Bosphorus",
+      "The Strait of Gibraltar",
+      "The Strait of Hormuz",
+      "The Bab-el-Mandeb"
+    ],
+    "correct": 1,
+    "explanation": "Spain and Morocco face each other across it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
+      "quote": "The Strait of Gibraltar, also known as the Straits of Gibraltar, is a strait that connects the Atlantic Ocean to the Mediterranean Sea and separates Europe from Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0124",
+    "text": "Which canal connects the Mediterranean Sea and the Red Sea?",
+    "options": ["The Panama Canal", "The Kiel Canal", "The Corinth Canal", "The Suez Canal"],
+    "correct": 3,
+    "explanation": "It opened in 1869.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Suez_Canal",
+      "quote": "The Suez Canal (; Egyptian Arabic: قناة السويس, Qanāt as-Suwais) is an artificial sea-level waterway in Egypt, connecting the Mediterranean Sea to the Red Sea through the Isthmus of Suez and dividing Africa and Asia (and by extension, the Sinai Peninsula from the rest of Egypt)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0125",
+    "text": "The Mekong River flows into the sea in which country?",
+    "options": ["Thailand", "Vietnam", "Cambodia", "Myanmar"],
+    "correct": 1,
+    "explanation": "The Mekong starts on the Tibetan Plateau.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mekong",
+      "quote": "Downstream from the Golden Triangle, the river flows for a further 2,600 km (1,600 mi) through Laos, Thailand, and Cambodia before entering the South China Sea via a complex delta system in Vietnam."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0126",
+    "text": "The Danube flows into which sea?",
+    "options": ["The Baltic Sea", "The Black Sea", "The North Sea", "The Adriatic Sea"],
+    "correct": 1,
+    "explanation": "It passes through four capital cities.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Danube",
+      "quote": "It flows through Central and Southeastern Europe, from the Black Forest of Germany south through the Danube Delta in Romania into the Black Sea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0127",
+    "text": "Which archipelago in Ecuador inspired Darwin's theory of evolution?",
+    "options": [
+      "The Falkland Islands",
+      "The Canary Islands",
+      "Easter Island",
+      "The Galápagos Islands"
+    ],
+    "correct": 3,
+    "explanation": "Giant tortoises live there.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands",
+      "quote": "The Galápagos are famous for their large number of endemic species, which were studied by Charles Darwin in the 1830s and inspired his theory of evolution by means of natural selection."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0128",
+    "text": "Easter Island, famous for its giant moai statues, belongs to which country?",
+    "options": ["Peru", "Chile", "New Zealand", "Ecuador"],
+    "correct": 1,
+    "explanation": "The Rapa Nui people carved the statues.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Easter_Island",
+      "quote": "Easter Island (Spanish: Isla de Pascua, [ˈisla ðe ˈpaskwa]; Rapa Nui: Rapa Nui, [ˈɾapa ˈnu.i]) is an island and special territory of Chile in the southeastern Pacific Ocean, at the southeasternmost point of the Polynesian Triangle in Oceania."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0129",
+    "text": "What is the largest island in the Mediterranean Sea?",
+    "options": ["Sicily", "Sardinia", "Cyprus", "Crete"],
+    "correct": 0,
+    "explanation": "Mount Etna is on Sicily.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sicily",
+      "quote": "With over 4.7 million inhabitants, including 1.2 million in and around the capital city of Palermo, it is both the largest and most populous island in the Mediterranean Sea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0130",
+    "text": "Which country is made up of more than 17,000 islands?",
+    "options": ["Indonesia", "The Philippines", "Japan", "Malaysia"],
+    "correct": 0,
+    "explanation": "Indonesia stretches between the Indian and Pacific Oceans.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Indonesia",
+      "quote": "Comprising more than 17,000 islands—including Sumatra, Java, Sulawesi, and parts of Borneo and New Guinea—it is the world's largest archipelagic state and the 14th-largest country by area."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0131",
+    "text": "Which line marks the change of date in the middle of the Pacific Ocean?",
+    "options": [
+      "The Prime Meridian",
+      "The Equator",
+      "The International Date Line",
+      "The Tropic of Capricorn"
+    ],
+    "correct": 2,
+    "explanation": "Crossing it westwards moves the calendar forward a day.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Date_Line",
+      "quote": "The International Date Line (IDL) is the line extending between the North and South Poles that is the boundary between one calendar day and the next."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

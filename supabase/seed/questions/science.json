@@ -1320,5 +1320,477 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "sc-0094",
+    "text": "Which Arab scientist, born around 965 in Basra, is called the \"father of modern optics\"?",
+    "options": ["Ibn al-Haytham", "Ibn Sina", "Al-Biruni", "Al-Razi"],
+    "correct": 0,
+    "explanation": "His \"Book of Optics\" explained that we see light entering the eye.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ibn_al-Haytham",
+      "quote": "Referred to as \"the father of modern optics\", he made significant contributions to the principles of optics and visual perception in particular."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0095",
+    "text": "Which Persian scholar wrote \"The Canon of Medicine\", used in schools for centuries?",
+    "options": ["Ibn Sina (Avicenna)", "Al-Khwarizmi", "Omar Khayyam", "Ibn Battuta"],
+    "correct": 0,
+    "explanation": "It was a standard medical text in Europe and the Islamic world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Canon_of_Medicine",
+      "quote": "The Canon of Medicine (Arabic: القانون في الطب, romanized: al-Qānūn fī l-ṭibb) is an encyclopedia of medicine in five books compiled by Ibn Sina (ابن سینا, Avicenna) and completed in 1025."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0096",
+    "text": "The word \"algebra\" comes from a book by which Persian mathematician?",
+    "options": ["Omar Khayyam", "Al-Khwarizmi", "Ibn Sina", "Euclid"],
+    "correct": 1,
+    "explanation": "The word \"algorithm\" also comes from his name.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Al-Khwarizmi",
+      "quote": "His popularizing treatise on algebra, compiled between 813 and 833 as Al-Jabr (The Compendious Book on Calculation by Completion and Balancing), presented the first systematic solution of linear and quadratic equations."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0097",
+    "text": "Which Chinese scientist won the 2015 Nobel Prize for discovering a malaria medicine, artemisinin?",
+    "options": ["Chien-Shiung Wu", "Yang Chen-Ning", "Qian Xuesen", "Tu Youyou"],
+    "correct": 3,
+    "explanation": "She found it in a traditional Chinese herbal remedy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tu_Youyou",
+      "quote": "She discovered artemisinin and dihydroartemisinin, used to treat malaria; these discoveries were a breakthrough in twentieth-century tropical medicine, saving millions of lives in South China, Southeast Asia, Africa, and South America."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0098",
+    "text": "Which self-taught Indian mathematician worked with G. H. Hardy at Cambridge?",
+    "options": ["Aryabhata", "Srinivasa Ramanujan", "C. V. Raman", "Brahmagupta"],
+    "correct": 1,
+    "explanation": "1729 is known as the Hardy–Ramanujan number.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan",
+      "quote": "Recognising Ramanujan's work as extraordinary, Hardy arranged for him to travel to Cambridge."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0099",
+    "text": "Which Indian physicist won the 1930 Nobel Prize for discovering how light scatters?",
+    "options": ["Srinivasa Ramanujan", "Homi Bhabha", "C. V. Raman", "Satyendra Nath Bose"],
+    "correct": 2,
+    "explanation": "The effect is called Raman scattering.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/C._V._Raman",
+      "quote": "In 1930, Raman received the Nobel Prize in Physics \"for his work on the scattering of light and for the discovery of the effect named after him\" and became the first Asian and non-White person to receive a Nobel Prize in Physics."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0100",
+    "text": "Bosons, a type of particle, are named after which Indian physicist?",
+    "options": ["C. V. Raman", "Homi Bhabha", "Subrahmanyan Chandrasekhar", "Satyendra Nath Bose"],
+    "correct": 3,
+    "explanation": "He worked with Albert Einstein on Bose–Einstein statistics.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose",
+      "quote": "The eponymous particles class described by Bose's statistics, bosons, were named by Paul Dirac."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0101",
+    "text": "Which Polish astronomer proposed that the Earth goes around the Sun?",
+    "options": ["Galileo Galilei", "Johannes Kepler", "Tycho Brahe", "Nicolaus Copernicus"],
+    "correct": 3,
+    "explanation": "His book was published in 1543, the year he died.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus",
+      "quote": "Nicolaus Copernicus (19 February 1473 – 24 May 1543) was a Renaissance polymath who formulated a model of the universe that placed the Sun rather than Earth at its center."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0102",
+    "text": "Which German astronomer worked out the laws of planetary motion?",
+    "options": ["Johannes Kepler", "Nicolaus Copernicus", "Isaac Newton", "Tycho Brahe"],
+    "correct": 0,
+    "explanation": "Kepler showed that planets move in ellipses.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Johannes_Kepler",
+      "quote": "He is a key figure in the 17th-century Scientific Revolution, best known for his laws of planetary motion, and his books Astronomia nova, Harmonice Mundi, and Epitome Astronomiae Copernicanae."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0103",
+    "text": "Which Italian scientist used a telescope to discover four moons of Jupiter in 1610?",
+    "options": ["Galileo Galilei", "Giovanni Cassini", "Nicolaus Copernicus", "Leonardo da Vinci"],
+    "correct": 0,
+    "explanation": "They are called the Galilean moons.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Galilean_moons",
+      "quote": "The Galilean moons are named after Galileo Galilei, who observed them in either December 1609 or January 1610, and recognized them as satellites of Jupiter in March 1610; they remained the only known moons of Jupiter until the discovery of the fifth largest moon of Jupiter Amalthea in 1892."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0104",
+    "text": "Whose X-ray image \"Photo 51\" was key to discovering the structure of DNA?",
+    "options": ["Marie Curie", "Dorothy Hodgkin", "Barbara McClintock", "Rosalind Franklin"],
+    "correct": 3,
+    "explanation": "Watson and Crick used her data in 1953.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Photo_51",
+      "quote": "Photo 51 is a 1952 X-ray based fiber diffraction image of a paracrystalline gel composed of DNA fiber taken at King's College London by Rosalind Franklin and her PhD student Raymond Gosling while working in Sir John Randall's group; Maurice Wilkins later shared the image with James Watson without their permission."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0105",
+    "text": "What shape is the DNA molecule?",
+    "options": ["A single ring", "A cube", "A double helix", "A flat sheet"],
+    "correct": 2,
+    "explanation": "Its two strands twist around each other.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/DNA",
+      "quote": "These two long strands coil around each other, in the shape of a double helix."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0106",
+    "text": "Which monk's experiments with pea plants founded the science of genetics?",
+    "options": ["Gregor Mendel", "Charles Darwin", "Louis Pasteur", "Carl Linnaeus"],
+    "correct": 0,
+    "explanation": "He worked in a monastery in Brno, now in the Czech Republic.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gregor_Mendel",
+      "quote": "Mendel was born in a German-speaking family in the Silesian part of the Austrian Empire (today's Czech Republic) and gained posthumous recognition as the founder of the modern science of genetics."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0107",
+    "text": "Which Swedish botanist created the two-part Latin naming system for living things?",
+    "options": ["Gregor Mendel", "Carl Linnaeus", "Anders Celsius", "Alfred Nobel"],
+    "correct": 1,
+    "explanation": "Humans are named Homo sapiens in his system.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Carl_Linnaeus",
+      "quote": "Carl Linnaeus (23 May 1707 – 10 January 1778), also known after ennoblement in 1761 as Carl von Linné, was a Swedish biologist and physician who formalised binomial nomenclature, the modern system of naming organisms."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0108",
+    "text": "Which German scientist proposed continental drift in 1912?",
+    "options": ["Alfred Wegener", "Albert Einstein", "Alexander von Humboldt", "Max Planck"],
+    "correct": 0,
+    "explanation": "He suggested the continents were once joined together.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Alfred_Wegener",
+      "quote": "During his lifetime he was primarily known for his achievements in meteorology and as a pioneer of polar research, but today he is most remembered as the originator of the continental drift hypothesis by suggesting in 1912 that the continents are slowly drifting around the Earth (German: Kontinentalverschiebung)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0109",
+    "text": "What is the name of the supercontinent that broke apart about 200 million years ago?",
+    "options": ["Pangaea", "Gondwana", "Atlantis", "Laurasia"],
+    "correct": 0,
+    "explanation": "Its name means \"all lands\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pangaea",
+      "quote": "Pangaea or Pangea ( pan-JEE-ə) was a supercontinent that existed during the late Paleozoic and early Mesozoic eras."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0110",
+    "text": "Which New Zealand-born physicist discovered the atomic nucleus?",
+    "options": ["Niels Bohr", "J. J. Thomson", "Ernest Rutherford", "James Chadwick"],
+    "correct": 2,
+    "explanation": "He is often called the father of nuclear physics.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ernest_Rutherford",
+      "quote": "In 1911, he theorised that atoms have their charge concentrated in a very small nucleus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0111",
+    "text": "Which Danish physicist created a famous model of the atom with electrons in orbits?",
+    "options": ["Ernest Rutherford", "Niels Bohr", "Max Planck", "Werner Heisenberg"],
+    "correct": 1,
+    "explanation": "He won the Nobel Prize in Physics in 1922.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Niels_Bohr",
+      "quote": "Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0112",
+    "text": "Which Chinese-American physicist's experiment showed that nature can tell left from right?",
+    "options": ["Tu Youyou", "Chien-Shiung Wu", "Lise Meitner", "Maria Goeppert Mayer"],
+    "correct": 1,
+    "explanation": "It is known as the Wu experiment.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chien-Shiung_Wu",
+      "quote": "She is best known for conducting the Wu experiment, which proved that parity is not conserved."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0113",
+    "text": "Which British physicist wrote \"A Brief History of Time\"?",
+    "options": ["Roger Penrose", "Brian Cox", "Paul Dirac", "Stephen Hawking"],
+    "correct": 3,
+    "explanation": "The book was published in 1988.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Stephen_Hawking",
+      "quote": "His book A Brief History of Time appeared on the Sunday Times bestseller list for a record-breaking 237 weeks."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0114",
+    "text": "Which particle, sometimes called the \"God particle\", was found at CERN in 2012?",
+    "options": ["The neutrino", "The quark", "The Higgs boson", "The electron"],
+    "correct": 2,
+    "explanation": "It was found in 2012 at the Large Hadron Collider.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Higgs_boson",
+      "quote": "In the media, the Higgs boson has often been called the \"God particle\" after the 1993 book The God Particle by Nobel Laureate Leon M."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0115",
+    "text": "The Large Hadron Collider lies under the border of which two countries?",
+    "options": [
+      "Germany and Austria",
+      "Italy and France",
+      "Belgium and the Netherlands",
+      "France and Switzerland"
+    ],
+    "correct": 3,
+    "explanation": "It is a ring 27 kilometres around.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
+      "quote": "It lies in a tunnel approximately 27 kilometres (17 mi) in circumference and as deep as 175 metres (574 ft) beneath the France–Switzerland border near Geneva."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0116",
+    "text": "The word \"tsunami\" comes from which language?",
+    "options": ["Japanese", "Hawaiian", "Malay", "Indonesian"],
+    "correct": 0,
+    "explanation": "It means \"harbour wave\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "quote": "A tsunami ( (t)soo-NAH-mee, (t)suu-; from Japanese: 津波, lit. 'harbour wave', pronounced [tsɯnami]) is a series of waves in a water body caused by the displacement of a large volume of water, generally in an ocean or a large lake."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0117",
+    "text": "What is a seasonal wind that brings heavy rain to South Asia called?",
+    "options": ["A typhoon", "A monsoon", "A tornado", "A sirocco"],
+    "correct": 1,
+    "explanation": "The word comes from Arabic \"mawsim\", meaning season.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Monsoon",
+      "quote": "A monsoon () is traditionally a seasonal reversing wind accompanied by corresponding changes in precipitation, but the term is now used to describe seasonal changes in atmospheric circulation and precipitation associated with annual latitudinal oscillation of the Intertropical Convergence Zone, specifically between its limits to the north and south of the equator."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0118",
+    "text": "What are the northern lights also called?",
+    "options": ["The Milky Way", "The aurora borealis", "The zodiacal light", "St. Elmo's fire"],
+    "correct": 1,
+    "explanation": "The southern lights are the aurora australis.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aurora",
+      "quote": "In the Arctic they are called the northern lights or aurora borealis; in the Antarctic, the term southern lights or aurora australis is used."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0119",
+    "text": "What do we call a powerful tropical storm in the western Pacific?",
+    "options": ["A hurricane", "A tornado", "A blizzard", "A typhoon"],
+    "correct": 3,
+    "explanation": "In the Atlantic the same storm is called a hurricane.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "quote": "A typhoon is the same thing which occurs in the northwestern Pacific Ocean."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0120",
+    "text": "Which scale is used to measure the strength of tornadoes, from EF0 to EF5?",
+    "options": [
+      "The Richter scale",
+      "The Beaufort scale",
+      "The Enhanced Fujita scale",
+      "The Saffir–Simpson scale"
+    ],
+    "correct": 2,
+    "explanation": "It is named after Japanese-American scientist Ted Fujita.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Enhanced_Fujita_scale",
+      "quote": "The Enhanced Fujita scale (abbreviated EF-Scale) is a scale that rates tornado intensity based on the severity of the damage a tornado causes."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0121",
+    "text": "Which tiny animals build coral reefs?",
+    "options": ["Starfish", "Sea urchins", "Coral polyps", "Jellyfish"],
+    "correct": 2,
+    "explanation": "The Great Barrier Reef is the largest coral reef system.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coral_reef",
+      "quote": "Reefs are formed of colonies of coral polyps held together by calcium carbonate."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0122",
+    "text": "Which gas, released by burning fossil fuels, is the main cause of human-made climate change?",
+    "options": ["Oxygen", "Helium", "Nitrogen", "Carbon dioxide"],
+    "correct": 3,
+    "explanation": "Methane is another important greenhouse gas.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Climate_change",
+      "quote": "Earth's atmosphere now has roughly 50% more carbon dioxide, the main gas driving global warming, than it did at the end of the pre-industrial era, reaching levels not seen for millions of years."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0123",
+    "text": "Which scientist gave his name to the temperature scale where water freezes at 0 and boils at 100?",
+    "options": ["Daniel Fahrenheit", "Lord Kelvin", "Anders Celsius", "Isaac Newton"],
+    "correct": 2,
+    "explanation": "His first version ran the other way, with 0 for boiling.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Anders_Celsius",
+      "quote": "He founded the Uppsala Astronomical Observatory in 1741, and in 1742 proposed (an inverted form of) the centigrade temperature scale, which was later renamed Celsius in his honour."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0124",
+    "text": "Which Indian space mission made India the first Asian country to reach Mars orbit, in 2014?",
+    "options": ["Chandrayaan-1", "Gaganyaan", "Aditya-L1", "Mangalyaan"],
+    "correct": 3,
+    "explanation": "It is also called the Mars Orbiter Mission.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "quote": "It made India the first Asian nation to reach Martian orbit."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0125",
+    "text": "Which country's Chang'e missions have landed on the Moon, including its far side?",
+    "options": ["China", "Japan", "India", "Russia"],
+    "correct": 0,
+    "explanation": "Chang'e 4 made the first landing on the far side in 2019.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chinese_Lunar_Exploration_Program",
+      "quote": "Chang'e 4 (2019) made the world's first landing on the far side of the Moon; its Yutu-2 became the longest-lived lunar rover."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sc-0126",
+    "text": "Which Japanese probe, Hayabusa, brought back samples from what kind of object?",
+    "options": ["An asteroid", "A comet", "The Moon", "Mars"],
+    "correct": 0,
+    "explanation": "Hayabusa means \"peregrine falcon\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hayabusa",
+      "quote": "Hayabusa (Japanese: はやぶさ; \"Peregrine falcon\") was a robotic spacecraft developed by the Japan Aerospace Exploration Agency (JAXA) to return a sample of material from a small near-Earth asteroid named 25143 Itokawa to Earth for further analysis."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]
