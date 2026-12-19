@@ -58,7 +58,7 @@ Phases are milestones, not calendar dates. The quality bar (RLS, server authorit
 - Round reveal with score animation and live leaderboard
 - Final podium, awards (Brainiac, Speed Demon, Comeback King, Unlucky Genius), rematch, shareable result card
 - Late-join and reconnect handling
-- 10 launch categories: General Knowledge, Sports, Music, Movies & TV, Science, Geography, History, Fun & Weird, Maths, Words ([ADR-0016](adr/0016-school-subject-categories.md))
+- 11 live categories: General Knowledge, Sports, Music, Movies & TV, Science, Tech & Innovation, Geography, History, Civics & World, Faith & Beliefs, Fun & Weird ([ADR-0017](adr/0017-faith-civics-tech-categories.md)); Maths and Words are designed but paused ([ADR-0016](adr/0016-school-subject-categories.md))
 
 **Out of scope until a later phase:** player accounts, photo uploads, avatar builder, AI generation, extra modes and arenas, spectators, chat, matchmaking, payments, native apps, 3D.
 

@@ -126,6 +126,9 @@ export const en = {
   'category.geography': 'Geography',
   'category.history': 'History',
   'category.funWeird': 'Fun & Weird',
+  'category.faith': 'Faith & Beliefs',
+  'category.civics': 'Civics & World',
+  'category.tech': 'Tech & Innovation',
 
   'lobby.code.label': 'Room code',
   'lobby.title.player': "You're in, {name}!",

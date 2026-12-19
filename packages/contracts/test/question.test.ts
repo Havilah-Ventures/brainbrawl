@@ -16,9 +16,9 @@ const valid = {
 };
 
 describe('categories', () => {
-  it('has the eight launch categories, each with its own ref prefix', () => {
-    expect(CATEGORY_IDS).toHaveLength(8);
-    expect(new Set(Object.values(QUESTION_REF_PREFIX)).size).toBe(8);
+  it('has the eleven categories, each with its own ref prefix', () => {
+    expect(CATEGORY_IDS).toHaveLength(11);
+    expect(new Set(Object.values(QUESTION_REF_PREFIX)).size).toBe(11);
   });
 });
 

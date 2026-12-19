@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
-/** The eight launch categories (strategy §Phase 1). Display names are UI copy: `category.{id}`. */
+/**
+ * The categories (strategy §Phase 1; faith, civics and tech from ADR-0017). New ones go at the end,
+ * since this order is each category's stored sort. Display names are UI copy: `category.{id}`.
+ */
 export const CATEGORY_IDS = [
   'general',
   'sports',
@@ -10,6 +13,9 @@ export const CATEGORY_IDS = [
   'geography',
   'history',
   'fun-weird',
+  'faith',
+  'civics',
+  'tech',
 ] as const;
 export const CategoryId = z.enum(CATEGORY_IDS);
 export type CategoryId = z.infer<typeof CategoryId>;
@@ -24,6 +30,9 @@ export const QUESTION_REF_PREFIX = {
   geography: 'geo',
   history: 'hi',
   'fun-weird': 'fw',
+  faith: 'fb',
+  civics: 'cv',
+  tech: 'te',
 } as const satisfies Record<CategoryId, string>;
 
 export const Difficulty = z.enum(['easy', 'medium', 'hard']);

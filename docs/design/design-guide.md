@@ -352,7 +352,7 @@ Sheet: [`mockups/components.html`](mockups/components.html). Styles live in [`mo
 | **Toast** | Info, success, error, reconnecting | Polite live region; errors use `role="alert"`. Never the only copy of important information |
 | **Dialog** | Remove player | Only for hard-to-undo actions. The safe choice comes first and gets focus; Escape cancels |
 
-**Icons:** generic UI icons come from **Lucide** (ISC licence, free, the shadcn/ui default). The brand mark, answer shapes and the eight category icons stay custom SVG.
+**Icons:** generic UI icons come from **Lucide** (ISC licence, free, the shadcn/ui default). The brand mark, answer shapes and the category icons stay custom SVG (today the app uses Lucide icons for every category; ADR-0017's are BookOpen, Scale and Cpu).
 
 **Copy keys** introduced here: `lobby.code.label` "Room code" · `lobby.copy` "Copy" · `lobby.share` "Share invite" · `lobby.waiting` "Waiting for players…" · `lobby.ready` "Ready" · `lobby.reconnecting` "Reconnecting…" · `lobby.needPlayers` "Need {n} players" · `join.code.notFound` "No room with that code. Check it with your host." · `join.nickname.label` "Your name" · `join.nickname.hint` "This is what everyone sees. No real names needed." · `join.nickname.rejected` "Let's pick a different name." · `setup.familyFriendly.on` "Questions suitable for all ages" · `setup.familyFriendly.off` "Off: questions may suit adults only" · `host.remove.title` "Remove {name}?" · `host.remove.body` "They'll leave the room and can't rejoin this game." · `host.remove.cancel` "Keep" · `host.remove.confirm` "Remove" · `toast.reconnecting` "Reconnecting…" / "Hang tight. Your score is safe." · `toast.copied` "Code copied"
 
@@ -424,7 +424,7 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 Mockup: [`flow-host.html`](mockups/flow-host.html)
 
 - **Purpose:** pick the game in seconds, or accept the defaults and go.
-- **Layout (scrolls, button pinned):** categories (8 chips, 2 columns, "Select all") → difficulty → questions → time per question → family-friendly → time estimate → *Open the room*.
+- **Layout (scrolls, button pinned):** categories (11 chips, 2 columns, "Select all"; Tech, Civics and Faith from ADR-0017) → difficulty → questions → time per question → family-friendly → time estimate → *Open the room*.
 - **Defaults:** General Knowledge (broad, and quick to change) · Mixed · 10 questions · 20 s · family-friendly on. A host can tap *Open the room* without touching anything.
 - **Behaviour:** at least one category stays selected; tapping the last one shows "Pick at least one category". The time estimate updates live. Settings stay editable from the lobby until the game starts.
 - **Copy:** `setup.host.title` "Set up your brawl" · `setup.host.categories` "Categories" · `setup.host.selectAll` "Select all" · `setup.host.minOne` "Pick at least one category" · `setup.host.difficulty` "Difficulty" (`easy` / `mixed` / `hard`) · `setup.host.questions` "Questions" · `setup.host.time` "Time per question" · `setup.host.estimate` "About {min} minutes · {n} questions" · `setup.host.submit` "Open the room"

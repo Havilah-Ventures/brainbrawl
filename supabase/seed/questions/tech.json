@@ -1,0 +1,836 @@
+[
+  {
+    "ref": "te-0001",
+    "text": "What does \"www\" stand for at the start of a web address?",
+    "options": ["World Wireless Web", "World Wide Web", "Wide Web World", "Web of World Words"],
+    "correct": 1,
+    "explanation": "The World Wide Web is the system of linked pages that we browse on the internet.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+      "quote": "The World Wide Web (also known as WWW, W3, or simply the Web) is a global interconnected information system that enables content sharing over the Internet."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0002",
+    "text": "Which company makes the Windows operating system?",
+    "options": ["Apple", "Microsoft", "Google", "IBM"],
+    "correct": 1,
+    "explanation": "Microsoft released the first version of Windows in 1985.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Windows",
+      "quote": "The first version of Windows, Windows 1.0, was released on November 20, 1985, as a graphical operating system shell for MS-DOS in response to growing interest in graphical user interfaces (GUIs)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0003",
+    "text": "Which company develops the Android operating system for phones?",
+    "options": ["Apple", "Google", "Microsoft", "Samsung"],
+    "correct": 1,
+    "explanation": "Android is developed by Google and runs on most of the world's smartphones.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+      "quote": "Android is an operating system developed by Google, designed primarily for smartphones and tablets (touchscreen-based mobile devices originally; later for other devices, such as TVs), based on a modified version of the Linux kernel and other open-source software."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0004",
+    "text": "Who founded Microsoft with Paul Allen in 1975?",
+    "options": ["Steve Jobs", "Bill Gates", "Mark Zuckerberg", "Larry Page"],
+    "correct": 1,
+    "explanation": "Childhood friends Bill Gates and Paul Allen founded Microsoft in 1975.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Microsoft",
+      "quote": "Founded in 1975 by Bill Gates and Paul Allen to market BASIC interpreters for the Altair 8800, Microsoft rose to dominate the PC operating system market with MS-DOS in the mid-1980s, followed by Windows."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0005",
+    "text": "Who co-founded Apple with Steve Wozniak and Ronald Wayne in 1976?",
+    "options": ["Bill Gates", "Elon Musk", "Jeff Bezos", "Steve Jobs"],
+    "correct": 3,
+    "explanation": "Apple was founded in 1976 to sell Wozniak's Apple I personal computer.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+      "quote": "Founded in 1976 as Apple Computer Company by Steve Jobs, Steve Wozniak, and Ronald Wayne, the company was incorporated by Jobs and Wozniak as Apple Computer, Inc."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0006",
+    "text": "Mark Zuckerberg launched which social network in 2004?",
+    "options": ["Twitter", "Facebook", "Instagram", "YouTube"],
+    "correct": 1,
+    "explanation": "Facebook began in 2004 as a site for Harvard students.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Facebook",
+      "quote": "It was founded in 2004 by Mark Zuckerberg, along with his Harvard College roommates and fellow students Eduardo Saverin, Andrew McCollum, Dustin Moskovitz, and Chris Hughes."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0007",
+    "text": "What does \"USB\" stand for?",
+    "options": [
+      "Universal Serial Bus",
+      "United System Board",
+      "Unified Storage Bank",
+      "Universal Signal Box"
+    ],
+    "correct": 0,
+    "explanation": "USB is the standard plug for connecting and charging devices.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/USB",
+      "quote": "Universal Serial Bus (USB) is an industry standard, developed by USB Implementers Forum (USB-IF), for digital data transmission and power delivery between many types of electronics."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0008",
+    "text": "What does \"CPU\" stand for in a computer?",
+    "options": [
+      "Computer power unit",
+      "Core program utility",
+      "Central processing unit",
+      "Central print unit"
+    ],
+    "correct": 2,
+    "explanation": "The CPU carries out the instructions of a computer program.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Central_processing_unit",
+      "quote": "A central processing unit (CPU), also known as a central processor, main processor, or simply processor, is the primary processor in a computer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0009",
+    "text": "What does Wi-Fi let devices do?",
+    "options": [
+      "Charge without a plug",
+      "Print in colour",
+      "Connect to a network without cables",
+      "Play music louder"
+    ],
+    "correct": 2,
+    "explanation": "Wi-Fi uses radio waves to connect devices to a network and the internet.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+      "quote": "Wi-Fi () is a family of wireless network protocols based on the IEEE 802.11 family of standards, which are commonly used for local area networking of devices and Internet access, allowing nearby digital devices to exchange data by radio waves."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0010",
+    "text": "In computing, how many bits are in one byte?",
+    "options": ["Eight", "Four", "Sixteen", "Ten"],
+    "correct": 0,
+    "explanation": "A byte is a unit of digital information, usually made of eight bits.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Byte",
+      "quote": "The byte is a unit of digital information that  commonly consists of eight bits."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0011",
+    "text": "What does \"HTML\" stand for?",
+    "options": [
+      "High Tech Modern Language",
+      "Home Tool Markup Language",
+      "Hyperlink Text Mode Language",
+      "HyperText Markup Language"
+    ],
+    "correct": 3,
+    "explanation": "HTML is the language used to build web pages.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/HTML",
+      "quote": "Hypertext Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0012",
+    "text": "Which British mathematician helped break the Enigma code and is a father of computer science?",
+    "options": ["Charles Babbage", "Alan Turing", "Isaac Newton", "Tim Berners-Lee"],
+    "correct": 1,
+    "explanation": "Alan Turing's ideas shaped modern computing, and his codebreaking helped win the Second World War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+      "quote": "Alan Mathison Turing (; 23 June 1912 – 7 June 1954) was an English mathematician and logician widely regarded as the father of theoretical computer science."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0013",
+    "text": "ENIAC, completed in 1945, was an early what?",
+    "options": ["Rocket", "Electronic computer", "Radio telescope", "Submarine"],
+    "correct": 1,
+    "explanation": "ENIAC was one of the first programmable, electronic, general-purpose digital computers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/ENIAC",
+      "quote": "ENIAC (; Electronic Numerical  Integrator and Computer) was the first programmable, electronic, general-purpose digital computer, completed in 1945."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0014",
+    "text": "Which Italian inventor is widely credited as the inventor of radio?",
+    "options": ["Nikola Tesla", "Thomas Edison", "Guglielmo Marconi", "Samuel Morse"],
+    "correct": 2,
+    "explanation": "Marconi shared the 1909 Nobel Prize in Physics for his work on wireless telegraphy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Guglielmo_Marconi",
+      "quote": "This led to his being largely credited as the inventor of radio and sharing the 1909 Nobel Prize in Physics with Ferdinand Braun \"in recognition of their contributions to the development of wireless telegraphy.\""
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0015",
+    "text": "Samuel Morse helped develop which communication system?",
+    "options": ["The telephone", "Television", "The telegraph", "Radar"],
+    "correct": 2,
+    "explanation": "Morse code was invented to send messages over the electric telegraph.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Samuel_Morse",
+      "quote": "After establishing his reputation as a portrait painter, Morse, in his middle age, contributed to the invention of a single-wire telegraph system based on European telegraphs."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0016",
+    "text": "Which Scottish inventor first demonstrated a working television, in 1926?",
+    "options": ["John Logie Baird", "Alexander Graham Bell", "James Watt", "Alexander Fleming"],
+    "correct": 0,
+    "explanation": "John Logie Baird gave the first public demonstration of television in London.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/John_Logie_Baird",
+      "quote": "John Logie Baird (; 13 August 1888 – 14 June 1946) was a Scottish inventor, electrical engineer and innovator who demonstrated the world's first mechanical television system on 26 January 1926."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0017",
+    "text": "Nikola Tesla is famous for his work on which kind of electricity supply?",
+    "options": [
+      "Direct current (DC)",
+      "Static electricity",
+      "Alternating current (AC)",
+      "Solar power"
+    ],
+    "correct": 2,
+    "explanation": "Tesla's alternating-current systems power homes around the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+      "quote": "He is known for his contributions to the design of the modern alternating current (AC) electricity supply system."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0018",
+    "text": "What does GPS help your phone work out?",
+    "options": ["Your heart rate", "Tomorrow's weather", "Where you are", "Your battery level"],
+    "correct": 2,
+    "explanation": "GPS uses signals from satellites to find a location anywhere on Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+      "quote": "It is one of the global navigation satellite systems (GNSS) that provide geolocation and time information to a GPS receiver anywhere on or near the Earth where signal quality permits."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0019",
+    "text": "What does a solar panel turn into electricity?",
+    "options": ["Wind", "Sunlight", "Coal", "Rain"],
+    "correct": 1,
+    "explanation": "Solar panels use photovoltaic cells to turn sunlight into electricity.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Solar_panel",
+      "quote": "A solar panel, also known as a solar photovoltaic (PV) module, is a device that converts sunlight into electricity by using multiple solar cells."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0020",
+    "text": "Tesla, the company led by Elon Musk, is best known for making what?",
+    "options": ["Electric cars", "Aeroplanes", "Mobile phones", "Games consoles"],
+    "correct": 0,
+    "explanation": "Tesla designs and makes electric vehicles and batteries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+      "quote": "Headquartered in Austin, Texas, it designs, manufactures, and sells battery electric vehicles (BEVs), stationary battery energy storage devices from home to grid-scale, solar panels, and related products and services."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0021",
+    "text": "What is the name of SpaceX's rocket whose first stage lands itself to be reused?",
+    "options": ["Saturn V", "Falcon 9", "Ariane 5", "Soyuz"],
+    "correct": 1,
+    "explanation": "Falcon 9's first stage flies back and lands so it can fly again.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Falcon_9",
+      "quote": "Falcon 9 is a partially reusable, two-stage-to-orbit, medium-lift launch vehicle designed and manufactured in the United States by SpaceX."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0022",
+    "text": "Which rocket carried the Apollo astronauts to the Moon?",
+    "options": ["Falcon 9", "Atlas V", "Ariane 5", "Saturn V"],
+    "correct": 3,
+    "explanation": "Saturn V remains one of the most powerful rockets ever flown.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Saturn_V",
+      "quote": "The Saturn V is a retired American super heavy-lift launch vehicle developed by NASA under the Apollo program for human exploration of the Moon."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0023",
+    "text": "In which year did the International Space Station receive its first long-term crew?",
+    "options": ["1990", "2000", "2010", "1998"],
+    "correct": 1,
+    "explanation": "People have lived on the ISS without a break since November 2000.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "quote": "Long-term occupancy began with the arrival of the Expedition 1 crew on 2 November 2000, and the ISS has since remained continuously inhabited for 26 years and 46 days, the longest continuous human presence in space."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0024",
+    "text": "The James Webb Space Telescope mainly observes which kind of light?",
+    "options": ["Infrared", "X-rays", "Ultraviolet", "Gamma rays"],
+    "correct": 0,
+    "explanation": "Infrared light lets Webb see through dust and look at very distant galaxies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "quote": "The James Webb Space Telescope (JWST) is a space telescope designed to conduct infrared astronomy."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0025",
+    "text": "Which country landed Chandrayaan-3 near the Moon's south pole in 2023?",
+    "options": ["India", "China", "Japan", "Russia"],
+    "correct": 0,
+    "explanation": "Chandrayaan-3 was a mission of ISRO, the Indian Space Research Organisation.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+      "quote": "Chandrayaan-3 (CHUN-drə-YAHN ; ; from Sanskrit: Chandra, \"Moon\" and yāna, \"craft, vehicle\") is the third mission in the Chandrayaan programme, a series of lunar-exploration missions developed by ISRO."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0026",
+    "text": "Which British engineer is credited with inventing the turbojet engine?",
+    "options": ["James Watt", "Frank Whittle", "Isambard Kingdom Brunel", "George Stephenson"],
+    "correct": 1,
+    "explanation": "Frank Whittle patented the turbojet engine in 1930.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Frank_Whittle",
+      "quote": "He is credited with co-creating the turbojet engine."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0027",
+    "text": "Who invented dynamite, and later founded the Nobel Prizes?",
+    "options": ["Alfred Nobel", "Thomas Edison", "Albert Einstein", "Louis Pasteur"],
+    "correct": 0,
+    "explanation": "Alfred Nobel left most of his fortune to fund the Nobel Prizes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Alfred_Nobel",
+      "quote": "Nobel is known for inventing dynamite, as well as having bequeathed his fortune to establish the Nobel Prizes."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0028",
+    "text": "Louis Pasteur developed which process for making milk safer?",
+    "options": ["Refrigeration", "Pasteurisation", "Fermentation", "Homogenisation"],
+    "correct": 1,
+    "explanation": "Pasteurisation heats food to kill harmful germs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Louis_Pasteur",
+      "quote": "Louis Pasteur (; French: [lwi pastœʁ] ; 27 December 1822 – 28 September 1895) was a Catholic French chemist, pharmacist, and microbiologist renowned for his discoveries of the principles of vaccination, microbial fermentation, and pasteurization, the last of which was named after him."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0029",
+    "text": "Who created the first vaccine, against smallpox, in 1796?",
+    "options": ["Louis Pasteur", "Jonas Salk", "Joseph Lister", "Edward Jenner"],
+    "correct": 3,
+    "explanation": "Edward Jenner used cowpox to protect people against smallpox.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Edward_Jenner",
+      "quote": "Edward Jenner (17 May 1749 – 26 January 1823) was an English physician and scientist who pioneered the concept of vaccines and created the smallpox vaccine, the world's first vaccine."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0030",
+    "text": "What did Wilhelm Röntgen discover in 1895?",
+    "options": ["Radio waves", "X-rays", "Electrons", "Penicillin"],
+    "correct": 1,
+    "explanation": "He won the first Nobel Prize in Physics, in 1901, for discovering X-rays.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen",
+      "quote": "Wilhelm Conrad Röntgen (27 March 1845 – 10 February 1923) was a German experimental physicist who produced and detected electromagnetic radiation in a wavelength range known as X-rays (known as Röntgen rays in many languages)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0031",
+    "text": "Who performed the world's first human heart transplant, in Cape Town in 1967?",
+    "options": ["Christiaan Barnard", "Michael DeBakey", "Joseph Lister", "Charles Drew"],
+    "correct": 0,
+    "explanation": "The South African surgeon Christiaan Barnard led the operation at Groote Schuur Hospital.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Christiaan_Barnard",
+      "quote": "Christiaan Neethling Barnard (8 November 1922 – 2 September 2001) was a South African cardiac surgeon who performed the world's first human-to-human heart transplant operation."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0032",
+    "text": "How does a 3D printer usually build an object?",
+    "options": ["By carving a block", "By folding paper", "Layer by layer", "By blowing glass"],
+    "correct": 2,
+    "explanation": "3D printing adds material in thin layers, guided by a computer design.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/3D_printing",
+      "quote": "plastics, liquids, or powder grains being fused), typically layer by layer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0033",
+    "text": "What is the name of Apple's voice assistant?",
+    "options": ["Alexa", "Siri", "Cortana", "Bixby"],
+    "correct": 1,
+    "explanation": "Siri answers spoken questions on iPhones and other Apple devices.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Siri",
+      "quote": "Siri (  SEER-ee) is an intelligent assistant and chatbot purchased, developed, and popularized by Apple, which is included in the iOS, iPadOS, watchOS, macOS, Apple TV, audioOS, and visionOS operating systems."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0034",
+    "text": "Alexa is the voice assistant made by which company?",
+    "options": ["Apple", "Google", "Microsoft", "Amazon"],
+    "correct": 3,
+    "explanation": "Amazon Alexa first launched on the Amazon Echo smart speaker in 2014.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amazon_Alexa",
+      "quote": "Amazon Alexa, or simply Alexa, is a virtual assistant technology marketed by Amazon and implemented in software applications for smart phones, tablets, wireless smart speakers, and other electronic appliances and at Alexa.com."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0035",
+    "text": "Which company developed ChatGPT?",
+    "options": ["Google", "OpenAI", "Meta", "IBM"],
+    "correct": 1,
+    "explanation": "ChatGPT is an AI chatbot released by OpenAI in November 2022.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/ChatGPT",
+      "quote": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0036",
+    "text": "Which video-sharing website was launched in 2005?",
+    "options": ["Vimeo", "Netflix", "YouTube", "TikTok"],
+    "correct": 2,
+    "explanation": "YouTube was founded in 2005 and bought by Google the next year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/YouTube",
+      "quote": "YouTube was founded on February 14, 2005, by Chad Hurley, Jawed Karim, and Steve Chen, all of whom were former employees at PayPal."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0037",
+    "text": "Which free online encyclopedia, which anyone can edit, launched in 2001?",
+    "options": ["Britannica", "Wikipedia", "Encarta", "Quora"],
+    "correct": 1,
+    "explanation": "Wikipedia is written by volunteers and is one of the most visited websites.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wikipedia",
+      "quote": "Founded by Jimmy Wales and Larry Sanger in 2001, Wikipedia has been hosted since 2003 by the Wikimedia Foundation, an American nonprofit organization funded mainly by donations from readers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0038",
+    "text": "Who co-founded Google with Sergey Brin?",
+    "options": ["Bill Gates", "Jack Dorsey", "Jeff Bezos", "Larry Page"],
+    "correct": 3,
+    "explanation": "Larry Page and Sergey Brin started Google as PhD students at Stanford University.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Google",
+      "quote": "Google was founded in 1998 by American computer scientists Larry Page and Sergey Brin."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0039",
+    "text": "What does \"email\" stand for?",
+    "options": ["Express mail", "External mail", "Electronic mail", "Easy mail"],
+    "correct": 2,
+    "explanation": "Email lets people send messages between computers over a network.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Email",
+      "quote": "Electronic mail (usually shortened to email; alternatively hyphenated e-mail) is a method of transmitting and receiving digital messages using electronic devices over a computer network."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0040",
+    "text": "Which company makes the PlayStation games consoles?",
+    "options": ["Nintendo", "Microsoft", "Sega", "Sony"],
+    "correct": 3,
+    "explanation": "Sony launched the first PlayStation in Japan in 1994.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/PlayStation",
+      "quote": "PlayStation is a video gaming brand owned and produced by Sony Interactive Entertainment (SIE), a subsidiary of Japanese conglomerate Sony."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0041",
+    "text": "What is a QR code?",
+    "options": [
+      "A square barcode read by cameras",
+      "A type of battery",
+      "A computer password",
+      "A computer virus"
+    ],
+    "correct": 0,
+    "explanation": "QR codes were invented in Japan in 1994 to track car parts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/QR_code",
+      "quote": "A QR code, short for quick-response code, is a type of two-dimensional matrix barcode invented in 1994 by Masahiro Hara of the Japanese company Denso Wave for labelling automobile parts."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0042",
+    "text": "What does \"LED\" stand for?",
+    "options": [
+      "Low-energy device",
+      "Light-emitting diode",
+      "Long electric display",
+      "Laser emission diode"
+    ],
+    "correct": 1,
+    "explanation": "LEDs give light when an electric current passes through them.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Light-emitting_diode",
+      "quote": "A light-emitting diode (LED) is an electronic component that uses a semiconductor to emit light when current flows through it."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0043",
+    "text": "Most computer chips are made from which element?",
+    "options": ["Gold", "Copper", "Carbon", "Silicon"],
+    "correct": 3,
+    "explanation": "Silicon is the main material of the integrated circuits in computers and phones.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Silicon",
+      "quote": "Silicon is widely used as a semiconductor material in various electrical devices such as transistors, solar cells, and integrated circuits."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0044",
+    "text": "In computing, what is \"the cloud\"?",
+    "options": [
+      "Weather data",
+      "A type of screen",
+      "Wi-Fi on aeroplanes",
+      "Computers and storage reached over the internet"
+    ],
+    "correct": 3,
+    "explanation": "Cloud computing lets people use remote servers instead of their own machines.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cloud_computing",
+      "quote": "Cloud computing is defined by the International Organization for Standardization (ISO) as \"a paradigm for enabling network access to a scalable and elastic pool of shareable physical or virtual resources with self-service provisioning and administration on demand\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0045",
+    "text": "Which entrepreneur founded the rocket company SpaceX in 2002?",
+    "options": ["Jeff Bezos", "Richard Branson", "Elon Musk", "Bill Gates"],
+    "correct": 2,
+    "explanation": "SpaceX was the first private company to send astronauts to the International Space Station.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/SpaceX",
+      "quote": "SpaceX was founded in 2002 by Elon Musk with the goal of reducing spaceflight costs, improving the reliability of access to outer space for ordinary humans, and colonizing Mars."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0046",
+    "text": "What did Charles Babbage design in the 1800s?",
+    "options": ["A mechanical computer", "A steam train", "A telescope", "A camera"],
+    "correct": 0,
+    "explanation": "Babbage's Analytical Engine had many parts of a modern computer.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Charles_Babbage",
+      "quote": "He is credited with inventing the first mechanical computer, the difference engine, that eventually led to more complex electronic designs, though all the essential ideas of modern computers are to be found in his analytical engine, programmed using a principle openly borrowed from the Jacquard loom."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0047",
+    "text": "What is the name of the NASA rover that landed on Mars in 2021?",
+    "options": ["Curiosity", "Perseverance", "Opportunity", "Sojourner"],
+    "correct": 1,
+    "explanation": "Perseverance carried a small helicopter, Ingenuity, that flew on Mars.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+      "quote": "Perseverance is a NASA rover that has been exploring Mars since February 18, 2021, as part of the Mars 2020 mission."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0048",
+    "text": "In technology, what is a drone?",
+    "options": [
+      "A robot vacuum cleaner",
+      "An aircraft with no pilot on board",
+      "A satellite dish",
+      "A self-driving bus"
+    ],
+    "correct": 1,
+    "explanation": "Drones are flown by remote control or by onboard computers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Unmanned_aerial_vehicle",
+      "quote": "An unmanned aerial vehicle or uncrewed aerial vehicle (UAV), also known as unmanned aircraft system or uncrewed aircraft system (UAS) or , commonly known as an aerial drone or a drone, is an aircraft with no human pilot, crew, or passengers on board, which instead is either autonomous or controlled remotely."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0049",
+    "text": "Bitcoin, created in 2009, is a type of what?",
+    "options": ["Video game", "Social network", "Cryptocurrency", "Search engine"],
+    "correct": 2,
+    "explanation": "Bitcoin is a digital currency that works without a central bank.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bitcoin",
+      "quote": "Bitcoin (abbreviation: BTC; sign: ₿) is the first decentralized cryptocurrency."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0050",
+    "text": "What does a microwave oven use to heat food?",
+    "options": ["Microwave radiation", "Infrared lasers", "Steam jets", "Gas flames"],
+    "correct": 0,
+    "explanation": "Microwaves make the water molecules in food move, which heats it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+      "quote": "A microwave oven, or simply microwave, is an electric oven that heats and cooks food by exposing it to electromagnetic radiation in the microwave frequency range."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0051",
+    "text": "With Face ID, what does a phone use to unlock?",
+    "options": ["Your face", "Your voice", "Your fingerprint", "A code word"],
+    "correct": 0,
+    "explanation": "Face ID scans the shape of your face to check it is you.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Face_ID",
+      "quote": "Face ID is a biometric authentication facial-recognition system designed and developed by Apple Inc."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0052",
+    "text": "What does \"VR\" stand for?",
+    "options": ["Visual radio", "Video recording", "Virtual reality", "Voice response"],
+    "correct": 2,
+    "explanation": "VR headsets place the wearer inside a computer-generated world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Virtual_reality",
+      "quote": "Virtual reality (VR) is a simulated experience that employs 3D head-mounted displays and pose tracking to give the user an immersive feel of a virtual world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0053",
+    "text": "Which company launched the Walkman portable music player in 1979?",
+    "options": ["Panasonic", "Philips", "Toshiba", "Sony"],
+    "correct": 3,
+    "explanation": "The Walkman let people carry their music with them for the first time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Walkman",
+      "quote": "Walkman (Japanese: ウォークマン, Hepburn: Wōkuman) is a brand of portable audio players manufactured by Sony since 1979."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0054",
+    "text": "What was the name of the first mammal cloned from an adult cell, born in 1996?",
+    "options": ["Laika the dog", "Ham the chimp", "Dolly the sheep", "Molly the cow"],
+    "correct": 2,
+    "explanation": "Dolly was cloned at the Roslin Institute in Scotland.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dolly_(sheep)",
+      "quote": "Dolly (5 July 1996 – 14 February 2003) was a female Finn-Dorset sheep and the first mammal that was cloned from an adult somatic cell."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0055",
+    "text": "What does \"SIM\" stand for in SIM card?",
+    "options": [
+      "Secure internet modem",
+      "System information memory",
+      "Subscriber identity module",
+      "Signal input module"
+    ],
+    "correct": 2,
+    "explanation": "A SIM card identifies a phone's user to the mobile network.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/SIM_card",
+      "quote": "A SIM card or SIM (subscriber identity module) is a type of integrated circuit, often in the form of a smart card."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0056",
+    "text": "Who became the first African to travel to space, in 2002?",
+    "options": ["Elon Musk", "Mark Shuttleworth", "Patrice Motsepe", "Jeff Bezos"],
+    "correct": 1,
+    "explanation": "The South African entrepreneur flew to the International Space Station on a Russian Soyuz.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mark_Shuttleworth",
+      "quote": "In 2002, Shuttleworth became the first African to travel to space, doing so as a space tourist."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  }
+]

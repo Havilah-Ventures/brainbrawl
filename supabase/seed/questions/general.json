@@ -867,5 +867,561 @@
     "difficulty": "hard",
     "ageRating": "all",
     "tags": ["numbers"]
+  },
+  {
+    "ref": "gk-0062",
+    "text": "How many member states does the United Nations have?",
+    "options": ["193", "180", "201", "150"],
+    "correct": 0,
+    "explanation": "Since South Sudan joined in 2011, the UN has had 193 member states.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+      "quote": "The United Nations comprise 193 sovereign states and the world's largest intergovernmental organization."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0063",
+    "text": "In which city is the headquarters of the African Union?",
+    "options": ["Nairobi", "Abuja", "Johannesburg", "Addis Ababa"],
+    "correct": 3,
+    "explanation": "The African Union is based in Addis Ababa, the capital of Ethiopia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/African_Union",
+      "quote": "Its headquarters are in Addis Ababa, Ethiopia."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0064",
+    "text": "Who invented the World Wide Web?",
+    "options": ["Bill Gates", "Tim Berners-Lee", "Steve Jobs", "Alan Turing"],
+    "correct": 1,
+    "explanation": "Tim Berners-Lee invented the Web in 1989 while working at CERN in Switzerland.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+      "quote": "The Web was invented by English computer scientist Tim Berners-Lee while at CERN in 1989 and opened to the public in 1993."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0065",
+    "text": "What is the holy book of Islam?",
+    "options": ["The Torah", "The Quran", "The Vedas", "The Tripitaka"],
+    "correct": 1,
+    "explanation": "Muslims believe the Quran was revealed by God to the Prophet Muhammad.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Quran",
+      "quote": "The Quran (Arabic: الْقُرْآن, lit. 'the recitation' or 'the lecture'), also romanized Qur'an or Koran, is the central religious text of Islam, and is believed by Muslims to be a revelation directly from God (Allāh)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0066",
+    "text": "Diwali, the festival of lights, is celebrated mainly in which religion?",
+    "options": ["Islam", "Christianity", "Hinduism", "Judaism"],
+    "correct": 2,
+    "explanation": "Diwali is one of the most important Hindu festivals; Sikhs and Jains also celebrate it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Diwali",
+      "quote": "Dipavali (IAST: Dīpāvalī), commonly known as Diwali (, Hindi: [d̪ɪʋaːliː, d̪iːpaːʋəliː]), is the Hindu festival of lights, with variations celebrated in other Indian religions such as Jainism and Sikhism."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0067",
+    "text": "In which year did Nigeria become independent from Britain?",
+    "options": ["1957", "1963", "1960", "1970"],
+    "correct": 2,
+    "explanation": "Nigeria became independent on 1 October 1960, now celebrated as Independence Day.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Independence_Day_(Nigeria)",
+      "quote": "It marks Nigeria's proclamation of independence from British rule on 1 October 1960."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0068",
+    "text": "Who developed the first successful polio vaccine, announced in 1955?",
+    "options": ["Louis Pasteur", "Alexander Fleming", "Edward Jenner", "Jonas Salk"],
+    "correct": 3,
+    "explanation": "Jonas Salk's injected vaccine was declared safe and effective in 1955.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jonas_Salk",
+      "quote": "Jonas Edward Salk (; born Jonas Salk; October 28, 1914 – June 23, 1995) was an American virologist and medical researcher who developed one of the first successful polio vaccines."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0069",
+    "text": "Marie Curie was the first woman to win what?",
+    "options": ["An Olympic gold medal", "An Oscar", "A seat in parliament", "A Nobel Prize"],
+    "correct": 3,
+    "explanation": "She won the Nobel Prize in Physics in 1903, then the Chemistry prize in 1911.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+      "quote": "Curie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0070",
+    "text": "For how many years is a US president elected?",
+    "options": ["Five", "Four", "Six", "Two"],
+    "correct": 1,
+    "explanation": "US presidents serve four-year terms and can be elected at most twice.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/President_of_the_United_States",
+      "quote": "The president is elected through the Electoral College to a four-year term, along with the vice president."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0071",
+    "text": "What is Nigeria's national parliament called?",
+    "options": ["The Congress", "The Knesset", "The Duma", "The National Assembly"],
+    "correct": 3,
+    "explanation": "Nigeria's National Assembly has two houses: the Senate and the House of Representatives.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/National_Assembly_(Nigeria)",
+      "quote": "The body consists of 109 members of the Senate and 360 members from the House of Representatives; There are three senators from each of the States of Nigeria and one senator representing the Federal Capital Territory and single-member district, plurality voting in the House of Representatives."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0072",
+    "text": "Which part of the UN has five permanent members with the power of veto?",
+    "options": [
+      "The General Assembly",
+      "The Human Rights Council",
+      "The World Bank",
+      "The Security Council"
+    ],
+    "correct": 3,
+    "explanation": "The five are China, France, Russia, the United Kingdom and the United States.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council",
+      "quote": "The Security Council consists of 15 members: five permanent members – Russia, China, the United States, the United Kingdom, and France – and ten non-permanent members elected by the General Assembly for two-year terms."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0073",
+    "text": "Who led Ghana to independence in 1957?",
+    "options": ["Jomo Kenyatta", "Julius Nyerere", "Kwame Nkrumah", "Patrice Lumumba"],
+    "correct": 2,
+    "explanation": "Nkrumah became Ghana's first prime minister and later its first president.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kwame_Nkrumah",
+      "quote": "He was then the first prime minister of independent Ghana (1957–1960), and subsequently president of Ghana from 1957 until he was deposed in the coup d'état in 1966."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0074",
+    "text": "Which document begins with the words \"We the People\"?",
+    "options": ["The Magna Carta", "The Communist Manifesto", "The US Constitution", "The Bible"],
+    "correct": 2,
+    "explanation": "The Preamble of the United States Constitution opens with \"We the People\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Preamble_to_the_United_States_Constitution",
+      "quote": "The Preamble to the United States Constitution, beginning with the words \"We the People\", is a brief introductory statement of the Constitution's fundamental purposes and guiding principles."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0075",
+    "text": "In the Bible, what were the rules Moses received on Mount Sinai called?",
+    "options": ["The Beatitudes", "The Ten Commandments", "The Psalms", "The Proverbs"],
+    "correct": 1,
+    "explanation": "They appear in the books of Exodus and Deuteronomy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ten_Commandments",
+      "quote": "The biblical narrative describes how God revealed the Ten Commandments to the Israelites at Mount Sinai amidst thunder and fire, gave Moses two stone tablets inscribed with the law, which he later broke in anger after witnessing the worship of a golden calf, and then received a second set of tablets to be placed in the Ark of the Covenant."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0076",
+    "text": "Ramadan is a month of fasting in which religion?",
+    "options": ["Hinduism", "Buddhism", "Judaism", "Islam"],
+    "correct": 3,
+    "explanation": "During Ramadan, Muslims fast from dawn to sunset.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ramadan",
+      "quote": "It is observed by Muslims worldwide as a month of fasting (sawm), communal prayer (salah), reflection, study of the Quran, charity, and strengthening community ties."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0077",
+    "text": "According to the Gospels, in which town was Jesus born?",
+    "options": ["Bethlehem", "Nazareth", "Jerusalem", "Jericho"],
+    "correct": 0,
+    "explanation": "The Gospels of Matthew and Luke place his birth in Bethlehem.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bethlehem",
+      "quote": "In the New Testament, the city is identified as the birthplace of Jesus of Nazareth."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0078",
+    "text": "Who founded Buddhism?",
+    "options": ["Confucius", "Guru Nanak", "Mahavira", "Siddhartha Gautama"],
+    "correct": 3,
+    "explanation": "Siddhartha Gautama, known as the Buddha, lived and taught in ancient India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Buddha",
+      "quote": "Siddhartha Gautama, most commonly referred as the Buddha (lit. 'the awakened one'), was a wandering religious teacher who lived in the eastern Indo-Gangetic Plains during the 5th-early 4th century BCE and founded Buddhism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0079",
+    "text": "What is the Jewish day of rest, from Friday evening to Saturday evening?",
+    "options": ["Diwali", "Shabbat", "Ramadan", "Lent"],
+    "correct": 1,
+    "explanation": "Shabbat recalls the day God rested after six days of creation.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shabbat",
+      "quote": "Shabbat (UK: , US: , or ; Hebrew: שַׁבָּת, [ʃa'bat], lit. 'rest' or 'cessation') or the Sabbath (), also called Shabbos (UK: , US: ) by Ashkenazim, is Judaism's day of rest on the seventh day of the week—i.e., Saturday."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0080",
+    "text": "The Golden Temple, the holiest shrine of Sikhism, is in which city?",
+    "options": ["Delhi", "Mumbai", "Amritsar", "Kathmandu"],
+    "correct": 2,
+    "explanation": "The Golden Temple, or Harmandir Sahib, is in Amritsar in Punjab, India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Golden_Temple",
+      "quote": "The Golden Temple is a gurdwara located in Amritsar, Punjab, India."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0081",
+    "text": "Which religion has the most followers in the world?",
+    "options": ["Islam", "Hinduism", "Christianity", "Buddhism"],
+    "correct": 2,
+    "explanation": "Christianity has the most followers worldwide, followed by Islam.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Christianity",
+      "quote": "With around 2.3 billion adherents in 2020 according to an estimation by Pew Research Center, split into three main branches of Catholic, Protestant, and Eastern Orthodox, Christianity is the world's largest religion."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0082",
+    "text": "M-Pesa, the mobile-money service launched in 2007, started in which country?",
+    "options": ["Nigeria", "Kenya", "South Africa", "Ghana"],
+    "correct": 1,
+    "explanation": "M-Pesa lets people send, save and pay money by phone, without a bank account.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/M-PESA",
+      "quote": "M-PESA ('M' for 'mobile', pesa is Swahili for 'money') is a mobile phone-based money transfer service, payments and micro-financing service, launched in 2007 by Vodafone and Safaricom, the largest mobile network operator in Kenya."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0083",
+    "text": "In technology, what does \"AI\" stand for?",
+    "options": [
+      "Artificial intelligence",
+      "Automatic internet",
+      "Advanced input",
+      "Applied information"
+    ],
+    "correct": 0,
+    "explanation": "AI is the ability of computer systems to learn, reason and solve problems.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+      "quote": "Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0084",
+    "text": "Which company released the first iPhone, in 2007?",
+    "options": ["Samsung", "Nokia", "Apple", "Google"],
+    "correct": 2,
+    "explanation": "Steve Jobs unveiled the first iPhone in January 2007.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+      "quote": "The iPhone is a smartphone developed and marketed by Apple as the first device in the iPhone lineup of smartphones."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0085",
+    "text": "Who is often called the first computer programmer, for her notes on Babbage's engine?",
+    "options": ["Ada Lovelace", "Grace Hopper", "Marie Curie", "Hedy Lamarr"],
+    "correct": 0,
+    "explanation": "In 1843 Ada Lovelace published an algorithm for Charles Babbage's Analytical Engine.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+      "quote": "Lovelace is often considered the first computer programmer."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0086",
+    "text": "Thomas Edison is best known for developing a practical version of which invention?",
+    "options": ["The radio", "The aeroplane", "The steam engine", "The light bulb"],
+    "correct": 3,
+    "explanation": "Edison developed a long-lasting electric light bulb, among more than a thousand patents.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Thomas_Edison",
+      "quote": "Thomas Alva Edison (February 11, 1847 – October 18, 1931) was an American inventor and businessman known for his work on the incandescent light bulb, the phonograph, electric power distribution and early motion pictures."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0087",
+    "text": "Which organ pumps blood around the body?",
+    "options": ["The liver", "The lungs", "The heart", "The kidneys"],
+    "correct": 2,
+    "explanation": "The heart pumps blood through the blood vessels of the body.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Heart",
+      "quote": "This organ pumps blood through the blood vessels."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0088",
+    "text": "What is the hardest natural substance?",
+    "options": ["Gold", "Iron", "Quartz", "Diamond"],
+    "correct": 3,
+    "explanation": "Diamond is the hardest natural material and tops the Mohs scale at 10.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Diamond",
+      "quote": "Diamond has the highest hardness and thermal conductivity of any natural material, properties that are used in major industrial applications such as cutting and polishing tools."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0089",
+    "text": "People with which blood type are known as universal donors?",
+    "options": ["AB positive", "A positive", "B negative", "O negative"],
+    "correct": 3,
+    "explanation": "O-negative red blood cells can be given to people of any blood type.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Blood_type",
+      "quote": "In transfusions of red blood cells, individuals with type O Rh D-negative blood are often called universal donors."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0090",
+    "text": "How many continents do most English-speaking countries count?",
+    "options": ["Five", "Six", "Eight", "Seven"],
+    "correct": 3,
+    "explanation": "Asia, Africa, North America, South America, Antarctica, Europe and Oceania (or Australia).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Continent",
+      "quote": "Most English-speaking countries recognize seven continents."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0091",
+    "text": "Wole Soyinka was the first African to win the Nobel Prize in which field?",
+    "options": ["Peace", "Physics", "Literature", "Medicine"],
+    "correct": 2,
+    "explanation": "The Nigerian playwright and poet won the Nobel Prize in Literature in 1986.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wole_Soyinka",
+      "quote": "He was awarded the 1986 Nobel Prize in Literature for his \"wide cultural perspective and poetic overtones fashioning the drama of existence\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0092",
+    "text": "Who became Africa's first elected female head of state, in Liberia in 2005?",
+    "options": ["Joyce Banda", "Winnie Mandela", "Wangari Maathai", "Ellen Johnson Sirleaf"],
+    "correct": 3,
+    "explanation": "Ellen Johnson Sirleaf was President of Liberia from 2006 to 2018.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ellen_Johnson_Sirleaf",
+      "quote": "Sirleaf was the first elected female head of state in Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0093",
+    "text": "Wangari Maathai, who won the Nobel Peace Prize, started a movement to do what?",
+    "options": ["Build schools", "Clean rivers", "Plant trees", "Protect elephants"],
+    "correct": 2,
+    "explanation": "Her Green Belt Movement has planted tens of millions of trees in Kenya.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wangar%C4%A9_Maathai",
+      "quote": "Wangarĩ Maathai (; 1 April 1940 – 25 September 2011) was a Kenyan social, environmental, and political activist who founded the Green Belt Movement, an environmental non-governmental organization focused on planting trees, environmental conservation, and women's rights."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0094",
+    "text": "Your skin makes which vitamin when it is in sunlight?",
+    "options": ["Vitamin C", "Vitamin A", "Vitamin D", "Vitamin B12"],
+    "correct": 2,
+    "explanation": "Sunlight on the skin lets the body make vitamin D, which keeps bones strong.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Vitamin_D",
+      "quote": "Unlike the other twelve vitamins, vitamin D is only conditionally essential in the diet, as with adequate skin exposure to the ultraviolet B (UVB) radiation component of sunlight there is synthesis of cholecalciferol in the deeper layers of the skin's epidermis."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0095",
+    "text": "In which year was the United Nations founded?",
+    "options": ["1919", "1950", "1939", "1945"],
+    "correct": 3,
+    "explanation": "The UN was founded after the Second World War to keep international peace.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations",
+      "quote": "The United Nations (UN) is an international intergovernmental organization established by the signing of the Charter of the United Nations on 26 June 1945 with the articulated mission of maintaining international peace and security, developing friendly relations among nations, achieving international cooperation, promoting respect for fundamental human rights and freedoms for all (\"without distinction as to race, sex, language, or religion\"), and serving as a center for harmonizing the actions of states in achieving these common goals."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0096",
+    "text": "How many official languages does the United Nations have?",
+    "options": ["Six", "Four", "Ten", "Two"],
+    "correct": 0,
+    "explanation": "They are Arabic, Chinese, English, French, Russian and Spanish.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Official_languages_of_the_United_Nations",
+      "quote": "There are six official languages used in United Nations (UN) meetings and in which the UN writes and publishes all its official documents."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0097",
+    "text": "In which city is the European Commission based?",
+    "options": ["Brussels", "Paris", "Geneva", "Strasbourg"],
+    "correct": 0,
+    "explanation": "The European Commission, the EU's executive, has its headquarters in Brussels.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/European_Commission",
+      "quote": "The Commission's principal headquarters is in Brussels, where the Berlaymont building houses the offices of the president, the other members of the Commission and their cabinets, as well as the Commission's principal meeting room on its 13th floor."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0098",
+    "text": "In 4G and 5G mobile networks, what does the \"G\" stand for?",
+    "options": ["Gigabyte", "Global", "Grid", "Generation"],
+    "correct": 3,
+    "explanation": "Each new \"G\" is a new generation of mobile network technology.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/5G",
+      "quote": "5G was developed to meet the International Telecommunication Union's IMT-2020 framework for fifth-generation mobile systems."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0099",
+    "text": "Which Greek philosopher taught the young Alexander the Great?",
+    "options": ["Plato", "Socrates", "Aristotle", "Pythagoras"],
+    "correct": 2,
+    "explanation": "Aristotle tutored Alexander at the Macedonian court.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aristotle",
+      "quote": "Shortly after Plato died, Aristotle left Athens and, at the request of Philip II of Macedon, tutored his son Alexander the Great beginning in 343 BC."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0100",
+    "text": "Which ancient wonder stood on the island of Pharos at Alexandria, Egypt?",
+    "options": ["A lighthouse", "A hanging garden", "A giant statue", "A great temple"],
+    "correct": 0,
+    "explanation": "The Lighthouse of Alexandria was one of the Seven Wonders of the Ancient World.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria",
+      "quote": "One of the Seven Wonders of the Ancient World, for many centuries it was one of the world's tallest man-made structures."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
   }
 ]

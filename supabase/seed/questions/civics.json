@@ -1,0 +1,897 @@
+[
+  {
+    "ref": "cv-0001",
+    "text": "In a democracy, how do citizens usually choose their leaders?",
+    "options": ["By inheritance", "By lottery", "By order of the army", "By voting in elections"],
+    "correct": 3,
+    "explanation": "In a democracy, power belongs to the people, who elect their representatives.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Democracy",
+      "quote": "Under a narrow definition of democracy, rulers are elected through competitive elections, while broader definitions also link democracy to guarantees of civil liberties and human rights."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0002",
+    "text": "What is the document that sets out a country's basic laws and system of government?",
+    "options": ["A treaty", "A budget", "A manifesto", "A constitution"],
+    "correct": 3,
+    "explanation": "A constitution sets out how a state is governed and the rights of its people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Constitution",
+      "quote": "A constitution, or supreme law, is the aggregate of fundamental principles or established precedents that constitute the legal basis of a polity, organization or other type of entity, and commonly determines how that entity is to be governed."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0003",
+    "text": "What are the three branches of government in many democracies?",
+    "options": [
+      "Federal, state and local",
+      "Army, navy and air force",
+      "Legislative, executive and judicial",
+      "Upper, lower and middle"
+    ],
+    "correct": 2,
+    "explanation": "Separating these powers stops any one group from holding all of them.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Separation_of_powers",
+      "quote": "In The Spirit of Law (1748), Montesquieu described the various forms of distribution of political power among a legislature, an executive, and a judiciary."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0004",
+    "text": "Which branch of government makes the laws?",
+    "options": ["The judiciary", "The executive", "The civil service", "The legislature"],
+    "correct": 3,
+    "explanation": "Parliaments and congresses are legislatures.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Legislature",
+      "quote": "In most political systems, the laws enacted by legislatures are referred to as primary legislation."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0005",
+    "text": "What is the highest court in the United States?",
+    "options": ["The High Court", "The Court of Appeal", "The Supreme Court", "The Federal Court"],
+    "correct": 2,
+    "explanation": "The Supreme Court has nine justices, appointed for life.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+      "quote": "The Supreme Court of the United States, commonly known as the Supreme Court or SCOTUS, is the highest court in the federal judiciary of the United States."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0006",
+    "text": "What is the US parliament, made up of the Senate and the House of Representatives, called?",
+    "options": ["Congress", "Parliament", "The Diet", "The Assembly"],
+    "correct": 0,
+    "explanation": "Congress meets in the Capitol in Washington, D.C.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_States_Congress",
+      "quote": "Article One of the United States Constitution states, \"All legislative Powers herein granted shall be vested in a Congress of the United States, which shall consist of a Senate and House of Representatives.\" The House and Senate are equal partners in the legislative process – legislation cannot be enacted without the consent of both chambers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0007",
+    "text": "What is Japan's national parliament called?",
+    "options": ["The Knesset", "The National Diet", "The Bundestag", "The Duma"],
+    "correct": 1,
+    "explanation": "The Diet meets in Tokyo and has two houses.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/National_Diet",
+      "quote": "The National Diet (Japanese: 国会, Hepburn: Kokkai; Japanese pronunciation: [kok̚.kai]) is the national legislature of Japan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0008",
+    "text": "What is Israel's parliament called?",
+    "options": ["The Diet", "The Knesset", "The Majlis", "The Storting"],
+    "correct": 1,
+    "explanation": "The Knesset has 120 members.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Knesset",
+      "quote": "The Knesset is the unicameral legislature of Israel."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0009",
+    "text": "What is Germany's federal parliament called?",
+    "options": ["The Duma", "The Bundestag", "The Cortes", "The Sejm"],
+    "correct": 1,
+    "explanation": "The Bundestag meets in the Reichstag building in Berlin.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bundestag",
+      "quote": "The Bundestag (German pronunciation: [ˈbʊndəstaːk] , 'Federal Diet') is the federal parliament of Germany."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0010",
+    "text": "What is the lower house of Russia's parliament called?",
+    "options": ["The Knesset", "The State Duma", "The Diet", "The Bundestag"],
+    "correct": 1,
+    "explanation": "The State Duma meets in Moscow.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/State_Duma",
+      "quote": "The State Duma is the lower house of the Federal Assembly of Russia, with the upper house being the Federation Council."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0011",
+    "text": "Where does the UK Prime Minister officially live and work?",
+    "options": ["Buckingham Palace", "10 Downing Street", "Windsor Castle", "Westminster Abbey"],
+    "correct": 1,
+    "explanation": "Number 10 is both an office and a home.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/10_Downing_Street",
+      "quote": "10 Downing Street in London is the official residence and office of the prime minister of the United Kingdom, as the first lord of the treasury."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0012",
+    "text": "What is the official residence of the President of the United States?",
+    "options": ["The White House", "The Pentagon", "The Capitol", "Camp David"],
+    "correct": 0,
+    "explanation": "Every president since John Adams in 1800 has lived there.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/White_House",
+      "quote": "The White House is the official residence and workplace of the president of the United States."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0013",
+    "text": "In which city is the headquarters of the United Nations?",
+    "options": ["Geneva", "New York City", "Paris", "London"],
+    "correct": 1,
+    "explanation": "The UN headquarters stands beside the East River in Manhattan.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Headquarters_of_the_United_Nations",
+      "quote": "The headquarters of the United Nations (UN) is on 17 to 18 acres (6.9 to 7.3 ha) of grounds in the Turtle Bay neighborhood of Midtown Manhattan in New York City, United States."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0014",
+    "text": "In which city does the International Court of Justice sit?",
+    "options": ["Geneva", "Brussels", "Vienna", "The Hague"],
+    "correct": 3,
+    "explanation": "The court settles legal disputes between countries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Court_of_Justice",
+      "quote": "The ICJ is seated in the Peace Palace in The Hague, Netherlands, making it the only principal UN organ not in New York City."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0015",
+    "text": "ECOWAS is a group of countries in which part of Africa?",
+    "options": ["East Africa", "Southern Africa", "North Africa", "West Africa"],
+    "correct": 3,
+    "explanation": "ECOWAS stands for the Economic Community of West African States.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/ECOWAS",
+      "quote": "The Economic Community of West African States (ECOWAS; also known as CEDEAO in French and Portuguese) is a regional political and economic union of twelve countries of West Africa."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0016",
+    "text": "What was the African Union's predecessor, founded in 1963?",
+    "options": [
+      "The Commonwealth",
+      "The Organisation of African Unity",
+      "The Arab League",
+      "ECOWAS"
+    ],
+    "correct": 1,
+    "explanation": "The OAU was replaced by the African Union in 2002.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Organisation_of_African_Unity",
+      "quote": "The Organisation of African Unity (OAU; French: Organisation de l'unité africaine, OUA) was an African intergovernmental organisation established on 25 May 1963 in Addis Ababa, Ethiopia, with 33 signatory governments."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0017",
+    "text": "Which association of countries is made up mostly of former British territories?",
+    "options": ["NATO", "The European Union", "The Commonwealth of Nations", "The Arab League"],
+    "correct": 2,
+    "explanation": "Its members include Nigeria, Ghana, Kenya, India, Canada and Australia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Commonwealth_of_Nations",
+      "quote": "The Commonwealth of Nations, often referred to as the British Commonwealth or simply the Commonwealth, is an international association of 56 member states, the vast majority of which are former territories of its predecessor, the British Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0018",
+    "text": "What does the \"A\" in NATO stand for?",
+    "options": ["African", "Allied", "Atlantic", "American"],
+    "correct": 2,
+    "explanation": "NATO is the North Atlantic Treaty Organization, a military alliance.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/NATO",
+      "quote": "The North Atlantic Treaty Organization (NATO) is an intergovernmental military alliance between 32 member states (thirty in Europe and two in North America)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0019",
+    "text": "Which UN agency works for children's rights and welfare?",
+    "options": ["UNESCO", "WHO", "UNHCR", "UNICEF"],
+    "correct": 3,
+    "explanation": "UNICEF works in more than 190 countries and territories.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/UNICEF",
+      "quote": "The United Nations Children's Fund, commonly known as UNICEF ( YOO-nee-SEF) and originally the United Nations International Children's Emergency Fund, is an agency of the United Nations responsible for providing humanitarian and developmental aid to children worldwide."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0020",
+    "text": "Which UN agency leads international work on public health?",
+    "options": ["UNICEF", "The World Bank", "UNESCO", "The World Health Organization"],
+    "correct": 3,
+    "explanation": "The WHO is based in Geneva, Switzerland.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Health_Organization",
+      "quote": "The World Health Organization (WHO) is a specialized agency of the United Nations (UN) which coordinates responses to international public health issues and emergencies."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0021",
+    "text": "Which UN agency decides which places become World Heritage Sites?",
+    "options": ["UNICEF", "WHO", "UNESCO", "FAO"],
+    "correct": 2,
+    "explanation": "World Heritage Sites include Nigeria's Osun-Osogbo Sacred Grove and Sukur.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Heritage_Site",
+      "quote": "World Heritage Sites are landmarks and areas with legal protection under an international treaty administered by UNESCO for having cultural, historical, or scientific significance."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0022",
+    "text": "Who does the UN agency UNHCR protect?",
+    "options": ["Forests", "Endangered animals", "Refugees", "Historic buildings"],
+    "correct": 2,
+    "explanation": "UNHCR is the United Nations High Commissioner for Refugees.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations_High_Commissioner_for_Refugees",
+      "quote": "The Office of the United Nations High Commissioner for Refugees (UNHCR) is a United Nations agency mandated to aid and protect refugees, forcibly displaced communities, and stateless people, and to assist in their voluntary repatriation, local integration or resettlement to a third country."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0023",
+    "text": "Which document, adopted by the UN in 1948, sets out rights for every person?",
+    "options": [
+      "The Universal Declaration of Human Rights",
+      "The Magna Carta",
+      "The Treaty of Versailles",
+      "The Kyoto Protocol"
+    ],
+    "correct": 0,
+    "explanation": "It has been translated into more languages than almost any other document.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights",
+      "quote": "Drafted by a United Nations (UN) committee chaired by Eleanor Roosevelt, it was accepted by the General Assembly as Resolution 217 during its third session on 10 December 1948 at the Palais de Chaillot in Paris, France."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0024",
+    "text": "In which year did South Africa hold its first election open to people of all races?",
+    "options": ["1990", "1976", "2000", "1994"],
+    "correct": 3,
+    "explanation": "Millions queued to vote, many for the first time in their lives.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1994_South_African_general_election",
+      "quote": "The elections were the first in South Africa in which citizens of all races could vote, bringing an end to the herrenvolk democracy that had existed since 1948 and marking the country's first election under universal suffrage."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0025",
+    "text": "Who became Kenya's first president after independence?",
+    "options": ["Julius Nyerere", "Kenneth Kaunda", "Jomo Kenyatta", "Milton Obote"],
+    "correct": 2,
+    "explanation": "Kenyatta led Kenya from 1963 until his death in 1978.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jomo_Kenyatta",
+      "quote": "Jomo Kenyatta (c. 1897 – 22 August 1978) was a Kenyan anti-colonial activist and politician who governed Kenya as its Prime Minister from 1963 to 1964 and then as its first President from 1964 to his death in 1978."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0026",
+    "text": "Which Tanzanian leader was known as \"Mwalimu\", meaning teacher?",
+    "options": ["Jomo Kenyatta", "Kwame Nkrumah", "Julius Nyerere", "Nelson Mandela"],
+    "correct": 2,
+    "explanation": "Nyerere was a schoolteacher before leading Tanzania to independence.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Julius_Nyerere",
+      "quote": "Within Tanzania, Nyerere has been termed the \"Father of the Nation\", and was also known as Mwalimu (teacher)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0027",
+    "text": "Who was Nigeria's first prime minister, at independence in 1960?",
+    "options": ["Nnamdi Azikiwe", "Abubakar Tafawa Balewa", "Obafemi Awolowo", "Ahmadu Bello"],
+    "correct": 1,
+    "explanation": "Balewa led Nigeria's government from 1957 until 1966.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Abubakar_Tafawa_Balewa",
+      "quote": "Sir Abubakar Tafawa Balewa ()   (December 1912 – 15 January 1966) was the first and only Prime Minister of Nigeria."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0028",
+    "text": "Who became Nigeria's first president, in 1963?",
+    "options": ["Abubakar Tafawa Balewa", "Nnamdi Azikiwe", "Obafemi Awolowo", "Yakubu Gowon"],
+    "correct": 1,
+    "explanation": "Azikiwe, known as \"Zik\", was a leading figure in the independence movement.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nnamdi_Azikiwe",
+      "quote": "Nnamdi Benjamin Azikiwe  PC (; 16 November 1904 – 11 May 1996), commonly referred to as Zik of Africa, was a Nigerian politician, statesman, and revolutionary leader who served as the first native governor-general of Nigeria from 1960 to 1963 and the first president of Nigeria during the First Nigerian Republic (1963–1966)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0029",
+    "text": "In which year did Nigeria's capital officially move from Lagos to Abuja?",
+    "options": ["1991", "1960", "1976", "2000"],
+    "correct": 0,
+    "explanation": "Abuja was planned and built as a new capital in the centre of the country.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Abuja",
+      "quote": "It replaced Lagos (the most populous city in Nigeria) as the capital on 12 December 1991."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0030",
+    "text": "How many states does Nigeria have?",
+    "options": ["30", "24", "36", "40"],
+    "correct": 2,
+    "explanation": "Nigeria has 36 states and the Federal Capital Territory.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/States_of_Nigeria",
+      "quote": "Nigeria is a federation of 36 states, each of which is a semi-autonomous political unit that shares power with the federal government as enumerated under the Constitution of the Federal Republic of Nigeria."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0031",
+    "text": "Patrice Lumumba was the first prime minister of which country?",
+    "options": ["Ghana", "Kenya", "Angola", "The Democratic Republic of the Congo"],
+    "correct": 3,
+    "explanation": "Lumumba led the Congo at independence from Belgium in 1960.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Patrice_Lumumba",
+      "quote": "Patrice Émery Lumumba (  pə-TREESS luu-MUUM-bə; born Isaïe Tasumbu Tawosa; 2 July 1925 – 17 January 1961) was a Congolese politician, independence leader, and revolutionary who served as the first prime minister of the First Congolese Republic (modern day Democratic Republic of the Congo) from June until September 1960, following his party's success in the May 1960 election."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0032",
+    "text": "Which South African archbishop won the 1984 Nobel Peace Prize for opposing apartheid?",
+    "options": ["Desmond Tutu", "Steve Biko", "Oliver Tambo", "Albert Luthuli"],
+    "correct": 0,
+    "explanation": "Tutu later chaired the Truth and Reconciliation Commission.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Desmond_Tutu",
+      "quote": "He was popular among South Africa's black majority and was internationally praised for his anti-apartheid activism, for which he won the Nobel Peace Prize and other international awards."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0033",
+    "text": "What was apartheid?",
+    "options": [
+      "A South African trading company",
+      "A treaty that ended a war",
+      "A type of election",
+      "A system of racial segregation in South Africa"
+    ],
+    "correct": 3,
+    "explanation": "Apartheid lasted from 1948 until the early 1990s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Apartheid",
+      "quote": "Apartheid ( ə-PART-(h)yte, especially South African English:  ə-PART-(h)ayt, Afrikaans: [aˈpart(ɦ)əit] ; transl. \"separateness\", lit. 'aparthood') was a system of institutionalised racial segregation that existed in South Africa from 1948 to 1994."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0034",
+    "text": "In which year did euro notes and coins first go into circulation?",
+    "options": ["2002", "1999", "1992", "2008"],
+    "correct": 0,
+    "explanation": "The euro was introduced in 1999, but cash only arrived in 2002.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Euro",
+      "quote": "Physical euro coins and banknotes entered into circulation on 1 January 2002, making it the day-to-day operating currency of its original members, and by March 2002 it had completely replaced the former currencies."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0035",
+    "text": "Which country voted in 2016 to leave the European Union?",
+    "options": ["Greece", "France", "Italy", "The United Kingdom"],
+    "correct": 3,
+    "explanation": "The UK left the EU in 2020; the departure is known as Brexit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Brexit",
+      "quote": "The electorate voted to leave the EU by a slight margin, with a 51.9% share of the vote, all regions of England and Wales except Greater London voting in favour of Brexit, and Scotland, Northern Ireland and the British Overseas Territory of Gibraltar voting to remain."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0036",
+    "text": "Who wrote \"The Social Contract\" (1762)?",
+    "options": ["John Locke", "Karl Marx", "Voltaire", "Jean-Jacques Rousseau"],
+    "correct": 3,
+    "explanation": "Rousseau argued that legitimate power comes from the people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Social_Contract",
+      "quote": "The Social Contract, originally published as On the Social Contract; or, Principles of Political Right (French: Du contrat social; ou, Principes du droit politique), is a 1762 French-language book by the Genevan philosopher Jean-Jacques Rousseau."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0037",
+    "text": "Who wrote \"The Communist Manifesto\" with Friedrich Engels?",
+    "options": ["Vladimir Lenin", "Karl Marx", "Adam Smith", "Jean-Jacques Rousseau"],
+    "correct": 1,
+    "explanation": "The Manifesto was published in 1848.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Communist_Manifesto",
+      "quote": "The Communist Manifesto, originally the Manifesto of the Communist Party, is a political pamphlet written by Karl Marx and Friedrich Engels."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0038",
+    "text": "Which Scottish thinker wrote \"The Wealth of Nations\" (1776)?",
+    "options": ["John Maynard Keynes", "Karl Marx", "Adam Smith", "David Hume"],
+    "correct": 2,
+    "explanation": "It is often called the first modern work of economics.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
+      "quote": "An Inquiry into the Nature and Causes of the Wealth of Nations, usually referred to by its shortened title The Wealth of Nations, is a book by Scottish economist and moral philosopher Adam Smith."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0039",
+    "text": "Which ancient Greek city-state is the best-known democracy of the ancient world?",
+    "options": ["Sparta", "Rome", "Troy", "Athens"],
+    "correct": 3,
+    "explanation": "Athens was not the only Greek democracy, but it is by far the best known.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Athenian_democracy",
+      "quote": "Although Athens is the most familiar of the democratic city-states in ancient Greece, it was not the only one, nor was it the first; multiple other city-states adopted similar democratic constitutions before Athens."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0040",
+    "text": "Who was the first woman to serve as UK prime minister?",
+    "options": ["Margaret Thatcher", "Theresa May", "Indira Gandhi", "Golda Meir"],
+    "correct": 0,
+    "explanation": "Thatcher led the government from 1979 to 1990.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Margaret_Thatcher",
+      "quote": "She was the longest-serving British prime minister of the 20th century and the first woman to hold the office."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0041",
+    "text": "Who became the world's first female prime minister, in Sri Lanka in 1960?",
+    "options": ["Indira Gandhi", "Golda Meir", "Benazir Bhutto", "Sirimavo Bandaranaike"],
+    "correct": 3,
+    "explanation": "She went on to serve three terms as prime minister.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sirimavo_Bandaranaike",
+      "quote": "She was the first woman in the world to be democratically elected prime minister in 1960."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0042",
+    "text": "Which country gave women the vote in national elections in 1893, before any other self-governing country?",
+    "options": ["The United Kingdom", "New Zealand", "The United States", "France"],
+    "correct": 1,
+    "explanation": "A petition signed by about 32,000 women helped win the vote.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Women's_suffrage_in_New_Zealand",
+      "quote": "The electoral bill granting women the franchise was given royal assent by Governor Lord Glasgow on 19 September 1893."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0043",
+    "text": "What is a referendum?",
+    "options": [
+      "A direct vote by the people on one question",
+      "A speech by the leader",
+      "A meeting of parliament",
+      "A court ruling"
+    ],
+    "correct": 0,
+    "explanation": "Many countries hold referendums to change their constitution.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Referendum",
+      "quote": "A referendum, plebiscite, or ballot measure is a direct vote by the electorate (rather than their representatives) on a proposal, law, or political issue."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0044",
+    "text": "What is a coalition government?",
+    "options": [
+      "One run by the army",
+      "One formed by two or more parties working together",
+      "One with no parliament",
+      "One led by a king"
+    ],
+    "correct": 1,
+    "explanation": "Coalitions often form when no party wins a majority.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coalition_government",
+      "quote": "A coalition government, or coalition cabinet, is a government by two or more political parties that enter into a power-sharing arrangement of the executive."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0045",
+    "text": "What do we call a country whose head of state is a king or queen?",
+    "options": ["A monarchy", "A republic", "A federation", "A dictatorship"],
+    "correct": 0,
+    "explanation": "The United Kingdom, Eswatini and Morocco are monarchies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Monarchy",
+      "quote": "A monarchy is a hereditary form of government in which political power is legally passed on to the family members of the monarch, a head of state who rules for life."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0046",
+    "text": "What is a state called where power rests with the people and their representatives, not a monarch?",
+    "options": ["A republic", "A monarchy", "An empire", "A kingdom"],
+    "correct": 0,
+    "explanation": "Nigeria, Ghana, France and the United States are republics.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Republic",
+      "quote": "A republic, based on the Latin phrase res publica ('public thing' or 'people's thing'), is a state in which political power rests with the public (people), typically through their  representatives—in contrast to an absolute monarchy or a direct democracy."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0047",
+    "text": "The Geneva Conventions set rules for what?",
+    "options": [
+      "How people are treated in war",
+      "International trade",
+      "Air travel",
+      "The internet"
+    ],
+    "correct": 0,
+    "explanation": "They protect the wounded, prisoners of war and civilians.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Geneva_Conventions",
+      "quote": "The Geneva Conventions are a series of four international treaties (1949) and their three additional protocols that form the core of international humanitarian law."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0048",
+    "text": "Which Geneva-based organisation, founded in 1863, uses the red cross emblem to help people in war?",
+    "options": [
+      "Doctors Without Borders",
+      "The International Committee of the Red Cross",
+      "UNICEF",
+      "Amnesty International"
+    ],
+    "correct": 1,
+    "explanation": "The ICRC is based in Geneva and helps people affected by war.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Committee_of_the_Red_Cross",
+      "quote": "The International Committee of the Red Cross (ICRC) is a humanitarian aid organization based in Geneva, Switzerland, and is a three-time Nobel Prize laureate."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0049",
+    "text": "What does a country's GDP measure?",
+    "options": [
+      "Its population",
+      "Its national debt",
+      "The value of everything it produces",
+      "The number of jobs"
+    ],
+    "correct": 2,
+    "explanation": "GDP stands for gross domestic product.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gross_domestic_product",
+      "quote": "Gross domestic product (GDP) is a monetary measure of the total market value of all of the final goods and services which are produced and rendered during a specific period of time (usually a year) by a country or countries."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0050",
+    "text": "What is the currency of Nigeria?",
+    "options": ["The naira", "The cedi", "The rand", "The shilling"],
+    "correct": 0,
+    "explanation": "One naira is divided into 100 kobo.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nigerian_naira",
+      "quote": "The naira (sign: ₦; code: NGN; Yoruba: náírà, Hausa: نَيْرَ, romanized: naira, Igbo: naịra, Tyap: nera) is the currency of Nigeria."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0051",
+    "text": "What is the currency of Ghana?",
+    "options": ["The naira", "The rand", "The franc", "The cedi"],
+    "correct": 3,
+    "explanation": "One cedi is divided into 100 pesewas.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ghanaian_cedi",
+      "quote": "The cedi ( SEE-dee; currency sign: GH₵; currency code: GHS) is the unit of currency of Ghana."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0052",
+    "text": "What is the currency of South Africa?",
+    "options": ["The naira", "The rand", "The cedi", "The shilling"],
+    "correct": 1,
+    "explanation": "The rand is named after the Witwatersrand, where gold was found.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/South_African_rand",
+      "quote": "The South African rand, or simply the rand, (sign: R; code: ZAR) is the official currency of South Africa."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0053",
+    "text": "Which Ghanaian served as UN Secretary-General from 1997 to 2006?",
+    "options": ["Kofi Annan", "Boutros Boutros-Ghali", "Ban Ki-moon", "Javier Pérez de Cuéllar"],
+    "correct": 0,
+    "explanation": "Annan and the UN shared the 2001 Nobel Peace Prize.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kofi_Annan",
+      "quote": "Kofi Atta Annan (8 April 1938 – 18 August 2018) was a Ghanaian diplomat and statesman who served as the seventh secretary-general of the United Nations from 1997 to 2006."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0054",
+    "text": "Which 1992 treaty created the European Union?",
+    "options": [
+      "The Treaty of Versailles",
+      "The Treaty of Rome",
+      "The Treaty of Paris",
+      "The Maastricht Treaty"
+    ],
+    "correct": 3,
+    "explanation": "The treaty came into force in 1993.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Maastricht_Treaty",
+      "quote": "The Treaty on European Union, commonly known as the Maastricht Treaty, is the foundation treaty of the European Union (EU)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0055",
+    "text": "The Treaty of Versailles, signed in 1919, followed which war?",
+    "options": ["World War II", "The Crimean War", "The Boer War", "World War I"],
+    "correct": 3,
+    "explanation": "It set the peace terms for Germany.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
+      "quote": "As the most important treaty of World War I, it ended the state of war between Germany and most of the Allied Powers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0056",
+    "text": "What was the Cold War?",
+    "options": [
+      "A long rivalry between the US and the Soviet Union",
+      "A war fought in the Arctic",
+      "A trade war over oil",
+      "A war in Antarctica"
+    ],
+    "correct": 0,
+    "explanation": "It lasted from the late 1940s until the Soviet Union broke up in 1991.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cold_War",
+      "quote": "The Cold War was a period of international geopolitical rivalry between the United States and the Soviet Union and their respective allies, the capitalist Western Bloc and communist Eastern Bloc."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0057",
+    "text": "Kenneth Kaunda was the first president of which country?",
+    "options": ["Malawi", "Zimbabwe", "Zambia", "Botswana"],
+    "correct": 2,
+    "explanation": "Kaunda led Zambia from independence in 1964 until 1991.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kenneth_Kaunda",
+      "quote": "Kenneth Kaunda (28 April 1924 – 17 June 2021), also known as KK, was a Zambian politician who served as the first president of Zambia from 1964 to 1991."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0058",
+    "text": "Before independence in 1980, Zimbabwe was best known by which name?",
+    "options": ["Rhodesia", "Nyasaland", "Bechuanaland", "Gold Coast"],
+    "correct": 0,
+    "explanation": "It was Southern Rhodesia, then Rhodesia from 1965, and became Zimbabwe at independence in 1980.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zimbabwe",
+      "quote": "Zimbabwe was formerly known as Southern Rhodesia (1898), Rhodesia (1965), and Zimbabwe Rhodesia (1979)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0059",
+    "text": "What was Ghana called before independence in 1957?",
+    "options": ["Rhodesia", "Dahomey", "Upper Volta", "The Gold Coast"],
+    "correct": 3,
+    "explanation": "The colony was named for its gold.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gold_Coast_(British_colony)",
+      "quote": "The Colony of the Gold Coast was a British Crown colony on the Gulf of Guinea in West Africa from 1821 until its independence as Ghana in 1957."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0060",
+    "text": "In which year did Kenya become independent?",
+    "options": ["1960", "1963", "1957", "1970"],
+    "correct": 1,
+    "explanation": "Kenya became independent from Britain on 12 December 1963.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kenya",
+      "quote": "Disputes between the UK and the colony led to the Mau Mau revolution, which began in 1952, and the declaration of Kenya's independence in 1963."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  }
+]
