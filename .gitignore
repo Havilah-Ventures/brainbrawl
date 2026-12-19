@@ -58,3 +58,6 @@ desktop.ini
 # Inspiration only: other products' screenshots and watermarked art (ADR-0010).
 # Kept locally as a private mood board; never committed, so they can't leak if the repo is ever opened up.
 docs/design/references/
+
+# Owner feedback and third-party images: local only, never committed (ADR-0010)
+Feedback/

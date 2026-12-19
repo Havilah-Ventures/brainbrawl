@@ -6,8 +6,8 @@ import { answer, correctSlot, revealedAnswer } from './rounds';
 
 // A whole game with a host and two players (docs/tech/07#e2e): everyone sees the same question,
 // the reveal marks the right answer, the leaderboard follows the scores, the podium, awards and
-// final standings agree with the server, the result card downloads as a PNG, and a voted rematch
-// starts with new questions. Every round closes early because everyone answers, so the test
+// final standings agree with the server, the result card downloads as a PNG, a rating is saved,
+// and a voted rematch starts with new questions. Every round closes early because everyone answers, so the test
 // doesn't wait out the timer.
 
 const QUESTIONS = 5;
@@ -119,6 +119,28 @@ test('a host and two players play a whole game', async ({ browser }) => {
   const png = await readFile(await card.path());
   expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1350]);
+
+  // Kim rates the game (Playtest 1): Send waits for both answers, then the card says thanks.
+  const send = kim.getByRole('button', { name: 'Send' });
+  await expect(send).toBeDisabled();
+  await kim
+    .getByRole('group', { name: 'How fun was that?' })
+    .getByText('5', { exact: true })
+    .click();
+  await kim
+    .getByRole('group', { name: 'Would you play again with this group?' })
+    .getByText('Yes', { exact: true })
+    .click();
+  await kim.getByLabel('What was the best or worst moment?').fill('The photo finish');
+  await send.click();
+  await expect(kim.getByText('Thanks! That helps us make BrainBrawl better.')).toBeVisible();
+  const [rating] = await sql<{ fun: number; play_again: boolean; moment: string }[]>`
+    select f.fun, f.play_again, f.moment
+    from public.game_feedback f
+    join public.games g on g.id = f.game_id
+    join public.rooms m on m.id = g.room_id
+    where m.code = ${code}`;
+  expect(rating).toEqual({ fun: 5, play_again: true, moment: 'The photo finish' });
 
   // Both players ask for a rematch; the host sees them and starts it.
   for (const page of [sam, kim]) {

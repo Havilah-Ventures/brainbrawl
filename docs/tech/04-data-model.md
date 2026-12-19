@@ -26,6 +26,7 @@ erDiagram
     games ||--o{ game_players : scores
     games ||--o{ rounds : has
     games ||--o{ rematch_votes : collects
+    games ||--o{ game_feedback : rated_in
     room_players ||--o{ game_players : plays
     room_players ||--o{ answers : gives
     rounds ||--o{ answers : receives
@@ -43,6 +44,7 @@ erDiagram
 | `rounds` | Question in a game | Start and result functions |
 | `answers` | Answer to a round | `submit_answer`; result columns by the result function |
 | `rematch_votes` | "I want a rematch" tap | Vote function |
+| `game_feedback` | Player's rating of a finished game (Playtest 1) | `submit_feedback` |
 | `game_events` | Something that happened | Every write function, append-only |
 | `metrics_daily` | Day of anonymous totals | Nightly roll-up |
 | `rate_limits` | Key and time window | `hit_rate_limit` ([security](06-security-model.md#rate-limits)) |
@@ -289,6 +291,22 @@ create table rematch_votes (
 ```
 
 Votes are the Phase 1 success metric (strategy §10). A rematch includes every connected player, voted or not.
+
+### `game_feedback`
+
+```sql
+create table game_feedback (
+  game_id     uuid not null references games on delete cascade,
+  player_id   uuid not null references room_players on delete cascade,
+  fun         smallint not null check (fun between 1 and 5),
+  play_again  boolean not null,
+  moment      text check (char_length(moment) between 1 and 280),
+  sent_at     timestamptz not null default now(),
+  primary key (game_id, player_id)
+);
+```
+
+The three questions after every game ([Playtest 1](../playtest/playtest-1.md)): how fun it was, whether they'd play again with this group, and an optional moment. Only the team reads it; players never see each other's ratings. Sending again replaces the rating. It goes with the room after 30 days, like everything else in it.
 
 ## Event log
 

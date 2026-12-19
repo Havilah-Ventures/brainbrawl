@@ -360,3 +360,52 @@ li.finalRow {
     display: none;
   }
 }
+
+/* Playtest 1 feedback (design guide §13.13): a quiet card under the standings. */
+.feedback {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--bb-semantic-border-subtle);
+  border-radius: var(--bb-radius-xl);
+  background: var(--bb-semantic-bg-surface);
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 0 8px;
+  color: var(--bb-semantic-text-muted);
+  font: var(--bb-typography-caption);
+}
+.moment {
+  min-height: 0;
+  padding: 12px 16px;
+  font: var(--bb-typography-body);
+  resize: vertical;
+}
+.private {
+  color: var(--bb-semantic-text-muted);
+  font: var(--bb-typography-caption);
+  text-align: center;
+}
+.private a {
+  color: var(--bb-semantic-text-secondary);
+  text-decoration: underline;
+}
+.thanks {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-semantic-bg-surface);
+  color: var(--bb-semantic-text-secondary);
+  font: var(--bb-typography-label);
+}
+.thanks svg {
+  width: 18px;
+  height: 18px;
+  color: var(--bb-semantic-feedback-correct);
+}

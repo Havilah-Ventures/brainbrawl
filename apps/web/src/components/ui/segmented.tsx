@@ -5,7 +5,8 @@ interface SegmentedProps<T extends string | number> {
   /** Visible label, rendered as the group's legend. */
   label: string;
   options: readonly { value: T; label: string }[];
-  value: T;
+  /** Null while nothing is chosen yet. */
+  value: T | null;
   onChange: (value: T) => void;
 }
 
