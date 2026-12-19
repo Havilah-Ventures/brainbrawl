@@ -1,6 +1,6 @@
 # ADR-0009: Children, privacy and safety
 
-- Status: Accepted
+- Status: Accepted; for hosts, the "no email" line is superseded by [ADR-0015](0015-host-accounts.md) (hosts from 13 sign in with an email; players stay guests)
 - Date: 2026-12-17
 
 ## Context

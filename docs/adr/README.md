@@ -11,15 +11,17 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0003](0003-technology-stack.md) | Technology stack | Accepted |
 | [0004](0004-game-authority-boundary.md) | Game authority: engine, database and realtime boundary | Accepted |
 | [0005](0005-scoring-ruleset.md) | Scoring ruleset `classic@v1` | Accepted |
-| [0006](0006-guest-identity.md) | Guest identity via Supabase anonymous sign-in | Accepted |
+| [0006](0006-guest-identity.md) | Guest identity via Supabase anonymous sign-in | Accepted (for hosts, partly superseded by 0015) |
 | [0007](0007-ai-question-pipeline.md) | OpenAI question pipeline | Accepted |
 | [0008](0008-avatar-model.md) | Avatar data model and phasing | Accepted |
-| [0009](0009-children-and-privacy.md) | Children, privacy and safety | Accepted |
+| [0009](0009-children-and-privacy.md) | Children, privacy and safety | Accepted (for hosts, partly superseded by 0015) |
 | [0010](0010-visual-identity-and-assets.md) | Visual identity and original assets | Accepted |
 | [0011](0011-cost-policy.md) | Operating cost policy | Accepted |
 | [0012](0012-defer-dedicated-room-server.md) | Defer a dedicated room server | Accepted |
 | [0013](0013-quality-gates-and-observability.md) | Quality gates and observability | Accepted (visibility line superseded by 0014) |
 | [0014](0014-public-repository-for-now.md) | Public repository during early development | Accepted |
+| [0015](0015-host-accounts.md) | Host accounts from age 13; players stay guests | Accepted |
+| [0016](0016-school-subject-categories.md) | Maths and Words categories for school subjects | Accepted |
 
 ## Template
 

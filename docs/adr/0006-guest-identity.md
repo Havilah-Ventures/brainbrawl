@@ -1,6 +1,6 @@
 # ADR-0006: Guest identity via Supabase anonymous sign-in
 
-- Status: Accepted
+- Status: Accepted; for hosts, the "requiring accounts" rejection is superseded by [ADR-0015](0015-host-accounts.md) (hosts sign in; players stay guests)
 - Date: 2026-12-17
 
 ## Context
