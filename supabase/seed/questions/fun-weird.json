@@ -1296,5 +1296,468 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "fw-0088",
+    "text": "In Spain's La Tomatina festival, what do people throw at each other?",
+    "options": ["Tomatoes", "Oranges", "Water balloons", "Flour"],
+    "correct": 0,
+    "explanation": "It takes place in the town of Buñol.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/La_Tomatina",
+      "quote": "La Tomatina (Spanish pronunciation: [la tomaˈtina]) is a Spanish festival in Buñol, Spain where participants throw tomatoes at each other."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0089",
+    "text": "Which country's \"Day of the Dead\" features sugar skulls and marigolds?",
+    "options": ["Spain", "Brazil", "Peru", "Mexico"],
+    "correct": 3,
+    "explanation": "Families build altars, called ofrendas, for loved ones who have died.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Day_of_the_Dead",
+      "quote": "The festival is widely observed in Mexico and among  people of Mexican heritage in other parts of the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0090",
+    "text": "At which Thai festival do people throw water at each other to welcome the new year?",
+    "options": ["Loy Krathong", "Songkran", "Diwali", "Tết"],
+    "correct": 1,
+    "explanation": "Songkran falls in April.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Songkran_(Thailand)",
+      "quote": "Thai New Year, also known as Songkran (Thai: สงกรานต์, pronounced [sǒŋ.krāːn]), or the Songkran Festival (Songkran Splendours), is the Thai New Year's national holiday."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0091",
+    "text": "Which Japanese spring tradition involves picnics under blooming cherry trees?",
+    "options": ["Ikebana", "Origami", "Karaoke", "Hanami"],
+    "correct": 3,
+    "explanation": "\"Hanami\" means \"flower viewing\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hanami",
+      "quote": "Hanami (花見; \"flower viewing\"; pronounced [hanamiꜜ]) is the Japanese traditional custom of enjoying the transient beauty of flowers; flowers (花, hana) in this case almost always mean those of the cherry (桜, sakura) or, less frequently, plum (梅, ume) trees."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0092",
+    "text": "What is the Japanese art of arranging flowers called?",
+    "options": ["Origami", "Bonsai", "Haiku", "Ikebana"],
+    "correct": 3,
+    "explanation": "It is also called kadō, \"the way of flowers\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ikebana",
+      "quote": "Ikebana (生け花・活け花; Japanese: [ikeꜜbana]; lit. 'enlivened flowers; arranged flowers') is the Japanese art of flower arrangement."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0093",
+    "text": "What is the Japanese art of growing miniature trees in pots?",
+    "options": ["Bonsai", "Ikebana", "Kintsugi", "Sumi-e"],
+    "correct": 0,
+    "explanation": "Some bonsai trees are hundreds of years old.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bonsai",
+      "quote": "Bonsai (; Japanese: 盆栽, lit. 'pot planting', pronounced [boɰ̃sai] ) is the Japanese art of growing and shaping miniature trees in containers, with a long documented history of influences and native Japanese development over a thousand years, and with unique aesthetics, cultural history, and terminology derived from its evolution in Japan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0094",
+    "text": "What is the Japanese art of repairing broken pottery with gold called?",
+    "options": ["Raku", "Origami", "Kintsugi", "Ikebana"],
+    "correct": 2,
+    "explanation": "It treats the cracks as part of the object's history.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kintsugi",
+      "quote": "Kintsugi (Japanese: [kɪnˈtsuːɡi] or [kʲint͡sɯɡʲi]; Japanese: 金継ぎ, lit. 'golden joinery'), also known as kintsukuroi (金繕い, \"golden repair\"), is the Japanese art of repairing broken pottery by mending the areas of breakage with urushi lacquer dusted or mixed with powdered gold, silver, or platinum."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0095",
+    "text": "In Scotland, what is a \"kilt\"?",
+    "options": [
+      "A type of bagpipe",
+      "A knee-length pleated skirt for men",
+      "A Highland dance",
+      "A woollen hat"
+    ],
+    "correct": 1,
+    "explanation": "Kilts are often made in a tartan pattern.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kilt",
+      "quote": "A kilt (Scottish Gaelic: fèileadh [ˈfeːləɣ]) is a garment resembling a wrap-around knee-length skirt, made of twill-woven worsted wool with heavy pleats at the sides and back and traditionally a tartan pattern."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0096",
+    "text": "What is the Scottish dish made of sheep's heart, liver and lungs with oats?",
+    "options": ["Black pudding", "Shepherd's pie", "Haggis", "Scotch egg"],
+    "correct": 2,
+    "explanation": "Haggis is eaten on Burns Night.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Haggis",
+      "quote": "Haggis (Scottish Gaelic: taigeis [ˈtʰakʲɪʃ]) is a savoury pudding and sausage containing sheep's pluck (heart, liver, and lungs), minced with chopped onion, oatmeal, suet, seasonings, and salt, mixed with stock, and cooked while traditionally encased in the animal's stomach though now an artificial casing is often used instead."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0097",
+    "text": "Which country is famous for the dish \"poutine\": fries, cheese curds and gravy?",
+    "options": ["The United States", "Canada", "France", "Belgium"],
+    "correct": 1,
+    "explanation": "Poutine comes from Quebec.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Poutine",
+      "quote": "It emerged in the Centre-du-Québec region of Quebec in 1959, though its exact origins are uncertain, and there are several competing claims regarding its origin."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0098",
+    "text": "What is \"kimchi\", a Korean staple?",
+    "options": ["Sweet rice cakes", "Grilled beef", "Seaweed soup", "Spicy fermented vegetables"],
+    "correct": 3,
+    "explanation": "It is most often made with napa cabbage.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kimchi",
+      "quote": "Kimchi (; Korean: 김치; pronounced [kim.tɕʰi]) is a traditional Korean side dish (banchan) consisting of salted and fermented vegetables, most often Chinese cabbage or Korean radish."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0099",
+    "text": "Which country gave the world the croissant's ancestor, the kipferl?",
+    "options": ["France", "Austria", "Italy", "Germany"],
+    "correct": 1,
+    "explanation": "The French croissant developed from the Austrian kipferl.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Croissant",
+      "quote": "It is buttery and flaky, inspired by the shape of the Austrian kipferl, but using the Viennoiserie yeast-leavened laminated dough."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0100",
+    "text": "Which Italian city is the home of pizza Margherita?",
+    "options": ["Rome", "Naples", "Milan", "Venice"],
+    "correct": 1,
+    "explanation": "Neapolitan pizza is on UNESCO's heritage list.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+      "quote": "The origins of pizza Margherita came from mixing similar toppings that were already present in Naples between 1796 and 1810."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0101",
+    "text": "Which Middle Eastern dip is made mainly from chickpeas and tahini?",
+    "options": ["Baba ghanoush", "Tzatziki", "Hummus", "Falafel"],
+    "correct": 2,
+    "explanation": "Tahini is a paste made from sesame seeds.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hummus",
+      "quote": "Hummus (, ; Arabic: حُمُّص, romanized: ḥummuṣ, lit. 'chickpeas', also spelled hommus or houmous) (full name: Hummus Bi Tahini)  is a Levantine dip, spread, or savory dish made from cooked, mashed chickpeas blended with tahini, lemon juice, and garlic."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0102",
+    "text": "Which Peruvian dish is raw fish \"cooked\" in citrus juice?",
+    "options": ["Ceviche", "Sushi", "Poke", "Gravlax"],
+    "correct": 0,
+    "explanation": "Ceviche is Peru's national dish.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ceviche",
+      "quote": "Ceviche, cebiche, sebiche, or seviche is a traditional cold dish consisting of raw fish or shellfish marinated in citrus and seasonings."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0103",
+    "text": "Which country is the world's largest producer of coffee?",
+    "options": ["Colombia", "Brazil", "Ethiopia", "Vietnam"],
+    "correct": 1,
+    "explanation": "Brazil grows about a third of the world's coffee.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coffee_production_in_Brazil",
+      "quote": "Brazil produces about a third of the world's coffee, making the country by far the world's largest producer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0104",
+    "text": "According to legend, coffee was discovered when goats got excited eating its berries in which country?",
+    "options": ["Yemen", "Ethiopia", "Brazil", "Colombia"],
+    "correct": 1,
+    "explanation": "The goatherd in the story is named Kaldi.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/History_of_coffee",
+      "quote": "One account involves a 9th-century Ethiopian or Arab goatherder, Kaldi, who, noticing the energizing effects when his flock nibbled on the bright red berries of a certain bush, chewed on the fruit himself."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0105",
+    "text": "In which country did tea drinking begin?",
+    "options": ["India", "Japan", "Britain", "China"],
+    "correct": 3,
+    "explanation": "Legend credits Emperor Shennong with the discovery.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/History_of_tea",
+      "quote": "The tea plant Camellia sinensis is both native and probably originated in the borderlands of China and northern Myanmar."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0106",
+    "text": "What is the Japanese tea ceremony mainly about?",
+    "options": [
+      "Preparing and serving matcha green tea",
+      "Drinking black tea with milk",
+      "Tasting many teas quickly",
+      "Growing tea leaves"
+    ],
+    "correct": 0,
+    "explanation": "Matcha is powdered green tea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Japanese_tea_ceremony",
+      "quote": "The ceremony focuses on the presentation and serving of matcha (抹茶), powdered green tea; this procedure is called temae (点前)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0107",
+    "text": "Which South American drink is sipped from a gourd through a metal straw called a bombilla?",
+    "options": ["Coffee", "Horchata", "Chicha", "Yerba mate"],
+    "correct": 3,
+    "explanation": "It is hugely popular in Argentina and Uruguay.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mate_(drink)",
+      "quote": "It is made by soaking dried yerba mate leaves in hot water and is traditionally served with a metal straw (bombilla) in a container typically made from a calabash gourd (also called the mate), from water-resistant hardwoods such as Handroanthus impetiginosus or Palo Santo, and also made from a cattle horn (guampa) in some areas."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0108",
+    "text": "What are the Russian dolls that fit one inside another called?",
+    "options": ["Kokeshi dolls", "Babushka hats", "Kachina dolls", "Matryoshka dolls"],
+    "correct": 3,
+    "explanation": "The first set was made in the 1890s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Matryoshka_doll",
+      "quote": "The first Russian nested doll set was made during the 1890s by woodturning craftsman and wood carver Vasily Zvyozdochkin from a design by Sergey Malyutin, who was a folk crafts painter at Abramtsevo."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0109",
+    "text": "In Greek tradition, what do people sometimes smash at celebrations?",
+    "options": ["Glasses", "Eggs", "Plates", "Pots of honey"],
+    "correct": 2,
+    "explanation": "Plate smashing is a custom linked to celebrations like weddings.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Plate_smashing",
+      "quote": "Plate smashing is a Greek custom that peaked in the 1960s and 1970s, involving the intentional smashing of plates or glasses during celebratory occasions."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0110",
+    "text": "What is the traditional Inuit house made of snow blocks called?",
+    "options": ["An igloo", "A yurt", "A tipi", "A hogan"],
+    "correct": 0,
+    "explanation": "Igloos can be surprisingly warm inside.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Igloo",
+      "quote": "An igloo (Inuit languages: iglu or  illu, Inuktitut syllabics ᐃᒡᓗ [iɣˈlu]; plural: igluit ᐃᒡᓗᐃᑦ [iɣluˈit]), also known as a snow house or snow hut, is a type of shelter built of suitable snow."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0111",
+    "text": "What is a yurt, used by nomads in Mongolia?",
+    "options": ["A type of horse", "A wooden boat", "A wool blanket", "A round tent"],
+    "correct": 3,
+    "explanation": "In Mongolian it is called a ger.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yurt",
+      "quote": "A yurt (; from the Turkic languages) or ger (; from the Mongolic languages) is a portable, round tent covered and insulated with skins or felt and traditionally used as a dwelling by several distinct nomadic groups in the steppes and mountains of Inner Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0112",
+    "text": "Which country's constitution lists 22 \"scheduled languages\"?",
+    "options": ["India", "South Africa", "Switzerland", "Papua New Guinea"],
+    "correct": 0,
+    "explanation": "Hindi and English are used by the central government.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Languages_of_India",
+      "quote": "The Eighth Schedule of the Indian Constitution lists 22 languages, which have been referred to as scheduled languages and given recognition, status and official encouragement."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0113",
+    "text": "Which European country has four national languages, including Romansh?",
+    "options": ["Belgium", "Luxembourg", "Austria", "Switzerland"],
+    "correct": 3,
+    "explanation": "The others are German, French and Italian.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Switzerland",
+      "quote": "The country encompasses four principal linguistic and cultural regions—German, French, Italian, and Romansh—reflecting a long-standing tradition of multilingualism and cultural pluralism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0114",
+    "text": "What is unusual about the Welsh place name \"Llanfairpwllgwyngyll\"?",
+    "options": [
+      "It is one of the longest place names in Europe",
+      "It has no vowels",
+      "It reads the same backwards",
+      "It is in Chinese"
+    ],
+    "correct": 0,
+    "explanation": "Its full name has 58 letters.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Llanfairpwllgwyngyll",
+      "quote": "With 58 characters split into 18 syllables, it is purported to be the longest name in Europe and the second longest one-word place name in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0115",
+    "text": "Which animal appears on the flag of Wales?",
+    "options": ["A lion", "A unicorn", "A red dragon", "An eagle"],
+    "correct": 2,
+    "explanation": "The dragon is called Y Ddraig Goch.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flag_of_Wales",
+      "quote": "The flag of Wales (Welsh: Baner Cymru or Y Ddraig Goch, meaning 'the red dragon') consists of a red dragon passant on a green and white field."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0116",
+    "text": "Which animal is a national symbol of Australia and appears on its coat of arms with the emu?",
+    "options": ["The koala", "The platypus", "The dingo", "The kangaroo"],
+    "correct": 3,
+    "explanation": "Neither can easily walk backwards, a popular story says.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Australia",
+      "quote": "It depicts a shield, containing symbols of Australia's six states, and is held up by native Australian animals, the kangaroo and the emu."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0117",
+    "text": "Which flightless New Zealand bird gives New Zealanders their nickname?",
+    "options": ["The kakapo", "The emu", "The kiwi", "The moa"],
+    "correct": 2,
+    "explanation": "Kiwi lay very large eggs for their size.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kiwi_(bird)",
+      "quote": "The kiwi is recognised as an icon of New Zealand, and the association is so strong that the term Kiwi is used internationally as the colloquial demonym for New Zealanders."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0118",
+    "text": "What do people in many Spanish-speaking countries eat at midnight on New Year's Eve, one per chime?",
+    "options": ["Twelve olives", "Twelve nuts", "Twelve grapes", "Twelve sweets"],
+    "correct": 2,
+    "explanation": "Each grape is said to bring luck for one month.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Twelve_Grapes",
+      "quote": "The Twelve Grapes (Spanish: las doce uvas (de la suerte), lit. 'the twelve grapes (of luck)') is a Spanish tradition that consists of eating a grape with each of the twelve clock bell strikes at midnight of 31 December to welcome the New Year."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0119",
+    "text": "In which country is Christmas dinner from KFC a popular tradition?",
+    "options": ["South Korea", "Japan", "The United States", "Australia"],
+    "correct": 1,
+    "explanation": "The custom grew from an advertising campaign in the 1970s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Observance_of_Christmas_by_country",
+      "quote": "A successful advertising campaign in the 1970s made eating at KFC around Christmas a national custom."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

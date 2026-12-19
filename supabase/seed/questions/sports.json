@@ -1381,5 +1381,486 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "sp-0098",
+    "text": "Which Indian batsman is the only player to score 100 international centuries?",
+    "options": ["Virat Kohli", "Sunil Gavaskar", "Sachin Tendulkar", "Rahul Dravid"],
+    "correct": 2,
+    "explanation": "He is often called the \"Little Master\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+      "quote": "He holds several world records, including being the all-time highest run-scorer in international cricket, receiving the most player of the match awards in international cricket, and being the only batsman to score 100 international centuries."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0099",
+    "text": "Which Australian batsman finished with a Test batting average of 99.94?",
+    "options": ["Ricky Ponting", "Steve Waugh", "Don Bradman", "Shane Warne"],
+    "correct": 2,
+    "explanation": "Bradman needed just four runs in his last innings to average 100.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Don_Bradman",
+      "quote": "Bradman's career Test batting average of 99.94 is considered by some to be the greatest achievement by any sportsman in any major sport."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0100",
+    "text": "The Indian Premier League (IPL) is a professional league in which sport?",
+    "options": ["Football", "Hockey", "Kabaddi", "Cricket"],
+    "correct": 3,
+    "explanation": "The first IPL season was played in 2008.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Indian_Premier_League",
+      "quote": "The Indian Premier League (IPL) is a professional Twenty20 (T20) cricket league in India, organised by the Board of Control for Cricket in India (BCCI)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0101",
+    "text": "Kabaddi, a contact team sport where a raider holds their breath, comes from which country?",
+    "options": ["Thailand", "India", "Iran", "Mongolia"],
+    "correct": 1,
+    "explanation": "Raiders chant \"kabaddi\" while in the opposing half.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kabaddi",
+      "quote": "Although evidence of a sport similar to modern kabaddi can be found in ancient Indian texts, the rules of modern kabaddi were formalised in the 1920s in India and the game was popularised as a competitive sport in the late 20th century."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0102",
+    "text": "Sepak takraw, a sport like volleyball played with the feet, is popular in which region?",
+    "options": ["South America", "Northern Europe", "Southeast Asia", "West Africa"],
+    "correct": 2,
+    "explanation": "The ball is traditionally woven from rattan.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sepak_takraw",
+      "quote": "Sepak takraw (also Sepaktakraw) is a Southeast Asian team sport."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0103",
+    "text": "Hurling, one of the fastest field sports, is a traditional game from which country?",
+    "options": ["Ireland", "Scotland", "Wales", "Canada"],
+    "correct": 0,
+    "explanation": "Players hit a small ball called a sliotar with a stick called a hurley.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hurling",
+      "quote": "Hurling (Irish: iománaíocht, iomáint) is an outdoor team game of ancient Gaelic Irish origin."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0104",
+    "text": "Australian rules football is played on what shape of field?",
+    "options": ["An oval", "A rectangle", "A circle", "A square"],
+    "correct": 0,
+    "explanation": "It is called \"footy\" by many fans.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Australian_rules_football",
+      "quote": "Australian rules football or Aussie rules, also known simply as Australian football, football or footy in Australia, is a contact sport played between two teams of 18 players on an oval field, often a modified cricket ground."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0105",
+    "text": "Diego Maradona scored the famous \"Hand of God\" goal for which country?",
+    "options": ["Brazil", "Uruguay", "Argentina", "Italy"],
+    "correct": 2,
+    "explanation": "It came against England at the 1986 World Cup.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Diego_Maradona",
+      "quote": "The first, known as the \"Hand of God\", was scored illegally with his hand, while the second followed a solo run from inside his own half and was later voted the \"Goal of the Century\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0106",
+    "text": "How many World Cups did Pelé win with Brazil?",
+    "options": ["Two", "One", "Three", "Four"],
+    "correct": 2,
+    "explanation": "He won in 1958, 1962 and 1970.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pel%C3%A9",
+      "quote": "During his international career, he won three FIFA World Cup titles – in 1958, 1962, and 1970 – becoming the only player to do so and the youngest to win a World Cup, at just 17 years old."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0107",
+    "text": "Which country has won the men's FIFA World Cup the most times?",
+    "options": ["Germany", "Italy", "Brazil", "Argentina"],
+    "correct": 2,
+    "explanation": "Brazil has won it five times.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "quote": "With five wins, Brazil are the only team to have played in every tournament."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0108",
+    "text": "Which Rio de Janeiro stadium hosted the 2014 World Cup final?",
+    "options": ["The Azteca", "The Maracanã", "Wembley", "The Camp Nou"],
+    "correct": 1,
+    "explanation": "The Maracanã once held crowds of almost 200,000.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
+      "quote": "The Maracanã was partially rebuilt in preparation for the 2013 FIFA Confederations Cup, and the 2014 World Cup, for which it hosted several matches, including the final."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0109",
+    "text": "Which South American tournament is the oldest continental football competition still played?",
+    "options": ["The Libertadores", "The Copa América", "The Gold Cup", "The Confederations Cup"],
+    "correct": 1,
+    "explanation": "It was first held in 1916.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
+      "quote": "Held every four years, it is the oldest extant continental football competition."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0110",
+    "text": "Usain Bolt set the men's 100 m world record in 2009. What is it?",
+    "options": ["9.69 seconds", "9.79 seconds", "9.58 seconds", "9.48 seconds"],
+    "correct": 2,
+    "explanation": "He set it in Berlin.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+      "quote": "Bolt improved upon his second 100 m world record of 9.69 with 9.58 seconds in 2009 – the biggest improvement since the start of electronic timing."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0111",
+    "text": "Which Romanian gymnast scored the first perfect 10 at the Olympics, in 1976?",
+    "options": ["Olga Korbut", "Nadia Comăneci", "Simone Biles", "Larisa Latynina"],
+    "correct": 1,
+    "explanation": "The scoreboard could only show 1.00, as it wasn't built for a 10.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+      "quote": "In 1976, at age 14, Comăneci was the first gymnast to be awarded a perfect score of 10.0 at the Olympic Games."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0112",
+    "text": "How many Olympic gold medals did swimmer Michael Phelps win?",
+    "options": ["18", "23", "28", "14"],
+    "correct": 1,
+    "explanation": "He is the most decorated Olympian of all time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+      "quote": "Phelps also holds the all-time records for Olympic gold medals (23), Olympic gold medals in individual events (13), and Olympic medals in individual events (16)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0113",
+    "text": "Which Swiss tennis player won Wimbledon eight times?",
+    "options": ["Stan Wawrinka", "Roger Federer", "Martina Hingis", "Björn Borg"],
+    "correct": 1,
+    "explanation": "Federer's eighth Wimbledon title came in 2017.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Roger_Federer",
+      "quote": "Federer won 103 singles titles on the ATP Tour, the second most since the start of the Open Era in 1968, including 20 major men's singles titles (among which a record eight men's singles Wimbledon titles, and an Open Era joint-record five men's singles US Open titles), 28 Masters and six year-end championships."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0114",
+    "text": "Which ice hockey player is known as \"The Great One\"?",
+    "options": ["Mario Lemieux", "Sidney Crosby", "Wayne Gretzky", "Bobby Orr"],
+    "correct": 2,
+    "explanation": "Gretzky played most famously for the Edmonton Oilers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wayne_Gretzky",
+      "quote": "Nicknamed \"the Great One\", he has been called the greatest ice hockey player ever by the NHL based on surveys of hockey writers, ex-players, general managers and coaches."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0115",
+    "text": "Which basketball player won six NBA titles with the Chicago Bulls?",
+    "options": ["LeBron James", "Kobe Bryant", "Michael Jordan", "Magic Johnson"],
+    "correct": 2,
+    "explanation": "Jordan won the titles in two \"three-peats\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "He played 15 seasons in the National Basketball Association (NBA) between 1984 and 2003, winning six NBA championships with the Chicago Bulls."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0116",
+    "text": "Which baseball legend was nicknamed \"the Bambino\"?",
+    "options": ["Babe Ruth", "Jackie Robinson", "Lou Gehrig", "Joe DiMaggio"],
+    "correct": 0,
+    "explanation": "Ruth played most famously for the New York Yankees.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Babe_Ruth",
+      "quote": "Nicknamed \"the Bambino\" and \"the Sultan of Swat\", he began his MLB career as a star left-handed pitcher for the Boston Red Sox, but achieved his greatest fame as a slugging outfielder for the New York Yankees."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0117",
+    "text": "Who broke baseball's colour line in 1947 as the first Black player in modern Major League Baseball?",
+    "options": ["Jackie Robinson", "Babe Ruth", "Hank Aaron", "Willie Mays"],
+    "correct": 0,
+    "explanation": "His number 42 is retired across all of Major League Baseball.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+      "quote": "Robinson broke the color line when he started at first base for the Brooklyn Dodgers on April 15, 1947."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0118",
+    "text": "How many innings are in a standard professional baseball game?",
+    "options": ["Seven", "Six", "Nine", "Ten"],
+    "correct": 2,
+    "explanation": "Extra innings are played if the score is tied.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Inning",
+      "quote": "A full baseball game is typically scheduled for nine innings, while softball games consist of seven innings, although this may be shortened due to weather, or extended if the score is tied at the end of the scheduled innings."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0119",
+    "text": "The World Series is the championship of which sport?",
+    "options": ["American football", "Baseball", "Basketball", "Ice hockey"],
+    "correct": 1,
+    "explanation": "It is played between the winners of the two major leagues.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Series",
+      "quote": "The World Series is the annual championship series of Major League Baseball (MLB), a professional baseball league operating in the United States and Canada, contested between the champion teams of the American League (AL) and the National League (NL)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0120",
+    "text": "Which Formula One race, run on the streets of Monte Carlo, is part of motorsport's \"Triple Crown\"?",
+    "options": [
+      "The Le Mans 24 Hours",
+      "The Monaco Grand Prix",
+      "The Indianapolis 500",
+      "The Dakar Rally"
+    ],
+    "correct": 1,
+    "explanation": "The other two are the Indianapolis 500 and the 24 Hours of Le Mans.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Monaco_Grand_Prix",
+      "quote": "Run since 1929, it is widely considered to be one of the most important and prestigious automobile races in the world, and is one of the races—along with the Indianapolis 500 and the 24 Hours of Le Mans—that form the Triple Crown of Motorsport."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0121",
+    "text": "How many Formula One world titles did Michael Schumacher win?",
+    "options": ["Seven", "Five", "Four", "Ten"],
+    "correct": 0,
+    "explanation": "Lewis Hamilton has also won seven.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Michael_Schumacher",
+      "quote": "Schumacher won a record-setting seven Formula One World Drivers' Championship titles, tied by Lewis Hamilton in 2020, and—at the time of his retirement—held the records for most wins (91), pole positions (68), and podium finishes (155), while he maintains the record for most fastest laps (77), among others."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0122",
+    "text": "What is the famous 24-hour endurance car race held in France?",
+    "options": ["Le Mans", "Monaco", "Spa", "Paris–Dakar"],
+    "correct": 0,
+    "explanation": "The race was first held in 1923.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/24_Hours_of_Le_Mans",
+      "quote": "The 24 Hours of Le Mans (French: 24 Heures du Mans; French pronunciation: [vɛ̃t.katʁ‿œʁ dy mɑ̃]) is an endurance sports car race held annually near the city of Le Mans, France."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0123",
+    "text": "Which sailing trophy is the oldest in international sport?",
+    "options": ["The Admiral's Cup", "The Ryder Cup", "The America's Cup", "The Davis Cup"],
+    "correct": 2,
+    "explanation": "It is named after the yacht America, which won it in 1851.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/America's_Cup",
+      "quote": "The America's Cup is a sailing competition and the oldest international competition still operating in any sport."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0124",
+    "text": "The martial art karate developed on which Japanese island group?",
+    "options": ["Hokkaido", "Kyushu", "Shikoku", "Okinawa"],
+    "correct": 3,
+    "explanation": "Karate became an Olympic sport at Tokyo 2020.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Karate",
+      "quote": "Karate (空手) (; Japanese pronunciation: [kaɾate] ; Okinawan pronunciation: [kaɾati]), also karate-do (空手道, Karate-dō), is a martial art developed in the Ryukyu Kingdom."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0125",
+    "text": "Which martial art and dance, with music and acrobatics, comes from Brazil?",
+    "options": ["Capoeira", "Samba", "Jiu-jitsu", "Muay Thai"],
+    "correct": 0,
+    "explanation": "It was developed by enslaved Africans in Brazil.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Capoeira",
+      "quote": "Capoeira (Portuguese pronunciation: [kapuˈe(j)ɾɐ]) is an Afro-Brazilian martial art and game that includes elements of dance, acrobatics, music, and spirituality."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0126",
+    "text": "Muay Thai, known as \"the art of eight limbs\", comes from which country?",
+    "options": ["Vietnam", "Cambodia", "Malaysia", "Thailand"],
+    "correct": 3,
+    "explanation": "Fighters use fists, elbows, knees and shins.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Muay_Thai",
+      "quote": "Muay Thai or Muaythai (Thai: มวยไทย, RTGS: muai thai, pronounced [mūaj tʰāj] ), sometimes referred to as Thai boxing, the Art of Eight Limbs or the Science of Eight Limbs, is a Thai martial art and full-contact combat sport that uses stand-up striking, sweeps, and various clinching techniques."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0127",
+    "text": "Which winter sport has teams racing down an icy track in a sled of two or four?",
+    "options": ["Bobsleigh", "Luge", "Skeleton", "Curling"],
+    "correct": 0,
+    "explanation": "Since the 1930s, crews have been two or four people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bobsleigh",
+      "quote": "Although bobsleighs once were ridden by five or six, crews were reduced in the 1930s to either two or four people."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0128",
+    "text": "Which city was the first in Asia to host the Summer Olympics, in 1964?",
+    "options": ["Beijing", "Tokyo", "Seoul", "Sydney"],
+    "correct": 1,
+    "explanation": "It hosted again in 2021, for the delayed 2020 Games.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tokyo",
+      "quote": "Tokyo was the first city in Asia to host the Summer Olympics and Paralympics, in 1964, and also hosted in 2021."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0129",
+    "text": "The Asian Games are held how often?",
+    "options": ["Every four years", "Every two years", "Every year", "Every five years"],
+    "correct": 0,
+    "explanation": "They are among the largest multi-sport events in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Asian_Games",
+      "quote": "The Asian Games, also known as Asiad, is a continental multi-sport event held every four years for athletes of Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0130",
+    "text": "Which golf tournament awards a green jacket to its winner?",
+    "options": ["The Open Championship", "The Masters", "The US Open", "The PGA Championship"],
+    "correct": 1,
+    "explanation": "The Masters is played at Augusta, Georgia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Masters_Tournament",
+      "quote": "Since the 1949 Masters, a green jacket (specifically Pantone 342C, \"Augusta Green\") has been awarded to the champion, who must return it to the clubhouse one year after his victory, although it remains his personal property and is stored with other champions' jackets in a specially designated cloakroom."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0131",
+    "text": "What is the oldest of golf's major championships, first played in 1860?",
+    "options": ["The Masters", "The US Open", "The PGA Championship", "The Open Championship"],
+    "correct": 3,
+    "explanation": "It is often called the British Open.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Open_Championship",
+      "quote": "The Open Championship, often referred to as The Open or the British Open outside of the UK, is the oldest golf tournament in the world, and one of the most prestigious."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

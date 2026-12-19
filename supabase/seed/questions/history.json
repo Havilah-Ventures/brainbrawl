@@ -1377,5 +1377,505 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "hi-0097",
+    "text": "Which ancient civilisation built cities at Harappa and Mohenjo-daro?",
+    "options": ["The Sumerians", "The Maya", "The Indus Valley civilisation", "The Minoans"],
+    "correct": 2,
+    "explanation": "It flourished in what is now Pakistan and north-west India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+      "quote": "The term Harappan is also applied to the Indus Civilisation, after its type site Harappa, the first to be excavated early in the 20th century in what was then the Punjab province of British India and is now Punjab, Pakistan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0098",
+    "text": "Which ancient people of Mesopotamia invented cuneiform, one of the earliest writing systems?",
+    "options": ["The Sumerians", "The Egyptians", "The Greeks", "The Phoenicians"],
+    "correct": 0,
+    "explanation": "Cuneiform was pressed into clay tablets with a reed.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cuneiform",
+      "quote": "Cuneiform is the earliest known writing system and was originally developed to write the Sumerian language of southern Mesopotamia (modern Iraq)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0099",
+    "text": "Which Babylonian king is famous for an early written code of laws?",
+    "options": ["Hammurabi", "Nebuchadnezzar II", "Sargon", "Cyrus the Great"],
+    "correct": 0,
+    "explanation": "His laws were carved on a large stone stele.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+      "quote": "It is one of the most recognizable legal texts from the ancient Near East, written in the Old Babylonian dialect of Akkadian, purportedly by Hammurabi, sixth king of the First Dynasty of Babylon."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0100",
+    "text": "Which Persian king founded the Achaemenid Empire?",
+    "options": ["Darius I", "Cyrus the Great", "Xerxes I", "Alexander the Great"],
+    "correct": 1,
+    "explanation": "He conquered Babylon in 539 BC.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cyrus_the_Great",
+      "quote": "Cyrus II of Persia (c. 600 – 530 BC), commonly known as Cyrus the Great, was the founder of the Achaemenid Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0101",
+    "text": "Which Macedonian king built an empire stretching from Greece to India?",
+    "options": ["Philip II", "Darius III", "Alexander the Great", "Ptolemy I"],
+    "correct": 2,
+    "explanation": "He was taught by Aristotle as a boy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+      "quote": "He spent most of his reign conducting a lengthy military campaign throughout Asia and Egypt, and by the age of 30, he had created one of the largest empires in history, stretching from Greece to Egypt and northwestern India."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0102",
+    "text": "Which Mauryan emperor of India, a great patron of Buddhism, regretted the bloody Kalinga War?",
+    "options": ["Chandragupta Maurya", "Akbar", "Ashoka", "Shah Jahan"],
+    "correct": 2,
+    "explanation": "His edicts were carved on pillars and rocks across India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ashoka",
+      "quote": "A patron of Buddhism, he is credited with an important role in the spread of Buddhism across ancient Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0103",
+    "text": "Which Mughal emperor built the Taj Mahal in memory of his wife?",
+    "options": ["Akbar", "Babur", "Shah Jahan", "Aurangzeb"],
+    "correct": 2,
+    "explanation": "His wife was Mumtaz Mahal.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+      "quote": "It was commissioned in 1631 by the fifth Mughal emperor, Shah Jahan (r. 1628–1658), to house the tomb of his late wife, Mumtaz Mahal; it also houses the tomb of Shah Jahan himself."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0104",
+    "text": "Which Chinese dynasty, led by Qin Shi Huang, first unified China in 221 BC?",
+    "options": ["The Han dynasty", "The Qin dynasty", "The Ming dynasty", "The Tang dynasty"],
+    "correct": 1,
+    "explanation": "The name \"China\" may come from \"Qin\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Qin_dynasty",
+      "quote": "The Qin then assumed an imperial prerogative – with Ying Zheng declaring himself to be Qin Shi Huang, the first emperor of China, and bringing an end to the Warring States period (c. 475–221 BC)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0105",
+    "text": "The Silk Road trade routes were named after cloth produced mainly in which country?",
+    "options": ["India", "Persia", "China", "Japan"],
+    "correct": 2,
+    "explanation": "The routes linked East Asia with the Mediterranean world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "quote": "The Silk Road derives its name from the highly lucrative trade of silk textiles that were primarily produced in China."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0106",
+    "text": "Which Chinese admiral led huge treasure-ship voyages to Asia and Africa in the early 1400s?",
+    "options": ["Marco Polo", "Kublai Khan", "Zheng He", "Sun Tzu"],
+    "correct": 2,
+    "explanation": "His ships reached the east coast of Africa.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zheng_He",
+      "quote": "Between 1405 and 1433, Zheng commanded seven treasure voyages across Asia under the commission of the Yongle Emperor and the succeeding Xuande Emperor (r. 1425–1435)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0107",
+    "text": "Which Mongol ruler, grandson of Genghis Khan, founded China's Yuan dynasty?",
+    "options": ["Kublai Khan", "Ögedei Khan", "Tamerlane", "Möngke Khan"],
+    "correct": 0,
+    "explanation": "Marco Polo visited his court.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kublai_Khan",
+      "quote": "Kublai Khan (23 September 1215 – 18 February 1294), also known by his temple name as the Emperor Shizu of Yuan and his regnal name Setsen Khan, was the founder and first emperor of the Mongol-led Yuan dynasty of China."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0108",
+    "text": "What were Japan's warrior class, who followed a code called bushido, called?",
+    "options": ["Ninja", "Shogun", "Samurai", "Ronin"],
+    "correct": 2,
+    "explanation": "A samurai without a master was called a ronin.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Samurai",
+      "quote": "The samurai (侍) were members of the professional warrior class in pre-industrial Japan, who served as retainers to the lords."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0109",
+    "text": "What was the title of Japan's military rulers for most of the period from 1185 to 1868?",
+    "options": ["Shogun", "Emperor", "Daimyo", "Samurai"],
+    "correct": 0,
+    "explanation": "The emperor remained, but the shogun held real power.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shogun",
+      "quote": "Shōgun (将軍, shōgun; English:  SHOH-gun, Japanese: [ɕoːɡɯɴ] ), officially sei-i taishōgun (征夷大将軍; Japanese: [seꜜːi taiɕoꜜːɡɯɴ] lit. 'Commander-in-Chief of expelling the Barbarians'), was the title of the military rulers of Japan during most of the period spanning from 1185 to 1868."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0110",
+    "text": "Which Korean king created the Hangul alphabet in the 15th century?",
+    "options": ["Taejo", "Gwanggaeto the Great", "Sejong the Great", "Jeongjo"],
+    "correct": 2,
+    "explanation": "Hangul Day is celebrated every October in South Korea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sejong_the_Great",
+      "quote": "He is widely regarded as the greatest king in Korean history, and is particularly remembered for the creation of Hangul, the native alphabet of the Korean language."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0111",
+    "text": "Which empire built roads and stone cities high in the Andes, with Cusco as its capital?",
+    "options": ["The Aztec Empire", "The Inca Empire", "The Maya", "The Olmecs"],
+    "correct": 1,
+    "explanation": "The Inca kept records with knotted strings called quipu.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Inca_Empire",
+      "quote": "The administrative, political, and military center of the empire was in the city of Cusco."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0112",
+    "text": "Which Mesoamerican civilisation built the pyramid at Chichén Itzá?",
+    "options": ["The Maya", "The Aztecs", "The Incas", "The Toltecs only"],
+    "correct": 0,
+    "explanation": "Chichén Itzá is on Mexico's Yucatán Peninsula.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chichen_Itza",
+      "quote": "Chichen Itza was a large pre-Columbian city built by the Maya people of the Terminal Classic period."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0113",
+    "text": "Which Aztec emperor was ruling when Hernán Cortés arrived in 1519?",
+    "options": ["Cuauhtémoc", "Atahualpa", "Pachacuti", "Moctezuma II"],
+    "correct": 3,
+    "explanation": "He was also called Montezuma.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Moctezuma_II",
+      "quote": "Moctezuma was killed during the initial stages of the Spanish conquest of the Aztec Empire when Hernán Cortés, the Spanish conquistador, and his men seized the Aztec capital of Tenochtitlan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0114",
+    "text": "Which Venezuelan leader, called \"the Liberator\", freed much of South America from Spain?",
+    "options": ["José de San Martín", "Bernardo O'Higgins", "Simón Bolívar", "Che Guevara"],
+    "correct": 2,
+    "explanation": "Bolivia is named after him.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+      "quote": "He is known colloquially as El Libertador, \"the Liberator\", of America."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0115",
+    "text": "In which year did Mexico begin its war of independence, with the \"Cry of Dolores\"?",
+    "options": ["1776", "1821", "1848", "1810"],
+    "correct": 3,
+    "explanation": "Mexicans celebrate it every 16 September.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Grito_de_Dolores",
+      "quote": "The Cry of Dolores (Spanish: Grito de Dolores) occurred in Dolores, Mexico, on 16 September 1810, when Roman Catholic priest Miguel Hidalgo y Costilla rang his church bell and gave the call to arms that triggered the Mexican War of Independence."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0116",
+    "text": "Who was the most prominent leader of the Haitian Revolution?",
+    "options": ["Simón Bolívar", "Jean-Jacques Dessalines", "Toussaint Louverture", "Nat Turner"],
+    "correct": 2,
+    "explanation": "He was born into slavery in Saint-Domingue.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Toussaint_Louverture",
+      "quote": "François-Dominique Toussaint Louverture (English:  LOO-vər-TURE, French: [fʁɑ̃swa dɔminik tusɛ̃ luvɛʁtyʁ]; 20 May 1743 – 7 April 1803), also known as Toussaint L'Ouverture or Toussaint Bréda, was a Haitian general and the most prominent leader of the Haitian Revolution."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0117",
+    "text": "Which Indigenous Shawnee leader built a confederacy to resist US expansion in the early 1800s?",
+    "options": ["Sitting Bull", "Geronimo", "Crazy Horse", "Tecumseh"],
+    "correct": 3,
+    "explanation": "He was killed at the Battle of the Thames in 1813.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tecumseh",
+      "quote": "Tecumseh ( tih-KUM-sə, -⁠see; March 9, 1768 – October 5, 1813) was a Shawnee chief and warrior who promoted resistance to the expansion of the United States onto Native American lands."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0118",
+    "text": "Which Lakota leader is linked with the victory at the Battle of the Little Bighorn in 1876?",
+    "options": ["Geronimo", "Tecumseh", "Sitting Bull", "Pontiac"],
+    "correct": 2,
+    "explanation": "Crazy Horse also fought in the battle.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sitting_Bull",
+      "quote": "Before the Battle of the Little Bighorn, Sitting Bull had a vision in which he saw many soldiers, \"as thick as grasshoppers\", falling upside down into the Lakota camp, which his people took as a foreshadowing of a major victory in which many soldiers would be killed."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0119",
+    "text": "Which Ottoman sultan captured Constantinople in 1453?",
+    "options": ["Suleiman the Magnificent", "Mehmed II", "Osman I", "Selim I"],
+    "correct": 1,
+    "explanation": "He was known as Mehmed the Conqueror.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mehmed_II",
+      "quote": "In 1453, at the age of 21, he conquered Constantinople and effectively brought an end to the Byzantine Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0120",
+    "text": "Which Ottoman sultan, called \"the Magnificent\", ruled at the empire's height?",
+    "options": ["Mehmed II", "Suleiman I", "Selim I", "Osman I"],
+    "correct": 1,
+    "explanation": "He ruled from 1520 to 1566.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Suleiman_the_Magnificent",
+      "quote": "Suleiman I (6 November 1494 – 6 September 1566), commonly known as Suleiman the Magnificent, was the Ottoman sultan from 1520 to 1566."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0121",
+    "text": "Which Muslim leader retook Jerusalem from the Crusaders in 1187?",
+    "options": ["Mehmed II", "Harun al-Rashid", "Saladin", "Baybars"],
+    "correct": 2,
+    "explanation": "Saladin founded the Ayyubid dynasty.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Saladin",
+      "quote": "Under Saladin's command, the Ayyubid army defeated the Crusaders at the decisive Battle of Hattin in 1187, capturing Jerusalem and re-establishing Muslim military dominance in the Levant."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0122",
+    "text": "In which city was the House of Wisdom, a great centre of learning in the Islamic Golden Age?",
+    "options": ["Cairo", "Córdoba", "Baghdad", "Damascus"],
+    "correct": 2,
+    "explanation": "Scholars there translated Greek and Indian works into Arabic.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/House_of_Wisdom",
+      "quote": "The House of Wisdom (Arabic: بَيْت الْحِكْمَة Bayt al-Ḥikmah), also known as the Grand Library of Baghdad, was a major Abbasid-era public academy and intellectual center in Baghdad."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0123",
+    "text": "Which plague killed a huge part of Europe's population in the 1340s and 1350s?",
+    "options": ["Smallpox", "The Spanish flu", "The Black Death", "Cholera"],
+    "correct": 2,
+    "explanation": "It also struck Asia and North Africa.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Black_Death",
+      "quote": "The Black Death was a plague pandemic that occurred in Europe from 1346 to 1353."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0124",
+    "text": "Which revolution began with the storming of the Bastille in 1789?",
+    "options": [
+      "The American Revolution",
+      "The French Revolution",
+      "The Russian Revolution",
+      "The Glorious Revolution"
+    ],
+    "correct": 1,
+    "explanation": "14 July is France's national day.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+      "quote": "Its fall was the flashpoint of the French Revolution."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0125",
+    "text": "Which Russian tsar founded Saint Petersburg in 1703?",
+    "options": ["Ivan the Terrible", "Catherine the Great", "Peter the Great", "Nicholas II"],
+    "correct": 2,
+    "explanation": "It was Russia's capital for about two centuries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Saint_Petersburg",
+      "quote": "The city was founded by Tsar Peter the Great on 27 May 1703 on the site of a captured Swedish fortress, and was named after the apostle Saint Peter."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0126",
+    "text": "In which year did India and Pakistan become independent?",
+    "options": ["1950", "1947", "1945", "1962"],
+    "correct": 1,
+    "explanation": "The partition of British India caused huge migrations.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Partition_of_India",
+      "quote": "The partition of India in 1947 was the division of British India into two independent dominion states, the Union of India and Dominion of Pakistan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0127",
+    "text": "Which leader founded the People's Republic of China in 1949?",
+    "options": ["Sun Yat-sen", "Chiang Kai-shek", "Deng Xiaoping", "Mao Zedong"],
+    "correct": 3,
+    "explanation": "He proclaimed it in Beijing's Tiananmen Square.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mao_Zedong",
+      "quote": "Mao Zedong (26 December 1893 – 9 September 1976) was a Chinese revolutionary and political theorist who founded the People's Republic of China (PRC) and was its paramount leader from 1949 until his death in 1976."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0128",
+    "text": "Which Australian Indigenous peoples have one of the oldest continuous cultures on Earth?",
+    "options": ["Māori", "Aboriginal and Torres Strait Islander peoples", "Inuit", "Sámi"],
+    "correct": 1,
+    "explanation": "Their cultures go back at least 50,000 years.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aboriginal_Australians",
+      "quote": "Over the millennia, Aboriginal people developed complex trade networks, inter-cultural relationships, law and religions, which make up some of the oldest continuous cultures in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0129",
+    "text": "Which Polynesian people were the first to settle New Zealand?",
+    "options": ["The Māori", "The Hawaiians", "The Samoans", "The Aboriginal Australians"],
+    "correct": 0,
+    "explanation": "They arrived by canoe around the 13th century.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/M%C4%81ori_people",
+      "quote": "Māori are the indigenous Polynesian people of mainland New Zealand."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0130",
+    "text": "Which 1840 treaty between the British Crown and Māori chiefs is a founding document of New Zealand?",
+    "options": [
+      "The Treaty of Paris",
+      "The Treaty of Versailles",
+      "The Treaty of Waitangi",
+      "The Treaty of Tordesillas"
+    ],
+    "correct": 2,
+    "explanation": "Its Māori name is Te Tiriti o Waitangi.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Waitangi",
+      "quote": "Increasingly, the treaty is recognised as a founding document in New Zealand's developing unwritten constitution."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0131",
+    "text": "Which Vietnamese leader proclaimed the independence of the Democratic Republic of Vietnam in 1945?",
+    "options": ["Ngo Dinh Diem", "Ho Chi Minh", "Pol Pot", "Sukarno"],
+    "correct": 1,
+    "explanation": "Saigon was later renamed Ho Chi Minh City after him.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh",
+      "quote": "On his return to Vietnam in 1941, Hồ founded and led the Việt Minh independence movement against the Japanese occupation of Vietnam, and in 1945 led the August Revolution against the Vietnamese monarchy and proclaimed the independence of the Democratic Republic of Vietnam."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

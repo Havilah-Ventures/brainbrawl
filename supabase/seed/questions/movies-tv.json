@@ -1329,5 +1329,449 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "tv-0095",
+    "text": "Which South Korean film was the first non-English-language film to win the Oscar for Best Picture?",
+    "options": ["Parasite", "Oldboy", "Train to Busan", "Minari"],
+    "correct": 0,
+    "explanation": "Bong Joon-ho directed it in 2019.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+      "quote": "Among its numerous accolades, Parasite won the Academy Award for Best Picture at the 92nd Academy Awards, becoming the first non-English-language film to do so."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0096",
+    "text": "Which song from the Indian film \"RRR\" won the Oscar for Best Original Song?",
+    "options": ["Jai Ho", "Chaiyya Chaiyya", "Naatu Naatu", "Kesariya"],
+    "correct": 2,
+    "explanation": "RRR was made in the Telugu language.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Naatu_Naatu",
+      "quote": "\"Naatu Naatu\" became the first Indian and first Asian song to win the Academy Award for Best Original Song, and also the first Indian song to win the Golden Globe Award for Best Original Song."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0097",
+    "text": "Which Bollywood star is nicknamed \"the King of Bollywood\"?",
+    "options": ["Shah Rukh Khan", "Amitabh Bachchan", "Salman Khan", "Aamir Khan"],
+    "correct": 0,
+    "explanation": "He has starred in more than 80 Hindi films.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
+      "quote": "Khan receives a considerable amount of media coverage in India, and is often referred to as \"King Khan\", \"The Baadshah of Bollywood\", or \"The King of Bollywood\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0098",
+    "text": "Which veteran Indian actor first became famous as the \"angry young man\" of 1970s Hindi films?",
+    "options": ["Shah Rukh Khan", "Amitabh Bachchan", "Raj Kapoor", "Dilip Kumar"],
+    "correct": 1,
+    "explanation": "He also hosted the Hindi version of \"Who Wants to Be a Millionaire?\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amitabh_Bachchan",
+      "quote": "Bachchan has been called \"the Angry Young Man\", the Shahenshah of Bollywood, Sadi ke Mahanayak (literally meaning \"superstar of the century\"), Bollywood's Star of the Millennium, or simply Big B."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0099",
+    "text": "\"Lagaan\" (2001), an Oscar-nominated Hindi film, centres on a match of which sport?",
+    "options": ["Hockey", "Football", "Kabaddi", "Cricket"],
+    "correct": 3,
+    "explanation": "Villagers play cricket against British officers to escape a tax.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lagaan",
+      "quote": "Set in 1893, during the late Victorian period of British colonial rule in India, the film follows the inhabitants of a village in Central India, who, burdened by high taxes and several years of drought, are challenged by an arrogant British Indian Army officer to a game of cricket as a wager to avoid paying the taxes they owe."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0100",
+    "text": "Which Japanese director made \"Seven Samurai\" (1954)?",
+    "options": ["Akira Kurosawa", "Hayao Miyazaki", "Yasujirō Ozu", "Takeshi Kitano"],
+    "correct": 0,
+    "explanation": "It inspired the Western \"The Magnificent Seven\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Seven_Samurai",
+      "quote": "Seven Samurai (Japanese: 七人の侍, Hepburn: Shichinin no Samurai) is a 1954 Japanese epic jidaigeki film directed by Akira Kurosawa from a screenplay co-written with Shinobu Hashimoto and Hideo Oguni."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0101",
+    "text": "Godzilla, the giant monster, first appeared in a 1954 film from which country?",
+    "options": ["Japan", "The United States", "South Korea", "China"],
+    "correct": 0,
+    "explanation": "The original was made by the Toho studio.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Godzilla",
+      "quote": "Godzilla ( ɡod-ZIL-ə) is a fictional giant monster, or daikaijū, that first appeared in the 1954 film of the same name, directed by Ishirō Honda."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0102",
+    "text": "Which martial artist starred in \"Enter the Dragon\" (1973)?",
+    "options": ["Bruce Lee", "Jackie Chan", "Jet Li", "Chuck Norris"],
+    "correct": 0,
+    "explanation": "He died a few weeks before the film came out.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bruce_Lee",
+      "quote": "Lee went on to star in the American-Hong Kong co-production Enter the Dragon (1973) and The Game of Death (1978)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0103",
+    "text": "Which Hong Kong action star is famous for doing his own stunts, as in \"Police Story\"?",
+    "options": ["Bruce Lee", "Jet Li", "Jackie Chan", "Donnie Yen"],
+    "correct": 2,
+    "explanation": "He has been injured many times on set.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jackie_Chan",
+      "quote": "Chan Kong-sang (born 7 April 1954), also known as Fang Shilong and known professionally as Jackie Chan and Sing Lung, is a Hong Kong martial artist, actor and filmmaker, known for his slapstick, acrobatic fighting style, comic timing, and innovative stunts, which he typically performs himself."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0104",
+    "text": "Which Taiwanese director made \"Crouching Tiger, Hidden Dragon\" (2000)?",
+    "options": ["Ang Lee", "Zhang Yimou", "Wong Kar-wai", "John Woo"],
+    "correct": 0,
+    "explanation": "It won four Oscars, including Best Foreign Language Film.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Crouching_Tiger,_Hidden_Dragon",
+      "quote": "Crouching Tiger, Hidden Dragon is a 2000 wuxia film directed by Ang Lee and written for the screen by Wang Hui-ling, James Schamus, and Tsai Kuo-jung."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0105",
+    "text": "Which Mexican director won Best Picture for \"The Shape of Water\" (2017)?",
+    "options": [
+      "Guillermo del Toro",
+      "Alfonso Cuarón",
+      "Alejandro González Iñárritu",
+      "Robert Rodriguez"
+    ],
+    "correct": 0,
+    "explanation": "He also made \"Pan's Labyrinth\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Guillermo_del_Toro",
+      "quote": "The film became a critical and commercial success and would go on to win multiple accolades, including the Academy Award for Best Picture, with del Toro winning the Academy Award for Best Director."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0106",
+    "text": "\"City of God\" (2002) is a crime film set in which city?",
+    "options": ["Rio de Janeiro", "São Paulo", "Buenos Aires", "Mexico City"],
+    "correct": 0,
+    "explanation": "It follows young people growing up in a favela.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/City_of_God_(2002_film)",
+      "quote": "The film portrays the rise of organized crime in the Cidade de Deus suburb of Rio de Janeiro between the late 1960s and early 1980s, culminating in a war between drug dealer Li'l Zé and vigilante-turned-criminal Knockout Ned."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0107",
+    "text": "Which Iranian film won the Oscar for Best Foreign Language Film in 2012?",
+    "options": ["The Salesman", "A Separation", "Children of Heaven", "Taste of Cherry"],
+    "correct": 1,
+    "explanation": "It was directed by Asghar Farhadi.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/A_Separation",
+      "quote": "A Separation won the Academy Award for Best Foreign Language Film in 2012, becoming the first Iranian film to win the award."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0108",
+    "text": "Which French brothers created the Cinématographe, an early film camera and projector?",
+    "options": [
+      "The Lumière brothers",
+      "The Wright brothers",
+      "The Pathé brothers",
+      "The Warner brothers"
+    ],
+    "correct": 0,
+    "explanation": "They held one of the first public film screenings, in Paris in 1895.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lumi%C3%A8re_brothers",
+      "quote": "The Lumière brothers (UK: , US: ; French: [lymjɛːʁ]), Auguste Marie Louis Nicolas Lumière (19 October 1862 – 10 April 1954) and Louis Jean Lumière (5 October 1864 – 6 June 1948), were French manufacturers of photography equipment, best known for their Cinématographe motion picture system and the short films they produced between 1895 and 1905, which places them among the earliest filmmakers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0109",
+    "text": "In which city is the French film \"Amélie\" (2001) set?",
+    "options": ["Lyon", "Marseille", "Paris", "Nice"],
+    "correct": 2,
+    "explanation": "Amélie works in a café in Montmartre.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Am%C3%A9lie",
+      "quote": "Written by Jeunet with Guillaume Laurant, the film is a whimsical depiction of contemporary Parisian life, set in Montmartre."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0110",
+    "text": "Who directed and starred in the Italian film \"Life Is Beautiful\" (1997)?",
+    "options": ["Federico Fellini", "Roberto Benigni", "Marcello Mastroianni", "Vittorio De Sica"],
+    "correct": 1,
+    "explanation": "The film is set partly in a concentration camp.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Life_Is_Beautiful",
+      "quote": "Life Is Beautiful (Italian: La vita è bella, pronounced [la ˈviːta ˌɛ bˈbɛlla]) is a 1997 Italian period comedy-drama film directed by and starring Roberto Benigni, who co-wrote the film with Vincenzo Cerami."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0111",
+    "text": "Which German silent film (1927) features a robot and a futuristic city?",
+    "options": ["Nosferatu", "Metropolis", "The Cabinet of Dr. Caligari", "M"],
+    "correct": 1,
+    "explanation": "It was directed by Fritz Lang.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Metropolis_(1927_film)",
+      "quote": "Metropolis is a 1927 German expressionist science-fiction, silent film directed by Fritz Lang and written by Thea von Harbou in collaboration with Lang, based on von Harbou's 1925 novel of the same name (which was written as a treatment)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0112",
+    "text": "Which silent-film comedian played \"the Tramp\", with a bowler hat and cane?",
+    "options": ["Buster Keaton", "Harold Lloyd", "Charlie Chaplin", "Stan Laurel"],
+    "correct": 2,
+    "explanation": "Chaplin was born in London.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Charlie_Chaplin",
+      "quote": "He became a worldwide icon through his screen persona, the Tramp, and is considered one of the film industry's most important figures."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0113",
+    "text": "Which British comedy character, played by Rowan Atkinson, barely speaks?",
+    "options": ["Mr. Bean", "Blackadder", "Basil Fawlty", "Del Boy"],
+    "correct": 0,
+    "explanation": "Mr. Bean has a teddy bear called Teddy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mr._Bean",
+      "quote": "Bean rarely speaks; when he does vocalize, it is generally only a few mumbled words which are in a comically low-pitched voice."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0114",
+    "text": "In which country were \"The Lord of the Rings\" films shot?",
+    "options": ["Australia", "Ireland", "Canada", "New Zealand"],
+    "correct": 3,
+    "explanation": "Director Peter Jackson is a New Zealander.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)",
+      "quote": "The three films were shot simultaneously in Jackson's native New Zealand from 11 October 1999 until 22 December 2000, with pick-up shots from 2001 to 2003."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0115",
+    "text": "Which Australian film series follows Max Rockatansky in a wasteland?",
+    "options": ["Mad Max", "Crocodile Dundee", "Babe", "The Matrix"],
+    "correct": 0,
+    "explanation": "The first film came out in 1979.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mad_Max",
+      "quote": "Mel Gibson originally portrayed the series's title character, Max Rockatansky, in the first three films, while Tom Hardy and Jacob Tomuri portrayed the character in the later two films."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0116",
+    "text": "Which Disney film follows a Polynesian girl who sails the ocean with the demigod Maui?",
+    "options": ["Moana", "Lilo & Stitch", "Encanto", "Brave"],
+    "correct": 0,
+    "explanation": "Dwayne Johnson voices Maui.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+      "quote": "When a blight threatens her island, she sets sail in search of Maui (Johnson), a legendary demigod, in hopes of saving her people."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0117",
+    "text": "In \"Frozen\", what is the name of Elsa's kingdom?",
+    "options": ["Corona", "Atlantica", "DunBroch", "Arendelle"],
+    "correct": 3,
+    "explanation": "Elsa's sister is Anna.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
+      "quote": "The film follows Anna (Bell), a princess of Arendelle, who embarks on a journey with ice harvester Kristoff (Groff), his reindeer Sven, and a snowman named Olaf (Gad) to find her older sister Elsa (Menzel), whose magical powers have inadvertently plunged their kingdom into an eternal winter."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0118",
+    "text": "Which Pixar film is set on the Italian Riviera and stars two sea-monster boys?",
+    "options": ["Coco", "Luca", "Ratatouille", "Soul"],
+    "correct": 1,
+    "explanation": "The film's town is called Portorosso.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Luca_(2021_film)",
+      "quote": "The film is set on the Italian Riviera in the 1950s, and centers on Luca Paguro (Tremblay), a young sea monster boy with the ability to assume human form while on land, who explores the town of Portorosso with his new best friends, Alberto Scorfano (Grazer) and Giulia Marcovaldo (Berman), experiencing a life-changing summer adventure."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0119",
+    "text": "What are long-running Spanish- and Portuguese-language TV soap operas from Latin America called?",
+    "options": ["Sitcoms", "Mangas", "K-dramas", "Telenovelas"],
+    "correct": 3,
+    "explanation": "Telenovelas usually tell one story over a single season.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Telenovela",
+      "quote": "A telenovela is a type of a television serial drama or soap opera produced primarily in Latin America."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0120",
+    "text": "Japanese animation is known around the world by what name?",
+    "options": ["Manga", "Kabuki", "Anime", "Bunraku"],
+    "correct": 2,
+    "explanation": "Manga is the name for Japanese comics.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Anime",
+      "quote": "Anime (Japanese: アニメ; IPA: [aꜜɲime] ; derived from a shortening of the English word animation) is animation originating from Japan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0121",
+    "text": "Which Japanese anime and manga follows a boy who wants to become Hokage of his ninja village?",
+    "options": ["Naruto", "Dragon Ball", "One Piece", "Bleach"],
+    "correct": 0,
+    "explanation": "Naruto Uzumaki carries the Nine-Tailed Fox inside him.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Naruto",
+      "quote": "It tells the story of Naruto Uzumaki, a young, socially isolated ninja who seeks recognition from his peers and dreams of becoming the Hokage, the leader of his village."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0122",
+    "text": "In \"One Piece\", what does Monkey D. Luffy want to become?",
+    "options": ["A ninja", "A samurai", "An astronaut", "King of the Pirates"],
+    "correct": 3,
+    "explanation": "His crew is called the Straw Hat Pirates.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/One_Piece",
+      "quote": "Luffy and his crew, the Straw Hats, as he searches for the legendary treasure known as the \"One Piece\" to become the next King of the Pirates."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0123",
+    "text": "What is a Korean TV drama series often called for short?",
+    "options": ["A J-drama", "A C-pop", "A telenovela", "A K-drama"],
+    "correct": 3,
+    "explanation": "\"Crash Landing on You\" is a well-known example.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Korean_drama",
+      "quote": "A Korean drama (Korean: 한국 드라마; RR: Hanguk deurama), also known as a K-drama and Koreanovela, is a Korean-language television show made in South Korea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0124",
+    "text": "Which Australian soap opera, set on Ramsay Street, began in 1985?",
+    "options": ["Home and Away", "Prisoner", "The Sullivans", "Neighbours"],
+    "correct": 3,
+    "explanation": "Kylie Minogue starred in it early in her career.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Neighbours",
+      "quote": "The series centres on the residents of Ramsay Street, a dead end street, and its neighbouring area, the Lassiters complex, which includes a bar, hotel, café, police station, lawyers' office and park."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0125",
+    "text": "Which actor plays the Marvel antihero in the film \"Deadpool\" (2016)?",
+    "options": ["Hugh Jackman", "Ryan Gosling", "Keanu Reeves", "Ryan Reynolds"],
+    "correct": 3,
+    "explanation": "Reynolds was born in Vancouver, Canada.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Deadpool_(film)",
+      "quote": "Ryan Reynolds stars as the titular character, alongside Morena Baccarin, Ed Skrein, T.J."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

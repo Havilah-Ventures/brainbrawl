@@ -1401,5 +1401,505 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": []
+  },
+  {
+    "ref": "mu-0098",
+    "text": "Flamenco music and dance come from which region of Spain?",
+    "options": ["Catalonia", "Galicia", "Andalusia", "The Basque Country"],
+    "correct": 2,
+    "explanation": "Flamenco is on UNESCO's list of intangible cultural heritage.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flamenco",
+      "quote": "Flamenco (Spanish pronunciation: [flaˈmeŋko]) is an art form based on the various folk music traditions of southern Spain, developed within the gitano culture of the Andalusian region, and also having historical presence in Extremadura and Murcia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0099",
+    "text": "The tango, a dance and music style, began in which two countries' river port cities?",
+    "options": [
+      "Spain and Portugal",
+      "Cuba and Mexico",
+      "Brazil and Chile",
+      "Argentina and Uruguay"
+    ],
+    "correct": 3,
+    "explanation": "It grew up around Buenos Aires and Montevideo.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tango",
+      "quote": "Tango is a partner and social dance that originated in the 1880s along the Río de la Plata, the natural border between Argentina and Uruguay."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0100",
+    "text": "Samba is a music and dance style most linked with which country?",
+    "options": ["Cuba", "Brazil", "Colombia", "Portugal"],
+    "correct": 1,
+    "explanation": "Samba is the heartbeat of Rio's Carnival.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Samba",
+      "quote": "Samba (Portuguese pronunciation: [ˈsɐ̃bɐ] ) is a broad term for many of the rhythms that compose the better known Brazilian music genres that originated in the Afro-Brazilian communities of Bahia in the late 19th century and early 20th century."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0101",
+    "text": "Bossa nova, made famous by \"The Girl from Ipanema\", comes from which country?",
+    "options": ["Argentina", "Mexico", "Brazil", "Portugal"],
+    "correct": 2,
+    "explanation": "Ipanema is a beach in Rio de Janeiro.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Girl_from_Ipanema",
+      "quote": "\"Garota de Ipanema\" (Portuguese pronunciation: [ɡaˈɾotɐ dʒipɐ̃ˈnemɐ]), or \"The Girl from Ipanema\", is a Brazilian bossa nova and jazz song."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0102",
+    "text": "Mariachi music, with violins, trumpets and guitars, comes from which country?",
+    "options": ["Spain", "Peru", "Mexico", "Cuba"],
+    "correct": 2,
+    "explanation": "Mariachi bands often wear charro suits.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mariachi",
+      "quote": "Mariachi (US: , UK: , Spanish: [maˈɾiaʧi]) is a genre of regional Mexican music dating back to at least the 18th century, evolving over time in the countryside of various regions of western Mexico."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0103",
+    "text": "Salsa music developed largely among Caribbean communities in which city?",
+    "options": ["Havana", "Miami", "San Juan", "New York City"],
+    "correct": 3,
+    "explanation": "Its roots are in Cuban son and other Caribbean styles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Salsa_music",
+      "quote": "Later on self-identified salsa bands were predominantly assembled by Puerto Rican and Cuban and Dominican musicians in New York City in the 1970s."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0104",
+    "text": "Calypso music comes from which Caribbean country?",
+    "options": ["Trinidad and Tobago", "Jamaica", "Barbados", "Cuba"],
+    "correct": 0,
+    "explanation": "Calypso is closely linked to Trinidad's Carnival.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Calypso_music",
+      "quote": "Calypso is a style of music that originated in Trinidad and Tobago from Afro-Trinidadians during the early- to mid-19th century and spread to the rest of the Caribbean Antilles by the mid-20th century."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0105",
+    "text": "Fado, a song style full of longing, comes from which country?",
+    "options": ["Spain", "Italy", "Portugal", "Greece"],
+    "correct": 2,
+    "explanation": "Its name comes from the Latin word for fate.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fado",
+      "quote": "Fado (Portuguese pronunciation: [ˈfaðu]; \"destiny, fate\") is a music genre which can be traced to the 1820s in Lisbon, Portugal, but probably has much earlier origins."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0106",
+    "text": "Which Irish singer recorded \"Nothing Compares 2 U\"?",
+    "options": ["Enya", "Dolores O'Riordan", "Sinéad O'Connor", "Bono"],
+    "correct": 2,
+    "explanation": "The song was written by Prince.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nothing_Compares_2_U",
+      "quote": "It was popularized when Irish singer and songwriter Sinéad O'Connor covered it for her 1990 studio album, I Do Not Want What I Haven't Got, the song having lyrics which express an abandoned lover's feelings of longing."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0107",
+    "text": "The bouzouki is a stringed instrument closely linked to which country?",
+    "options": ["Turkey", "Italy", "Greece", "Ireland"],
+    "correct": 2,
+    "explanation": "It has a long neck and a pear-shaped body.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bouzouki",
+      "quote": "It is the precursor to the Irish bouzouki, an instrument derived from the Greek bouzouki that is popular in Celtic, English, and North American folk music."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0108",
+    "text": "The balalaika, with a triangular body, is a folk instrument from which country?",
+    "options": ["Poland", "Russia", "Ukraine", "Hungary"],
+    "correct": 1,
+    "explanation": "Most balalaikas have three strings.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Balalaika",
+      "quote": "The balalaika (Russian: балала́йка, pronounced [bəɫɐˈɫajkə])  is a Russian stringed musical instrument with a characteristic triangular wooden, hollow body, fretted neck, and three strings."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0109",
+    "text": "The shamisen, a three-stringed lute, is a traditional instrument from which country?",
+    "options": ["China", "Korea", "Vietnam", "Japan"],
+    "correct": 3,
+    "explanation": "It is played with a large plectrum called a bachi.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shamisen",
+      "quote": "(all meaning 'three strings'), is a three-stringed traditional Japanese musical instrument derived from the Chinese instrument sanxian."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0110",
+    "text": "The erhu, a two-stringed fiddle, is a traditional instrument from which country?",
+    "options": ["Japan", "Mongolia", "India", "China"],
+    "correct": 3,
+    "explanation": "It is sometimes called the Chinese violin.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Erhu",
+      "quote": "The erhu (Chinese: 二胡; pinyin: èrhú; [aɻ˥˩xu˧˥]) is a Chinese two-stringed bowed musical instrument, more specifically a spike fiddle, that is sometimes known in the Western world as the Chinese violin or a Chinese two-stringed fiddle."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0111",
+    "text": "The gamelan is an ensemble of gongs and metal percussion from which country?",
+    "options": ["Thailand", "India", "Indonesia", "Philippines"],
+    "correct": 2,
+    "explanation": "Gamelan is most linked with Java and Bali.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gamelan",
+      "quote": "Gamelan (;Javanese: ꦒꦩꦼꦭꦤ꧀, romanized: gamelan (in the ngoko register), ꦒꦁꦱ, gangsa (in the krama register); Balinese: ᬕᬫ᭄ᬩᭂᬮ᭄ᬮᬦ᭄;  Sundanese: ᮌᮙᮨᮜᮔ᮪) is the traditional ensemble music of the Javanese, Sundanese, and Balinese peoples of Indonesia, made up predominantly of percussive instruments."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0112",
+    "text": "Which Mongolian singing technique lets one singer produce two notes at once?",
+    "options": ["Throat singing", "Yodelling", "Scat singing", "Beatboxing"],
+    "correct": 0,
+    "explanation": "It is also called overtone singing.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Throat_singing",
+      "quote": "Throat singing is often described as evoking the sensation of more than one pitch at a time, meaning that the listener perceives two or more distinct musical notes while the singer is producing a single vocalization."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0113",
+    "text": "The tabla, a pair of hand drums, is used in the music of which region?",
+    "options": ["South Asia", "West Africa", "The Middle East", "East Asia"],
+    "correct": 0,
+    "explanation": "Tabla players use their fingers and palms.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tabla",
+      "quote": "A tabla is a pair of hand drums from the Indian subcontinent."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0114",
+    "text": "Which legendary Indian sitar player worked with George Harrison of the Beatles?",
+    "options": ["Zakir Hussain", "A. R. Rahman", "Ravi Shankar", "Ali Akbar Khan"],
+    "correct": 2,
+    "explanation": "His daughter Norah Jones is also a famous singer.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ravi_Shankar",
+      "quote": "He increased its popularity there in the 1960s through teaching, performance, and his association with violinist Yehudi Menuhin and Beatles guitarist George Harrison."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0115",
+    "text": "Which Indian composer won two Oscars for \"Slumdog Millionaire\"?",
+    "options": ["A. R. Rahman", "Ravi Shankar", "Lata Mangeshkar", "Zakir Hussain"],
+    "correct": 0,
+    "explanation": "He is often called the \"Mozart of Madras\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/A._R._Rahman",
+      "quote": "His music for Slumdog Millionaire (2008) earned him Best Original Score and Best Original Song (for Jai Ho) at the 81st Academy Awards."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0116",
+    "text": "The oud, a short-necked lute, is central to music from which region?",
+    "options": ["Scandinavia", "South America", "The Middle East and North Africa", "East Asia"],
+    "correct": 2,
+    "explanation": "The European lute developed from the oud.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Oud",
+      "quote": "The oud ( OOD; Arabic: عُود, romanized: ʿūd, pronounced [ʕuːd]) is a Middle Eastern short-neck lute-type, pear-shaped, fretless stringed instrument (a chordophone in the Hornbostel–Sachs classification of instruments), usually with 11 strings grouped in six courses, but some models have five or seven courses, with 10 or 13 strings respectively."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0117",
+    "text": "Which Egyptian singer is nicknamed \"The Lady\" (Elsett) in Egypt?",
+    "options": ["Fairuz", "Warda", "Umm Kulthum", "Dalida"],
+    "correct": 2,
+    "explanation": "Her concerts were broadcast across the Arab world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Umm_Kulthum",
+      "quote": "In Egypt, Umm Kulthum is nicknamed \"Elsett\" (Egyptian Arabic: الست) meaning \"The Lady\" in Egyptian dialect, which comes from the ancient Egyptian word Aset (or Iset/Auset) meaning “(She) of the throne”, which was the name for the goddess known widely by her Greek name, Isis."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0118",
+    "text": "Which Lebanese singer is one of the most celebrated voices of the Arab world?",
+    "options": ["Umm Kulthum", "Fairuz", "Nancy Ajram", "Warda"],
+    "correct": 1,
+    "explanation": "Her songs are often played in the morning across the region.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fairuz",
+      "quote": "She is widely considered an iconic vocalist and one of the most celebrated singers in the Arab world, as well as a symbol of modern Lebanon."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0119",
+    "text": "Which Canadian singer-songwriter wrote \"Hallelujah\"?",
+    "options": ["Joni Mitchell", "Leonard Cohen", "Neil Young", "Gordon Lightfoot"],
+    "correct": 1,
+    "explanation": "Jeff Buckley's version became very famous too.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hallelujah_(Leonard_Cohen_song)",
+      "quote": "\"Hallelujah\" is a song written by Canadian singer Leonard Cohen, originally released on his album Various Positions (1984)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0120",
+    "text": "Which Australian band sang \"Highway to Hell\"?",
+    "options": ["AC/DC", "INXS", "Midnight Oil", "Men at Work"],
+    "correct": 0,
+    "explanation": "The band was formed in Sydney in 1973.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/AC%2FDC",
+      "quote": "AC/DC are an Australian rock band formed in Sydney in 1973."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0121",
+    "text": "Which Icelandic singer is known for the albums \"Debut\" and \"Homogenic\"?",
+    "options": ["Enya", "Sigur Rós", "Of Monsters and Men", "Björk"],
+    "correct": 3,
+    "explanation": "She first found fame with the Sugarcubes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bj%C3%B6rk",
+      "quote": "After the Sugarcubes disbanded in 1992, Björk gained prominence as a solo artist with her albums Debut (1993), Post (1995), and Homogenic (1997), which blended electronic, pop, and avant-garde music and achieved significant critical success."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0122",
+    "text": "\"Despacito\" (2017) is sung mainly in which language?",
+    "options": ["Portuguese", "English", "Spanish", "Italian"],
+    "correct": 2,
+    "explanation": "It was recorded by Puerto Rican singers Luis Fonsi and Daddy Yankee.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Despacito",
+      "quote": "\"Despacito\" (Latin American Spanish: [despaˈsito]; transl. \"Slowly\") is a Spanish-language song recorded by Puerto Rican singer Luis Fonsi, featuring Puerto Rican rapper Daddy Yankee."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0123",
+    "text": "Which Cuban band and album helped revive classic Cuban music in 1997?",
+    "options": ["Buena Vista Social Club", "Los Van Van", "Gipsy Kings", "Santana"],
+    "correct": 0,
+    "explanation": "The album was named after a members' club in Havana.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Buena_Vista_Social_Club",
+      "quote": "They named the group after the members' club of the same name in the Buenavista quarter of Havana, a popular music venue in the 1940s."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0124",
+    "text": "Which French singer, nicknamed \"The Sparrow Kid\", sang \"La Vie en rose\"?",
+    "options": ["Édith Piaf", "Celine Dion", "Brigitte Bardot", "Charles Aznavour"],
+    "correct": 0,
+    "explanation": "She was only 142 centimetres tall.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/%C3%89dith_Piaf",
+      "quote": "This nervousness, and her height of only 142 centimetres (4 ft 8 in), inspired Leplée to give her the nickname La Môme Piaf, which is Paris slang for \"The Sparrow Kid\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0125",
+    "text": "Which Swedish DJ made the hits \"Levels\" and \"Wake Me Up\"?",
+    "options": ["Calvin Harris", "Avicii", "David Guetta", "Swedish House Mafia"],
+    "correct": 1,
+    "explanation": "Avicii was born Tim Bergling.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Avicii",
+      "quote": "Tim Bergling (8 September 1989 – 20 April 2018), known professionally as Avicii, was a Swedish DJ, remixer, and record producer."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0126",
+    "text": "Which classical piece by Ravel repeats the same melody, growing louder, for about 15 minutes?",
+    "options": ["Clair de lune", "The Nutcracker", "Swan Lake", "Boléro"],
+    "correct": 3,
+    "explanation": "It grows from very quiet to very loud in one long crescendo.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
+      "quote": "Boléro is a 1928 work for large orchestra by French composer Maurice Ravel."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0127",
+    "text": "Which Finnish composer wrote \"Finlandia\"?",
+    "options": ["Jean Sibelius", "Edvard Grieg", "Carl Nielsen", "Antonín Dvořák"],
+    "correct": 0,
+    "explanation": "\"Finlandia\" became a symbol of Finnish national pride.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jean_Sibelius",
+      "quote": "His other best-known compositions are Finlandia, the Karelia Suite, Valse triste, the Violin Concerto, the choral symphony Kullervo, and The Swan of Tuonela (from the Lemminkäinen Suite)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0128",
+    "text": "Which Norwegian composer wrote \"In the Hall of the Mountain King\"?",
+    "options": ["Jean Sibelius", "Richard Wagner", "Johan Halvorsen", "Edvard Grieg"],
+    "correct": 3,
+    "explanation": "It is part of the music for the play \"Peer Gynt\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/In_the_Hall_of_the_Mountain_King",
+      "quote": "\"In the Hall of the Mountain King\" (Norwegian: \"I Dovregubbens hall\", lit. 'In the hall of the old man of Dovre') is a piece of orchestral music composed by Edvard Grieg in 1875 as incidental music for the sixth scene of act 2 in Henrik Ibsen's 1867 play Peer Gynt."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0129",
+    "text": "Which Russian composer wrote the \"1812 Overture\", famous for its cannon fire?",
+    "options": [
+      "Sergei Rachmaninoff",
+      "Pyotr Ilyich Tchaikovsky",
+      "Igor Stravinsky",
+      "Modest Mussorgsky"
+    ],
+    "correct": 1,
+    "explanation": "It celebrates Russia's defence against Napoleon in 1812.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1812_Overture",
+      "quote": "The 15-minute overture is best known for its climactic volley of cannon fire, ringing chimes, and a brass fanfare finale."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0130",
+    "text": "Which Czech composer wrote the \"New World Symphony\" while living in America?",
+    "options": ["Antonín Dvořák", "Bedřich Smetana", "Leoš Janáček", "Gustav Mahler"],
+    "correct": 0,
+    "explanation": "It is his Symphony No. 9.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Dvo%C5%99%C3%A1k)",
+      "quote": "9 e moll \"Z nového světa\"), also known as the New World Symphony, was composed by Antonín Dvořák in 1893 while he was the director of the National Conservatory of Music of America from 1892 to 1895."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0131",
+    "text": "Which Argentine composer is famous for \"nuevo tango\" and \"Libertango\"?",
+    "options": ["Carlos Gardel", "Ástor Gómez", "Alberto Ginastera", "Astor Piazzolla"],
+    "correct": 3,
+    "explanation": "Piazzolla played the bandoneon.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Astor_Piazzolla",
+      "quote": "His works revolutionized the traditional tango into a new style termed nuevo tango, incorporating elements from jazz and classical music."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0132",
+    "text": "Which Brazilian composer wrote the music for \"The Girl from Ipanema\"?",
+    "options": ["João Gilberto", "Gilberto Gil", "Caetano Veloso", "Antônio Carlos Jobim"],
+    "correct": 3,
+    "explanation": "The lyrics were by Vinícius de Moraes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Girl_from_Ipanema",
+      "quote": "It was written in 1962, with music by Antônio Carlos Jobim and Portuguese lyrics by Vinícius de Moraes, with English lyrics written later by Norman Gimbel."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]
