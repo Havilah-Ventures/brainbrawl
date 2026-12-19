@@ -4,7 +4,7 @@ Multiplayer trivia party game for families and friends: one host creates a room,
 
 ## Current status
 
-**Phase 1 (Classic Brawl) in progress.** The strategy, the ADRs, the design guide (PR #1) and the technical plan (PR #2) are approved. Phase 0 is complete. In Phase 1, the engine (1.1), the schema and functions (1.2), rooms (1.3), the game loop (1.4), the finale (1.5) and resilience (1.6: reconnect, late join, host transfer, every system state) are merged, and the question bank (1.8) came early (424 questions). Next is 1.7, production readiness. Milestones are listed in `docs/tech/07-testing-and-delivery.md#milestones`. Update this section as milestones complete.
+**Phase 1 (Classic Brawl) in progress.** The strategy, the ADRs, the design guide (PR #1) and the technical plan (PR #2) are approved. Phase 0 is complete. In Phase 1, the engine (1.1), the schema and functions (1.2), rooms (1.3), the game loop (1.4), the finale (1.5) and resilience (1.6: reconnect, late join, host transfer, every system state) are merged, and the question bank (1.8) came early (424 questions). Next, agreed on 2026-12-18: the How to play page, then the Maths and Words categories (ADR-0016), then 1.7, production readiness, which now includes host accounts (ADR-0015). Milestones are listed in `docs/tech/07-testing-and-delivery.md#milestones`. Update this section as milestones complete.
 
 ## Read first
 
@@ -28,14 +28,14 @@ Accepted ADRs are binding. If a task conflicts with one, stop and say so. To cha
 - **Answer keys never reach the client** before a round closes. Clients cannot read `questions` directly.
 - **Security:** RLS on every table. Zod validation on every server input. Service-role keys and API secrets stay server-side and are never committed. `security definer` functions set an explicit `search_path`.
 - **No AI calls during gameplay.** OpenAI is used only in the offline question pipeline, and human approval is mandatory (ADR-0007).
-- **Family safety:** guests only for under-13s, nickname filtering, no uploads, profiles or chat in the MVP (ADR-0009).
+- **Family safety:** players are guests with no email, whatever their age; only hosts have accounts, from 13 or the country's higher age of digital consent, and hosts under 18 can't turn off family-friendly (ADR-0009, ADR-0015). Nickname filtering; no uploads, profiles or chat in the MVP.
 - **Original assets only.** Never ship or imitate the reference images or their branding (ADR-0010).
 - **Cost:** $40/month total, Claude Pro included. **Ask before adding any paid service, plan upgrade or usage-billed feature** (ADR-0011).
 
 ## Scope discipline
 
 Build only the current phase (see the roadmap in `docs/strategy.md`). Phase 1 = Classic Brawl.
-Don't build anything outside the current phase without approval. In particular, these wait: accounts, uploads, avatar builder, AI generation, extra modes and arenas, spectators, chat, payments, native apps, 3D, and a room server.
+Don't build anything outside the current phase without approval. In particular, these wait: player accounts, uploads, avatar builder, AI generation, extra modes and arenas, spectators, chat, payments, native apps, 3D, and a room server.
 Planned packages (`ai`, `ui`, `mobile`, `room-server`) are created only when their phase starts.
 
 ## Planned layout (ADR-0002)

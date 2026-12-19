@@ -12,7 +12,7 @@
 
 ## 1. What we are building
 
-BrainBrawl is a multiplayer trivia **party game** for families and friends. One person creates a room and shares a six-character code. Everyone joins from their own phone, with no install and no account, and plays a fast, timed, game-show-style match.
+BrainBrawl is a multiplayer trivia **party game** for families and friends. One person creates a room and shares a six-character code. The host signs in once; everyone else joins from their own phone with no install and no account, and plays a fast, timed, game-show-style match.
 
 > "I'm bored. Let's start a BrainBrawl. Everybody grab your phone."
 
@@ -36,9 +36,9 @@ BrainBrawl is a multiplayer trivia **party game** for families and friends. One 
 | Phase | Name | Scope | Exit criterion |
 |---|---|---|---|
 | **0** | Product foundation | Repo protections ([ADR-0014](adr/0014-public-repository-for-now.md)), monorepo skeleton, Next.js, Supabase (local + hosted), design system, game-engine package with tests, basic CI | App runs locally and in CI. Design approved |
-| **1** | **Classic Brawl** *(highest priority)* | Room codes, guest join, lobby with presence, 2–12 players, preset avatars, synchronized timed questions, server scoring, live leaderboard, podium, awards, rematch, about 200 curated questions (about 60 in General Knowledge) | 4–8 real people complete a game on their own phones and ask for a rematch |
+| **1** | **Classic Brawl** *(highest priority)* | Room codes, host accounts (13+, [ADR-0015](adr/0015-host-accounts.md)), guest join, lobby with presence, 2–12 players, preset avatars, synchronized timed questions, server scoring, live leaderboard, podium, awards, rematch, about 200 curated questions (about 60 in General Knowledge), Maths and Words categories ([ADR-0016](adr/0016-school-subject-categories.md)), How to play | 4–8 real people complete a game on their own phones and ask for a rematch |
 | **2** | AI question engine | OpenAI generation, grounded verification, dedupe, moderation, mandatory human approval | A reviewed, sourced question bank grows without hand-writing |
-| **3** | Identity & personalization | Guest-to-account upgrade, game history, avatar builder, photo uploads (with full privacy/consent design) | Returning players keep their identity and stats |
+| **3** | Identity & personalization | Player accounts (guest-to-account upgrade), game history, avatar builder, photo uploads (with full privacy/consent design) | Returning players keep their identity and stats |
 | **4** | Modes & arenas | Chaos Mode, Family Face-Off, Daily Brawl, Category Wars, extra arenas, spectators | Measurable lift in repeat play |
 | **5** | Commercial expansion | Monetization, native mobile app, dedicated room servers if needed, 3D arena | Sustainable revenue |
 
@@ -47,7 +47,8 @@ Phases are milestones, not calendar dates. The quality bar (RLS, server authorit
 ## 4. Product scope: Phase 1 (Classic Brawl)
 
 **In scope:**
-- Home: Create game, Join game
+- Home: Create game, Join game, How to play
+- Host accounts: email one-time code, hosts 13+ (or the country's higher age of digital consent), players stay guests ([ADR-0015](adr/0015-host-accounts.md))
 - Setup: categories (mixable), difficulty, question count, time per question, family-friendly toggle
 - Six-character room codes and QR join
 - Guest entry: nickname (filtered) and preset avatar
@@ -57,9 +58,9 @@ Phases are milestones, not calendar dates. The quality bar (RLS, server authorit
 - Round reveal with score animation and live leaderboard
 - Final podium, awards (Brainiac, Speed Demon, Comeback King, Unlucky Genius), rematch, shareable result card
 - Late-join and reconnect handling
-- 8 launch categories: General Knowledge, Sports, Music, Movies & TV, Science, Geography, History, Fun & Weird
+- 10 launch categories: General Knowledge, Sports, Music, Movies & TV, Science, Geography, History, Fun & Weird, Maths, Words ([ADR-0016](adr/0016-school-subject-categories.md))
 
-**Out of scope until a later phase:** accounts, photo uploads, avatar builder, AI generation, extra modes and arenas, spectators, chat, matchmaking, payments, native apps, 3D.
+**Out of scope until a later phase:** player accounts, photo uploads, avatar builder, AI generation, extra modes and arenas, spectators, chat, matchmaking, payments, native apps, 3D.
 
 ## 5. Architecture overview
 
@@ -107,6 +108,7 @@ Key decisions:
 ## 7. Safety, privacy & children
 
 - Players under 13 join **as guests only**: nickname plus preset avatar.
+- Hosts sign in with an email from age 13 (or the country's higher age of digital consent); hosts under 18 can't turn off family-friendly. Players never need an account ([ADR-0015](adr/0015-host-accounts.md)).
 - No child accounts, no photo uploads, no public profiles or player search in the MVP.
 - Nickname profanity/abuse filter, and the host can remove players.
 - Anonymous users and their room data are deleted after 30 days.

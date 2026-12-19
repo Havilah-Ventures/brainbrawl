@@ -129,8 +129,9 @@ Exit: 4–8 real people finish a game on their own phones and ask for a rematch 
 | 1.4 | The game loop | 1.4a: the start, answer and close commands and the clock estimate, with command and unit tests. 1.4b: intro, question, answer, reveal and leaderboard screens; broadcasts and snapshots; the e2e test's first half |
 | 1.5 | Finale | 1.5a: podium, awards, final results, rematch vote and start; the e2e test complete. 1.5b: the share card (a PNG drawn in the browser; the e2e test checks the download) |
 | 1.6 | Resilience | 1.6a: reconnect, late join, a failed answer, host transfer mid-game; the reconnect scenario. 1.6b: the room-closed and offline screens, with the removed and error screens, in one layout; phones see the idle-room job (from 1.2b) close their room; `states.spec.ts`. The error screen's reference id comes with Sentry in 1.7 |
-| 1.7 | Production readiness | Sentry, security headers and CSP, health check, release workflow, Supabase and Vercel production projects, privacy and terms pages |
-| 1.8 | Question bank | About 200 sourced questions, about 60 in General Knowledge, reviewed in PRs. Brought forward after 1.4: 424 questions, at least 50 in every category (61 in General Knowledge), with every quote checked word for word against its source. Still to do: review the bank in its PR |
+| 1.6c | How to play | The How to play page linked from the home screen, its copy reviewed first |
+| 1.7 | Production readiness | Sentry, security headers and CSP, health check, release workflow, Supabase and Vercel production projects, privacy and terms pages; host accounts with the email code, age rule and deletion ([ADR-0015](../adr/0015-host-accounts.md)), with the email provider chosen first |
+| 1.8 | Question bank | About 200 sourced questions, about 60 in General Knowledge, reviewed in PRs. Brought forward after 1.4: 424 questions, at least 50 in every category (61 in General Knowledge), with every quote checked word for word against its source. Next: Maths and Words, about 50 each ([ADR-0016](../adr/0016-school-subject-categories.md)) |
 | 1.9 | Family test and polish | Manual checks, sound, performance on older phones, fixes from the first real games |
 
 Milestones 1.1 and 1.2 can run in parallel with 1.8: the question bank is writing, not code.
