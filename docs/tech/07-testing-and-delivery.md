@@ -127,7 +127,7 @@ Exit: 4–8 real people finish a game on their own phones and ask for a rematch 
 | 1.2 | Schema and functions | All tables, write and read functions, Realtime policies, retention jobs; every pgTAP group above |
 | 1.3 | Rooms | Anonymous sign-in, create and join, player setup, nickname filter, rate limits, lobby with Presence and heartbeat, host settings and removal |
 | 1.4 | The game loop | 1.4a: the start, answer and close commands and the clock estimate, with command and unit tests. 1.4b: intro, question, answer, reveal and leaderboard screens; broadcasts and snapshots; the e2e test's first half |
-| 1.5 | Finale | 1.5a: podium, awards, final results, rematch vote and start; the e2e test complete. 1.5b: the share card |
+| 1.5 | Finale | 1.5a: podium, awards, final results, rematch vote and start; the e2e test complete. 1.5b: the share card (a PNG drawn in the browser; the e2e test checks the download) |
 | 1.6 | Resilience | Reconnect, late join, host transfer, every system state; the reconnect scenario |
 | 1.7 | Production readiness | Sentry, security headers and CSP, health check, release workflow, Supabase and Vercel production projects, privacy and terms pages |
 | 1.8 | Question bank | About 200 sourced questions, about 60 in General Knowledge, reviewed in PRs. Brought forward after 1.4: 424 questions, at least 50 in every category (61 in General Knowledge), with every quote checked word for word against its source. Still to do: review the bank in its PR |

@@ -1,11 +1,13 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { localDb } from './db';
 import { createRoom, joinRoom, phone } from './phones';
 
 // A whole game with a host and two players (docs/tech/07#e2e): everyone sees the same question,
 // the reveal marks the right answer, the leaderboard follows the scores, the podium, awards and
-// final standings agree with the server, and a voted rematch starts with new questions. Every
-// round closes early because everyone answers, so the test doesn't wait out the timer.
+// final standings agree with the server, the result card downloads as a PNG, and a voted rematch
+// starts with new questions. Every round closes early because everyone answers, so the test
+// doesn't wait out the timer.
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 const QUESTIONS = 5;
@@ -126,6 +128,19 @@ test('a host and two players play a whole game', async ({ browser }) => {
     }
   }
   await expect(kim.getByText('3rd')).toBeVisible();
+
+  // Kim shares the result card. Without a share sheet (as in CI) it downloads; turning sharing
+  // off makes that the path here on every machine.
+  await kim.evaluate(() => {
+    Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true });
+  });
+  const download = kim.waitForEvent('download');
+  await kim.getByRole('button', { name: 'Share' }).click();
+  const card = await download;
+  expect(card.suggestedFilename()).toBe('brainbrawl-results.png');
+  const png = await readFile(await card.path());
+  expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1350]);
 
   // Both players ask for a rematch; the host sees them and starts it.
   for (const page of [sam, kim]) {
