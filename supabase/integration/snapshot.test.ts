@@ -132,6 +132,13 @@ describe('get_room_snapshot matches contracts RoomSnapshot', () => {
       expect(snap.game?.final?.awards).toHaveLength(1);
       expect(snap.game?.result?.next).toHaveProperty('finishedAt');
       expect(snap.game?.rematchVotes).toEqual([playerId]);
+
+      // The host changes the room's settings for a rematch: the finished game keeps its own
+      await tx`update public.rooms set settings = jsonb_set(settings, '{categories}', '["music","sports"]')
+               where id = ${roomId}`;
+      snap = expectValid(await snapshotAs(tx, hostId, 'K7RX4M'));
+      expect(snap.room.settings.categories).toEqual(['music', 'sports']);
+      expect(snap.game?.categories).toEqual(['general']);
     });
   });
 });

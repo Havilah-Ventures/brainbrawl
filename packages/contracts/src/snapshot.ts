@@ -111,6 +111,8 @@ export const RoomSnapshot = z.strictObject({
       id,
       seq: z.int().positive(),
       questionCount: z.int().positive(),
+      /** The categories this game was played with (the room's settings may since have changed). */
+      categories: GameSettings.shape.categories,
       pacing: Pacing,
       status: z.enum(['playing', 'finished', 'abandoned']),
       round: RoundView.nullable(),

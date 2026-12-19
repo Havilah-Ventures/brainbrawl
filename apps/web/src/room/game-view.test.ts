@@ -93,6 +93,7 @@ function snapshot(
       id: ROOM,
       seq: 1,
       questionCount: 2,
+      categories: ['general'],
       pacing,
       status: game.status ?? 'playing',
       round: game.round,

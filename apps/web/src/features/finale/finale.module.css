@@ -321,6 +321,12 @@ li.finalRow {
   margin-top: auto;
   padding-top: 12px;
 }
+/* Share and Leave, side by side */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
 .meter {
   display: flex;
   align-items: center;

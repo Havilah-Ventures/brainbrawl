@@ -210,7 +210,7 @@ type RoomSnapshot = {
   me: { playerId; isHost: boolean; inGame: boolean; firstRoundNo: number | null } | null;
   players: { id; nickname; avatar: Avatar; status: 'active' | 'left' | 'removed'; connected: boolean }[];
   game: null | {
-    id; seq; questionCount; pacing: Pacing; status: 'playing' | 'finished' | 'abandoned';
+    id; seq; questionCount; categories; pacing: Pacing; status: 'playing' | 'finished' | 'abandoned';
     round: null | {                   // the current or latest round
       id; no; introAt; revealedAt; endsAt; closedAt: number | null; timeLimitMs;
       question: null | { text; options: [string, string, string, string]; categoryId; difficulty };  // null before revealedAt

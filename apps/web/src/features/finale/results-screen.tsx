@@ -1,6 +1,6 @@
 import type { CommandResult, GameSettings, RoomSnapshot } from '@brainbrawl/contracts';
-import { Hand, LogOut, Settings2 } from 'lucide-react';
-import { useState } from 'react';
+import { Hand, LogOut, Settings2, Share2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -18,8 +18,10 @@ import {
 import { cn } from '@/lib/cn';
 import { formatPlace, formatPoints } from '@/lib/format';
 import { RESULTS_TOP, reactionFor } from '@/room/finale-view';
+import { type ShareCardContent, shareCardContent } from '@/room/share-card';
 import type { SettingsOptions } from '@/server/ruleset';
 import styles from './finale.module.css';
+import { drawShareCard, shareCard } from './share-card-canvas';
 
 interface ResultsScreenProps {
   snapshot: RoomSnapshot;
@@ -34,6 +36,7 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
   const [voted, setVoted] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [editing, setEditing] = useState<GameSettings | null>(null);
   const [editError, setEditError] = useState<string | null>(null);
 
@@ -49,6 +52,23 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
   const inForRematch = voted || votes.includes(meId);
   const host = players.get(snapshot.room.hostPlayerId ?? '');
   const shown = showAll ? standings : standings.slice(0, RESULTS_TOP);
+  const card = useMemo(() => shareCardContent(snapshot), [snapshot]);
+
+  // Draw the card ahead of the tap: the share sheet must open soon after it.
+  useEffect(() => {
+    if (card) void renderCard(card).catch(() => undefined);
+  }, [card]);
+
+  async function share(content: ShareCardContent) {
+    setSharing(true);
+    try {
+      await shareCard(await renderCard(content), content, t('share.title'));
+    } catch {
+      showToast(t('final.shareFailed'), 'error');
+    } finally {
+      setSharing(false);
+    }
+  }
 
   async function run(action: () => Promise<CommandResult<unknown>>): Promise<boolean> {
     setBusy(true);
@@ -252,17 +272,33 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
           </p>
         ) : null}
 
-        <Button
-          type="button"
-          variant="ghost"
-          block
-          onClick={() => {
-            setLeaving(true);
-          }}
-        >
-          <LogOut aria-hidden="true" />
-          {t('final.leave')}
-        </Button>
+        <div className={card ? styles.pair : undefined}>
+          {card ? (
+            <Button
+              type="button"
+              variant="secondary"
+              block
+              disabled={sharing}
+              onClick={() => {
+                void share(card);
+              }}
+            >
+              <Share2 aria-hidden="true" />
+              {t('final.share')}
+            </Button>
+          ) : null}
+          <Button
+            type="button"
+            variant="ghost"
+            block
+            onClick={() => {
+              setLeaving(true);
+            }}
+          >
+            <LogOut aria-hidden="true" />
+            {t('final.leave')}
+          </Button>
+        </div>
       </div>
 
       <ConfirmDialog
@@ -284,6 +320,21 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
       />
     </div>
   );
+}
+
+/** One drawing per card: the tap reuses the one made when the screen opened. */
+let drawn: { key: string; png: Promise<Blob> } | null = null;
+
+function renderCard(card: ShareCardContent): Promise<Blob> {
+  const key = JSON.stringify(card);
+  if (drawn?.key !== key) {
+    const png = drawShareCard(card);
+    drawn = { key, png };
+    png.catch(() => {
+      if (drawn?.png === png) drawn = null; // a failed drawing is tried again on the tap
+    });
+  }
+  return drawn.png;
 }
 
 function reactionText(snapshot: RoomSnapshot, meId: string): string {
