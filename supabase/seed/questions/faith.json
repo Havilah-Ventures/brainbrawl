@@ -1,0 +1,844 @@
+[
+  {
+    "ref": "fb-0001",
+    "text": "What is the holy book of Christianity?",
+    "options": ["The Quran", "The Vedas", "The Bible", "The Guru Granth Sahib"],
+    "correct": 2,
+    "explanation": "Christians read the Bible, made of the Old Testament and the New Testament.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bible",
+      "quote": "The Bible is an anthology of religious texts that are central to Judaism and Christianity, and important in other Abrahamic religions such as Islam."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0002",
+    "text": "In Christian tradition, Christmas celebrates the birth of whom?",
+    "options": ["Moses", "Jesus", "Abraham", "John the Baptist"],
+    "correct": 1,
+    "explanation": "Christmas is celebrated by most Christians on 25 December.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Christmas",
+      "quote": "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0003",
+    "text": "In Christian belief, what does Easter celebrate?",
+    "options": [
+      "The birth of Jesus",
+      "The creation of the world",
+      "Noah's flood",
+      "The resurrection of Jesus"
+    ],
+    "correct": 3,
+    "explanation": "Easter is the most important festival of the Christian year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Easter",
+      "quote": "Easter, also called Pasch () or Pascha or Resurrection Sunday, is a Christian celebration and cultural holiday commemorating the resurrection of Jesus from the dead, described in the Bible's New Testament as having occurred on the third day of his burial following his crucifixion by the Romans at Calvary c. 30 AD."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0004",
+    "text": "What is the pilgrimage to Mecca that Muslims aim to make at least once in their lives?",
+    "options": ["Diwali", "Passover", "The Hajj", "Lent"],
+    "correct": 2,
+    "explanation": "The Hajj is made by Muslims who are physically and financially able.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hajj",
+      "quote": "Hajj (Arabic: حَجّ, romanized: Ḥajj [ħaddʒ]; also spelled Hadj or Haj) is an annual Islamic pilgrimage to Mecca, Saudi Arabia, the holiest city in Islam."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0005",
+    "text": "How many pillars of Islam are there?",
+    "options": ["Five", "Three", "Seven", "Ten"],
+    "correct": 0,
+    "explanation": "They are faith, prayer, charity, fasting in Ramadan and the pilgrimage to Mecca.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Five_Pillars_of_Islam",
+      "quote": "The Five Pillars of Islam (arkān al-Islām أركان الإسلام; also arkān ad-dīn أركان الدين \"pillars of the religion\") are fundamental practices in Islam, considered to be obligatory acts of worship for all Muslims."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0006",
+    "text": "Eid al-Fitr marks the end of which month of fasting?",
+    "options": ["Lent", "Advent", "Muharram", "Ramadan"],
+    "correct": 3,
+    "explanation": "Eid al-Fitr is a festival of breaking the fast, with prayers, meals and gifts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Eid_al-Fitr",
+      "quote": "One of the most important Islamic celebrations, Eid al-Fitr is celebrated by Muslims worldwide as it marks the end of the month-long, dawn-to-dusk fasting (sawm) during Ramadan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0007",
+    "text": "What is the holy scripture of Sikhism?",
+    "options": ["The Bhagavad Gita", "The Talmud", "The Guru Granth Sahib", "The Avesta"],
+    "correct": 2,
+    "explanation": "Sikhs treat the Guru Granth Sahib as their living Guru.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Guru_Granth_Sahib",
+      "quote": "The Guru Granth Sahib (Punjabi: ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ, pronounced [ɡʊɾuː ɡɾənt̪ʰᵊ säː(ɦ)(ɪ)bᵊ(˦)]) is the central holy religious scripture of Sikhism, regarded by Sikhs as the final, sovereign, and eternal Guru following the lineage of the ten human gurus of the religion."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0008",
+    "text": "Who was the founder of Sikhism and its first Guru?",
+    "options": ["Guru Nanak", "Guru Gobind Singh", "Mahavira", "Kabir"],
+    "correct": 0,
+    "explanation": "Guru Nanak was born in 1469 in Punjab.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Guru_Nanak",
+      "quote": "Gurū Nānak (15 April 1469 – 22 September 1539; Gurmukhi: ਗੁਰੂ ਨਾਨਕ), also known as Bābā Nānak (Father Nanak), was an Indian spiritual teacher, mystic and poet, who is regarded as the founder of Sikhism and is the first of the ten Sikh gurus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0009",
+    "text": "Hanukkah, the eight-day festival of lights, is celebrated in which religion?",
+    "options": ["Hinduism", "Christianity", "Judaism", "Islam"],
+    "correct": 2,
+    "explanation": "Hanukkah remembers the rededication of the Second Temple in Jerusalem.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hanukkah",
+      "quote": "Hanukkah (Hebrew: חֲנֻכָּה, romanized: Ḥănukkā) is an eight-day Jewish holiday beginning on 25 Kislev on the Hebrew calendar."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0010",
+    "text": "Which Jewish spring festival remembers the Exodus from Egypt?",
+    "options": ["Yom Kippur", "Rosh Hashanah", "Purim", "Passover"],
+    "correct": 3,
+    "explanation": "Passover begins with a special meal called the Seder.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Passover",
+      "quote": "It celebrates the Exodus of the Israelites from slavery in Egypt."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0011",
+    "text": "What is the holiest day of the year in Judaism, a day of fasting and atonement?",
+    "options": ["Passover", "Yom Kippur", "Hanukkah", "Purim"],
+    "correct": 1,
+    "explanation": "Yom Kippur is the Day of Atonement.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yom_Kippur",
+      "quote": "Yom Kippur (  YOM kip-OOR, YAWM KIP-ər, YOHM-; Hebrew: יוֹם כִּפּוּר Yōm Kippūr [ˈjom kiˈpuʁ], lit. 'Day of Atonement') is the holiest day of the year in Judaism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0012",
+    "text": "What is a Jewish house of worship called?",
+    "options": ["A synagogue", "A mosque", "A gurdwara", "A pagoda"],
+    "correct": 0,
+    "explanation": "A synagogue is used for prayer, study and gathering.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Synagogue",
+      "quote": "Synagogues are buildings used for Jewish prayer, study, assembly, and reading of the Torah."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0013",
+    "text": "What is a Muslim place of worship called?",
+    "options": ["A temple", "A synagogue", "A cathedral", "A mosque"],
+    "correct": 3,
+    "explanation": "Muslims gather in a mosque, especially for Friday prayers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mosque",
+      "quote": "A mosque ( MOSK), also called a masjid ( MASS-jid, MUSS-), is a place of worship for Muslims."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0014",
+    "text": "What is a Sikh place of worship called?",
+    "options": ["A pagoda", "A synagogue", "A gurdwara", "A mosque"],
+    "correct": 2,
+    "explanation": "Every gurdwara has a free community kitchen, the langar, open to all.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gurdwara",
+      "quote": "A gurdwara, gurudwara, or gurudwar (Punjabi: ਗੁਰਦੁਆਰਾ, romanized: gurdu'ārā, lit. 'door of the guru') is a place of assembly and worship in Sikhism, but its normal meaning is \"place of guru\" or \"home of guru\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0015",
+    "text": "Which river is sacred to Hindus, who bathe in it at Varanasi?",
+    "options": ["The Nile", "The Indus", "The Ganges", "The Mekong"],
+    "correct": 2,
+    "explanation": "Hindus regard the Ganges as holy and personify it as the goddess Ganga.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ganges",
+      "quote": "The Ganges is the most sacred river to Hindus."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0016",
+    "text": "Which Hindu festival of colours welcomes the arrival of spring?",
+    "options": ["Holi", "Diwali", "Navaratri", "Pongal"],
+    "correct": 0,
+    "explanation": "At Holi, people throw coloured powder and water at each other.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Holi",
+      "quote": "Holi (IPA: ['hoːli:, hoːɭiː]) is a major Hindu festival of colours, love and spring."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0017",
+    "text": "In Hinduism, which god has the head of an elephant?",
+    "options": ["Ganesha", "Shiva", "Vishnu", "Krishna"],
+    "correct": 0,
+    "explanation": "Ganesha is honoured as the remover of obstacles.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ganesha",
+      "quote": "Although Ganesha has many attributes, he is readily identified by his elephant head and four arms."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0018",
+    "text": "In which Hindu scripture does Krishna teach the warrior Arjuna?",
+    "options": ["The Ramayana", "The Rigveda", "The Bhagavad Gita", "The Upanishads"],
+    "correct": 2,
+    "explanation": "The Bhagavad Gita is part of the epic Mahabharata.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bhagavad_Gita",
+      "quote": "Incorporating teachings from the Upanishads and the Samkhya Yoga philosophy, the Bhagavad Gita is set in a framework of dialogue between the Pandava prince Arjuna and his charioteer guide Krishna, an avatar of Vishnu, at the onset of the Kurukshetra War."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0019",
+    "text": "In Buddhist tradition, under which kind of tree did the Buddha attain enlightenment?",
+    "options": ["A bodhi tree, a kind of fig", "An oak tree", "A baobab tree", "A palm tree"],
+    "correct": 0,
+    "explanation": "The Bodhi Tree stood at Bodh Gaya, in India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bodhi_tree",
+      "quote": "The Bodhi tree (Sanskrit and Pāli: Bodhi meaning \"awakening\" or \"enlightenment\") is the specific Bo tree (from the Sinhala bo, derived from bodhi)—a sacred fig (Ficus religiosa)—located within the Buddhist Mahabodhi Temple, a UNESCO World Heritage Site, in Bodh Gaya, Bihar, India."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0020",
+    "text": "In Buddhism, what is the state of release from suffering and rebirth called?",
+    "options": ["Karma", "Mantra", "Nirvana", "Samsara"],
+    "correct": 2,
+    "explanation": "Samsara is the cycle of rebirth; nirvana is release from it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nirvana",
+      "quote": "Nirvana, in the Indian religions (Jainism, Hinduism, Buddhism, and Sikhism), is the concept of an individual's passions being extinguished as the ultimate state of salvation, release, or liberation from suffering (duḥkha) and from the cycle of birth and rebirth (saṃsāra)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0021",
+    "text": "The Dalai Lama is a spiritual leader in which religion?",
+    "options": ["Buddhism", "Hinduism", "Shinto", "Taoism"],
+    "correct": 0,
+    "explanation": "The Dalai Lama is a leader in Tibetan Buddhism.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dalai_Lama",
+      "quote": "The Dalai Lama (UK: , US: ; Tibetan: ཏཱ་ལའི་བླ་མ་, Wylie: Tā la'i bla ma [táːlɛː láma]) is the spiritual head of Tibetan Buddhism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0022",
+    "text": "Who is the head of the Catholic Church?",
+    "options": [
+      "The Archbishop of Canterbury",
+      "The Patriarch of Moscow",
+      "The Dalai Lama",
+      "The Pope"
+    ],
+    "correct": 3,
+    "explanation": "The Pope is also the Bishop of Rome.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pope",
+      "quote": "The pope is the bishop of Rome and the head of the worldwide Catholic Church."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0023",
+    "text": "In which tiny country, surrounded by Rome, does the Pope live?",
+    "options": ["Monaco", "San Marino", "Vatican City", "Malta"],
+    "correct": 2,
+    "explanation": "Vatican City is the smallest country in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Vatican_City",
+      "quote": "Ruled by the pope, it is an enclave within the city of Rome, Italy, and serves as the administrative centre of the Catholic Church."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0024",
+    "text": "In the Bible, who built an ark to survive a great flood?",
+    "options": ["Moses", "Abraham", "David", "Noah"],
+    "correct": 3,
+    "explanation": "Noah took his family and pairs of animals into the ark.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Noah's_Ark",
+      "quote": "Noah's Ark (Hebrew: תיבת נח; Biblical Hebrew: Tevat Noaḥ) is the boat in the Genesis flood narrative through which God spares Noah, his family, and pairs of each land animal in the world from a global deluge."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0025",
+    "text": "In the Bible, which young shepherd defeated the giant Goliath?",
+    "options": ["Samson", "David", "Solomon", "Joseph"],
+    "correct": 1,
+    "explanation": "David struck Goliath with a stone from his sling.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Goliath",
+      "quote": "In 1 Samuel 17 Goliath plays a more expansive and pivotal antagonistic role within the biography of King David."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0026",
+    "text": "In the Bible, who was swallowed by a great fish?",
+    "options": ["Daniel", "Elijah", "Jonah", "Peter"],
+    "correct": 2,
+    "explanation": "Jonah spent three days and nights inside the fish.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jonah",
+      "quote": "After he is swallowed by a large sea creature (Hebrew: דג גדול, romanized: dāḡ gāḏol, lit. 'large fish') and then released, he returns to the divine mission."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0027",
+    "text": "What are the first four books of the New Testament, telling the life of Jesus, called?",
+    "options": ["The Psalms", "The Epistles", "The Gospels", "The Prophets"],
+    "correct": 2,
+    "explanation": "They are Matthew, Mark, Luke and John.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gospel",
+      "quote": "The canonical gospels are the four which appear in the New Testament."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0028",
+    "text": "According to the Gospels, how many apostles did Jesus choose?",
+    "options": ["Seven", "Ten", "Twelve", "Forty"],
+    "correct": 2,
+    "explanation": "The Twelve Apostles included Peter, Andrew, James and John.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Apostle",
+      "quote": "In Christianity, the term was used in the New Testament for Jesus' Twelve Apostles (including Peter, James, and John), as well as a wider group of early Christian figures, including Paul, Barnabas, and Junia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0029",
+    "text": "Lent, the Christian season before Easter, lasts about how many days?",
+    "options": ["7", "40", "12", "100"],
+    "correct": 1,
+    "explanation": "Lent recalls the 40 days Jesus spent fasting in the desert.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lent",
+      "quote": "It echoes the 40 days Jesus spent fasting in the desert and enduring temptation by Satan, according to the Gospels of Matthew, Mark and Luke, before beginning his public ministry."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0030",
+    "text": "In Islam, which angel is believed to have brought the Quran to Muhammad?",
+    "options": ["Michael", "Raphael", "Gabriel (Jibril)", "Azrael"],
+    "correct": 2,
+    "explanation": "Gabriel is also an angel in Jewish and Christian scripture.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gabriel",
+      "quote": "The first five verses of the Al-Alaq, the 96th chapter of the Quran, are believed by Muslims to have been the first verses of the revelations given by Gabriel to Muhammad."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0031",
+    "text": "The Kaaba, Islam's most sacred site, is in which city?",
+    "options": ["Medina", "Jerusalem", "Damascus", "Mecca"],
+    "correct": 3,
+    "explanation": "Muslims around the world face the Kaaba when they pray.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kaaba",
+      "quote": "The Kaaba (Arabic: الكعبة, romanized: al-Kaʿba, lit. 'the Cube'), also spelled Kaʽba, Kaʽbah or Kabah, sometimes referred to as al-Kaʽba al-Musharrafa (Arabic: الكعبة المشرفة, lit. 'the Honored Ka'ba'), is a stone building at the center of Islam's most important mosque and holiest site, the Masjid al-Haram in Mecca, Saudi Arabia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0032",
+    "text": "What is the Islamic call to prayer called?",
+    "options": ["The zakat", "The adhan", "The hajj", "The fatwa"],
+    "correct": 1,
+    "explanation": "The adhan is called out from the mosque five times a day.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Adhan",
+      "quote": "The adhan (Arabic: أَذَان, romanized: Aḏān, IPA: [ʔaˈðaːn]) is the Islamic call to prayer, usually recited by a muezzin, traditionally from the minaret of a mosque, shortly before each of the five obligatory daily prayers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0033",
+    "text": "In Islam, what is zakat?",
+    "options": ["Prayer at dawn", "A pilgrimage", "Giving to people in need", "A fast"],
+    "correct": 2,
+    "explanation": "Zakat, one of the Five Pillars, is a set share of wealth given to charity.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zakat",
+      "quote": "Zakat is the Arabic word for \"giving to charity\" or \"giving to the needy\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0034",
+    "text": "What is Muhammad's journey from Mecca to Medina in 622 called?",
+    "options": ["The Hajj", "The Eid", "The Hijra", "The Umrah"],
+    "correct": 2,
+    "explanation": "The Islamic calendar counts its years from the Hijra.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hijrah",
+      "quote": "The year in which the Hijrah took place is also identified as the epoch of the Lunar Hijri and Solar Hijri calendars; its date equates to 16 July 622 in the Julian calendar."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0035",
+    "text": "In which city do both the Western Wall and the Dome of the Rock stand?",
+    "options": ["Mecca", "Jerusalem", "Rome", "Istanbul"],
+    "correct": 1,
+    "explanation": "Jerusalem's Old City is holy to Jews, Christians and Muslims.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Western_Wall",
+      "quote": "The Western Wall (Hebrew: הַכּוֹתֶל הַמַּעֲרָבִי, romanized: HaKotel HaMa'aravi lit. 'the western wall'; Ashkenazi Hebrew pronunciation: HaKosel HaMa'arovi) is an ancient retaining wall of the built-up hill known to Jews and Christians as the Temple Mount of Jerusalem."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0036",
+    "text": "In Yoruba religion, what are deities such as Ṣàngó and Ọ̀ṣun called?",
+    "options": ["Orishas", "Kami", "Djinn", "Devas"],
+    "correct": 0,
+    "explanation": "Orishas are spirits who serve the supreme god Olodumare.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Orisha",
+      "quote": "Orishas (singular: orisha; plural may also be orisha) are divine spirits that play a key role in the Yoruba religion of West Africa and several religions of the African diaspora that derive from it, such as Haitian Vodou, Cuban Santería, and Brazilian Candomblé."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0037",
+    "text": "In Yoruba tradition, Ṣàngó is the orisha of what?",
+    "options": ["The sea", "Farming", "Healing", "Thunder and lightning"],
+    "correct": 3,
+    "explanation": "Ṣàngó is also remembered as a king of the Oyo Empire.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shango",
+      "quote": "Shango (Yoruba: Ṣàngó) is the Orisha (or deity) of fire, thunder, lightning, virility, dance, drumming, strength and justice in the Yoruba religion."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0038",
+    "text": "The Yoruba orisha Ọ̀ṣun is linked to which river?",
+    "options": ["The Niger", "The Benue", "The Cross River", "The Osun River"],
+    "correct": 3,
+    "explanation": "The Osun-Osogbo Sacred Grove beside the river is a World Heritage Site.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Oshun",
+      "quote": "Oshun (also Ọṣun, Ochún, and Oxúm) is the orisha associated with love, sexuality, fertility, femininity, water, destiny, divination, purity, wealth, prosperity and beauty, and the Osun River, in the Yoruba religion."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0039",
+    "text": "Which country has the largest Muslim population in the world?",
+    "options": ["Saudi Arabia", "Egypt", "Pakistan", "Indonesia"],
+    "correct": 3,
+    "explanation": "Indonesia, in South-East Asia, has more Muslims than any other country.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Islam_in_Indonesia",
+      "quote": "In terms of population, the country has the world’s largest Muslim population, with an overwhelming 251.25 million people of the country."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0040",
+    "text": "Shinto is the traditional religion of which country?",
+    "options": ["China", "Japan", "Korea", "Thailand"],
+    "correct": 1,
+    "explanation": "Shinto honours spirits called kami, worshipped at shrines.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shinto",
+      "quote": "Shinto (Japanese: 神道, Hepburn: Shintō; Japanese pronunciation: [ɕiꜜn.toː]), also called Shintoism, is a religion from Japan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0041",
+    "text": "Taoism, also spelled Daoism, began in which country?",
+    "options": ["China", "India", "Japan", "Persia"],
+    "correct": 0,
+    "explanation": "Taoism teaches living in harmony with the Tao, or \"the Way\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Taoism",
+      "quote": "Taoism or Daoism ( ,  ) is a philosophical and religious tradition indigenous to China, emphasizing harmony with the Tao (道)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0042",
+    "text": "Whose sayings are collected in the Analects?",
+    "options": ["Laozi", "Sun Tzu", "The Buddha", "Confucius"],
+    "correct": 3,
+    "explanation": "The Analects record the teachings of the Chinese thinker Confucius.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Analects",
+      "quote": "The Analects, also known as the Sayings of Confucius, is an ancient Chinese philosophical text composed of sayings and ideas attributed to Confucius and his contemporaries, traditionally believed to have been compiled by his followers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0043",
+    "text": "Jainism, Hinduism and Buddhism all teach ahimsa. What does it mean?",
+    "options": ["Fasting", "Pilgrimage", "Silence", "Non-violence"],
+    "correct": 3,
+    "explanation": "Ahimsa means not harming any living being.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ahimsa",
+      "quote": "Ahimsa (Sanskrit: अहिंसा, IAST: ahiṃsā; IPA: [ɐ́.ɦĩ.sɑː]; lit. 'nonviolence') is the ancient Indian principle of nonviolence that applies to actions toward all living beings."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0044",
+    "text": "Zoroastrianism, one of the world's oldest religions, began in which land?",
+    "options": ["Ancient Egypt", "Ancient Greece", "Ancient China", "Ancient Iran (Persia)"],
+    "correct": 3,
+    "explanation": "It is based on the teachings of the prophet Zoroaster.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zoroastrianism",
+      "quote": "Zoroastrianism, also called Mazdayasna and Behdin, is an Iranian religion centred on the Avesta and the teachings of Zarathushtra Spitama, who is more commonly referred to by the Greek translation of his name, Zoroaster (Ancient Greek: Ζωροάστρις, romanized: Zōroastris)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0045",
+    "text": "At Pentecost, Christians remember the coming of what upon the apostles?",
+    "options": ["The Holy Spirit", "The Ten Commandments", "The Star of Bethlehem", "The wise men"],
+    "correct": 0,
+    "explanation": "Pentecost comes 50 days after Easter.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pentecost",
+      "quote": "It commemorates the descent of the Holy Spirit upon the Apostles of Jesus, Mary, and other followers of Christ, while they were in Jerusalem celebrating the Feast of Weeks, as described in the Acts of the Apostles (Acts 2:1–31)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0046",
+    "text": "In the Christmas story, what guided the wise men to Jesus?",
+    "options": ["A star", "An angel", "A dove", "A river"],
+    "correct": 0,
+    "explanation": "The Star of Bethlehem led the Magi from the east.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Star_of_Bethlehem",
+      "quote": "The Star of Bethlehem, or Christmas Star, appears in the nativity of Jesus as accounted in the Gospel of Matthew chapter 2, where \"wise men from the East\" (Magi) are inspired by the star to travel to Jerusalem."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0047",
+    "text": "The Archbishop of Canterbury is the senior bishop of which church?",
+    "options": [
+      "The Catholic Church",
+      "The Orthodox Church",
+      "The Church of England",
+      "The Methodist Church"
+    ],
+    "correct": 2,
+    "explanation": "The archbishop also leads the worldwide Anglican Communion.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Archbishop_of_Canterbury",
+      "quote": "The Archbishop of Canterbury is the senior bishop and primate of the Church of England."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0048",
+    "text": "Martin Luther started which movement in 1517?",
+    "options": [
+      "The Crusades",
+      "The Protestant Reformation",
+      "The Renaissance",
+      "The Enlightenment"
+    ],
+    "correct": 1,
+    "explanation": "Luther's Ninety-five Theses challenged the Catholic Church of his time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Martin_Luther",
+      "quote": "Luther was the seminal figure of the Protestant Reformation, and his theological beliefs form the basis of Lutheranism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0049",
+    "text": "What does \"Amen\", said at the end of many prayers, mean?",
+    "options": ["Thank you", "Peace be with you", "Goodbye", "So be it"],
+    "correct": 3,
+    "explanation": "Amen is used by Jews, Christians and Muslims.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amen",
+      "quote": "The Hebrew expression is commonly rendered as \"so be it\", while English equivalents also include \"verily\", \"truly\", \"it is true\", and \"let it be so\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0050",
+    "text": "What is a sacred word or phrase repeated in Hindu and Buddhist meditation called?",
+    "options": ["A mandala", "A karma", "A koan", "A mantra"],
+    "correct": 3,
+    "explanation": "Om is one of the best-known mantras.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mantra",
+      "quote": "A mantra ( MAN-trə, MUN-; Pali: mantra) or mantram (Devanagari: मन्त्रम्) is a sacred utterance, a numinous sound, syllable, word or phonemes, or group of words (most often in an Indo-Iranian language such as Sanskrit or Avestan) that practitioners believe to have religious, magical or spiritual powers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0051",
+    "text": "Which Hindu festival lasts nine nights and honours the goddess Durga?",
+    "options": ["Diwali", "Holi", "Navaratri", "Raksha Bandhan"],
+    "correct": 2,
+    "explanation": "Navaratri means \"nine nights\" in Sanskrit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Navaratri",
+      "quote": "Navaratri (Sanskrit: नवरात्रि, romanized: Navarātri) is an annual Hindu festival that honours Shakti, the divine feminine power in Hinduism, through the worship of the nine forms of Goddess Durga, over a period of nine nights."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0052",
+    "text": "In Judaism, what is the coming-of-age ceremony at 13 for a boy called?",
+    "options": ["Bris", "Bar mitzvah", "Shiva", "Seder"],
+    "correct": 1,
+    "explanation": "Girls celebrate a bat mitzvah, usually at 12.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bar_and_bat_mitzvah",
+      "quote": "In Orthodox communities, boys become bar mitzvah at 13 and girls become bat mitzvah at 12."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0053",
+    "text": "Which six-pointed star is a symbol of Judaism and appears on Israel's flag?",
+    "options": ["The crescent", "The lotus", "The cross", "The Star of David"],
+    "correct": 3,
+    "explanation": "In Hebrew it is called the Magen David, the \"Shield of David\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Star_of_David",
+      "quote": "The Star of David (Hebrew: מָגֵן דָּוִד, romanized: Māḡēn Dāvīḏ, [maˈɡen daˈvid] , lit. 'Shield of David') is a symbol generally recognized as representing both Jewish identity and the Jewish people's ethnic religion,  Judaism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0054",
+    "text": "The crescent moon and star is often used as a symbol of which religion?",
+    "options": ["Christianity", "Buddhism", "Sikhism", "Islam"],
+    "correct": 3,
+    "explanation": "It appears on the flags of several Muslim-majority countries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Star_and_crescent",
+      "quote": "The conjoined representation of a star and a crescent is used in various historical contexts, including as a prominent symbol of the Ottoman Empire, and in contemporary times, as a national symbol by some countries, and by some Muslims as a symbol of Islam, while other Muslims reject its use as an Islamic symbol."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0055",
+    "text": "The Khanda is a symbol of which religion?",
+    "options": ["Hinduism", "Islam", "Sikhism", "Jainism"],
+    "correct": 2,
+    "explanation": "The Khanda shows a double-edged sword in a circle, between two swords.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Khanda_(Sikh_symbol)",
+      "quote": "The Khanda (Punjabi: ਖੰਡਾ, romanized: khaṇḍā), also known as the Khalsa crest, is the symbol of Sikhism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0056",
+    "text": "Which church has the largest share of Christians in Egypt?",
+    "options": [
+      "The Catholic Church",
+      "The Coptic Orthodox Church",
+      "The Church of England",
+      "The Methodist Church"
+    ],
+    "correct": 1,
+    "explanation": "Its leader, the Pope of Alexandria, is based in Cairo.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church",
+      "quote": "They make up the largest share of the approximately 5.3 million Christians in Egypt."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0057",
+    "text": "In Igbo belief, what is a person's \"chi\"?",
+    "options": [
+      "A harvest festival",
+      "A sacred drum",
+      "A string of prayer beads",
+      "Their personal spirit or guardian"
+    ],
+    "correct": 3,
+    "explanation": "In Odinani, the traditional Igbo religion, a chi guides each person. Many Igbo names include it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Odinani",
+      "quote": "If an Arusi is assigned to an individual, it becomes a chi, a personal guardian god/spirit."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0058",
+    "text": "The New Yam Festival is a harvest celebration of which people?",
+    "options": ["The Zulu", "The Maasai", "The Berber", "The Igbo"],
+    "correct": 3,
+    "explanation": "It marks the end of the farming season and the first yams of the harvest.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Igbo_yam_festivals",
+      "quote": "Igbo Yam Festivals (Igbo: Iri ji, Iwa ji, Iri ji Ọhụrụ, Ike ji, or Otute) refers to the multiple annual cultural festival by the Igbo people, held at the end of the rainy season in early August to mark the first harvest of yams and to offer thanksgiving for a successful agricultural year."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  }
+]

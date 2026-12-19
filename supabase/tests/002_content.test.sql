@@ -5,8 +5,9 @@ select plan(12);
 
 select results_eq(
   'select id from public.categories order by sort',
-  $$ values ('general'), ('sports'), ('music'), ('movies-tv'), ('science'), ('geography'), ('history'), ('fun-weird') $$,
-  'The eight launch categories are seeded in order'
+  $$ values ('general'), ('sports'), ('music'), ('movies-tv'), ('science'), ('geography'), ('history'), ('fun-weird'),
+            ('faith'), ('civics'), ('tech') $$,
+  'The eleven categories are seeded in order'
 );
 select is_empty(
   $$ select c.id from public.categories c

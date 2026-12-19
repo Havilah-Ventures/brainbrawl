@@ -18,7 +18,9 @@ select jsonb_build_object(
   'rulesetId', 'classic', 'rulesetVersion', 1, 'seed', 42, 'introMs', 3000, 'answerGraceMs', 500,
   'pacing', '{"introMs":3000,"revealMs":5000,"boardMs":5000,"podiumMs":6000,"awardMs":1500,"closeFallbackMs":1500}'::jsonb,
   'rounds', (select jsonb_agg(jsonb_build_object('roundNo', n, 'questionId', id, 'optionOrder', '[3,2,1,0]'::jsonb))
-             from (select id, row_number() over (order by ref) n from public.questions limit 5) q)
+             -- Fun & Weird's first five: the checks below rely on fw-0001's key.
+             from (select id, row_number() over (order by ref) n from public.questions
+                   where ref like 'fw-%' order by ref limit 5) q)
 ) as p;
 grant select on plan to service_role;
 

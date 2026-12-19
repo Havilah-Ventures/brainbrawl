@@ -22,6 +22,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0014](0014-public-repository-for-now.md) | Public repository during early development | Accepted |
 | [0015](0015-host-accounts.md) | Host accounts from age 13; players stay guests | Accepted |
 | [0016](0016-school-subject-categories.md) | Maths and Words categories for school subjects | Accepted |
+| [0017](0017-faith-civics-tech-categories.md) | Faith & Beliefs, Civics & World, and Tech & Innovation categories | Accepted |
 
 ## Template
 

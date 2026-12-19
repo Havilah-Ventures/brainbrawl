@@ -1,11 +1,14 @@
 import { CATEGORY_IDS, type CategoryId } from '@brainbrawl/contracts';
 import {
+  BookOpen,
   Clapperboard,
+  Cpu,
   Earth,
   FlaskConical,
   Landmark,
   Lightbulb,
   Music,
+  Scale,
   Sparkles,
   Trophy,
   type LucideIcon,
@@ -19,8 +22,11 @@ export const CATEGORIES: readonly { id: CategoryId; label: CopyKey; icon: Lucide
   { id: 'music', label: 'category.music', icon: Music },
   { id: 'movies-tv', label: 'category.moviesTv', icon: Clapperboard },
   { id: 'science', label: 'category.science', icon: FlaskConical },
+  { id: 'tech', label: 'category.tech', icon: Cpu },
   { id: 'geography', label: 'category.geography', icon: Earth },
   { id: 'history', label: 'category.history', icon: Landmark },
+  { id: 'civics', label: 'category.civics', icon: Scale },
+  { id: 'faith', label: 'category.faith', icon: BookOpen },
   { id: 'fun-weird', label: 'category.funWeird', icon: Sparkles },
 ];
 
