@@ -746,5 +746,636 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": ["sport"]
+  },
+  {
+    "ref": "hi-0053",
+    "text": "The Benin Bronzes were made in which West African kingdom?",
+    "options": ["The Kingdom of Benin", "The Oyo Empire", "The Ashanti Empire", "The Mali Empire"],
+    "correct": 0,
+    "explanation": "The Kingdom of Benin was in what is now southern Nigeria, not the modern country of Benin.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Benin_Bronzes",
+      "quote": "The Benin Bronzes are a group of several thousand metal plaques and sculptures that decorated the royal palace of the Kingdom of Benin, in what is now Edo State, Nigeria."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0054",
+    "text": "In which year did British troops take the Benin Bronzes from Benin City?",
+    "options": ["1897", "1807", "1914", "1960"],
+    "correct": 0,
+    "explanation": "The bronzes were taken during a punitive expedition in 1897.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Benin_Bronzes",
+      "quote": "Most of the plaques and other objects were taken by British forces during the Benin Expedition of 1897 as the British Empire's control was being consolidated in Southern Nigeria."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0055",
+    "text": "Which empire, ruled by an Alaafin, was a powerful Yoruba state?",
+    "options": ["The Oyo Empire", "The Kanem Empire", "The Songhai Empire", "The Kingdom of Kongo"],
+    "correct": 0,
+    "explanation": "Its capital was Oyo-Ile, in what is now Nigeria.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Oyo_Empire",
+      "quote": "The Oyo Empire was a Yoruba empire in West Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0056",
+    "text": "What was the capital of the Ashanti Empire, in present-day Ghana?",
+    "options": ["Kumasi", "Accra", "Tamale", "Cape Coast"],
+    "correct": 0,
+    "explanation": "The Ashanti kings kept the sacred Golden Stool there.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Asante_Empire",
+      "quote": "British forces later burnt and sacked the Asante capital of Kumasi, however, and following the final Asante defeat at the fifth Anglo-Ashanti War, the Asante empire became part of the Gold Coast colony on 1 January 1902."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0057",
+    "text": "What is the sacred symbol of the Ashanti nation, said to have come down from the sky?",
+    "options": ["The Golden Stool", "The Iron Crown", "The Bronze Head", "The Ivory Mask"],
+    "correct": 0,
+    "explanation": "The Golden Stool is believed to hold the spirit of the Ashanti people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Golden_Stool",
+      "quote": "The Golden Stool (Ashanti-Twi: Sika dwa; full title, Sika Dwa Kofi \"the Golden Stool born on a Friday\") is the royal and divine throne of kings of the Asante people and the ultimate symbol of power in Asante."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0058",
+    "text": "Which city in Mali was a great centre of Islamic learning, with the Sankore mosque?",
+    "options": ["Gao", "Bamako", "Timbuktu", "Djenné"],
+    "correct": 2,
+    "explanation": "Timbuktu's manuscripts are a treasure of African scholarship.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Timbuktu",
+      "quote": "Nowadays known as the University of Timbuktu, three madrasahs facilitated 25,000 students: Djinguereber, Sidi Yahya and Sankore."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0059",
+    "text": "Which great stone city gave its name to a modern African country?",
+    "options": ["Great Ghana", "Great Zimbabwe", "Great Benin", "Great Mali"],
+    "correct": 1,
+    "explanation": "Great Zimbabwe was built between the 11th and 15th centuries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+      "quote": "Great Zimbabwe has since been adopted as a national monument by the Zimbabwean government, and the modern independent state was named after it."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0060",
+    "text": "Which empire, with its capital at Gao, was one of the largest in African history?",
+    "options": ["The Mali Empire", "The Ghana Empire", "The Oyo Empire", "The Songhai Empire"],
+    "correct": 3,
+    "explanation": "Songhai controlled trade across the Sahara in the 15th and 16th centuries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Songhai_Empire",
+      "quote": "At its peak, it was one of the largest African empires in history."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0061",
+    "text": "Which ancient kingdom, centred on Aksum, was one of the first states to adopt Christianity?",
+    "options": ["The Kingdom of Kush", "Carthage", "The Kingdom of Aksum", "The Kingdom of Benin"],
+    "correct": 2,
+    "explanation": "Aksum was in what is now Ethiopia and Eritrea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
+      "quote": "Due to its ties with the Greco-Roman world, Aksum adopted Christianity as its state religion in the mid 4th century under Ezana (320s – c. 360)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0062",
+    "text": "Which ancient city, in modern Tunisia, fought Rome in the Punic Wars?",
+    "options": ["Alexandria", "Tripoli", "Carthage", "Memphis"],
+    "correct": 2,
+    "explanation": "Rome destroyed Carthage in 146 BC, at the end of the third Punic War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Carthage",
+      "quote": "The Latin adjective pūnicus, meaning \"Phoenician\", is reflected in English in some borrowings from Latin – notably the Punic Wars and the Punic language."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0063",
+    "text": "Which Carthaginian general crossed the Alps with elephants to attack Rome?",
+    "options": ["Scipio", "Hannibal", "Hamilcar", "Spartacus"],
+    "correct": 1,
+    "explanation": "Hannibal crossed the Alps in 218 BC.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hannibal",
+      "quote": "Hannibal invaded Italy by crossing the Alps with North African war elephants."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0064",
+    "text": "Which Zulu king built a powerful kingdom in southern Africa in the early 1800s?",
+    "options": ["Cetshwayo", "Moshoeshoe", "Shaka", "Dingane"],
+    "correct": 2,
+    "explanation": "Shaka reorganised the Zulu army and its tactics.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shaka",
+      "quote": "Shaka kaSenzangakhona (c. 1787 – 24 September 1828), also known as Shaka Zulu (Zulu pronunciation: [ˈʃaːɠa]), Shaka the Zulu, and Sigidi kaSenzangakhona, was the king of the Zulu Kingdom from 1816 to 1828."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0065",
+    "text": "At which 1879 battle did Zulu forces defeat a British army?",
+    "options": ["Rorke's Drift", "Ulundi", "Blood River", "Isandlwana"],
+    "correct": 3,
+    "explanation": "Isandlwana was one of the worst defeats of the British Army by an African force.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Isandlwana",
+      "quote": "The Battle of Isandlwana or Isandhlwana on 22 January 1879 was the second major encounter in the Anglo-Zulu War between the British Empire and the Zulu Kingdom – the Battle of Nyezane having been fought and won earlier on the same day by Colonel Pearson's Coastal Column."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0066",
+    "text": "At the Battle of Adwa in 1896, Ethiopia defeated which European army?",
+    "options": ["Britain", "France", "Germany", "Italy"],
+    "correct": 3,
+    "explanation": "The victory kept Ethiopia independent.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Adwa",
+      "quote": "It was fought on 1 March 1896, near the town of Adwa between the Ethiopian Empire under Emperor Menelik II and an Italian colonial force led by General Oreste Baratieri."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0067",
+    "text": "The Berlin Conference of 1884–85 is linked with what?",
+    "options": [
+      "The end of the slave trade",
+      "The European \"Scramble for Africa\"",
+      "The First World War",
+      "The founding of the UN"
+    ],
+    "correct": 1,
+    "explanation": "European powers set rules there for claiming African land.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Berlin_Conference",
+      "quote": "The General Act of Berlin can be seen as formalizing the ongoing Scramble for Africa."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0068",
+    "text": "Who was the queen mother who led the Ashanti War of the Golden Stool against the British in 1900?",
+    "options": ["Queen Amina", "Nzinga", "Moremi", "Yaa Asantewaa"],
+    "correct": 3,
+    "explanation": "The war is also called the Yaa Asantewaa War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Yaa_Asantewaa",
+      "quote": "In 1900, she led the War of the Golden Stool or the Yaa Asantewaa War against the British Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0069",
+    "text": "Queen Amina was a warrior queen of which Hausa city-state?",
+    "options": ["Kano", "Katsina", "Zazzau (Zaria)", "Sokoto"],
+    "correct": 2,
+    "explanation": "Amina expanded Zazzau's power in the 16th century.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Amina",
+      "quote": "The name is highly popular in Nigeria owing to Amina of Zazzau, a legendary Hausa warrior queen."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0070",
+    "text": "Which 17th-century queen of Ndongo and Matamba resisted the Portuguese in Angola?",
+    "options": ["Amina", "Makeda", "Yaa Asantewaa", "Nzinga"],
+    "correct": 3,
+    "explanation": "Queen Nzinga ruled for about four decades.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nzinga_of_Ndongo_and_Matamba",
+      "quote": "Nzinga received military and political training as a child, and she demonstrated an aptitude for defusing political crises as an ambassador to the Portuguese Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0071",
+    "text": "The Aba Women's War of 1929 took place in which country?",
+    "options": ["Ghana", "Kenya", "Nigeria", "Sierra Leone"],
+    "correct": 2,
+    "explanation": "Igbo women protested against taxes and the warrant chiefs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Women's_War",
+      "quote": "The Women's War (Igbo: Ogu Umunwanyi; Ibibio and Annang: Ekong Iban) was a period of unrest in colonial Nigeria in November 1929."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0072",
+    "text": "The Mau Mau uprising of the 1950s was against British rule in which country?",
+    "options": ["Kenya", "Uganda", "Nigeria", "Zambia"],
+    "correct": 0,
+    "explanation": "The uprising began in 1952.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mau_Mau_rebellion",
+      "quote": "The Mau Mau rebellion (1952–1960), also known as the Mau Mau uprising or Kenya Emergency, was an armed conflict in the British Colony of Kenya between the Kenya Land and Freedom Army (KLFA, also known as the Mau Mau) and the British colonial authorities."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0073",
+    "text": "In which year did the Atlantic slave trade become illegal for British ships?",
+    "options": ["1776", "1833", "1807", "1865"],
+    "correct": 2,
+    "explanation": "The Slave Trade Act 1807 banned the trade, but not slavery itself.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Slave_Trade_Act_1807",
+      "quote": "36), or the Abolition of Slave Trade Act 1807, was an act of the Parliament of the United Kingdom prohibiting the Atlantic slave trade in the British Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0074",
+    "text": "Which island country became the first independent Black republic, in 1804?",
+    "options": ["Jamaica", "Cuba", "Haiti", "Liberia"],
+    "correct": 2,
+    "explanation": "Haiti's independence followed a revolution led by formerly enslaved people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Haiti",
+      "quote": "The 1791–1804 Haitian Revolution made Haiti the first sovereign state in the Caribbean, the second republic in the Americas, the first country in the Americas to officially abolish slavery, and the only country in history established by a slave revolt."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0075",
+    "text": "Which West African country was founded by freed American slaves in the 1820s?",
+    "options": ["Sierra Leone", "Liberia", "Ghana", "Gambia"],
+    "correct": 1,
+    "explanation": "Its capital, Monrovia, is named after US President James Monroe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Liberia",
+      "quote": "Between 1822 and the outbreak of the American Civil War in 1861, more than 15,000 freed and free-born African Americans, along with 3,198 Afro-Caribbeans, relocated to Liberia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0076",
+    "text": "Who was the escaped slave who led hundreds to freedom on the Underground Railroad?",
+    "options": ["Sojourner Truth", "Rosa Parks", "Phillis Wheatley", "Harriet Tubman"],
+    "correct": 3,
+    "explanation": "Tubman made about 13 missions to rescue enslaved people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Harriet_Tubman",
+      "quote": "After escaping slavery, Tubman made some 13 missions to rescue approximately 70 enslaved people, including her family and friends, using the network of antislavery activists and safe houses known collectively as the Underground Railroad."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0077",
+    "text": "Which pharaoh, with his queen Nefertiti, made the sun disc Aten the centre of worship?",
+    "options": ["Akhenaten", "Ramesses II", "Tutankhamun", "Khufu"],
+    "correct": 0,
+    "explanation": "Akhenaten's son was probably Tutankhamun.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Akhenaten",
+      "quote": "Akhenaten (pronounced  ), also spelled Akhenaton, Echnaton, and Khuenaten (Ancient Egyptian: ꜣḫ-n-jtn ʾŪḫə-nə-yātəy, pronounced [ˈʔuːχəʔ nə ˈjaːtəj] , meaning 'Effective for the Aten'; c."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0078",
+    "text": "Which famous pharaoh ruled Egypt for 66 years and built Abu Simbel?",
+    "options": ["Khufu", "Akhenaten", "Ramesses II", "Thutmose III"],
+    "correct": 2,
+    "explanation": "Ramesses II is often called Ramesses the Great.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+      "quote": "Two of his biggest works, besides Pi-Ramesses, were the temple complex of Abu Simbel and the Ramesseum, a mortuary temple in western Thebes."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0079",
+    "text": "Which civilisation built the city of Tenochtitlan on a lake?",
+    "options": ["The Maya", "The Aztecs", "The Incas", "The Olmecs"],
+    "correct": 1,
+    "explanation": "Mexico City now stands on the site.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tenochtitlan",
+      "quote": "Tenochtitlan, also known as Mexico-Tenochtitlan, was a  Mexican altepetl in what is now the historic center of Mexico City."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0080",
+    "text": "Which Spanish conquistador defeated the Inca Empire?",
+    "options": ["Hernán Cortés", "Vasco da Gama", "Francisco Pizarro", "Ferdinand Magellan"],
+    "correct": 2,
+    "explanation": "Pizarro captured the Inca emperor Atahualpa in 1532.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Francisco_Pizarro",
+      "quote": "Francisco Pizarro, 1st Marquess of the Conquest (; Spanish: [fɾanˈθisko piˈθaro]; c. 1478 – 26 June 1541), was a Spanish conquistador, best known for his expeditions that led to the Spanish conquest of the Inca Empire."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0081",
+    "text": "Which Portuguese explorer was the first European to sail to India around Africa?",
+    "options": ["Vasco da Gama", "Bartolomeu Dias", "Ferdinand Magellan", "Henry the Navigator"],
+    "correct": 0,
+    "explanation": "He reached Calicut, India, in 1498.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+      "quote": "His discovery of the first maritime route between Europe and India—around the Cape of Good Hope, then across the Indian Ocean from Malindi in Kenya to Kozhikode—opened up European exploration of, and commerce with, India, and is considered a landmark event in world history."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0082",
+    "text": "Who was the first emperor of Rome?",
+    "options": ["Julius Caesar", "Nero", "Augustus", "Constantine"],
+    "correct": 2,
+    "explanation": "Augustus ruled from 27 BC until AD 14.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Augustus",
+      "quote": "Augustus (born Gaius Octavius; 23 September 63 BC – 19 August AD 14), also known as Octavian (Latin: Octavianus), was the founder of the Roman Empire and the first Roman emperor from 27 BC until his death in AD 14."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0083",
+    "text": "Which Roman emperor moved the capital to Byzantium, renamed Constantinople?",
+    "options": ["Augustus", "Hadrian", "Constantine the Great", "Justinian"],
+    "correct": 2,
+    "explanation": "Constantinople is now Istanbul.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Constantine_the_Great",
+      "quote": "He founded the city of Constantinople (now Istanbul) and made it the capital of the Empire, which it remained for over a millennium."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0084",
+    "text": "Which ancient wonder, a giant statue of the sun god Helios, stood on the Greek island of Rhodes?",
+    "options": ["The Statue of Zeus", "The Mausoleum", "The Pharos", "The Colossus of Rhodes"],
+    "correct": 3,
+    "explanation": "An earthquake toppled it in 226 BC.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Colossus_of_Rhodes",
+      "quote": "The Colossus of Rhodes was a statue of the Greek sun god Helios, erected in the city of Rhodes, on the Greek island of the same name, by Chares of Lindos in 280 BC."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0085",
+    "text": "Which ancient Greek historian is called the \"Father of History\"?",
+    "options": ["Homer", "Plato", "Thucydides", "Herodotus"],
+    "correct": 3,
+    "explanation": "He wrote \"The Histories\" in the 5th century BC.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Herodotus",
+      "quote": "He has been described as \"The Father of History\", a title conferred on him by the ancient Roman orator Cicero."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0086",
+    "text": "In which country did the Ming dynasty rule from 1368 to 1644?",
+    "options": ["Japan", "Korea", "China", "Mongolia"],
+    "correct": 2,
+    "explanation": "The Ming built much of the Great Wall that stands today.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ming_dynasty",
+      "quote": "The Ming dynasty, officially the Great Ming, was an imperial dynasty of China that ruled from 1368 to 1644, following the collapse of the Mongol-led Yuan dynasty."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0087",
+    "text": "In which year did the Russian Revolution bring the Bolsheviks to power?",
+    "options": ["1917", "1905", "1924", "1945"],
+    "correct": 0,
+    "explanation": "Lenin led the Bolsheviks in the October Revolution.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/October_Revolution",
+      "quote": "The October Revolution, also known as the Great October Socialist Revolution (in Soviet historiography), October coup, Bolshevik coup, or Bolshevik Revolution, was the second of two revolutions in Russia in 1917."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0088",
+    "text": "Which event in 1929 started the Great Depression?",
+    "options": [
+      "The Wall Street Crash",
+      "The end of World War I",
+      "The Russian Revolution",
+      "The Dust Bowl"
+    ],
+    "correct": 0,
+    "explanation": "Share prices on the New York Stock Exchange collapsed in October 1929.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
+      "quote": "banking system and marked what would later cascade into the worldwide Great Depression that lasted until the United States entered into World War II on December 8, 1941, making it the most devastating crash in the country's history."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0089",
+    "text": "What was D-Day, on 6 June 1944?",
+    "options": [
+      "The bombing of Pearl Harbor",
+      "The end of the war in Europe",
+      "The Allied landings in Normandy",
+      "The fall of Berlin"
+    ],
+    "correct": 2,
+    "explanation": "It was the largest seaborne invasion in history.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Normandy_landings",
+      "quote": "Codenamed Operation Neptune and often referred to as D-Day (after the military term), it is the largest seaborne invasion in history."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0090",
+    "text": "Pearl Harbor, attacked in 1941, is on which US island state?",
+    "options": ["Alaska", "Puerto Rico", "Guam", "Hawaii"],
+    "correct": 3,
+    "explanation": "The attack brought the United States into the Second World War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+      "quote": "On December 7, 1941, the Empire of Japan launched a surprise military attack on the US Pacific Fleet at its naval base at Pearl Harbor in Oahu, Hawaii."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0091",
+    "text": "Who was the leader of the Soviet Union during the Second World War?",
+    "options": ["Joseph Stalin", "Vladimir Lenin", "Nikita Khrushchev", "Leon Trotsky"],
+    "correct": 0,
+    "explanation": "Stalin led the Soviet Union from the late 1920s until 1953.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Joseph_Stalin",
+      "quote": "Germany ended the pact by invading the Soviet Union in 1941; despite initial setbacks, the Red Army repelled Axis forces and captured Berlin in 1945, ending World War II in Europe."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0092",
+    "text": "Whose diary, written while hiding from the Nazis in Amsterdam, became world famous?",
+    "options": ["Sophie Scholl", "Anne Frank", "Corrie ten Boom", "Hannah Arendt"],
+    "correct": 1,
+    "explanation": "\"The Diary of a Young Girl\" was published in 1947.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Anne_Frank",
+      "quote": "She gained worldwide notability posthumously for keeping a diary documenting her life in hiding during the German occupation of the Netherlands."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0093",
+    "text": "Which country did Mahatma Gandhi lead a famous Salt March in, in 1930?",
+    "options": ["South Africa", "Pakistan", "Sri Lanka", "India"],
+    "correct": 3,
+    "explanation": "The march protested Britain's tax on salt.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Salt_March",
+      "quote": "The 24 day march (padayatra) lasted from 12 March 1930 to 6 April 1930 as a direct action campaign of tax resistance and nonviolent protest against the British salt monopoly."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0094",
+    "text": "Which ship carried Charles Darwin around the world from 1831?",
+    "options": ["HMS Victory", "HMS Beagle", "The Endeavour", "The Golden Hind"],
+    "correct": 1,
+    "explanation": "Darwin's observations on the voyage shaped his theory of evolution.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/HMS_Beagle",
+      "quote": "The second voyage of HMS Beagle is notable for carrying the recently graduated naturalist Charles Darwin around the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0095",
+    "text": "Which explorer led the first expedition to reach the South Pole, in 1911?",
+    "options": ["Robert Falcon Scott", "Roald Amundsen", "Ernest Shackleton", "Edmund Hillary"],
+    "correct": 1,
+    "explanation": "Amundsen's team beat Scott's by about five weeks.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Roald_Amundsen",
+      "quote": "The party of five, led by Amundsen, became the first to reach the South Pole on 14 December 1911."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0096",
+    "text": "In 1953, Edmund Hillary and which Sherpa first reached the summit of Everest?",
+    "options": ["Ang Rita", "Apa Sherpa", "Tenzing Norgay", "Pemba Dorje"],
+    "correct": 2,
+    "explanation": "They reached the top on 29 May 1953.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tenzing_Norgay",
+      "quote": "On 29 May 1953, he and Edmund Hillary were the first people confirmed to have reached the summit of Mount Everest, as part of the 1953 British Mount Everest expedition."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

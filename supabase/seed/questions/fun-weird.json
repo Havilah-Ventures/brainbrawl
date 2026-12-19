@@ -777,5 +777,524 @@
     "difficulty": "hard",
     "ageRating": "all",
     "tags": ["human-body", "words"]
+  },
+  {
+    "ref": "fw-0052",
+    "text": "What is a group of fish swimming together called?",
+    "options": ["A flock", "A herd", "A colony", "A school"],
+    "correct": 3,
+    "explanation": "Fish swim in schools partly to stay safe from predators.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shoaling_and_schooling",
+      "quote": "In biology, any group of fish that stay together for social reasons are shoaling, and if the group is swimming in the same direction in a coordinated manner, they are schooling."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0053",
+    "text": "What is a male duck called?",
+    "options": ["A drake", "A gander", "A cob", "A rooster"],
+    "correct": 0,
+    "explanation": "A female duck is simply called a duck, or a hen.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Duck",
+      "quote": "The species's male is called drake; the female, duck (or, in ornithology, hen)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0054",
+    "text": "How many legs does an insect have?",
+    "options": ["Eight", "Four", "Ten", "Six"],
+    "correct": 3,
+    "explanation": "Spiders have eight legs, so they are not insects.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Insect",
+      "quote": "(2016) places the insects among the Hexapoda, six-legged animals with segmented bodies; their closest relatives are the Diplura (bristletails)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0055",
+    "text": "Which animal sleeps standing up and has a single toe on each foot?",
+    "options": ["The cow", "The camel", "The giraffe", "The horse"],
+    "correct": 3,
+    "explanation": "A horse's hoof is one large toe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Horse",
+      "quote": "The horse (Equus ferus caballus) is a domesticated, one-toed, hoofed mammal."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0056",
+    "text": "A snail's teeth are on a ribbon-like tongue called what?",
+    "options": ["A radula", "A proboscis", "A mandible", "A beak"],
+    "correct": 0,
+    "explanation": "Some snails have thousands of tiny teeth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Radula",
+      "quote": "The arrangement of teeth (denticles) on the radular ribbon varies considerably from one group to another."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0057",
+    "text": "What do you call an animal that is active at night?",
+    "options": ["Nocturnal", "Diurnal", "Aquatic", "Migratory"],
+    "correct": 0,
+    "explanation": "Owls, bats and hedgehogs are nocturnal.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Nocturnal_animal",
+      "quote": "Nocturnality is a behavior in some non-human animals characterized by being active during the night and sleeping during the day."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0058",
+    "text": "Which bird is the national symbol of the United States?",
+    "options": ["The bald eagle", "The golden eagle", "The turkey", "The condor"],
+    "correct": 0,
+    "explanation": "Despite the name, bald eagles have white feathers on their heads.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bald_eagle",
+      "quote": "The bald eagle is the national bird and national symbol of the United States and appears on its seal."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0059",
+    "text": "Which animal's milk is used to make traditional mozzarella in Italy?",
+    "options": ["The water buffalo", "The goat", "The sheep", "The camel"],
+    "correct": 0,
+    "explanation": "Mozzarella di bufala comes mostly from Campania.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mozzarella",
+      "quote": "Varieties of mozzarella are distinguished by the milk used: mozzarella fior di latte (literally: flower of milk) when prepared with cow's milk and buffalo mozzarella (mozzarella di bufala in Italian) when the milk of the Italian buffalo is used."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0060",
+    "text": "Which country gave the world pizza?",
+    "options": ["Greece", "France", "Italy", "Spain"],
+    "correct": 2,
+    "explanation": "The Margherita pizza is named after an Italian queen.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pizza",
+      "quote": "Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high temperature, traditionally in a wood-fired oven."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0061",
+    "text": "Which nut is used to make marzipan?",
+    "options": ["Almond", "Peanut", "Cashew", "Walnut"],
+    "correct": 0,
+    "explanation": "Marzipan is almond meal mixed with sugar or honey.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Marzipan",
+      "quote": "Marzipan is a confection consisting primarily of sugar and almond meal (ground almonds), sometimes augmented with almond oil or extract."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0062",
+    "text": "Which country grows the most cocoa beans?",
+    "options": ["Ghana", "Brazil", "Ivory Coast", "Nigeria"],
+    "correct": 2,
+    "explanation": "Ghana is the second-largest producer.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cocoa_bean",
+      "quote": "In 2024, global cocoa bean production reached 5.8 million tonnes, with Ivory Coast leading at 38% of the total, followed by Ghana and Indonesia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0063",
+    "text": "Which drink is made by fermenting tea with a bacteria-and-yeast culture?",
+    "options": ["Kefir", "Ginger beer", "Kombucha", "Lemonade"],
+    "correct": 2,
+    "explanation": "The culture is often called a SCOBY.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kombucha",
+      "quote": "Kombucha is produced by symbiotic fermentation of sugared tea using a symbiotic culture of bacteria and yeast (SCOBY) commonly called a \"mother\" or \"mushroom\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0064",
+    "text": "Tofu is made from which beans?",
+    "options": ["Kidney beans", "Black beans", "Soybeans", "Chickpeas"],
+    "correct": 2,
+    "explanation": "Tofu has been made in China for about 2,000 years.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tofu",
+      "quote": "Korean: 두부; RR: dubu) or bean curd is a food prepared by pressing the curds of coagulated soy milk into solid white blocks of varying softness: 'silken', 'soft', 'firm', and 'extra (or super) firm'."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0065",
+    "text": "What is jollof rice cooked in to give it its red colour?",
+    "options": ["Beetroot juice", "Palm wine", "A tomato and pepper sauce", "Red food colouring"],
+    "correct": 2,
+    "explanation": "Nigeria and Ghana each claim the best jollof.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jollof_rice",
+      "quote": "It is typically made with long-grain rice, tomatoes, chilis, onions, spices, and sometimes other vegetables and/or meat in a single pot, although its ingredients and preparation methods vary across different regions."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0066",
+    "text": "Which vegetable is made into sauerkraut?",
+    "options": ["Carrot", "Cucumber", "Cabbage", "Onion"],
+    "correct": 2,
+    "explanation": "Sauerkraut is cabbage fermented by lactic acid bacteria.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sauerkraut",
+      "quote": "Sauerkraut (; German: [ˈzaʊ.ɐˌkʁaʊt] , lit. 'sour cabbage') is finely cut raw white cabbage that has been fermented by various lactic acid bacteria."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0067",
+    "text": "What is the world's most widely eaten grain-based staple, especially across Asia?",
+    "options": ["Wheat", "Rice", "Maize", "Millet"],
+    "correct": 1,
+    "explanation": "Rice feeds more than half the world's people.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rice",
+      "quote": "Rice is a cereal grain and, in its domesticated form, is the staple food of over half of the world's population, particularly in Africa and Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0068",
+    "text": "What colour is a polar bear's skin?",
+    "options": ["Black", "White", "Pink", "Grey"],
+    "correct": 0,
+    "explanation": "Its fur looks white, but its skin underneath is black.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Polar_bear",
+      "quote": "The polar bear is white or yellowish-furred with black skin and a thick layer of fat."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0069",
+    "text": "What is a \"palindrome\"?",
+    "options": [
+      "A word that sounds like another",
+      "A very long word",
+      "A word that reads the same backwards",
+      "A made-up word"
+    ],
+    "correct": 2,
+    "explanation": "\"Racecar\" and \"level\" are palindromes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Palindrome",
+      "quote": "A palindrome () is a word, number, phrase, or other sequence of symbols that reads the same backwards as forwards, such as madam or racecar, the date \"22/02/2022\", or the sentence \"A man, a plan, a canal – Panama\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0070",
+    "text": "What is the longest word in the main Oxford dictionaries, a lung disease?",
+    "options": [
+      "Antidisestablishmentarianism",
+      "Supercalifragilisticexpialidocious",
+      "Floccinaucinihilipilification",
+      "Pneumonoultramicroscopicsilicovolcanoconiosis"
+    ],
+    "correct": 3,
+    "explanation": "It has 45 letters.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pneumonoultramicroscopicsilicovolcanoconiosis",
+      "quote": "Pneumonoultramicroscopicsilicovolcanoconiosis is the longest word in the English language published in a popular dictionary, Oxford Dictionaries, which defines it as \"an artificial long word said to mean a lung disease caused by inhaling very fine ash and sand dust\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0071",
+    "text": "What is the fear of spiders called?",
+    "options": ["Claustrophobia", "Acrophobia", "Arachnophobia", "Agoraphobia"],
+    "correct": 2,
+    "explanation": "Acrophobia is a fear of heights.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Arachnophobia",
+      "quote": "Arachnophobia is the fear of spiders and other arachnids, such as scorpions and ticks."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0072",
+    "text": "What is the fear of small, enclosed spaces called?",
+    "options": ["Agoraphobia", "Arachnophobia", "Acrophobia", "Claustrophobia"],
+    "correct": 3,
+    "explanation": "The word comes from Latin claustrum, a closed-in place.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Claustrophobia",
+      "quote": "Claustrophobia is a fear or anxiety of confined spaces."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0073",
+    "text": "What does \"emoji\" mean in Japanese?",
+    "options": ["Smiling face", "Small message", "Picture character", "Phone art"],
+    "correct": 2,
+    "explanation": "It comes from e (picture) and moji (character).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Emoji",
+      "quote": "The word emoji comes from Japanese e (絵; 'picture') + moji (文字; 'character') and originally meant 'pictograph'; the resemblance to the English words emotion and emoticon is purely coincidental."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0074",
+    "text": "In chess, which piece can only move diagonally?",
+    "options": ["The rook", "The knight", "The bishop", "The king"],
+    "correct": 2,
+    "explanation": "Each player starts with two bishops.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bishop_(chess)",
+      "quote": "It moves and captures along diagonals without jumping over interfering pieces."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0075",
+    "text": "What is the name of the board game where players buy property and pay rent?",
+    "options": ["Scrabble", "Monopoly", "Cluedo", "Risk"],
+    "correct": 1,
+    "explanation": "Monopoly was first sold by Parker Brothers in 1935.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Monopoly_(game)",
+      "quote": "A core strategy is to buy up (or trade for) every property of a certain color, or all the railroads."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0076",
+    "text": "Which famous doll was launched in 1959?",
+    "options": ["Cabbage Patch Kid", "Barbie", "Bratz", "Raggedy Ann"],
+    "correct": 1,
+    "explanation": "Barbie's full name is Barbara Millicent Roberts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Barbie",
+      "quote": "Barbie is a fashion doll franchise created by American businesswoman Ruth Handler, manufactured by American toy and entertainment company Mattel and introduced on March 9, 1959."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0077",
+    "text": "What is the world's most-visited museum, in Paris?",
+    "options": ["The British Museum", "The Prado", "The Vatican Museums", "The Louvre"],
+    "correct": 3,
+    "explanation": "The Mona Lisa hangs in the Louvre.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Louvre",
+      "quote": "It is ranked as the most-visited art museum, and most-visited museum of any category."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0078",
+    "text": "In which city is the \"Leaning Tower\"?",
+    "options": ["Rome", "Venice", "Florence", "Pisa"],
+    "correct": 3,
+    "explanation": "The tower began to lean while it was still being built.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+      "quote": "The Leaning Tower of Pisa (Italian: torre pendente di Pisa [ˈtorre penˈdɛnte di ˈpiːza, - ˈpiːsa]), or simply the Tower of Pisa (torre di Pisa), is the campanile, or freestanding bell tower, of Pisa Cathedral."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0079",
+    "text": "Which ancient wonder is the only one still standing?",
+    "options": [
+      "The Great Pyramid of Giza",
+      "The Hanging Gardens of Babylon",
+      "The Colossus of Rhodes",
+      "The Lighthouse of Alexandria"
+    ],
+    "correct": 0,
+    "explanation": "It was the tallest structure on Earth for nearly 4,000 years.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "quote": "Thanks to his numerous travels in Greece and Asia Minor, he was also able to testify that the pyramids of Giza were the only one of the Seven Wonders of the World to have survived the centuries."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0080",
+    "text": "Which mammal is covered in hard scales and is sometimes called a scaly anteater?",
+    "options": ["The pangolin", "The armadillo", "The hedgehog", "The aardvark"],
+    "correct": 0,
+    "explanation": "Pangolins roll into a ball when threatened.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pangolin",
+      "quote": "Pangolins, also called scaly anteaters, are mammals of the order Pholidota ()."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0081",
+    "text": "What do we call a word made from initials and said as a word, like NASA?",
+    "options": ["An anagram", "An acronym", "A synonym", "A homophone"],
+    "correct": 1,
+    "explanation": "Laser and scuba are acronyms too.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Acronym",
+      "quote": "In the narrow sense, an acronym is a sequence of letters (representing the initial letters of words in a phrase) when pronounced together as a single word, like NASA, NATO, or laser."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0082",
+    "text": "The name \"hippopotamus\" comes from Greek words meaning what?",
+    "options": ["River horse", "Water pig", "Big mouth", "Mud cow"],
+    "correct": 0,
+    "explanation": "Despite the name, the hippo's closest living relatives are whales.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hippopotamus",
+      "quote": "Its name comes from the Ancient Greek for \"river horse\" (ἱπποπόταμος)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0083",
+    "text": "Which spiky fruit, called the \"king of fruits\", is famous for its strong smell?",
+    "options": ["The durian", "The jackfruit", "The pineapple", "The soursop"],
+    "correct": 0,
+    "explanation": "A durian usually weighs 1 to 3 kilograms.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Durian",
+      "quote": "Known in some regions as the \"king of fruits\", the durian is distinctive for its large size, strong odour, and thorn-covered rind."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0084",
+    "text": "What is the small plastic or metal tip on the end of a shoelace called?",
+    "options": ["A ferrule", "A toggle", "An eyelet", "An aglet"],
+    "correct": 3,
+    "explanation": "Aglets make the lace easy to thread through the holes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aglet",
+      "quote": "An aglet ( AG-lət) or aiglet is a small sheath, often made of plastic or metal, attached at each end of a shoelace, a cord, or a drawstring."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0085",
+    "text": "How many compartments does a cow's stomach have?",
+    "options": ["One", "Four", "Two", "Seven"],
+    "correct": 1,
+    "explanation": "The first and largest compartment is the rumen.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cattle",
+      "quote": "Cattle have one large stomach with four compartments; the rumen, reticulum, omasum, and abomasum."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0086",
+    "text": "The hash symbol (#) is also known by which unusual name?",
+    "options": ["Octothorpe", "Ampersand", "Asterisk", "Pilcrow"],
+    "correct": 0,
+    "explanation": "On social media it is called a hashtag.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Number_sign",
+      "quote": "U+0023 # NUMBER SIGN (Other attested names in Unicode are: pound sign (weight), hashtag, hash, crosshatch, octothorpe.)"
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0087",
+    "text": "Many pufferfish species are what?",
+    "options": ["Poisonous to eat", "Able to fly", "Warm-blooded", "Blind"],
+    "correct": 0,
+    "explanation": "In Japan, pufferfish is a delicacy called fugu, prepared by licensed experts.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tetraodontidae",
+      "quote": "The majority of pufferfish species are toxic, with some among the most poisonous vertebrates in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]

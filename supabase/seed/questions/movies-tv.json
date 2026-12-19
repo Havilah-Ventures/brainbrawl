@@ -731,5 +731,603 @@
     "difficulty": "medium",
     "ageRating": "all",
     "tags": ["tv", "sci-fi"]
+  },
+  {
+    "ref": "tv-0053",
+    "text": "Which 1992 film is often credited with starting the modern Nollywood home-video boom?",
+    "options": ["Osuofia in London", "The Wedding Party", "Living in Bondage", "Lionheart"],
+    "correct": 2,
+    "explanation": "It was released straight to videotape and sold hundreds of thousands of copies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Living_in_Bondage",
+      "quote": "The film starred Kenneth Okonkwo and Nnenna Nwabueze in their breakout roles and is regarded as the first Nigerian home video to achieve blockbuster success."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0054",
+    "text": "Which Nollywood star directed the 2018 film \"Lionheart\"?",
+    "options": ["Funke Akindele", "Omotola Jalade Ekeinde", "Genevieve Nnaji", "Kemi Adetiba"],
+    "correct": 2,
+    "explanation": "Nnaji also starred in the film, which Netflix bought for worldwide release.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lionheart_(2018_film)",
+      "quote": "Lionheart is a 2018 Nigerian drama film produced by Chinny Onwugbenu and directed by Genevieve Nnaji."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0055",
+    "text": "Which Nollywood star produced and starred in the box-office hit \"A Tribe Called Judah\" (2023)?",
+    "options": ["Genevieve Nnaji", "Rita Dominic", "Funke Akindele", "Kate Henshaw"],
+    "correct": 2,
+    "explanation": "It became the highest-grossing Nollywood film at the time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/A_Tribe_Called_Judah",
+      "quote": "A Tribe Called Judah is a 2023 Nigerian film produced by Funke Akindele and starring Funke Akindele, Timini Egbuson, Jide Kene Achufusi, Uzee Usman, Tobi Makinde Olumide Oworu, Genoveva Umeh, Nse Ikpe Etim, Juliana Olayode, Uzor Arukwe, Fathia Balogun, Yvonne Jegede, Greg 'Teddy Bear' Ojefua and many others."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0056",
+    "text": "\"The Wedding Party\" (2016) was a box-office hit in which country?",
+    "options": ["Ghana", "Nigeria", "Kenya", "South Africa"],
+    "correct": 1,
+    "explanation": "The romantic comedy is set at a lavish Lagos wedding.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Wedding_Party_(2016_film)",
+      "quote": "The Wedding Party is a 2016 Nigerian romantic comedy drama directed by Kemi Adetiba."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0057",
+    "text": "Which Kemi Adetiba crime drama follows a powerful Lagos businesswoman called Eniola Salami?",
+    "options": ["Citation", "October 1", "The Figurine", "King of Boys"],
+    "correct": 3,
+    "explanation": "A sequel series, \"The Return of the King\", followed on Netflix.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/King_of_Boys",
+      "quote": "Alhaja Eniola Salami is a businesswoman and philanthropist with a promising political future."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0058",
+    "text": "Which South African film won the Oscar for Best International Feature in 2006?",
+    "options": ["Tsotsi", "District 9", "Sarafina!", "Invictus"],
+    "correct": 0,
+    "explanation": "\"Tsotsi\" follows a young gang leader in a Johannesburg township.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tsotsi",
+      "quote": "It went on to win the 2006 Academy Award for Best International Feature Film and was nominated for the Golden Globe for Best Foreign Language Film, becoming the first South African film and first African film not made in French to win the former."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0059",
+    "text": "In \"Black Panther\" (2018), which actor played King T'Challa?",
+    "options": ["Michael B. Jordan", "Daniel Kaluuya", "Winston Duke", "Chadwick Boseman"],
+    "correct": 3,
+    "explanation": "Boseman first played T'Challa in \"Captain America: Civil War\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+      "quote": "The film was directed by Ryan Coogler from a screenplay he wrote with Joe Robert Cole, and stars Chadwick Boseman as T'Challa / Black Panther alongside Michael B."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0060",
+    "text": "Which Kenyan-Mexican actress won an Oscar for \"12 Years a Slave\"?",
+    "options": ["Lupita Nyong'o", "Viola Davis", "Danai Gurira", "Thandiwe Newton"],
+    "correct": 0,
+    "explanation": "She won Best Supporting Actress in 2014.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lupita_Nyong'o",
+      "quote": "She came to international attention with her feature film debut as Patsey in 12 Years a Slave (2013), which earned her the Academy Award for Best Supporting Actress."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0061",
+    "text": "Which film won the first Academy Award for Best Picture?",
+    "options": ["Wings", "Sunrise", "The Jazz Singer", "Metropolis"],
+    "correct": 0,
+    "explanation": "\"Wings\" (1927) was a silent film about pilots in the First World War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wings_(1927_film)",
+      "quote": "Wings is a 1927 American war film which won the first Academy Award for Best Picture."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0062",
+    "text": "Which film has won 11 Oscars, a record shared with Ben-Hur and Titanic?",
+    "options": [
+      "Avatar",
+      "Gone with the Wind",
+      "The Godfather",
+      "The Lord of the Rings: The Return of the King"
+    ],
+    "correct": 3,
+    "explanation": "It won every award it was nominated for.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+      "quote": "The film received numerous accolades; at the 76th Academy Awards, it won all 11 awards for which it was nominated, including Best Picture, the first fantasy film to do so and tying with 1959's Ben-Hur and 1997's Titanic as the movie with the most Academy Award wins."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0063",
+    "text": "Who directed the films \"Titanic\" and \"Avatar\"?",
+    "options": ["Steven Spielberg", "Peter Jackson", "Christopher Nolan", "James Cameron"],
+    "correct": 3,
+    "explanation": "Both films have been the highest-grossing film of all time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/James_Cameron",
+      "quote": "He directed, wrote, co-produced, and co-edited the historical romance epic Titanic (1997), winning Academy Awards for Best Picture, Best Director, and Best Film Editing."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0064",
+    "text": "Which film series follows the archaeologist Indiana Jones?",
+    "options": ["Jurassic Park", "Star Wars", "Indiana Jones", "Back to the Future"],
+    "correct": 2,
+    "explanation": "Harrison Ford played Indiana Jones.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones",
+      "quote": "Jones is portrayed by Harrison Ford in all five of the films."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0065",
+    "text": "In \"Back to the Future\", what is the time machine built from?",
+    "options": ["A telephone box", "A DeLorean car", "A hot-air balloon", "A train"],
+    "correct": 1,
+    "explanation": "The DeLorean needs to reach 88 miles per hour.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/DeLorean_time_machine",
+      "quote": "In the Back to the Future franchise, the DeLorean time machine is a time travel vehicle constructed from a retrofitted DMC DeLorean."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0066",
+    "text": "Which character says \"I'll be back\" in \"The Terminator\"?",
+    "options": ["RoboCop", "Darth Vader", "Rocky Balboa", "The Terminator"],
+    "correct": 3,
+    "explanation": "Arnold Schwarzenegger played the Terminator.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Terminator",
+      "quote": "Schwarzenegger tried to have the iconic line \"I'll be back\" changed as he had difficulty pronouncing the word I'll."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0067",
+    "text": "In \"The Matrix\", which pill does Neo take to learn the truth?",
+    "options": ["The red pill", "The blue pill", "The green pill", "The white pill"],
+    "correct": 0,
+    "explanation": "The blue pill would have let him forget.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Red_pill_and_blue_pill",
+      "quote": "Red pill and blue pill are metaphorical terms representing a choice between learning an unsettling or life-changing truth by taking the red pill or remaining in the unquestioned and persistent illusion appearing as ordinary reality with the blue pill."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0068",
+    "text": "In \"Toy Story\", which toy is Woody's rival and later best friend?",
+    "options": ["Mr. Potato Head", "Rex", "Buzz Lightyear", "Slinky Dog"],
+    "correct": 2,
+    "explanation": "Buzz first believes he is a real space ranger.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Toy_Story",
+      "quote": "Set in a world in which toys come to life, Toy Story follows an old-fashioned cowboy doll named Woody (Hanks), who becomes jealous that a space cadet action figure, Buzz Lightyear (Allen), is replacing him as the favorite toy of their owner Andy."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0069",
+    "text": "In \"Zootopia\" (Zootropolis), what kind of animal is Officer Judy Hopps?",
+    "options": ["A fox", "A sloth", "A lion", "A rabbit"],
+    "correct": 3,
+    "explanation": "Her partner, Nick Wilde, is a fox.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zootopia",
+      "quote": "The film follows the rabbit Judy Hopps (Goodwin), a rookie cop, and the fox Nick Wilde (Bateman), a con artist, as they work together to uncover a conspiracy involving the disappearance of predators."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0070",
+    "text": "In \"Kung Fu Panda\", what is the name of the panda?",
+    "options": ["Shifu", "Po", "Tai Lung", "Oogway"],
+    "correct": 1,
+    "explanation": "Jack Black voices Po.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kung_Fu_Panda",
+      "quote": "Beginning with the 2008 film Kung Fu Panda, it follows the titular Po Ping (primarily voiced by Jack Black and Mick Wingert), a bumbling, gluttonous giant panda who is improbably chosen as the prophesied Dragon Warrior and becomes a master of kung fu."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0071",
+    "text": "What are the little yellow helpers in \"Despicable Me\" called?",
+    "options": ["Smurfs", "Minions", "Oompa-Loompas", "Trolls"],
+    "correct": 1,
+    "explanation": "The Minions later got their own film.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)",
+      "quote": "Minions () are a fictional all-male species of yellow capsule-shaped creatures that appear in Illumination's Despicable Me franchise, created by Eric Guillon, Pierre Coffin, and Chris Renaud."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0072",
+    "text": "In \"Encanto\", what is the name of the family with magical gifts?",
+    "options": ["The Madrigals", "The Riveras", "The Garcías", "The Morales"],
+    "correct": 0,
+    "explanation": "Mirabel is the only Madrigal without a gift.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Encanto",
+      "quote": "The film follows a multigenerational Colombian family, the Madrigals, led by a matriarch (Botero) whose children and grandchildren—except for Mirabel Madrigal (Beatriz)—receive magical gifts from a miracle, which they use to help the people in their rural community, called the Encanto."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0073",
+    "text": "In the Disney film \"Mulan\", what does Mulan do to save her father?",
+    "options": [
+      "Joins the army in his place",
+      "Marries a prince",
+      "Climbs a mountain",
+      "Becomes empress"
+    ],
+    "correct": 0,
+    "explanation": "She disguises herself as a man named Ping.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+      "quote": "Fearing for his life, she cuts her hair and takes her father's sword and armor, disguising herself as a man so that she can enlist in his stead."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0074",
+    "text": "Which Studio Ghibli film won the Oscar for Best Animated Feature?",
+    "options": ["Spirited Away", "My Neighbor Totoro", "Princess Mononoke", "Howl's Moving Castle"],
+    "correct": 0,
+    "explanation": "It was directed by Hayao Miyazaki and released in 2001.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Spirited_Away",
+      "quote": "Spirited Away was a co-recipient of the Golden Bear at the 2002 Berlin International Film Festival and became the first hand-drawn, non-English-language animated film to win the Academy Award for Best Animated Feature at the 75th Academy Awards."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0075",
+    "text": "Who directed \"My Neighbor Totoro\" and \"Spirited Away\"?",
+    "options": ["Hayao Miyazaki", "Isao Takahata", "Akira Kurosawa", "Makoto Shinkai"],
+    "correct": 0,
+    "explanation": "He co-founded Studio Ghibli in 1985.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hayao_Miyazaki",
+      "quote": "He co-founded Studio Ghibli and serves as its honorary chairman."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0076",
+    "text": "Which TV series follows the dragons and families of Westeros?",
+    "options": ["The Witcher", "Game of Thrones", "Vikings", "The Crown"],
+    "correct": 1,
+    "explanation": "The series was based on George R. R. Martin's novels.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Game_of_Thrones",
+      "quote": "Set on the fictional continents of Westeros and Essos, Game of Thrones has a large ensemble cast and follows several story arcs throughout the course of the show."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0077",
+    "text": "In \"Stranger Things\", what is the name of the girl with psychic powers?",
+    "options": ["Seven", "Nine", "Eleven", "Twelve"],
+    "correct": 2,
+    "explanation": "The show is set in the town of Hawkins, Indiana.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Eleven_(Stranger_Things)",
+      "quote": "Eleven has psychokinetic and telepathic powers."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0078",
+    "text": "Which TV comedy follows six friends in New York and their café, Central Perk?",
+    "options": ["Friends", "Seinfeld", "How I Met Your Mother", "The Big Bang Theory"],
+    "correct": 0,
+    "explanation": "\"Friends\" ran for ten seasons, from 1994 to 2004.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Friends",
+      "quote": "Rachel's first job is as a waitress at the coffee house Central Perk, but she later becomes an assistant buyer at Bloomingdale's in season three, and a buyer at Ralph Lauren in season five."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0079",
+    "text": "Which Netflix drama follows the British royal family?",
+    "options": ["Downton Abbey", "The Crown", "Bridgerton", "The Tudors"],
+    "correct": 1,
+    "explanation": "It began in 2016 with the reign of Queen Elizabeth II.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Crown_(TV_series)",
+      "quote": "The Crown is a historical drama television series about the reign of Queen Elizabeth II, created and principally written by Peter Morgan and produced by Left Bank Pictures and Sony Pictures Television for Netflix."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0080",
+    "text": "\"Squid Game\", a hit Netflix series, comes from which country?",
+    "options": ["Japan", "South Korea", "China", "Thailand"],
+    "correct": 1,
+    "explanation": "Its first season became Netflix's most-watched series.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Squid_Game",
+      "quote": "Squid Game (Korean: 오징어 게임; RR: Ojingeo geim) is a South Korean dystopian survival thriller drama television series created, written, and directed by Hwang Dong-hyuk for Netflix."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0081",
+    "text": "Which children's TV show features Elmo, Big Bird and Cookie Monster?",
+    "options": ["The Muppet Show", "Sesame Street", "Barney & Friends", "Blue's Clues"],
+    "correct": 1,
+    "explanation": "\"Sesame Street\" first aired in 1969.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sesame_Street",
+      "quote": "It premiered on November 10, 1969, to positive reviews, some controversy, and high viewership."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0082",
+    "text": "In \"Paw Patrol\", who is the boy who leads the rescue dogs?",
+    "options": ["Chase", "Ryder", "Marshall", "Rubble"],
+    "correct": 1,
+    "explanation": "Chase is a police pup and Marshall a fire pup.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paw_Patrol",
+      "quote": "The series focuses on a young boy named Ryder who leads a crew of police dogs, firehouse dogs, and search and rescue dogs that call themselves the Paw Patrol."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0083",
+    "text": "In \"Bluey\", what kind of animal is Bluey?",
+    "options": ["A dog", "A cat", "A rabbit", "A kangaroo"],
+    "correct": 0,
+    "explanation": "Bluey is a Blue Heeler puppy from Australia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bluey_(TV_series)",
+      "quote": "The show follows Bluey, an anthropomorphic six-year-old (later seven-year-old) Blue Heeler puppy who is full of energy, imagination, and curiosity about the world."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0084",
+    "text": "What is the name of the small yellow sponge's best friend, a starfish?",
+    "options": ["Squidward", "Sandy", "Gary", "Patrick Star"],
+    "correct": 3,
+    "explanation": "Squidward is SpongeBob's grumpy neighbour.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Patrick_Star",
+      "quote": "An overweight anthropomorphic coral pink starfish, Patrick lives under a rock in the underwater city of Bikini Bottom, and is the best friend of SpongeBob SquarePants."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0085",
+    "text": "What is James Bond's code number?",
+    "options": ["001", "009", "007", "006"],
+    "correct": 2,
+    "explanation": "Ian Fleming created Bond in the novel \"Casino Royale\" (1953).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/James_Bond",
+      "quote": "The character—also known by the code number 007 (pronounced \"double-oh-seven\")—has also been adapted for television, radio, comic strips, video games and film."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0086",
+    "text": "Which actor played Jack Sparrow in \"Pirates of the Caribbean\"?",
+    "options": ["Orlando Bloom", "Johnny Depp", "Brad Pitt", "Tom Cruise"],
+    "correct": 1,
+    "explanation": "The first film, \"The Curse of the Black Pearl\", came out in 2003.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Jack_Sparrow",
+      "quote": "During the initial development of the film series, Jack Sparrow was conceived as a supporting role, but as the storyline of the series progressed, actor Johnny Depp gained recognition as the breakout performer in the role of Captain Jack Sparrow, largely becoming the franchise's central figure."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0087",
+    "text": "Which wizard is Frodo's guide in \"The Lord of the Rings\"?",
+    "options": ["Dumbledore", "Merlin", "Saruman", "Gandalf"],
+    "correct": 3,
+    "explanation": "Ian McKellen played Gandalf.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gandalf",
+      "quote": "He is a wizard, one of the Istari order, and the leader of the Company of the Ring."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0088",
+    "text": "Who wrote the Harry Potter books?",
+    "options": ["J. R. R. Tolkien", "Roald Dahl", "J. K. Rowling", "C. S. Lewis"],
+    "correct": 2,
+    "explanation": "The first book was published in 1997.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+      "quote": "She is best known for writing Harry Potter, a seven-volume fantasy series about a young wizard and the best-selling book series in history, with over 600 million copies sold."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0089",
+    "text": "What is the name of Harry Potter's owl?",
+    "options": ["Errol", "Crookshanks", "Scabbers", "Hedwig"],
+    "correct": 3,
+    "explanation": "Hedwig is a snowy owl.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/List_of_Harry_Potter_characters",
+      "quote": "Hedwig – Harry's snowy owl, whom he got as a birthday gift from Rubeus Hagrid in Philosopher's Stone."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0090",
+    "text": "In \"The Lion King\", what does \"Hakuna matata\" mean?",
+    "options": ["Good morning", "No worries", "Long live the king", "Let's go"],
+    "correct": 1,
+    "explanation": "The phrase is Swahili.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hakuna_matata",
+      "quote": "In English, it means \"no trouble\" or \"no worries\" and \"take it easy\" (literally hakuna: \"there is no/there are no\"; matata: \"worries\")."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0091",
+    "text": "Which actress played Hermione Granger in the Harry Potter films?",
+    "options": ["Emma Stone", "Keira Knightley", "Emma Watson", "Saoirse Ronan"],
+    "correct": 2,
+    "explanation": "She was nine when she was cast.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Emma_Watson",
+      "quote": "As a child, she rose to stardom after landing her first professional acting role as Hermione Granger in the Harry Potter film series, having previously acted only in school plays."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0092",
+    "text": "Which streaming service produced \"Stranger Things\" and \"Squid Game\"?",
+    "options": ["Amazon Prime Video", "Netflix", "Disney+", "HBO Max"],
+    "correct": 1,
+    "explanation": "Netflix began in 1997 as a service that posted DVDs to its members.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Squid_Game",
+      "quote": "Squid Game (Korean: 오징어 게임; RR: Ojingeo geim) is a South Korean dystopian survival thriller drama television series created, written, and directed by Hwang Dong-hyuk for Netflix."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0093",
+    "text": "\"Bollywood\" is the film industry of which language?",
+    "options": ["Telugu", "Hindi", "Tamil", "Bengali"],
+    "correct": 1,
+    "explanation": "India has big film industries in many languages; Bollywood is the Hindi one, based in Mumbai.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cinema_of_India",
+      "quote": "The term 'Bollywood', often mistakenly used to refer to Indian cinema as a whole, specifically denotes the Hindi-language film industry."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "tv-0094",
+    "text": "Which film festival is held every two years in Ouagadougou, Burkina Faso?",
+    "options": ["FESPACO", "AMVCA", "Durban International", "Carthage"],
+    "correct": 0,
+    "explanation": "FESPACO, founded in 1969, is one of Africa's biggest film festivals.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Panafrican_Film_and_Television_Festival_of_Ouagadougou",
+      "quote": "The Panafrican Film and Television Festival of Ouagadougou (French: Festival panafricain du cinéma et de la télévision de Ouagadougou, or FESPACO) is a film festival in Burkina Faso, held biennially in Ouagadougou, where the organization is based."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
   }
 ]
