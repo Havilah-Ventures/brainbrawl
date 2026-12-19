@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
+import { play } from '@/lib/sound';
 import styles from './game.module.css';
 import { Pips, secondsUntil } from './parts';
 
@@ -14,6 +16,9 @@ interface RoundIntroProps {
 /** Screen 6: a beat of anticipation; everyone's question opens at the same server time. */
 export function RoundIntro({ no, total, revealedAt, introMs, now }: RoundIntroProps) {
   const final = no === total;
+  useEffect(() => {
+    play('intro');
+  }, [no]);
   // Before the intro itself starts, hold the count at its first number.
   const count = Math.min(Math.ceil(introMs / 1000), Math.max(1, secondsUntil(revealedAt, now)));
   return (

@@ -90,6 +90,17 @@ test('a host and two players play a whole game', async ({ browser }) => {
       page.getByRole('heading', { name: new RegExp(`${champion} wins!|It's a tie!`) }),
     ).toBeVisible();
   }
+  // Only the champion's own phone gets the splash; everyone gets the confetti.
+  const top = expected.filter((e) => e.score === expected[0]?.score).map((e) => e.nickname);
+  for (const [name, page] of [
+    ['Ada', host],
+    ['Sam', sam],
+    ['Kim', kim],
+  ] as const) {
+    const splash = page.getByText(/You're the champion!|You share the crown!/);
+    if (top.includes(name)) await expect(splash).toBeAttached();
+    else await expect(splash).toHaveCount(0);
+  }
   for (const page of phones) {
     await expect(page.getByRole('heading', { name: 'Awards' })).toBeVisible({ timeout: 15_000 });
   }

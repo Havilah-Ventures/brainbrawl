@@ -1,0 +1,41 @@
+/* Sound on/off (design guide §14): an icon button, 48 px to tap even when it looks smaller. */
+.toggle {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--bb-semantic-border-subtle);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bb-semantic-text-secondary);
+  cursor: pointer;
+}
+.toggle svg {
+  width: 22px;
+  height: 22px;
+}
+.toggle[aria-pressed='true'] {
+  color: var(--bb-semantic-text-primary);
+}
+.toggle:focus-visible {
+  outline: 3px solid var(--bb-semantic-border-focus);
+  outline-offset: 3px;
+}
+
+/* In the question's top bar: drawn at pill height, the tap area stays 48 px. */
+.compact {
+  width: 32px;
+  height: 32px;
+  background: color-mix(in srgb, var(--bb-semantic-bg-raised) 80%, transparent);
+}
+.compact svg {
+  width: 16px;
+  height: 16px;
+}
+.compact::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}

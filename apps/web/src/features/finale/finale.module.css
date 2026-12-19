@@ -409,3 +409,107 @@ li.finalRow {
   height: 18px;
   color: var(--bb-semantic-feedback-correct);
 }
+
+/* The champion's celebration (design guide §13.11): confetti on every phone as the winner rises,
+   and a splash on the winner's own phone. Confetti is off with reduced motion; the splash fades. */
+.confetti {
+  position: absolute;
+  inset: -16px;
+  z-index: 7; /* in front of the champion's splash */
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--r);
+  background: var(--c);
+  opacity: 0;
+  animation: confetti-fall var(--dur) cubic-bezier(0.25, 0.6, 0.45, 1)
+    calc(var(--first-at) + var(--d)) forwards;
+}
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 100vh, 0) rotate(var(--spin));
+  }
+}
+
+.champSplash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #060918e6 0 38%, transparent 72%);
+  color: var(--bb-semantic-accent-highlight);
+  text-align: center;
+  opacity: 0;
+  animation: champ-pop 3.2s var(--bb-motion-easing-standard) calc(var(--first-at) + 350ms) forwards;
+}
+.champSplash svg {
+  position: static;
+  width: 72px;
+  height: 48px;
+  transform: none;
+  filter: drop-shadow(var(--bb-shadow-glowGold));
+}
+.champSplash p {
+  max-width: 12ch;
+  font: var(--bb-typography-displayXl);
+  text-shadow: 0 0 28px #ffc53d99;
+  text-wrap: balance;
+}
+@keyframes champ-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  20% {
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes champ-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  78% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+  .champSplash {
+    animation-name: champ-fade;
+  }
+}

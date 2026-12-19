@@ -2,12 +2,14 @@
 
 import type { QuestionView } from '@brainbrawl/contracts';
 import { Check, CircleAlert, Hourglass, LoaderCircle } from 'lucide-react';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { AnswerTile } from '@/components/brand/answer-tile';
 import { TimerRing } from '@/components/brand/timer-ring';
+import { SoundToggle } from '@/components/ui/sound-toggle';
 import { t } from '@/copy';
 import { CATEGORIES } from '@/features/host/categories';
 import { formatPoints } from '@/lib/format';
+import { buzz, play } from '@/lib/sound';
 import type { MyAnswer } from '@/room/use-game';
 import styles from './game.module.css';
 import { SLOTS, answerLabel } from './parts';
@@ -46,6 +48,15 @@ export function QuestionScreen(props: QuestionScreenProps) {
     onAnswer,
   } = props;
   const canAnswer = !timesUp && mine === null && question !== null;
+  // Tapping is the lock: the sound and buzz answer the tap at once (design guide §10).
+  const pick = useCallback(
+    (choice: number) => {
+      play('lock');
+      buzz();
+      onAnswer(choice);
+    },
+    [onAnswer],
+  );
   const category = question ? CATEGORIES.find((c) => c.id === question.categoryId) : undefined;
   const CategoryIcon = category?.icon;
 
@@ -55,15 +66,21 @@ export function QuestionScreen(props: QuestionScreenProps) {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const choice = KEYS[event.key.toLowerCase()];
-      if (choice !== undefined) onAnswer(choice);
+      if (choice !== undefined) pick(choice);
     };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
     };
-  }, [canAnswer, onAnswer]);
+  }, [canAnswer, pick]);
 
   const left = Math.max(0, (endsAt - now) / 1000);
+  const whole = Math.ceil(left);
+
+  // A tick each second of the last five, sharper in the last three.
+  useEffect(() => {
+    if (!timesUp && whole >= 1 && whole <= 5) play(whole <= 3 ? 'tickUrgent' : 'tick');
+  }, [whole, timesUp]);
   const waitingFor = answered ? Math.max(0, answered.eligible - answered.answered) : 0;
   let status: string | null = null;
   if (mine?.state === 'locked') {
@@ -92,6 +109,7 @@ export function QuestionScreen(props: QuestionScreenProps) {
         >
           <span className={styles.score}>{formatPoints(score)}</span>
         </span>
+        <SoundToggle compact />
       </div>
 
       <div className={styles.timer}>
@@ -142,7 +160,7 @@ export function QuestionScreen(props: QuestionScreenProps) {
                   label={answerLabel(slot, text, picked ? t('question.yourAnswer') : undefined)}
                   disabled={!canAnswer}
                   onSelect={() => {
-                    onAnswer(slot);
+                    pick(slot);
                   }}
                 />
               </li>

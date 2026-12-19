@@ -1,9 +1,11 @@
 import type { QuestionView, RoundResult } from '@brainbrawl/contracts';
 import { Check, Flame, X } from 'lucide-react';
+import { useEffect } from 'react';
 import { AnswerTile } from '@/components/brand/answer-tile';
 import { t } from '@/copy';
 import { formatPoints } from '@/lib/format';
 import { cn } from '@/lib/cn';
+import { play } from '@/lib/sound';
 import styles from './game.module.css';
 import { SLOTS, answerLabel, secondsUntil } from './parts';
 
@@ -30,6 +32,11 @@ export function RevealScreen(props: RevealScreenProps) {
   const points = mine?.points ?? 0;
   const base = points - (mine?.speedPoints ?? 0) - (mine?.streakPoints ?? 0);
   const answeredTotal = result.players.length;
+
+  // Your own result, once per round: a chime, or a soft fall for wrong and missed.
+  useEffect(() => {
+    play(correct ? 'correct' : 'wrong');
+  }, [result.roundId, correct]);
 
   return (
     <div className={styles.screen}>

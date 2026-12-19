@@ -247,7 +247,7 @@ An arena is **data, not code** (ADR-0010). Phase 1 ships one. The shape of the c
     "image": null                        // later arenas may add AVIF/WebP art (cost approval first, ADR-0011)
   },
   "effects": { "confetti": "sparks-purple-cyan", "correctGlow": "glowCorrect" },
-  "sounds": null                         // sound set lands in the polish milestone (see 12)
+  "sounds": "synth-nexus"                // Web Audio recipes in apps/web/src/lib/sound.ts (see 14)
 }
 ```
 
@@ -435,6 +435,7 @@ Mockup: [`flow-host.html`](mockups/flow-host.html)
 - **Purpose:** get everyone in, then start.
 - **Host view:** a code card (code, Copy, Invite, QR) → settings summary with *Edit* → "Players n / 12" grid → *Start brawl*.
 - **Player view:** your Brawler, big → "You're in, {name}!" → "Waiting for {host} to start" → settings summary (read-only) → player grid. A *Leave* icon sits top-left, behind a confirm.
+- **Sound:** a speaker button sits top-right for everyone (`sound.label` "Sound", pressed = on). The question's top bar carries a small one too, so a player can mute mid-game.
 - **Realtime:** Presence drives the grid and the Reconnecting tags. Joins and leaves show toasts. Snapshot on load and on reconnect (ADR-0004).
 - **Rules:** Start needs ≥ 2 connected players ("Need 2 players" otherwise). Offline players at start are skipped, and can join late. The host can remove anyone except themselves, through a confirm dialog.
 - **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}!" · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / 12" · `lobby.start` "Start brawl" · `lobby.edit` "Edit" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
@@ -468,7 +469,8 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 - **Purpose:** crown the winner in front of everyone.
 - **Layout:** "Brawl champion" / "{name} wins!" → podium with 2nd · 1st · 3rd (numbers and "1ST / 2ND / 3RD" on the pedestals) → "Awards in {s}…".
 - **Behaviour:** 3rd, then 2nd, then a pause, then 1st with the crown and sparks. Ties share a pedestal. With 2 players, only 1st and 2nd. Reduced motion: all together, no sparks.
-- **Copy:** `podium.kicker` "Brawl champion" · `podium.wins` "{name} wins!" · `podium.tie` "It's a tie!" · `podium.next` "Awards in {s}…"
+- **Celebration:** as 1st rises, confetti in the arena's colours (purple, cyan, gold, white) falls on every phone, and the fanfare plays. On the champion's own phone, a splash ("You're the champion!", or "You share the crown!" in a tie) pops over the podium with a crown, then fades after about 3 s so the podium shows again; their phone adds a sparkle sound. Every phone gets the same burst. Reduced motion: no confetti; the splash fades in and out.
+- **Copy:** `podium.kicker` "Brawl champion" · `podium.wins` "{name} wins!" · `podium.tie` "It's a tie!" · `podium.next` "Awards in {s}…" · `podium.champion` "You're the champion!" · `podium.shared` "You share the crown!"
 
 ### 12. Awards
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
@@ -521,7 +523,7 @@ Approved with this guide on 2026-12-17. Award rules and pacing get stored in the
 | Rematch | A player vote with a host start; same room, players and settings, fresh questions. Votes are logged as the rematch metric |
 | Leaderboard moments | One per round, picked by the engine: everyone correct → biggest climb (≥ 2) → longest streak (≥ 3) |
 | Share card | Drawn in the browser (no server image service). Domain line added once a domain exists |
-| Sound | Designed now (tick in the last 5 s, lock, correct, wrong, podium fanfare), produced in the polish milestone from licensed or original audio. Muted by default until the player taps, as browsers require |
+| Sound | Built after Playtest 1 asked for it (2026-12-19): synthesised in the browser with the Web Audio API, so it is original and costs no download (ADR-0010). Round intro (a rising whoosh), a tick each second of the last 5 (sharper in the last 3), lock (two quick notes, plus a short vibration on Android), correct (a rising chime), wrong or missed (two soft falling notes), podium fanfare, and sparkles on the champion's phone. On by default, but silent until the first tap, as browsers require; one toggle per device, remembered. On iPhone it follows the silent switch. Never the only signal |
 
 ## 15. Working with the tokens
 

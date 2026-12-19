@@ -15,6 +15,15 @@ test('a host and two players gather; the host removes one, the other leaves', as
   await expect(host.getByRole('img', { name: `QR code to join room ${code}` })).toBeVisible();
   await expect(host.getByRole('button', { name: 'Need 2 players' })).toBeVisible();
 
+  // Sound is on until the player turns it off, and the phone remembers.
+  const sound = host.getByRole('button', { name: 'Sound' });
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await host.reload();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await sound.click();
+
   const sam = await phone(browser);
   await joinRoom(sam, code, 'Sam', 'link');
   await expect(sam.getByText('Waiting for Ada to start')).toBeVisible();
