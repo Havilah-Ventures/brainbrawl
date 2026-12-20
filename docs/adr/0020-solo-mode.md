@@ -1,6 +1,6 @@
 # ADR-0020: Solo mode
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Changes: in [`docs/strategy.md`](../strategy.md#4-product-scope-phase-1-classic-brawl), "extra modes" are out of scope until Phase 4; this ADR brings one, solo play, into Phase 1. The two-player minimum to start a game stays for every room except solo rooms.
 

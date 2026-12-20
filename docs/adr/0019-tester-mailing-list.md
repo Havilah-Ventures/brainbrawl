@@ -1,6 +1,6 @@
 # ADR-0019: An opt-in mailing list for adults, kept apart from play
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Changes: in [ADR-0015](0015-host-accounts.md), the line "No marketing email without a separate opt-in, which is not part of Phase 1": this ADR is that separate opt-in, brought into Phase 1. [ADR-0009](0009-children-and-privacy.md) is unchanged for play: joining and playing still collect no email.
 
