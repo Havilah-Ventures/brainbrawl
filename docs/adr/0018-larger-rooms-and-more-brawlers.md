@@ -1,6 +1,6 @@
 # ADR-0018: Rooms of up to 30 players, and 36 Brawlers
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-19
 - Changes: the Phase 1 room size in [`docs/strategy.md`](../strategy.md#4-product-scope-phase-1-classic-brawl), from 2–12 players to 2–30; the Phase 1 preset count in [ADR-0008](0008-avatar-model.md), from "about 16–24" to 36.
 
