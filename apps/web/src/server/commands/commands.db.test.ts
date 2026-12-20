@@ -3,7 +3,7 @@
 
 import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import type { Avatar } from '@brainbrawl/contracts';
+import { BRAWLER_IDS, type Avatar } from '@brainbrawl/contracts';
 import { createClient } from '@supabase/supabase-js';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { Database } from '../database.types';
@@ -266,19 +266,8 @@ describe('peekRoom', () => {
     await removePlayer(host, { roomId, playerId: joined.ok ? joined.value.playerId : '' });
     expect(await peekRoom(kim, { code })).toEqual({ ok: false, error: 'state.removed.title' });
 
-    const presets = [
-      'ember',
-      'mochi',
-      'fizz',
-      'spark',
-      'taro',
-      'mango',
-      'chip',
-      'nova',
-      'chomp',
-      'brick',
-      'gizmo',
-    ];
+    // Fill the room to 30 (ADR-0018): the host holds Bolt, so 29 others.
+    const presets = BRAWLER_IDS.filter((id) => id !== 'bolt').slice(0, 29);
     for (const [i, presetId] of presets.entries()) {
       await joinRoom(await player(), {
         code,

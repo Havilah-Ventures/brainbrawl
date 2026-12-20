@@ -25,7 +25,7 @@ import { StateScreen } from '@/components/ui/state-screen';
 import { Toaster, useToasts } from '@/components/ui/toaster';
 import { t } from '@/copy';
 import { errorText } from '@/features/entry/error-text';
-import { MIN_PLAYERS } from '@/features/entry/limits';
+import { MAX_PLAYERS, MIN_PLAYERS } from '@/features/entry/limits';
 import { forgetLastRoom } from '@/features/entry/profile';
 import { GameScreen } from '@/features/game/game-screen';
 import { HostSetup } from '@/features/host/host-setup';
@@ -330,7 +330,7 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
 
         <section className="grid gap-3" aria-labelledby="players-label">
           <h2 id="players-label" className={formStyles.sectionLabel}>
-            {t('lobby.players', { n: players.length })}
+            {t('lobby.players', { n: players.length, max: MAX_PLAYERS })}
           </h2>
           <PlayerGrid
             players={players}

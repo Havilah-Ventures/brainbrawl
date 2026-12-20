@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="twiga-title">
+<title id="twiga-title">Twiga</title>
+<defs>
+<radialGradient id="twiga-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#4C7CF0"/><stop offset="1" stop-color="#142A6B"/></radialGradient>
+<clipPath id="twiga-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#twiga-clip)">
+<rect width="128" height="128" fill="url(#twiga-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<line x1="54" y1="32" x2="50" y2="16" stroke="#060918" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="13" r="5" fill="#8A5A2B" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="36" cy="42" rx="10" ry="6" fill="#F5C34B" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-25 36 42)"/><g transform="translate(128 0) scale(-1 1)"><line x1="54" y1="32" x2="50" y2="16" stroke="#060918" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="13" r="5" fill="#8A5A2B" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="36" cy="42" rx="10" ry="6" fill="#F5C34B" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-25 36 42)"/></g>
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#F5C34B" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><rect x="48" y="80" width="32" height="52" rx="14" fill="#F5C34B" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="57" cy="104" r="5" fill="#C77A2E"  /><circle cx="71" cy="118" r="6" fill="#C77A2E"  /><circle cx="58" cy="124" r="4" fill="#C77A2E"  />
+<ellipse cx="64" cy="58" rx="30" ry="30" fill="#F5C34B" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="44" cy="46" r="4" fill="#C77A2E"  /><circle cx="84" cy="48" r="5" fill="#C77A2E"  /><circle cx="78" cy="36" r="3.5" fill="#C77A2E"  /><circle cx="52" cy="54" r="7" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="53.05" cy="54.84" r="4.06" fill="#060918"  /><circle cx="54.66" cy="52.6" r="1.4000000000000001" fill="#FFFFFF"  /><circle cx="76" cy="54" r="7" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="77.05" cy="54.84" r="4.06" fill="#060918"  /><circle cx="78.66" cy="52.6" r="1.4000000000000001" fill="#FFFFFF"  /><ellipse cx="64" cy="76" rx="20" ry="13" fill="#FBE3A8" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="58" cy="72" r="2" fill="#060918"  /><circle cx="70" cy="72" r="2" fill="#060918"  /><path d="M55 79 Q64 88 73 79" fill="none" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

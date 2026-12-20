@@ -12,7 +12,7 @@ Written **before** any UI uses the engine (ADR-0005, ADR-0013). Table-driven cas
 | Points | 1000 + speed + streak for the design guide's example: 4th correct in a row, t = 5.84 s, T = 20 s → 1,654. Maximum 2,000. Wrong and missed → 0 |
 | Streaks | 1st to 6th correct (+0 … +500), staying at +500 after that; reset by a wrong answer, by a miss and by a late join's missed rounds |
 | Ranking | Points first; tie-break by total `t` on correct answers; fast wrong answers give no advantage; shared ranks when still tied; rank movement |
-| Rounds | All correct, all wrong, nobody answered, one player, 12 players, late joiner from round 4 |
+| Rounds | All correct, all wrong, nobody answered, one player, 30 players, late joiner from round 4 |
 | Awards | Each award's rule and threshold: Speed Demon with 2 vs 3 correct; Comeback King with a gain of 1 vs 2; Unlucky Genius with 3 vs 4 players and its tie-break; ties; one player winning several; awards left out when no one qualifies |
 | Moments | The priority order, the ≥ 2 and ≥ 3 thresholds, ties going to the better rank, no moment |
 | Question plan | Same seed → same questions and shuffles; unseen before least recently seen; category and difficulty filters; family-friendly filter; shuffles put the right answer in each slot about equally often over many seeds |

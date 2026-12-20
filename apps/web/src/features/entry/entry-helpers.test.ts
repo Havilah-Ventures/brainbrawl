@@ -36,7 +36,7 @@ describe('toggleCategory', () => {
 describe('errorText', () => {
   it('fills the room size into "full"', () => {
     expect(errorText('join.error.full')).toBe(
-      'This room is full (12 of 12). Ask the host to start a new one.',
+      'This room is full (30 of 30). Ask the host to start a new one.',
     );
   });
 

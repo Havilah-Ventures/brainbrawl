@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="splash-title">
+<title id="splash-title">Splash</title>
+<defs>
+<radialGradient id="splash-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#F0B429"/><stop offset="1" stop-color="#6B4300"/></radialGradient>
+<clipPath id="splash-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#splash-clip)">
+<rect width="128" height="128" fill="url(#splash-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<path d="M64 34 V16 M64 30 Q58 20 48 18 M64 30 Q70 20 80 18" fill="none" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="64" cy="13" r="4.5" fill="#A8E6FF" stroke="#060918" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="46" cy="18" r="4.5" fill="#A8E6FF" stroke="#060918" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="82" cy="18" r="4.5" fill="#A8E6FF" stroke="#060918" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#2E6FD8" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="66" rx="42" ry="32" fill="#4C8DF0" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M30 78 Q64 104 98 78 Q96 92 64 97 Q32 92 30 78 Z" fill="#CFE3FF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="46" cy="60" r="7" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="47.05" cy="60.84" r="4.06" fill="#060918"  /><circle cx="48.66" cy="58.6" r="1.4000000000000001" fill="#FFFFFF"  /><circle cx="82" cy="60" r="7" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="83.05" cy="60.84" r="4.06" fill="#060918"  /><circle cx="84.66" cy="58.6" r="1.4000000000000001" fill="#FFFFFF"  /><path d="M46 76 Q64 88 82 76" fill="none" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="32" cy="72" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/><ellipse cx="96" cy="72" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/>
+</g>
+</svg>

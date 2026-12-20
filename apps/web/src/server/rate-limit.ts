@@ -13,7 +13,7 @@ interface Limits {
 
 export const LIMITS = {
   create: { user: [5, 3600], ip: [20, 3600] },
-  join: { user: [20, 600], ip: [60, 600] },
+  join: { user: [20, 600], ip: [150, 600] }, // a 30-player room on one Wi-Fi (ADR-0018)
   nicknameRejected: { user: [10, 600] },
   command: { user: [120, 60], ip: [600, 60] },
 } as const satisfies Record<string, Limits>;

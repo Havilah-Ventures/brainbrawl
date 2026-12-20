@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="gumnut-title">
+<title id="gumnut-title">Gumnut</title>
+<defs>
+<radialGradient id="gumnut-bg" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#22B8DC"/><stop offset="1" stop-color="#0B3B5C"/></radialGradient>
+<clipPath id="gumnut-clip"><circle cx="64" cy="64" r="64"/></clipPath>
+</defs>
+<g clip-path="url(#gumnut-clip)">
+<rect width="128" height="128" fill="url(#gumnut-bg)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+<circle cx="30" cy="44" r="17" fill="#A9B0BE" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="30" cy="44" r="10" fill="#F2D7E0"  /><g transform="translate(128 0) scale(-1 1)"><circle cx="30" cy="44" r="17" fill="#A9B0BE" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="30" cy="44" r="10" fill="#F2D7E0"  /></g>
+<ellipse cx="64" cy="136" rx="46" ry="34" fill="#A9B0BE" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="64" cy="130" rx="20" ry="18" fill="#E6E9F0" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="64" cy="66" rx="36" ry="32" fill="#BCC3D0" stroke="#060918" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="49" cy="62" r="7" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="50.05" cy="62.84" r="4.06" fill="#060918"  /><circle cx="51.66" cy="60.6" r="1.4000000000000001" fill="#FFFFFF"  /><circle cx="79" cy="62" r="7" fill="#FFFFFF" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="80.05" cy="62.84" r="4.06" fill="#060918"  /><circle cx="81.66" cy="60.6" r="1.4000000000000001" fill="#FFFFFF"  /><ellipse cx="64" cy="76" rx="8" ry="11" fill="#3A3F55"  /><path d="M58 91 Q64 95 70 91" fill="none" stroke="#060918" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="38" cy="82" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/><ellipse cx="90" cy="82" rx="5.5" ry="3.2" fill="#FF7A9A"  opacity="0.55"/>
+</g>
+</svg>

@@ -4,7 +4,7 @@ import { createRoom, joinRoom, phone } from './phones';
 // The lobby with a host and two players (CLAUDE.md: multiplayer flows are covered by a
 // Playwright test with a host and at least two players).
 
-const players = (page: Page) => page.getByRole('heading', { name: /^Players \d+ \/ 12$/ });
+const players = (page: Page) => page.getByRole('heading', { name: /^Players \d+ \/ 30$/ });
 
 test('a host and two players gather; the host removes one, the other leaves', async ({
   browser,
@@ -42,7 +42,7 @@ test('a host and two players gather; the host removes one, the other leaves', as
 
   // Everyone sees everyone, live.
   for (const page of [host, sam, kim]) {
-    await expect(players(page)).toHaveText('Players 3 / 12');
+    await expect(players(page)).toHaveText('Players 3 / 30');
     await expect(page.getByRole('listitem').filter({ hasText: 'Kim' })).toBeVisible();
   }
   await expect(host.getByRole('button', { name: 'Start brawl' })).toBeVisible();
@@ -55,8 +55,8 @@ test('a host and two players gather; the host removes one, the other leaves', as
   await expect(
     kim.getByRole('heading', { name: "You've been removed from this room" }),
   ).toBeVisible();
-  await expect(players(host)).toHaveText('Players 2 / 12');
-  await expect(players(sam)).toHaveText('Players 2 / 12');
+  await expect(players(host)).toHaveText('Players 2 / 30');
+  await expect(players(sam)).toHaveText('Players 2 / 30');
   await expect(sam.getByRole('listitem').filter({ hasText: 'Kim' })).toHaveCount(0);
 
   // Sam leaves, behind a confirm; the host hears about it.
@@ -67,6 +67,6 @@ test('a host and two players gather; the host removes one, the other leaves', as
     .click();
   await sam.waitForURL(/\/$/);
   await expect(host.getByText('Sam left')).toBeVisible();
-  await expect(players(host)).toHaveText('Players 1 / 12');
+  await expect(players(host)).toHaveText('Players 1 / 30');
   await expect(host.getByRole('button', { name: 'Need 2 players' })).toBeVisible();
 });

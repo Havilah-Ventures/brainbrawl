@@ -23,15 +23,15 @@ function joinAs(tx: postgres.TransactionSql, user: string, name: string, preset:
               ${tx.json({ kind: 'preset', presetId: preset })})`;
 }
 
-it('the 12-player limit holds when two people join at once', async () => {
+it('the 30-player limit holds when two people join at once', async () => {
   await setup.unsafe(fixtures);
-  const users = (await setup`select pg_temp.new_user() as id from generate_series(1, 13)`).map(
+  const users = (await setup`select pg_temp.new_user() as id from generate_series(1, 31)`).map(
     (r) => String(r['id']),
   );
-  const [host, last1, last2] = [users[0] ?? '', users[11] ?? '', users[12] ?? ''];
+  const [host, last1, last2] = [users[0] ?? '', users[29] ?? '', users[30] ?? ''];
   try {
     const [room] = await setup`select pg_temp.new_room('C7C7C7', ${host}) as id`;
-    for (const [i, user] of users.slice(1, 11).entries()) {
+    for (const [i, user] of users.slice(1, 29).entries()) {
       await setup`select pg_temp.add_player(${String(room?.['id'])}, ${user}, ${'Player ' + String(i)}, ${'p' + String(i)})`;
     }
 
@@ -55,7 +55,7 @@ it('the 12-player limit holds when two people join at once', async () => {
     const [count] =
       await setup`select count(*)::int as n from public.room_players rp join public.rooms r on r.id = rp.room_id
                                where r.code = 'C7C7C7' and rp.status = 'active'`;
-    expect(count?.['n']).toBe(12);
+    expect(count?.['n']).toBe(30);
   } finally {
     await setup`delete from public.rooms where code = 'C7C7C7'`;
     await setup`delete from auth.users where id = any(${users}::uuid[])`;
