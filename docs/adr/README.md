@@ -26,6 +26,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0018](0018-larger-rooms-and-more-brawlers.md) | Rooms of up to 30 players, and 36 Brawlers | Accepted |
 | [0019](0019-tester-mailing-list.md) | An opt-in mailing list for adults, kept apart from play | Proposed |
 | [0020](0020-solo-mode.md) | Solo mode | Proposed |
+| [0021](0021-crews.md) | Crews: groups that keep their scores between games | Proposed |
 
 ## Template
 
