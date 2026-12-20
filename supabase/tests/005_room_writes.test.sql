@@ -60,13 +60,13 @@ select is((select count(*)::int from realtime.messages where topic = 'room:' || 
 select throws_ok(format($$ select public.join_room(%L, %L, 'Kim', 'kim', '{"kind":"preset","presetId":"pip"}') $$, :'u_kim', :'code'),
   'P0001', 'state.removed.title', 'A removed player cannot come back to the same game');
 
--- ── The 12-player limit ──────────────────────────────────────────────────────
+-- ── The 30-player limit ──────────────────────────────────────────────────────
 reset role;
 select pg_temp.add_player(:'room'::uuid, pg_temp.new_user(), 'Filler ' || n, 'p' || n)
-from generate_series(1, 10) n;
+from generate_series(1, 28) n;
 set local role service_role;
 select throws_ok(format($$ select public.join_room(%L, %L, 'Late', 'late', '{"kind":"preset","presetId":"ember"}') $$, :'u_other', :'code'),
-  'P0001', 'join.error.full', 'A 13th player is refused');
+  'P0001', 'join.error.full', 'A 31st player is refused');
 reset role;
 delete from public.room_players where room_id = :'room' and nickname like 'Filler%';
 set local role service_role;

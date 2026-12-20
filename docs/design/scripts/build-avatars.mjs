@@ -1,4 +1,4 @@
-// Generates the 24 preset "Brawler" avatars (ADR-0008, Phase 1 presets) as standalone SVGs,
+// Generates the 36 preset "Brawler" avatars (ADR-0008, Phase 1 presets) as standalone SVGs,
 // plus a manifest. All artwork is original and drawn from shared parts, so the set stays
 // consistent and the same part vocabulary can grow into the Phase 3 avatar builder.
 // Usage: node docs/design/scripts/build-avatars.mjs
@@ -72,7 +72,7 @@ const cheeks = (y = 74, dx = 24, color = "#FF7A9A") =>
   ell(64 - dx, y, 5.5, 3.2, color, 0, 'opacity="0.55"') + ell(64 + dx, y, 5.5, 3.2, color, 0, 'opacity="0.55"');
 const bust = (fill, extra = "") => ell(64, 136, 46, 34, fill) + extra;
 
-// ── Backgrounds: eight families, three Brawlers each ────────────────
+// ── Backgrounds: eight families, four or five Brawlers each ────────────────
 const BG = {
   purple: ["#7B5CE6", "#2B1C66"],
   cyan: ["#22B8DC", "#0B3B5C"],
@@ -346,6 +346,140 @@ const brawlers = [
       head: ell(64, 62, 35, 34, "#FFC53D"),
       face: circ(50, 58, 12, "#FFF3E6", 0) + circ(78, 58, 12, "#FFF3E6", 0) + eyes("round", { lx: 50, rx: 78, y: 58, r: 7.5 }) +
         path("M54 70 Q64 62 74 70 Q76 84 64 92 Q60 82 54 70 Z", "#E6E9F5", 3) + path("M57 78 Q64 82 71 78", "none", 2.5),
+    }),
+  },
+  // ── Added by ADR-0018: twelve more, so every player in a 30-player room has a choice ──
+  {
+    id: "leo", name: "Leo", species: "Lion", bg: "pink",
+    draw: () => {
+      const mane = [`<circle cx="64" cy="64" r="40" fill="FILL" SW/>`];
+      for (let i = 0; i < 12; i++) {
+        const a = (Math.PI * 2 * i) / 12;
+        mane.push(`<circle cx="${(64 + 40 * Math.cos(a)).toFixed(1)}" cy="${(64 + 40 * Math.sin(a)).toFixed(1)}" r="12" fill="FILL" SW/>`);
+      }
+      return {
+        back: union(mane, "#C9661F"),
+        body: bust("#F0A640"),
+        head: ell(64, 66, 32, 29, "#F7B955"),
+        face: eyes("round", { lx: 52, rx: 76, y: 60, r: 7.5 }) + ell(64, 80, 14, 10, "#FFE3B3", 3) +
+          poly("58,73 70,73 64,79", "#7A3B12", 2.5) + path("M64 79 V82 M59 84 Q64 88 69 84", "none", 3) + cheeks(76, 24),
+      };
+    },
+  },
+  {
+    id: "tusk", name: "Tusk", species: "Elephant", bg: "green",
+    draw: () => ({
+      back: both(ell(30, 64, 20, 25, "#9AA7C7") + ell(30, 64, 11, 15, "#F2B8C6", 0)),
+      body: bust("#9AA7C7"),
+      head: ell(64, 60, 32, 30, "#AEB9D6"),
+      face: both(path("M54 78 Q50 88 43 91 Q49 84 49 77 Z", W, 2.5)) +
+        path("M56 70 Q55 94 66 104 Q75 107 75 98 Q69 93 71 70 Z", "#AEB9D6", 3) +
+        eyes("round", { lx: 50, rx: 78, y: 56, r: 7 }) + cheeks(70, 25),
+    }),
+  },
+  {
+    id: "shelly", name: "Shelly", species: "Turtle", bg: "orange",
+    draw: () => ({
+      back: "",
+      body: ell(64, 132, 54, 36, "#3E9E5A") + circ(64, 122, 10, "#2F7D46", 2.5) + both(circ(38, 128, 8, "#2F7D46", 2.5)),
+      head: ell(64, 62, 32, 30, "#8BD48F"),
+      face: eyes("round", { lx: 52, rx: 76, y: 58, r: 8 }) + mouth("smile", 76) + cheeks(72, 23),
+    }),
+  },
+  {
+    id: "lulu", name: "Lulu", species: "Llama", bg: "orange",
+    draw: () => ({
+      back: both(ell(44, 26, 6, 15, "#F3E6D3", 3.5, 'transform="rotate(-15 44 26)"')),
+      body: bust("#F3E6D3") + rect(46, 80, 36, 44, 16, "#F3E6D3") + rect(42, 106, 44, 9, 4.5, "#FF5A5F", 3),
+      head: ell(64, 58, 28, 30, "#FBF1E3"),
+      face: circ(56, 31, 8, "#E8D6BE", 3) + circ(72, 31, 8, "#E8D6BE", 3) + circ(64, 27, 9, "#E8D6BE", 3) +
+        eyes("round", { lx: 54, rx: 74, y: 54, r: 7 }) + ell(64, 74, 14, 10, "#E8D6BE", 3) +
+        circ(60, 71, 1.8, O, 0) + circ(68, 71, 1.8, O, 0) + mouth("cat", 77),
+    }),
+  },
+  {
+    id: "snooze", name: "Snooze", species: "Sloth", bg: "pink",
+    draw: () => ({
+      back: poly("54,36 60,24 64,34 70,22 76,36", "#9C7B5B"),
+      body: bust("#9C7B5B"),
+      head: ell(64, 64, 36, 32, "#B89570"),
+      face: ell(64, 68, 28, 22, "#EAD9C0", 3) +
+        ell(51, 63, 9, 6, "#7A5A40", 0, 'transform="rotate(20 51 63)"') + ell(77, 63, 9, 6, "#7A5A40", 0, 'transform="rotate(-20 77 63)"') +
+        eyes("dot", { lx: 51, rx: 77, y: 63, r: 7 }) + ell(64, 74, 5, 3.5, O, 0) + mouth("smile", 79),
+    }),
+  },
+  {
+    id: "gumnut", name: "Gumnut", species: "Koala", bg: "cyan",
+    draw: () => ({
+      back: both(circ(30, 44, 17, "#A9B0BE") + circ(30, 44, 10, "#F2D7E0", 0)),
+      body: bust("#A9B0BE", ell(64, 130, 20, 18, "#E6E9F0", 3)),
+      head: ell(64, 66, 36, 32, "#BCC3D0"),
+      face: eyes("round", { lx: 49, rx: 79, y: 62, r: 7 }) + ell(64, 76, 8, 11, "#3A3F55", 0) +
+        path("M58 91 Q64 95 70 91", "none", 3) + cheeks(82, 26),
+    }),
+  },
+  {
+    id: "stripes", name: "Stripes", species: "Tiger", bg: "green",
+    draw: () => ({
+      back: both(circ(36, 38, 11, "#F28C28") + circ(36, 38, 5.5, "#FFE3C2", 0)),
+      body: bust("#F28C28"),
+      head: ell(64, 64, 38, 33, "#F7A13D"),
+      face: both(path("M50 34 Q54 40 52 46", "none", 3.5) + path("M28 60 Q35 61 40 65", "none", 3) + path("M28 71 Q35 72 39 75", "none", 3)) +
+        path("M64 32 V42", "none", 3.5) + eyes("round", { lx: 50, rx: 78, y: 59, r: 8 }) + ell(64, 81, 18, 12, "#FFF3E6", 3) +
+        poly("59,74 69,74 64,79", "#FF7A9A", 2.5) + path("M64 79 V83 M58 85 Q64 90 70 85", "none", 3),
+    }),
+  },
+  {
+    id: "twiga", name: "Twiga", species: "Giraffe", bg: "blue",
+    draw: () => ({
+      back: both(line(54, 32, 50, 16) + circ(50, 13, 5, "#8A5A2B") + ell(36, 42, 10, 6, "#F5C34B", 3.5, 'transform="rotate(-25 36 42)"')),
+      body: bust("#F5C34B") + rect(48, 80, 32, 52, 14, "#F5C34B") + circ(57, 104, 5, "#C77A2E", 0) + circ(71, 118, 6, "#C77A2E", 0) + circ(58, 124, 4, "#C77A2E", 0),
+      head: ell(64, 58, 30, 30, "#F5C34B"),
+      face: circ(44, 46, 4, "#C77A2E", 0) + circ(84, 48, 5, "#C77A2E", 0) + circ(78, 36, 3.5, "#C77A2E", 0) +
+        eyes("round", { lx: 52, rx: 76, y: 54, r: 7 }) + ell(64, 76, 20, 13, "#FBE3A8", 3) +
+        circ(58, 72, 2, O, 0) + circ(70, 72, 2, O, 0) + mouth("smile", 80),
+    }),
+  },
+  {
+    id: "splash", name: "Splash", species: "Whale", bg: "gold",
+    draw: () => ({
+      back: path("M64 34 V16 M64 30 Q58 20 48 18 M64 30 Q70 20 80 18", "none", 3.5) +
+        circ(64, 13, 4.5, "#A8E6FF", 2.5) + circ(46, 18, 4.5, "#A8E6FF", 2.5) + circ(82, 18, 4.5, "#A8E6FF", 2.5),
+      body: bust("#2E6FD8"),
+      head: ell(64, 66, 42, 32, "#4C8DF0"),
+      face: path("M30 78 Q64 104 98 78 Q96 92 64 97 Q32 92 30 78 Z", "#CFE3FF", 3) +
+        eyes("round", { lx: 46, rx: 82, y: 60, r: 7 }) + path("M46 76 Q64 88 82 76", "none", 3.5) + cheeks(72, 32),
+    }),
+  },
+  {
+    id: "honey", name: "Honey", species: "Bee", bg: "purple",
+    draw: () => ({
+      back: both(ell(34, 42, 15, 10, "#E6F6FF", 3, 'transform="rotate(-30 34 42)"') + path("M54 34 Q48 20 42 16", "none", 3.5) + circ(42, 15, 4.5, O, 0)),
+      body: bust("#FFC53D", path("M29 116 Q64 106 99 116 L99 124 Q64 114 29 124 Z", O, 0)),
+      head: circ(64, 64, 34, "#FFD45A"),
+      face: eyes("big", { lx: 52, rx: 76, y: 60, r: 8 }) + mouth("grin", 76) + cheeks(72, 24),
+    }),
+  },
+  {
+    id: "bandit", name: "Bandit", species: "Raccoon", bg: "teal",
+    draw: () => ({
+      back: both(poly("30,50 34,20 56,36", "#8C93A3") + poly("35,43 37,28 48,36", "#3A3F55", 0)),
+      body: bust("#8C93A3"),
+      head: ell(64, 66, 38, 31, "#A3AAB9"),
+      face: ell(64, 82, 20, 12, "#F2F3F7", 3) +
+        path("M30 60 Q46 50 64 60 Q82 50 98 60 Q92 74 78 70 Q64 66 50 70 Q36 74 30 60 Z", "#3A3F55", 3) +
+        eyes("round", { lx: 48, rx: 80, y: 62, r: 7 }) + ell(64, 77, 5, 3.5, O, 0) + mouth("cat", 82),
+    }),
+  },
+  {
+    id: "fluff", name: "Fluff", species: "Sheep", bg: "blue",
+    draw: () => ({
+      back: both(ell(30, 70, 11, 6, "#4A4F66", 3, 'transform="rotate(-20 30 70)"')),
+      body: union([[64, 132, 44], [30, 120, 16], [98, 120, 16]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="FILL" SW/>`), "#F4F4F8"),
+      head: ell(64, 70, 26, 28, "#4A4F66"),
+      face: union([[44, 46, 14], [64, 38, 16], [84, 46, 14], [36, 58, 10], [92, 58, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="FILL" SW/>`), "#F4F4F8") +
+        eyes("round", { lx: 54, rx: 74, y: 70, r: 7 }) + `<path d="M57 84 Q64 90 71 84" fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round"/>` +
+        cheeks(80, 18),
     }),
   },
 ];

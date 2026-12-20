@@ -169,6 +169,90 @@
       "species": "Parrot",
       "background": "cyan",
       "file": "mango.svg"
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "species": "Lion",
+      "background": "pink",
+      "file": "leo.svg"
+    },
+    {
+      "id": "tusk",
+      "name": "Tusk",
+      "species": "Elephant",
+      "background": "green",
+      "file": "tusk.svg"
+    },
+    {
+      "id": "shelly",
+      "name": "Shelly",
+      "species": "Turtle",
+      "background": "orange",
+      "file": "shelly.svg"
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "species": "Llama",
+      "background": "orange",
+      "file": "lulu.svg"
+    },
+    {
+      "id": "snooze",
+      "name": "Snooze",
+      "species": "Sloth",
+      "background": "pink",
+      "file": "snooze.svg"
+    },
+    {
+      "id": "gumnut",
+      "name": "Gumnut",
+      "species": "Koala",
+      "background": "cyan",
+      "file": "gumnut.svg"
+    },
+    {
+      "id": "stripes",
+      "name": "Stripes",
+      "species": "Tiger",
+      "background": "green",
+      "file": "stripes.svg"
+    },
+    {
+      "id": "twiga",
+      "name": "Twiga",
+      "species": "Giraffe",
+      "background": "blue",
+      "file": "twiga.svg"
+    },
+    {
+      "id": "splash",
+      "name": "Splash",
+      "species": "Whale",
+      "background": "gold",
+      "file": "splash.svg"
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "species": "Bee",
+      "background": "purple",
+      "file": "honey.svg"
+    },
+    {
+      "id": "bandit",
+      "name": "Bandit",
+      "species": "Raccoon",
+      "background": "teal",
+      "file": "bandit.svg"
+    },
+    {
+      "id": "fluff",
+      "name": "Fluff",
+      "species": "Sheep",
+      "background": "blue",
+      "file": "fluff.svg"
     }
   ]
 }

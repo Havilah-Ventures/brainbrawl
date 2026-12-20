@@ -24,7 +24,7 @@ Phone ──► Server action ────────────────�
 | Rate limits | Code guessing, room spam, join floods |
 | Nickname filter | Offensive names (ADR-0009) |
 | Engine | Any score not produced by the rules |
-| Function guards | Wrong room, wrong state, too late, duplicates, more than 12 players |
+| Function guards | Wrong room, wrong state, too late, duplicates, more than 30 players |
 | Constraints and indexes | Double answers, duplicate names and Brawlers, impossible times |
 | RLS and grants | Everything else: direct table access, calling server-only functions |
 
@@ -119,7 +119,7 @@ with check (
 | Sign-in | `signInAnonymously()` when a person first creates or joins a room, not on the Home screen, so casual visitors don't become users |
 | Session | Supabase session in cookies through `@supabase/ssr`, refreshed by `proxy.ts`. A device keeps its identity, which makes reconnects work (ADR-0006) |
 | Verifying on the server | Server actions call `getClaims()`, which checks the JWT signature, and use only its `sub` as the user id |
-| Abuse | Supabase's built-in limit on anonymous sign-ins per IP stays on (default 30 an hour, enough for a family on one Wi-Fi). Phones sign in from the browser, not through the server, so the limit counts each phone's address rather than the server's. CAPTCHA (Cloudflare Turnstile, free) is ready to turn on if abuse appears (ADR-0006) |
+| Abuse | Supabase's built-in limit on anonymous sign-ins per IP is raised to 100 an hour, so a 30-player room on one Wi-Fi fits (ADR-0018; production is set in the project's Auth settings to match `supabase/config.jsonc`). Phones sign in from the browser, not through the server, so the limit counts each phone's address rather than the server's. CAPTCHA (Cloudflare Turnstile, free) is ready to turn on if abuse appears (ADR-0006) |
 | Accounts | None in Phase 1. Linking an email later keeps the same user id (Phase 3) |
 
 ## Rate limits
@@ -129,7 +129,7 @@ Stored in Postgres, so no new service is needed (ADR-0011). A fixed-window count
 | Action | Per user | Per IP |
 |---|---|---|
 | Create room | 5 an hour | 20 an hour |
-| Join attempt (including wrong codes) | 20 in 10 minutes | 60 in 10 minutes |
+| Join attempt (including wrong codes) | 20 in 10 minutes | 150 in 10 minutes (a 30-player room on one Wi-Fi, ADR-0018) |
 | Nickname rejected by the filter | 10 in 10 minutes | — |
 | Any other command | 120 a minute | 600 a minute |
 

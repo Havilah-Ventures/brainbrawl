@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { Avatar, BRAWLERS, BRAWLER_IDS, BrawlerId } from '../src';
 
 describe('Brawlers', () => {
-  it('has the 24 Phase 1 presets with unique ids and names', () => {
-    expect(BRAWLER_IDS).toHaveLength(24);
-    expect(new Set(BRAWLER_IDS).size).toBe(24);
-    expect(new Set(BRAWLERS.map((b) => b.name)).size).toBe(24);
+  it('has the 36 Phase 1 presets (ADR-0018) with unique ids and names', () => {
+    expect(BRAWLER_IDS).toHaveLength(36);
+    expect(new Set(BRAWLER_IDS).size).toBe(36);
+    expect(new Set(BRAWLERS.map((b) => b.name)).size).toBe(36);
     expect(BRAWLERS.map((b) => b.id)).toEqual([...BRAWLER_IDS]);
   });
 

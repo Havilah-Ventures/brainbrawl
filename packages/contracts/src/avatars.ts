@@ -122,7 +122,67 @@ export const BRAWLERS = [
     id: 'mango',
     name: 'Mango',
     species: 'Parrot'
+  },
+  {
+    id: 'leo',
+    name: 'Leo',
+    species: 'Lion'
+  },
+  {
+    id: 'tusk',
+    name: 'Tusk',
+    species: 'Elephant'
+  },
+  {
+    id: 'shelly',
+    name: 'Shelly',
+    species: 'Turtle'
+  },
+  {
+    id: 'lulu',
+    name: 'Lulu',
+    species: 'Llama'
+  },
+  {
+    id: 'snooze',
+    name: 'Snooze',
+    species: 'Sloth'
+  },
+  {
+    id: 'gumnut',
+    name: 'Gumnut',
+    species: 'Koala'
+  },
+  {
+    id: 'stripes',
+    name: 'Stripes',
+    species: 'Tiger'
+  },
+  {
+    id: 'twiga',
+    name: 'Twiga',
+    species: 'Giraffe'
+  },
+  {
+    id: 'splash',
+    name: 'Splash',
+    species: 'Whale'
+  },
+  {
+    id: 'honey',
+    name: 'Honey',
+    species: 'Bee'
+  },
+  {
+    id: 'bandit',
+    name: 'Bandit',
+    species: 'Raccoon'
+  },
+  {
+    id: 'fluff',
+    name: 'Fluff',
+    species: 'Sheep'
   }
 ] as const;
 
-export const BRAWLER_IDS = ['bolt', 'hoot', 'ember', 'mochi', 'pip', 'fizz', 'chomp', 'nova', 'brick', 'gizmo', 'ziggy', 'sprout', 'blip', 'rocket', 'quill', 'taro', 'comet', 'fang', 'puff', 'spark', 'bubbles', 'chip', 'frost', 'mango'] as const;
+export const BRAWLER_IDS = ['bolt', 'hoot', 'ember', 'mochi', 'pip', 'fizz', 'chomp', 'nova', 'brick', 'gizmo', 'ziggy', 'sprout', 'blip', 'rocket', 'quill', 'taro', 'comet', 'fang', 'puff', 'spark', 'bubbles', 'chip', 'frost', 'mango', 'leo', 'tusk', 'shelly', 'lulu', 'snooze', 'gumnut', 'stripes', 'twiga', 'splash', 'honey', 'bandit', 'fluff'] as const;

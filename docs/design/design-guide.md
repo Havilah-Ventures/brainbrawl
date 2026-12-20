@@ -306,7 +306,7 @@ Time's up and wrong are mocked in [`mockups/flow-round.html`](mockups/flow-round
 
 Gallery: [`mockups/avatars.html`](mockups/avatars.html). Files: [`assets/avatars/`](assets/avatars/), with [`manifest.json`](assets/avatars/manifest.json) listing every `presetId`.
 
-24 original creatures, generated from shared parts by [`scripts/build-avatars.mjs`](scripts/build-avatars.mjs):
+36 original creatures (24 at launch, 12 more with ADR-0018), generated from shared parts by [`scripts/build-avatars.mjs`](scripts/build-avatars.mjs):
 
 | | | | | | |
 |---|---|---|---|---|---|
@@ -314,8 +314,10 @@ Gallery: [`mockups/avatars.html`](mockups/avatars.html). Files: [`assets/avatars
 | Chomp · Dino | Nova · Bunny | Brick · Bear | Gizmo · Bot | Ziggy · Frog | Sprout · Plant sprite |
 | Blip · Slime | Rocket · Monkey | Quill · Hedgehog | Taro · Panda | Comet · Unicorn | Fang · Bat |
 | Puff · Cloud | Spark · Dragon | Bubbles · Octopus | Chip · Hamster | Frost · Yeti | Mango · Parrot |
+| Leo · Lion | Tusk · Elephant | Shelly · Turtle | Lulu · Llama | Snooze · Sloth | Gumnut · Koala |
+| Stripes · Tiger | Twiga · Giraffe | Splash · Whale | Honey · Bee | Bandit · Raccoon | Fluff · Sheep |
 
-**Why creatures, not people:** they're kid-friendly, they sidestep skin-tone and gender representation in a fixed set of 24, they're instantly recognisable at 24 px, and they give BrainBrawl a cast of its own rather than generic stock faces.
+**Why creatures, not people:** they're kid-friendly, they sidestep skin-tone and gender representation in a fixed set, they're instantly recognisable at 24 px, and they give BrainBrawl a cast of its own rather than generic stock faces.
 
 **Style rules** (they also apply to every future avatar part):
 - 128 × 128 canvas, clipped to a circle. Head and shoulders, centred, facing forward.
@@ -326,7 +328,7 @@ Gallery: [`mockups/avatars.html`](mockups/avatars.html). Files: [`assets/avatars
 - The name is the accessible label (`<title>`). Name and species are shown in the picker.
 
 **Behaviour** (to confirm in the technical plan):
-- **Unique within a room:** two players can't hold the same Brawler at once. A room has at most 12 players and there are 24 Brawlers, so the picker always has options. The server enforces this.
+- **Unique within a room:** two players can't hold the same Brawler at once. A room has at most 30 players and there are 36 Brawlers (ADR-0018), so the picker always has options. The server enforces this.
 - **Pre-selected:** a random free Brawler is pre-selected when joining, so "Join" is one tap after the nickname.
 - **Phase 3 builder:** the generator's parts (head shape, ears, eyes, mouth, accessories, colours) are the starting vocabulary for `AvatarConfig` (ADR-0008).
 
@@ -340,7 +342,7 @@ Sheet: [`mockups/components.html`](mockups/components.html). Styles live in [`mo
 |---|---|---|
 | **Avatar** | Sizes 96 / 64 / 48 / 32 / 24; you, host, answered, offline, streak aura, champion crown | One component for preset, builder and upload (ADR-0008). Flags sit outside the picture and always pair colour with an icon (crown, check, wifi-off). The streak aura appears at 3+ in a row and stops spinning under reduced motion. 24 px is the minimum size |
 | **Room code** | Host view with QR, copy, share | Unbounded 40, wide tracking. `aria-label` spells the code out character by character. The QR code holds the join link with the code filled in and is generated in the browser. Share uses the Web Share API, falling back to copy |
-| **Player card** | You + host, ready, reconnecting, empty slot | 3-column grid, up to 12. Long names truncate with an ellipsis. Host sees a remove button (44 px target) on everyone else, behind a confirm dialog |
+| **Player card** | You + host, ready, reconnecting, empty slot | 3-column grid, up to 30; the page scrolls. Long names truncate with an ellipsis. Host sees a remove button (44 px target) on everyone else, behind a confirm dialog |
 | **Code input** | Typing, error | One real `<input>` drawn as six cells: paste, autofill and screen readers work. Upper-cases as you type. Joins automatically on the 6th character |
 | **Text input** | Default, focused, filter-rejected | Nickname 2–16 characters (to confirm in the technical plan). Filter errors never repeat or describe the rejected word: *"Let's pick a different name."* |
 | **Category chip** | Selected, unselected | Multi-select (`aria-pressed`). Selected = purple border **plus** a tick box. At least one category stays selected |
@@ -382,9 +384,9 @@ Home ─┬─ Create ─► Player setup (host) ─► Host setup ─► Lobby 
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 
 - **Purpose:** start or join a game in one tap.
-- **Layout:** logo lockup and tagline → Brawler crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–12 players · no app, no sign-up · How to play · Privacy).
+- **Layout:** logo lockup and tagline → Brawler crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy).
 - **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
-- **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–12 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.resume` "Back to your game in {code}"
+- **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–30 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.resume` "Back to your game in {code}"
 
 ### 1b. How to play
 No mockup: built from the step-card and button components (approved with the copy on 2026-12-18).
