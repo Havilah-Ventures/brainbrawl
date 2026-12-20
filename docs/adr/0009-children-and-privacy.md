@@ -1,6 +1,6 @@
 # ADR-0009: Children, privacy and safety
 
-- Status: Accepted; for hosts, the "no email" line is superseded by [ADR-0015](0015-host-accounts.md) (hosts from 13 sign in with an email; players stay guests)
+- Status: Accepted; for hosts, the "no email" line is superseded by [ADR-0015](0015-host-accounts.md) (hosts from 13 sign in with an email; players stay guests); crew results are kept until 12 months after a crew's last game ([ADR-0021](0021-crews.md)); adults can opt in to a mailing list kept apart from play ([ADR-0019](0019-tester-mailing-list.md))
 - Date: 2026-12-17
 
 ## Context

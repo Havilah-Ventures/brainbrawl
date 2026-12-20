@@ -24,6 +24,9 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0016](0016-school-subject-categories.md) | Maths and Words categories for school subjects | Accepted |
 | [0017](0017-faith-civics-tech-categories.md) | Faith & Beliefs, Civics & World, and Tech & Innovation categories | Accepted |
 | [0018](0018-larger-rooms-and-more-brawlers.md) | Rooms of up to 30 players, and 36 Brawlers | Accepted |
+| [0019](0019-tester-mailing-list.md) | An opt-in mailing list for adults, kept apart from play | Accepted |
+| [0020](0020-solo-mode.md) | Solo mode | Accepted |
+| [0021](0021-crews.md) | Crews: groups that keep their scores between games | Accepted |
 
 ## Template
 
