@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { Avatar, BRAWLERS, BRAWLER_IDS, BrawlerId } from '../src';
+import { Avatar, AVATARS, AVATAR_IDS, AvatarId } from '../src';
 
-describe('Brawlers', () => {
+describe('avatars', () => {
   it('has the 36 Phase 1 presets (ADR-0018) with unique ids and names', () => {
-    expect(BRAWLER_IDS).toHaveLength(36);
-    expect(new Set(BRAWLER_IDS).size).toBe(36);
-    expect(new Set(BRAWLERS.map((b) => b.name)).size).toBe(36);
-    expect(BRAWLERS.map((b) => b.id)).toEqual([...BRAWLER_IDS]);
+    expect(AVATAR_IDS).toHaveLength(36);
+    expect(new Set(AVATAR_IDS).size).toBe(36);
+    expect(new Set(AVATARS.map((b) => b.name)).size).toBe(36);
+    expect(AVATARS.map((b) => b.id)).toEqual([...AVATAR_IDS]);
   });
 
   it('validates ids', () => {
-    expect(BrawlerId.safeParse('hoot').success).toBe(true);
-    expect(BrawlerId.safeParse('Hoot').success).toBe(false);
-    expect(BrawlerId.safeParse('pikachu').success).toBe(false);
+    expect(AvatarId.safeParse('hoot').success).toBe(true);
+    expect(AvatarId.safeParse('Hoot').success).toBe(false);
+    expect(AvatarId.safeParse('pikachu').success).toBe(false);
   });
 });
 

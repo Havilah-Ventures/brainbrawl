@@ -1,5 +1,5 @@
 import 'server-only';
-import type { CommandResult } from '@brainbrawl/contracts';
+import type { CommandResult } from '@quizcrown/contracts';
 import { headers } from 'next/headers';
 import { serverEnv } from '@/env';
 import type { CommandContext } from './commands/context';

@@ -1,4 +1,4 @@
-// WCAG 2.2 contrast check for BrainBrawl design tokens.
+// WCAG 2.2 contrast check for Quiz Crown design tokens.
 // Usage: node docs/design/scripts/check-contrast.mjs
 // Exits with code 1 if any pair fails its threshold.
 import { readFileSync } from "node:fs";

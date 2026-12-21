@@ -1,4 +1,4 @@
-import { ROOM_CODE_LENGTH, normaliseRoomCodeInput } from '@brainbrawl/contracts';
+import { ROOM_CODE_LENGTH, normaliseRoomCodeInput } from '@quizcrown/contracts';
 import { PageShell } from '@/components/ui/page-shell';
 import { RoomScreen } from '@/features/lobby/room-screen';
 import { settingsOptions } from '@/server/ruleset';

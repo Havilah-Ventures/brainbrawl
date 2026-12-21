@@ -248,10 +248,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@brainbrawl/contracts':
+      '@quizcrown/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@brainbrawl/game-engine':
+      '@quizcrown/game-engine':
         specifier: workspace:*
         version: link:../../packages/game-engine
       '@supabase/ssr':
@@ -331,7 +331,7 @@ importers:
 
   packages/game-engine:
     dependencies:
-      '@brainbrawl/contracts':
+      '@quizcrown/contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:

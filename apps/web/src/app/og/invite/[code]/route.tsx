@@ -1,4 +1,4 @@
-import { RoomCode } from '@brainbrawl/contracts';
+import { RoomCode } from '@quizcrown/contracts';
 import { inviteCard } from '@/lib/og-card';
 
 /**

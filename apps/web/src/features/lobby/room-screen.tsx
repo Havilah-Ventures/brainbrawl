@@ -1,6 +1,6 @@
 'use client';
 
-import type { CommandResult, GameSettings, RoomSnapshot } from '@brainbrawl/contracts';
+import type { CommandResult, GameSettings, RoomSnapshot } from '@quizcrown/contracts';
 import {
   DoorClosed,
   House,
@@ -13,7 +13,7 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
@@ -296,7 +296,7 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
         ) : me ? (
           <>
             <div className="grid justify-items-center gap-2.5">
-              <BrawlerAvatar id={me.avatar.presetId} size={96} you decorative />
+              <AvatarPortrait id={me.avatar.presetId} size={96} you decorative />
               <h2 className="type-display-m text-center">
                 {t('lobby.title.player', { name: me.nickname })}
               </h2>

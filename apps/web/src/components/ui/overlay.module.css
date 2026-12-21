@@ -19,27 +19,27 @@
   align-items: center;
   gap: 12px;
   padding: 12px 8px 12px 14px;
-  border-radius: var(--bb-radius-lg);
-  background: var(--bb-semantic-bg-raised);
-  border: 1px solid var(--bb-semantic-border-strong);
-  box-shadow: var(--bb-shadow-card);
-  font: var(--bb-typography-bodyStrong);
-  animation: rise var(--bb-motion-duration-base) var(--bb-motion-easing-standard);
+  border-radius: var(--qc-radius-lg);
+  background: var(--qc-semantic-bg-raised);
+  border: 1px solid var(--qc-semantic-border-strong);
+  box-shadow: var(--qc-shadow-card);
+  font: var(--qc-typography-bodyStrong);
+  animation: rise var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
 }
 .toast > svg {
   width: 22px;
   height: 22px;
   flex: none;
-  color: var(--bb-semantic-accent-electric);
+  color: var(--qc-semantic-accent-electric);
 }
 .toast > span {
   flex: 1;
 }
 .error {
-  border-color: color-mix(in srgb, var(--bb-semantic-feedback-wrong) 55%, transparent);
+  border-color: color-mix(in srgb, var(--qc-semantic-feedback-wrong) 55%, transparent);
 }
 .error > svg {
-  color: var(--bb-semantic-feedback-wrong);
+  color: var(--qc-semantic-feedback-wrong);
 }
 .dismiss {
   width: 44px;
@@ -49,7 +49,7 @@
   place-content: center;
   border: 0;
   background: none;
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
   cursor: pointer;
   border-radius: 50%;
 }
@@ -69,22 +69,22 @@
   width: calc(100% - 32px);
   max-width: 360px;
   padding: 24px;
-  border-radius: var(--bb-radius-xl);
-  background: var(--bb-semantic-bg-surface);
-  border: 1px solid var(--bb-semantic-border-strong);
-  box-shadow: var(--bb-shadow-card), var(--bb-shadow-glowPurple);
-  color: var(--bb-semantic-text-primary);
+  border-radius: var(--qc-radius-xl);
+  background: var(--qc-semantic-bg-surface);
+  border: 1px solid var(--qc-semantic-border-strong);
+  box-shadow: var(--qc-shadow-card), var(--qc-shadow-glowPurple);
+  color: var(--qc-semantic-text-primary);
   text-align: center;
 }
 .dialog::backdrop {
   background: rgb(3 5 15 / 72%);
 }
 .dialog h2 {
-  font: var(--bb-typography-displayS);
+  font: var(--qc-typography-displayS);
   margin: 0 0 6px;
 }
 .dialog p {
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
   margin: 0 0 20px;
 }
 .actions {
@@ -102,25 +102,25 @@
   gap: 12px;
   padding: 12px 14px;
   margin-bottom: 12px;
-  border-radius: var(--bb-radius-lg);
-  background: color-mix(in srgb, var(--bb-semantic-bg-raised) 92%, transparent);
-  border: 1px solid var(--bb-semantic-border-strong);
-  font: var(--bb-typography-bodyStrong);
+  border-radius: var(--qc-radius-lg);
+  background: color-mix(in srgb, var(--qc-semantic-bg-raised) 92%, transparent);
+  border: 1px solid var(--qc-semantic-border-strong);
+  font: var(--qc-typography-bodyStrong);
 }
 .banner > svg {
   width: 22px;
   height: 22px;
   flex: none;
-  color: var(--bb-semantic-accent-electric);
+  color: var(--qc-semantic-accent-electric);
 }
 .banner > div {
   flex: 1;
 }
 .banner small {
   display: block;
-  font: var(--bb-typography-label);
+  font: var(--qc-typography-label);
   font-weight: 400;
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
 }
 .spin {
   animation: spin 1s linear infinite;

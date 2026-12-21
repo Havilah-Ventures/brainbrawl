@@ -1,4 +1,4 @@
-import type { Ruleset } from '@brainbrawl/contracts';
+import type { Ruleset } from '@quizcrown/contracts';
 import { deepFreeze } from '../freeze';
 
 /**

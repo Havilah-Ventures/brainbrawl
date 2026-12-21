@@ -1,6 +1,6 @@
 'use client';
 
-import { ROOM_CODE_LENGTH, normaliseRoomCodeInput } from '@brainbrawl/contracts';
+import { ROOM_CODE_LENGTH, normaliseRoomCodeInput } from '@quizcrown/contracts';
 import { useId } from 'react';
 import formStyles from '@/components/ui/form.module.css';
 import { t } from '@/copy';

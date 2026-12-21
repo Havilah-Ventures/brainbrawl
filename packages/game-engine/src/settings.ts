@@ -1,4 +1,4 @@
-import type { GameSettings, Ruleset } from '@brainbrawl/contracts';
+import type { GameSettings, Ruleset } from '@quizcrown/contracts';
 
 /** The settings must be ones the ruleset offers (contracts checks the shape, this checks the values). */
 export function assertSettings(ruleset: Readonly<Ruleset>, settings: GameSettings): void {

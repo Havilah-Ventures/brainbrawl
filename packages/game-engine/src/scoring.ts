@@ -1,4 +1,4 @@
-import type { Ruleset } from '@brainbrawl/contracts';
+import type { Ruleset } from '@quizcrown/contracts';
 
 export interface ScoreInput {
   /** When the question appeared (database time, epoch ms). */

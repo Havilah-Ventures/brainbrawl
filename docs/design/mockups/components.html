@@ -11,20 +11,20 @@
 <link rel="stylesheet" href="mockup.css">
 <style>
   .block { margin-bottom: 52px; }
-  .block > h2 { font: var(--bb-typography-displayM); margin-bottom: 6px; }
-  .block > p { color: var(--bb-semantic-text-secondary); margin-bottom: 18px; max-width: 76ch; }
-  .panel { background: var(--bb-semantic-bg-base); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-xl); padding: 28px; }
+  .block > h2 { font: var(--qc-typography-displayM); margin-bottom: 6px; }
+  .block > p { color: var(--qc-semantic-text-secondary); margin-bottom: 18px; max-width: 76ch; }
+  .panel { background: var(--qc-semantic-bg-base); border: 1px solid var(--qc-semantic-border-subtle); border-radius: var(--qc-radius-xl); padding: 28px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
   .col { max-width: 390px; display: grid; gap: 14px; align-content: start; }
-  .cap { font: var(--bb-typography-caption); text-transform: uppercase; letter-spacing: 0.12em; color: var(--bb-semantic-text-muted); margin-bottom: -4px; }
+  .cap { font: var(--qc-typography-caption); text-transform: uppercase; letter-spacing: 0.12em; color: var(--qc-semantic-text-muted); margin-bottom: -4px; }
   .row-flex { display: flex; flex-wrap: wrap; gap: 26px; align-items: center; }
-  .demo-fig { margin: 0; text-align: center; font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); display: grid; justify-items: center; gap: 10px; }
+  .demo-fig { margin: 0; text-align: center; font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); display: grid; justify-items: center; gap: 10px; }
   .demo-fig .avatar { margin-top: 18px; }
-  .backdrop { display: grid; place-items: center; padding: 28px; border-radius: var(--bb-radius-lg); background: #060918cc; }
-  table.map { width: 100%; border-collapse: collapse; font: var(--bb-typography-label); font-weight: 400; }
-  table.map th, table.map td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bb-semantic-border-subtle); vertical-align: top; }
-  table.map th { color: var(--bb-semantic-text-muted); font-weight: 600; }
-  table.map code { color: var(--bb-semantic-accent-electric); }
+  .backdrop { display: grid; place-items: center; padding: 28px; border-radius: var(--qc-radius-lg); background: #060918cc; }
+  table.map { width: 100%; border-collapse: collapse; font: var(--qc-typography-label); font-weight: 400; }
+  table.map th, table.map td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--qc-semantic-border-subtle); vertical-align: top; }
+  table.map th { color: var(--qc-semantic-text-muted); font-weight: 600; }
+  table.map code { color: var(--qc-semantic-accent-electric); }
 </style>
 </head>
 <body>
@@ -140,7 +140,7 @@
         <p class="cap">Nickname · focused, empty</p>
         <div class="field">
           <label class="field-label" for="nick2">Your name <span>0/16</span></label>
-          <input class="input" id="nick2" placeholder="e.g. QuizWizard" style="border-color:var(--bb-semantic-border-focus);box-shadow:0 0 0 4px #22D3EE33">
+          <input class="input" id="nick2" placeholder="e.g. QuizWizard" style="border-color:var(--qc-semantic-border-focus);box-shadow:0 0 0 4px #22D3EE33">
         </div>
         <p class="cap">Nickname · rejected by the filter</p>
         <div class="field">

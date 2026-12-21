@@ -16,13 +16,13 @@
 }
 
 .state h1 {
-  font: var(--bb-typography-displayM);
+  font: var(--qc-typography-displayM);
   text-wrap: balance;
 }
 
 .state p {
   max-width: 30ch;
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
 }
 
 .icon {
@@ -30,11 +30,11 @@
   place-content: center;
   width: 104px;
   height: 104px;
-  border: 2px solid var(--bb-semantic-border-strong);
+  border: 2px solid var(--qc-semantic-border-strong);
   border-radius: 50%;
-  background: var(--bb-semantic-bg-raised);
-  color: var(--bb-semantic-accent-electric);
-  box-shadow: var(--bb-shadow-glowCyan);
+  background: var(--qc-semantic-bg-raised);
+  color: var(--qc-semantic-accent-electric);
+  box-shadow: var(--qc-shadow-glowCyan);
 }
 
 .icon svg {
@@ -43,13 +43,13 @@
 }
 
 .warn {
-  color: var(--bb-semantic-accent-highlight);
-  box-shadow: var(--bb-shadow-glowGold);
+  color: var(--qc-semantic-accent-highlight);
+  box-shadow: var(--qc-shadow-glowGold);
 }
 
 .bad {
-  color: var(--bb-semantic-feedback-wrong);
-  box-shadow: var(--bb-shadow-glowWrong);
+  color: var(--qc-semantic-feedback-wrong);
+  box-shadow: var(--qc-shadow-glowWrong);
 }
 
 .actions {

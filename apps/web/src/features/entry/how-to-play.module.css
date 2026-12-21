@@ -13,9 +13,9 @@
   gap: 12px;
   align-items: start;
   padding: 14px;
-  border: 1px solid var(--bb-semantic-border-subtle);
-  border-radius: var(--bb-radius-lg);
-  background: var(--bb-semantic-bg-surface);
+  border: 1px solid var(--qc-semantic-border-subtle);
+  border-radius: var(--qc-radius-lg);
+  background: var(--qc-semantic-bg-surface);
 }
 
 .badge {
@@ -25,8 +25,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--bb-semantic-bg-raised);
-  color: var(--bb-semantic-accent-electric);
+  background: var(--qc-semantic-bg-raised);
+  color: var(--qc-semantic-accent-electric);
 }
 
 .badge svg {
@@ -44,26 +44,26 @@
   min-width: 20px;
   height: 20px;
   padding: 0 4px;
-  border-radius: var(--bb-radius-pill);
-  background: var(--bb-semantic-accent-highlight);
-  color: var(--bb-semantic-text-onAccent);
-  font: var(--bb-typography-caption);
+  border-radius: var(--qc-radius-pill);
+  background: var(--qc-semantic-accent-highlight);
+  color: var(--qc-semantic-text-onAccent);
+  font: var(--qc-typography-caption);
   font-weight: 800;
 }
 
 .step h2 {
-  font: var(--bb-typography-displayS);
-  letter-spacing: var(--bb-typography-displayS-tracking);
+  font: var(--qc-typography-displayS);
+  letter-spacing: var(--qc-typography-displayS-tracking);
 }
 
 .step p {
   margin-top: 4px;
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
 }
 
 .late {
   margin: 4px 0 0;
-  color: var(--bb-semantic-text-secondary);
-  font: var(--bb-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+  font: var(--qc-typography-caption);
   text-align: center;
 }

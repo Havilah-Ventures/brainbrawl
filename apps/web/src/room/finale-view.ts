@@ -1,4 +1,4 @@
-import type { StandingEntry } from '@brainbrawl/contracts';
+import type { StandingEntry } from '@quizcrown/contracts';
 
 // The finale's rules for what to show (design guide §13.11–13): pure, so they're tested alone.
 

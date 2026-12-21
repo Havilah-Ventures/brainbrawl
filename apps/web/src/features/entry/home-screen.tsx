@@ -1,6 +1,6 @@
-import type { BrawlerId } from '@brainbrawl/contracts';
+import type { AvatarId } from '@quizcrown/contracts';
 import Link from 'next/link';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn';
 import styles from './home.module.css';
 import { ResumeBanner } from './resume-banner';
 
-const CREW: readonly { id: BrawlerId; size: number; className: string | undefined }[] = [
+const CREW: readonly { id: AvatarId; size: number; className: string | undefined }[] = [
   { id: 'fizz', size: 76, className: styles.m1 },
   { id: 'mochi', size: 88, className: styles.m2 },
   { id: 'spark', size: 118, className: styles.m3 },
@@ -32,7 +32,7 @@ export function HomeScreen() {
 
       <div className={styles.crew} aria-hidden="true">
         {CREW.map(({ id, size, className }) => (
-          <BrawlerAvatar
+          <AvatarPortrait
             key={id}
             id={id}
             size={size}

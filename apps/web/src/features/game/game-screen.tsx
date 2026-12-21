@@ -1,9 +1,9 @@
 'use client';
 
-import type { BrawlerId, RoomSnapshot } from '@brainbrawl/contracts';
+import type { AvatarId, RoomSnapshot } from '@quizcrown/contracts';
 import { Clock } from 'lucide-react';
 import { useState } from 'react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { t } from '@/copy';
 import { AwardsScreen } from '@/features/finale/awards-screen';
 import { PodiumScreen } from '@/features/finale/podium-screen';
@@ -52,16 +52,16 @@ export function GameScreen({ snapshot, game, showToast, options, onLeft }: GameS
 
   if (!stage || stage.kind === 'lobby') return null;
 
-  const myBrawler = snapshot.players.find((p) => p.id === meId)?.avatar.presetId;
+  const myAvatar = snapshot.players.find((p) => p.id === meId)?.avatar.presetId;
   if (stage.kind === 'nextGame') {
     return (
-      <Waiting brawler={myBrawler} title={t('state.late.title')} body={t('state.late.nextGame')} />
+      <Waiting avatar={myAvatar} title={t('state.late.title')} body={t('state.late.nextGame')} />
     );
   }
   if (stage.kind === 'late') {
     return (
       <Waiting
-        brawler={myBrawler}
+        avatar={myAvatar}
         title={t('state.late.title')}
         body={`${t('state.late.at', { n: stage.firstRoundNo, total: stage.total })} ${t('state.late.missed')}`}
       />
@@ -173,11 +173,11 @@ export function GameScreen({ snapshot, game, showToast, options, onLeft }: GameS
   );
 }
 
-function Waiting({ title, body, brawler }: { title: string; body: string; brawler?: BrawlerId }) {
+function Waiting({ title, body, avatar }: { title: string; body: string; avatar?: AvatarId }) {
   return (
     <div className="m-auto grid justify-items-center gap-4 text-center" role="status">
-      {brawler ? (
-        <BrawlerAvatar id={brawler} size={96} you decorative />
+      {avatar ? (
+        <AvatarPortrait id={avatar} size={96} you decorative />
       ) : (
         <Clock className="size-12 text-accent-highlight" aria-hidden="true" />
       )}

@@ -1,4 +1,4 @@
-import type { CommandError } from '@brainbrawl/contracts';
+import type { CommandError } from '@quizcrown/contracts';
 import { t } from '@/copy';
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits';
 

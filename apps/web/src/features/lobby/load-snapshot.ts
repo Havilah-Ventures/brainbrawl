@@ -1,4 +1,4 @@
-import { RoomSnapshot } from '@brainbrawl/contracts';
+import { RoomSnapshot } from '@quizcrown/contracts';
 import { browserClient } from '@/lib/supabase-browser';
 
 export type SnapshotResult =

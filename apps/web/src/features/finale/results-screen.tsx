@@ -1,7 +1,7 @@
-import type { CommandResult, GameSettings, RoomSnapshot } from '@brainbrawl/contracts';
+import type { CommandResult, GameSettings, RoomSnapshot } from '@quizcrown/contracts';
 import { Hand, LogOut, Settings2, Share2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { t } from '@/copy';
@@ -122,7 +122,7 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
 
       {mine && me ? (
         <section className={styles.youCard} aria-label={t('final.title')}>
-          <BrawlerAvatar id={me.avatar.presetId} size={64} you decorative />
+          <AvatarPortrait id={me.avatar.presetId} size={64} you decorative />
           <div>
             <p className={styles.placeLine}>
               <span>{formatPlace(mine.rank)}</span> {t('final.of', { n: standings.length })}
@@ -161,7 +161,7 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
               {votes.slice(0, 5).map((id) => {
                 const voter = players.get(id);
                 return voter ? (
-                  <BrawlerAvatar key={id} id={voter.avatar.presetId} size={26} decorative />
+                  <AvatarPortrait key={id} id={voter.avatar.presetId} size={26} decorative />
                 ) : null;
               })}
             </span>
@@ -279,7 +279,7 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
               )}
             >
               <span className={gameStyles.rank}>{s.rank}</span>
-              <BrawlerAvatar id={player.avatar.presetId} size={40} you={you} decorative />
+              <AvatarPortrait id={player.avatar.presetId} size={40} you={you} decorative />
               <span className={gameStyles.name}>
                 {you ? t('board.you', { name: player.nickname }) : player.nickname}
               </span>

@@ -1,6 +1,6 @@
 'use client';
 
-import type { BrawlerId } from '@brainbrawl/contracts';
+import type { AvatarId } from '@quizcrown/contracts';
 import { CircleAlert } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -9,18 +9,18 @@ import { ScreenHeader } from '@/components/ui/screen-header';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import { NICKNAME_MAX, lengthOf, shapeNickname } from '@/lib/nickname';
-import { BrawlerPicker } from './brawler-picker';
+import { AvatarPicker } from './avatar-picker';
 
 export interface PlayerChoice {
   nickname: string;
-  avatar: BrawlerId;
+  avatar: AvatarId;
 }
 
 interface PlayerSetupProps {
   title: string;
   submitLabel: string;
-  initial: { nickname: string; avatar: BrawlerId | null };
-  taken: readonly BrawlerId[];
+  initial: { nickname: string; avatar: AvatarId | null };
+  taken: readonly AvatarId[];
   busy: boolean;
   /** A message about the name (shown under it) or anything else (shown above the button). */
   error: { about: 'name' | 'other'; text: string } | null;
@@ -28,7 +28,7 @@ interface PlayerSetupProps {
   onSubmit: (choice: PlayerChoice) => void;
 }
 
-/** Screen 3: a name and a Brawler; nothing else is collected (ADR-0009). */
+/** Screen 3: a name and a avatar; nothing else is collected (ADR-0009). */
 export function PlayerSetup({
   title,
   submitLabel,
@@ -42,7 +42,7 @@ export function PlayerSetup({
   const nameId = useId();
   const messageId = useId();
   const [nickname, setNickname] = useState(initial.nickname);
-  const [avatar, setAvatar] = useState<BrawlerId | null>(initial.avatar);
+  const [avatar, setAvatar] = useState<AvatarId | null>(initial.avatar);
   const [shapeError, setShapeError] = useState(false);
 
   const nameMessage = shapeError
@@ -97,7 +97,7 @@ export function PlayerSetup({
         </p>
       </div>
 
-      <BrawlerPicker value={avatar} taken={taken} onChange={setAvatar} />
+      <AvatarPicker value={avatar} taken={taken} onChange={setAvatar} />
 
       <div className="mt-auto grid gap-3">
         {error?.about === 'other' ? (

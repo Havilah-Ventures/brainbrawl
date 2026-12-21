@@ -1,4 +1,4 @@
-import type { QuestionView, RoundResult } from '@brainbrawl/contracts';
+import type { QuestionView, RoundResult } from '@quizcrown/contracts';
 import { Check, Flame, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { AnswerTile } from '@/components/brand/answer-tile';

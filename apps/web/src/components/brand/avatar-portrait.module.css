@@ -17,8 +17,8 @@
 
 .you > img {
   box-shadow:
-    0 0 0 3px var(--bb-semantic-bg-base),
-    0 0 0 6px var(--bb-semantic-accent-electric);
+    0 0 0 3px var(--qc-semantic-bg-base),
+    0 0 0 6px var(--qc-semantic-accent-electric);
 }
 
 .offline > img {
@@ -34,11 +34,11 @@
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    var(--bb-color-orange-500),
-    var(--bb-color-gold-400),
-    var(--bb-color-orange-500),
-    var(--bb-color-red-400),
-    var(--bb-color-orange-500)
+    var(--qc-color-orange-500),
+    var(--qc-color-gold-400),
+    var(--qc-color-orange-500),
+    var(--qc-color-red-400),
+    var(--qc-color-orange-500)
   );
   filter: blur(1px);
   animation: spin 3s linear infinite;

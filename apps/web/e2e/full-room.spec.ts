@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BRAWLER_IDS } from '@brainbrawl/contracts';
+import { AVATAR_IDS } from '@quizcrown/contracts';
 import { localDb } from './db';
 import { createRoom, phone } from './phones';
 
@@ -21,7 +21,7 @@ test('a room holds 30 players and turns the 31st away', async ({ browser }) => {
       select r.id, p.avatar ->> 'presetId' as preset
       from public.rooms r join public.room_players p on p.id = r.host_player_id
       where r.code = ${code}`;
-    const guests = BRAWLER_IDS.filter((id) => id !== room?.preset).slice(0, 29);
+    const guests = AVATAR_IDS.filter((id) => id !== room?.preset).slice(0, 29);
     for (const [i, presetId] of guests.entries()) {
       const [user] = await tx<{ id: string }[]>`
         insert into auth.users (id, instance_id, aud, role, is_anonymous, created_at, updated_at)

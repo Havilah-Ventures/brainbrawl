@@ -6,124 +6,124 @@
 
 /* Self-hosted fonts from next/font (layout.tsx) replace the family names in the tokens. */
 :root {
-  --bb-font-family-display: var(--font-unbounded), system-ui, sans-serif;
-  --bb-font-family-ui: var(--font-inter), system-ui, sans-serif;
+  --qc-font-family-display: var(--font-unbounded), system-ui, sans-serif;
+  --qc-font-family-ui: var(--font-inter), system-ui, sans-serif;
 }
 
 @theme inline {
   --color-*: initial;
 
-  --color-bg-base: var(--bb-semantic-bg-base);
-  --color-bg-surface: var(--bb-semantic-bg-surface);
-  --color-bg-raised: var(--bb-semantic-bg-raised);
-  --color-bg-input: var(--bb-semantic-bg-input);
-  --color-border-subtle: var(--bb-semantic-border-subtle);
-  --color-border-strong: var(--bb-semantic-border-strong);
-  --color-border-focus: var(--bb-semantic-border-focus);
-  --color-text-primary: var(--bb-semantic-text-primary);
-  --color-text-secondary: var(--bb-semantic-text-secondary);
-  --color-text-muted: var(--bb-semantic-text-muted);
-  --color-text-on-accent: var(--bb-semantic-text-onAccent);
-  --color-text-on-purple: var(--bb-semantic-text-onPurple);
-  --color-action-primary: var(--bb-semantic-action-primary);
-  --color-action-primary-hover: var(--bb-semantic-action-primaryHover);
-  --color-action-secondary: var(--bb-semantic-action-secondary);
-  --color-action-secondary-hover: var(--bb-semantic-action-secondaryHover);
-  --color-accent-brand: var(--bb-semantic-accent-brand);
-  --color-accent-electric: var(--bb-semantic-accent-electric);
-  --color-accent-highlight: var(--bb-semantic-accent-highlight);
-  --color-accent-heat: var(--bb-semantic-accent-heat);
-  --color-feedback-correct: var(--bb-semantic-feedback-correct);
-  --color-feedback-wrong: var(--bb-semantic-feedback-wrong);
-  --color-answer-a: var(--bb-color-answer-a);
-  --color-answer-b: var(--bb-color-answer-b);
-  --color-answer-c: var(--bb-color-answer-c);
-  --color-answer-d: var(--bb-color-answer-d);
+  --color-bg-base: var(--qc-semantic-bg-base);
+  --color-bg-surface: var(--qc-semantic-bg-surface);
+  --color-bg-raised: var(--qc-semantic-bg-raised);
+  --color-bg-input: var(--qc-semantic-bg-input);
+  --color-border-subtle: var(--qc-semantic-border-subtle);
+  --color-border-strong: var(--qc-semantic-border-strong);
+  --color-border-focus: var(--qc-semantic-border-focus);
+  --color-text-primary: var(--qc-semantic-text-primary);
+  --color-text-secondary: var(--qc-semantic-text-secondary);
+  --color-text-muted: var(--qc-semantic-text-muted);
+  --color-text-on-accent: var(--qc-semantic-text-onAccent);
+  --color-text-on-purple: var(--qc-semantic-text-onPurple);
+  --color-action-primary: var(--qc-semantic-action-primary);
+  --color-action-primary-hover: var(--qc-semantic-action-primaryHover);
+  --color-action-secondary: var(--qc-semantic-action-secondary);
+  --color-action-secondary-hover: var(--qc-semantic-action-secondaryHover);
+  --color-accent-brand: var(--qc-semantic-accent-brand);
+  --color-accent-electric: var(--qc-semantic-accent-electric);
+  --color-accent-highlight: var(--qc-semantic-accent-highlight);
+  --color-accent-heat: var(--qc-semantic-accent-heat);
+  --color-feedback-correct: var(--qc-semantic-feedback-correct);
+  --color-feedback-wrong: var(--qc-semantic-feedback-wrong);
+  --color-answer-a: var(--qc-color-answer-a);
+  --color-answer-b: var(--qc-color-answer-b);
+  --color-answer-c: var(--qc-color-answer-c);
+  --color-answer-d: var(--qc-color-answer-d);
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-display: var(--bb-font-family-display);
-  --font-ui: var(--bb-font-family-ui);
+  --font-display: var(--qc-font-family-display);
+  --font-ui: var(--qc-font-family-ui);
 
-  --radius-sm: var(--bb-radius-sm);
-  --radius-md: var(--bb-radius-md);
-  --radius-lg: var(--bb-radius-lg);
-  --radius-xl: var(--bb-radius-xl);
-  --radius-pill: var(--bb-radius-pill);
+  --radius-sm: var(--qc-radius-sm);
+  --radius-md: var(--qc-radius-md);
+  --radius-lg: var(--qc-radius-lg);
+  --radius-xl: var(--qc-radius-xl);
+  --radius-pill: var(--qc-radius-pill);
 
-  --shadow-card: var(--bb-shadow-card);
-  --shadow-glow-purple: var(--bb-shadow-glowPurple);
-  --shadow-glow-cyan: var(--bb-shadow-glowCyan);
-  --shadow-glow-gold: var(--bb-shadow-glowGold);
-  --shadow-glow-correct: var(--bb-shadow-glowCorrect);
-  --shadow-glow-wrong: var(--bb-shadow-glowWrong);
+  --shadow-card: var(--qc-shadow-card);
+  --shadow-glow-purple: var(--qc-shadow-glowPurple);
+  --shadow-glow-cyan: var(--qc-shadow-glowCyan);
+  --shadow-glow-gold: var(--qc-shadow-glowGold);
+  --shadow-glow-correct: var(--qc-shadow-glowCorrect);
+  --shadow-glow-wrong: var(--qc-shadow-glowWrong);
 
-  --spacing-touch: var(--bb-size-touchMin);
-  --spacing-answer: var(--bb-size-answerTile);
-  --container-content: var(--bb-size-contentMax);
+  --spacing-touch: var(--qc-size-touchMin);
+  --spacing-answer: var(--qc-size-answerTile);
+  --container-content: var(--qc-size-contentMax);
 
-  --ease-standard: var(--bb-motion-easing-standard);
-  --ease-enter: var(--bb-motion-easing-enter);
-  --ease-exit: var(--bb-motion-easing-exit);
-  --ease-pop: var(--bb-motion-easing-pop);
+  --ease-standard: var(--qc-motion-easing-standard);
+  --ease-enter: var(--qc-motion-easing-enter);
+  --ease-exit: var(--qc-motion-easing-exit);
+  --ease-pop: var(--qc-motion-easing-pop);
 }
 
 /* Type scale from the tokens: one class per style, including its tracking. */
 @utility type-display-xl {
-  font: var(--bb-typography-displayXl);
-  letter-spacing: var(--bb-typography-displayXl-tracking);
+  font: var(--qc-typography-displayXl);
+  letter-spacing: var(--qc-typography-displayXl-tracking);
 }
 @utility type-display-l {
-  font: var(--bb-typography-displayL);
-  letter-spacing: var(--bb-typography-displayL-tracking);
+  font: var(--qc-typography-displayL);
+  letter-spacing: var(--qc-typography-displayL-tracking);
 }
 @utility type-display-m {
-  font: var(--bb-typography-displayM);
-  letter-spacing: var(--bb-typography-displayM-tracking);
+  font: var(--qc-typography-displayM);
+  letter-spacing: var(--qc-typography-displayM-tracking);
 }
 @utility type-display-s {
-  font: var(--bb-typography-displayS);
-  letter-spacing: var(--bb-typography-displayS-tracking);
+  font: var(--qc-typography-displayS);
+  letter-spacing: var(--qc-typography-displayS-tracking);
 }
 @utility type-question {
-  font: var(--bb-typography-question);
-  letter-spacing: var(--bb-typography-question-tracking);
+  font: var(--qc-typography-question);
+  letter-spacing: var(--qc-typography-question-tracking);
 }
 @utility type-answer {
-  font: var(--bb-typography-answer);
-  letter-spacing: var(--bb-typography-answer-tracking);
+  font: var(--qc-typography-answer);
+  letter-spacing: var(--qc-typography-answer-tracking);
 }
 @utility type-body {
-  font: var(--bb-typography-body);
-  letter-spacing: var(--bb-typography-body-tracking);
+  font: var(--qc-typography-body);
+  letter-spacing: var(--qc-typography-body-tracking);
 }
 @utility type-body-strong {
-  font: var(--bb-typography-bodyStrong);
-  letter-spacing: var(--bb-typography-bodyStrong-tracking);
+  font: var(--qc-typography-bodyStrong);
+  letter-spacing: var(--qc-typography-bodyStrong-tracking);
 }
 @utility type-label {
-  font: var(--bb-typography-label);
-  letter-spacing: var(--bb-typography-label-tracking);
+  font: var(--qc-typography-label);
+  letter-spacing: var(--qc-typography-label-tracking);
 }
 @utility type-caption {
-  font: var(--bb-typography-caption);
-  letter-spacing: var(--bb-typography-caption-tracking);
+  font: var(--qc-typography-caption);
+  letter-spacing: var(--qc-typography-caption-tracking);
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    background: var(--bb-semantic-bg-base);
+    background: var(--qc-semantic-bg-base);
   }
   body {
     min-height: 100dvh;
-    color: var(--bb-semantic-text-primary);
-    font: var(--bb-typography-body);
+    color: var(--qc-semantic-text-primary);
+    font: var(--qc-typography-body);
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
   :focus-visible {
-    outline: 3px solid var(--bb-semantic-border-focus);
+    outline: 3px solid var(--qc-semantic-border-focus);
     outline-offset: 3px;
   }
 }

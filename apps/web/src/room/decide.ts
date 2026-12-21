@@ -1,4 +1,4 @@
-import type { RoomEvent, RoomSnapshot } from '@brainbrawl/contracts';
+import type { RoomEvent, RoomSnapshot } from '@quizcrown/contracts';
 import type { CopyKey } from '@/copy';
 
 // The room runtime's rules, kept pure so they can be tested without a network (docs/tech/05).
