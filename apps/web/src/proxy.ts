@@ -1,12 +1,17 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
-import { clientEnv } from '@/env';
+import { canonicalOrigin, clientEnv } from '@/env';
+import { canonicalRedirect } from '@/lib/canonical';
 
 /**
- * Keeps the Supabase session cookie fresh (docs/tech/01). Requests without a session cookie pass
+ * Sends production requests on any other address to the public one (ADR-0029), then keeps the
+ * Supabase session cookie fresh (docs/tech/01). Requests without a session cookie pass
  * straight through: most visitors haven't signed in yet, and nothing here needs one.
  */
 export async function proxy(request: NextRequest) {
+  const moved = canonicalRedirect(request.nextUrl, canonicalOrigin());
+  if (moved) return NextResponse.redirect(moved, 308);
+
   if (!request.cookies.getAll().some(({ name }) => name.startsWith('sb-')))
     return NextResponse.next();
 
