@@ -1,0 +1,12 @@
+{
+  "shared": 140,
+  "routes": {
+    "/": 15,
+    "/how-to-play": 6,
+    "/privacy": 6,
+    "/news": 28,
+    "/join/[[...code]]": 63,
+    "/host": 66,
+    "/r/[code]": 165
+  }
+}

@@ -1,12 +1,10 @@
-import { AvatarId, RoomCode } from '@quizcrown/contracts';
+import { AvatarId } from '@quizcrown/contracts';
 import { z } from 'zod';
 
-// What this device remembers (design guide §13.3, §13.1): the last name and avatar, and the
-// room it was last in. Only on the device; validated on the way back in, since storage can hold
-// anything.
+// What this device remembers (design guide §13.3): the last name and avatar. Only on the device;
+// validated on the way back in, since storage can hold anything. The last room is in last-room.ts.
 
 const PROFILE_KEY = 'qc.profile';
-const ROOM_KEY = 'qc.lastRoom';
 
 const Profile = z.object({ nickname: z.string().max(64), avatar: AvatarId });
 export type Profile = z.infer<typeof Profile>;
@@ -32,16 +30,4 @@ function write(key: string, value: unknown) {
 export const loadProfile = () => read(PROFILE_KEY, Profile);
 export const saveProfile = (profile: Profile) => {
   write(PROFILE_KEY, profile);
-};
-
-export const loadLastRoom = () => read(ROOM_KEY, RoomCode);
-export const saveLastRoom = (code: RoomCode) => {
-  write(ROOM_KEY, code);
-};
-export const forgetLastRoom = () => {
-  try {
-    window.localStorage.removeItem(ROOM_KEY);
-  } catch {
-    // Nothing to forget.
-  }
 };

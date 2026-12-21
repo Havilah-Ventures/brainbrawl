@@ -70,3 +70,28 @@ test('a host and two players gather; the host removes one, the other leaves', as
   await expect(players(host)).toHaveText('Players 1 / 30');
   await expect(host.getByRole('button', { name: 'Need 2 players' })).toBeVisible();
 });
+
+// "Back to your game" (design guide §13.1): the home page offers a way back to a live room. Its
+// snapshot code loads only on phones that remember a room, so this checks that lazy path.
+test('a player who goes home is offered their game back, and it is gone once they leave', async ({
+  browser,
+}) => {
+  const host = await phone(browser);
+  const code = await createRoom(host, 'Ada');
+  const sam = await phone(browser);
+  await joinRoom(sam, code, 'Sam', 'code');
+
+  await sam.goto('/');
+  const back = sam.getByRole('link', { name: `Back to your game in ${code}` });
+  await expect(back).toBeVisible();
+  await back.click();
+  await expect(sam).toHaveURL(new RegExp(`/r/${code}$`));
+
+  await sam.getByRole('button', { name: 'Leave room' }).click();
+  await sam
+    .getByRole('dialog', { name: 'Leave this room?' })
+    .getByRole('button', { name: 'Leave' })
+    .click();
+  await sam.waitForURL(/\/$/);
+  await expect(sam.getByRole('link', { name: /Back to your game/ })).toHaveCount(0);
+});

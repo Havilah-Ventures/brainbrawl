@@ -66,6 +66,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: JavaScript budget per page
+        run: pnpm size
+
       - name: Contrast (WCAG AA)
         run: pnpm design:check
 

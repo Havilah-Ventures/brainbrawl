@@ -3,14 +3,14 @@
 import type { CommandError, NewsSource } from '@quizcrown/contracts';
 import { CircleAlert, MailCheck } from 'lucide-react';
 import Link from 'next/link';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import formStyles from '@/components/ui/form.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { t } from '@/copy';
 import { errorText } from '@/features/entry/error-text';
 import { cn } from '@/lib/cn';
-import { ensureSignedIn } from '@/lib/supabase-browser';
+import { preloadWhenIdle } from '@/lib/preload';
 import { joinNewsAction } from './actions';
 import styles from './news.module.css';
 
@@ -42,6 +42,8 @@ export function NewsForm({ source, countries }: NewsFormProps) {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const id = useId();
+  // Fetch Supabase once the page is idle, so the first tap doesn't wait for it.
+  useEffect(() => preloadWhenIdle(() => import('@/lib/supabase-browser')), []);
 
   async function send() {
     if (!EMAIL.test(email.trim())) {
@@ -51,6 +53,8 @@ export function NewsForm({ source, countries }: NewsFormProps) {
     setBusy(true);
     setError(null);
     try {
+      // Supabase loads here, on the first tap, not with the page (bundle budget).
+      const { ensureSignedIn } = await import('@/lib/supabase-browser');
       await ensureSignedIn();
       const result = await joinNewsAction({
         email,

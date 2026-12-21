@@ -97,6 +97,7 @@ Root `package.json`, so every command is `pnpm <name>` from the repo root.
 | `seed:build` | Validate the question JSON and regenerate `seed.sql` |
 | `design:build` · `design:check` | Regenerate the design guide's generated files; run the contrast check |
 | `design:sync` | Copy tokens (typography converted to `rem`), avatars, the avatar id list and brand assets into the app |
+| `size` | After `build`: the gzipped JavaScript each page loads on arrival, against its budget in `apps/web/bundle-budget.json` (see [JavaScript budget](#javascript-budget)) |
 | `e2e` | Playwright against local Supabase: starts the dev server on port 3005 (or reuses one) locally; CI runs the production build |
 
 `CLAUDE.md`'s Commands section gets this table when Phase 0 lands.
@@ -108,7 +109,8 @@ One workflow, `.github/workflows/ci.yml`, on every pull request and every push t
 ```
             ┌────────────── static (≈ 3 min) ──────────────┐
 PR / push ─►│ install · format · lint · typecheck · unit    │
-            │ design:sync drift · contrast · secret scan   │
+            │ design:sync drift · build · size · contrast  │
+            │ secret scan                                  │
             └───────────────┬──────────────────────────────┘
                             ▼
             ┌──────── database (≈ 8 min) ──────────┐
@@ -122,11 +124,35 @@ PR / push ─►│ install · format · lint · typecheck · unit    │
 - **Scripts in TypeScript** (the seed builder) run directly on Node 26 with type stripping, so `contracts` imports carry `.ts` extensions and every package sets `erasableSyntaxOnly`.
 - **End-to-end** runs as the last steps of the database job, against the stack it already started, which saves a second `supabase start` (about 3 minutes). It uploads the Playwright report, trace and video only when a test fails.
 - **Docs-only changes** (only `docs/**` or `*.md`) skip the database job through path filters, so a typo fix costs about 3 minutes.
+- **JavaScript budget:** `static` runs `pnpm size` after the build and fails if any page is over its budget.
 - **Concurrency:** a new push cancels the running workflow for the same branch.
 - **Secret scan:** gitleaks (MIT licence, run as a plain binary) checks the diff. The `gitleaks-action` wrapper needs a licence for organisation repos, so it isn't used.
 - **Action pinning:** third-party actions are pinned to a commit SHA, not a tag, so a moved tag can't change what runs.
 
 The release workflow is described in [Environments and secrets](03-environments-and-secrets.md#release-flow).
+
+## JavaScript budget
+
+Cheap phones on slow 4G are the target (CLAUDE.md), so every page has a budget for the JavaScript it loads on arrival, gzipped, as a modern browser sees it. `pnpm size` reads it from the build (`apps/web/scripts/bundle-budget.ts`):
+
+- **Shared:** what every page loads: React, Next's router and the root layout, about 134 KB. It changes only when Next, React or the layout do.
+- **Per page:** what a page adds on top. The `noModule` polyfills are left out, since modern browsers never run them, and so are chunks loaded later with `import()`.
+
+| Page | Budget (KB, gzipped) | Measured 2026-12-21 |
+|---|---|---|
+| Shared | 140 | 134.1 |
+| `/` | 15 | 11.2 |
+| `/how-to-play`, `/privacy` | 6 | 4.3 |
+| `/news` | 28 | 24.1 |
+| `/join` | 63 | 57.5 |
+| `/host` | 66 | 60.6 |
+| `/r/[code]` | 165 | 154.3 |
+
+Keeping pages small:
+
+- **Load what a tap needs when the tap comes.** Supabase (about 70 KB) is fetched with `import()` when the browser is idle (`preloadWhenIdle`) or on the first tap, never with the page. The home page loads the snapshot code only when the device remembers a room.
+- **No Zod where a page doesn't validate.** A Zod schema runs when its file loads, so importing one value from such a file brings all of Zod (about 30 KB). Small, Zod-free entry points exist for those cases: `@quizcrown/contracts/room-code`, `/regions` and `/bank`.
+- **Raising a budget** is a decision in the PR that needs it, with the reason and the new measurement in its description.
 
 ## Dependency hygiene
 

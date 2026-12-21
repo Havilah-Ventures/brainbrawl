@@ -48,7 +48,7 @@ Rules today:
 - explanations and the points breakdown, awards, taken avatars locking;
 - keys 1–4 answer A–D;
 - answer shapes: A hexagon, B star, C circle, D diamond;
-- no console errors; the home page at about 32 KB.
+- no console errors; the home page's own JavaScript under 15 KB gzipped (145 KB on first load with React and Next), with every page in its budget (`pnpm size`).
 
 **Visual references:**
 - The design guide is the source for screens and tokens.
@@ -180,6 +180,7 @@ Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by 
 | `pnpm db:reset` / `pnpm db:test` | Rebuild the local database from migrations and seed / pgTAP tests, the integration tests in `supabase/integration`, and the web app's command tests (`*.db.test.ts`) |
 | `pnpm db:new <name>` / `pnpm db:types` | New migration / regenerate `apps/web/src/server/database.types.ts` |
 | `pnpm e2e` | Playwright against local Supabase (`pnpm db:start` first); starts the dev server on port 3005, or reuses one. First run: `pnpm --filter @quizcrown/web exec playwright install chromium` |
+| `pnpm size` | After `pnpm build`: each page's JavaScript against its budget in `apps/web/bundle-budget.json`; CI fails if one is over |
 | `pnpm seed:build` | Validate `supabase/seed/questions/*.json` and regenerate `seed.sql`; commit the result |
 
 The full planned list is in `docs/tech/02-tooling-and-ci.md#scripts`; add rows here as they land.

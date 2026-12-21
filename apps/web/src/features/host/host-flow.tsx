@@ -2,15 +2,16 @@
 
 import type { CommandError, GameSettings } from '@quizcrown/contracts';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { t } from '@/copy';
 import { createRoomAction } from '@/features/entry/actions';
 import { errorText } from '@/features/entry/error-text';
 import { pickAvatar } from '@/features/entry/pick-avatar';
 import { PlayerSetup, type PlayerChoice } from '@/features/entry/player-setup';
-import { loadProfile, saveLastRoom, saveProfile } from '@/features/entry/profile';
+import { saveLastRoom } from '@/features/entry/last-room';
+import { loadProfile, saveProfile } from '@/features/entry/profile';
 import { referralFrom } from '@/lib/invite';
-import { ensureSignedIn } from '@/lib/supabase-browser';
+import { preloadWhenIdle } from '@/lib/preload';
 import { useMounted } from '@/lib/use-mounted';
 import type { SettingsOptions } from '@/server/ruleset';
 import { HostSetup } from './host-setup';
@@ -30,12 +31,16 @@ function HostSteps({ options }: { options: SettingsOptions }) {
   const [settings, setSettings] = useState<GameSettings>(options.defaults);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<CommandError | null>(null);
+  // Fetch Supabase once the page is idle, so the first tap doesn't wait for it.
+  useEffect(() => preloadWhenIdle(() => import('@/lib/supabase-browser')), []);
 
   async function open() {
     if (!player) return;
     setBusy(true);
     setError(null);
     try {
+      // Supabase loads here, on the first tap, not with the page (bundle budget).
+      const { ensureSignedIn } = await import('@/lib/supabase-browser');
       await ensureSignedIn();
       // A guest arriving from a game's end screen (/host?via=room), read here so the page stays static.
       const via = referralFrom(window.location.search);

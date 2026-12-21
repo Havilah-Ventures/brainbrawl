@@ -26,7 +26,7 @@ import { Toaster, useToasts } from '@/components/ui/toaster';
 import { t } from '@/copy';
 import { errorText } from '@/features/entry/error-text';
 import { MAX_PLAYERS, MIN_PLAYERS } from '@/features/entry/limits';
-import { forgetLastRoom } from '@/features/entry/profile';
+import { forgetLastRoom } from '@/features/entry/last-room';
 import { GameScreen } from '@/features/game/game-screen';
 import { HostSetup } from '@/features/host/host-setup';
 import { cn } from '@/lib/cn';
