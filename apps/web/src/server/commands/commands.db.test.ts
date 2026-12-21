@@ -11,6 +11,7 @@ import type { Database } from '../database.types';
 import type { CommandContext } from './context';
 import { createRoom } from './create-room';
 import { submitFeedback } from './feedback';
+import { joinNews } from './join-news';
 import { closeRound, startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
 import { checkHost, leaveRoom, removePlayer, updateSettings, voteRematch } from './lobby';
@@ -45,7 +46,7 @@ async function player(): Promise<CommandContext> {
   });
   if (error) throw error;
   users.push(data.user.id);
-  return { db, userId: data.user.id, ipHash: randomUUID() };
+  return { db, userId: data.user.id, ipHash: randomUUID(), hash: (value) => `test:${value}` };
 }
 
 const settings = {
@@ -698,5 +699,56 @@ describe('analytics events (ADR-0025)', () => {
         via: 'ad',
       }),
     ).toEqual({ ok: false, error: 'state.error.title' });
+  });
+});
+
+describe('mailing list (ADR-0019)', () => {
+  const address = `news-${randomUUID()}@example.com`;
+  const sign = { adult: true, consent: true, source: 'results' } as const;
+  afterAll(async () => {
+    await db.from('mailing_list').delete().like('email', 'news-%@example.com');
+  });
+
+  it('stores the address with no player attached, and answers the same the second time', async () => {
+    const someone = await player();
+    const first = await joinNews(someone, { ...sign, email: address.toUpperCase(), country: 'BR' });
+    const again = await joinNews(someone, { ...sign, email: address, source: 'home' });
+    expect([first, again]).toEqual([
+      { ok: true, value: null },
+      { ok: true, value: null },
+    ]);
+    const { data } = await db.from('mailing_list').select('*').eq('email', address);
+    expect(data).toHaveLength(1);
+    expect(data?.[0]).toMatchObject({ country: 'BR', consent_version: 'v1', source: 'results' });
+    expect(JSON.stringify(data)).not.toContain(someone.userId);
+  });
+
+  it('tells a bot nothing and stores nothing', async () => {
+    const bot = `news-${randomUUID()}@example.com`;
+    expect(await joinNews(await player(), { ...sign, email: bot, website: 'spam' })).toEqual({
+      ok: true,
+      value: null,
+    });
+    const { count } = await db
+      .from('mailing_list')
+      .select('*', { count: 'exact', head: true })
+      .eq('email', bot);
+    expect(count).toBe(0);
+  });
+
+  it('refuses input the form never sends', async () => {
+    const someone = await player();
+    const refused = { ok: false, error: 'state.error.title' };
+    expect(await joinNews(someone, { ...sign, email: address, adult: false })).toEqual(refused);
+    expect(await joinNews(someone, { ...sign, email: address, country: 'XX' })).toEqual(refused);
+  });
+
+  it('limits sign-ups from one player', async () => {
+    const someone = await player();
+    const results = [];
+    for (let i = 0; i < 6; i++) {
+      results.push(await joinNews(someone, { ...sign, email: `news-${randomUUID()}@example.com` }));
+    }
+    expect(results.at(-1)).toEqual({ ok: false, error: 'join.error.rateLimited' });
   });
 });

@@ -49,7 +49,7 @@ export const en = {
     "Quiz Crown is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
   'privacy.keep.title': 'What we keep',
   'privacy.keep.body':
-    "Your nickname and avatar, your answers and scores, and when you played. With each game we also note your browser's language, your country (two letters, worked out by Vercel from your connection) and whether you came from an invite link, a QR code or the share button. We never ask for your real name, email, exact location or contacts, and our database never stores your IP address.",
+    "Your nickname and avatar, your answers and scores, and when you played. With each game we also note your browser's language, your country (two letters, worked out by Vercel from your connection) and whether you came from an invite link, a QR code or the share button. To play, we never ask for your real name, email, exact location or contacts, and our database never stores your IP address.",
   'privacy.feedback.title': 'Your feedback',
   'privacy.feedback.body':
     'If you rate a game, we keep your rating and anything you type. Only the Quiz Crown team reads it. Please leave out real names and personal details.',
@@ -70,8 +70,31 @@ export const en = {
     'Everyone plays as a guest. Nicknames are checked for rude words, and the host can remove a player. There is no chat.',
   'privacy.ask.title': 'Questions or deleting sooner',
   'privacy.ask.body':
-    "Ask the person who invited you to the game, and they'll pass it on to us. We'll delete your data sooner if you ask.",
+    "Quiz Crown is made by Havilah Technologies LLC. Email us with any question, or to have your data or your email address deleted sooner, and we'll do it within 30 days. You can also ask the person who invited you to a game to pass it on.",
+  'privacy.ask.link': 'info@havilahtec.com',
+  'privacy.news.title': 'News by email',
+  'privacy.news.body':
+    "Adults can join our mailing list. We keep your email, your country if you choose one, when you signed up and the wording you agreed to. It's kept apart from your games, and we never share or sell it. We haven't sent any emails yet; when we do, each one will have a link to leave, and leaving deletes your address straight away. The list isn't cleared after 30 days, because you asked to hear from us. Under 18? Please don't sign up: we delete any address we learn belongs to a child.",
+  'privacy.news.link': 'Get news',
   'home.resume': 'Back to your game in {code}',
+  'home.news': 'Get news',
+
+  'news.title': 'Get news',
+  'news.lead': 'Be the first to hear about new features, the Daily and events. For adults only.',
+  'news.email': 'Email',
+  'news.emailInvalid': 'Check your email address.',
+  'news.country': 'Country (optional)',
+  'news.countryNone': 'Choose a country',
+  'news.trap': 'Leave this empty',
+  'news.adult': "I'm 18 or over",
+  'news.consent':
+    'Send me news about Quiz Crown: new features, the Daily and events. I can unsubscribe at any time.',
+  'news.minors': 'Under 18? Ask a parent to sign up for the family.',
+  'news.submit': 'Sign me up',
+  'news.private': 'Kept apart from your games. Never shared.',
+  'news.done.title': "You're on the list",
+  'news.done.body': "We'll email you when there's news. Every email has a link to leave.",
+  'news.done.home': 'Back to Quiz Crown',
 
   'common.back': 'Back',
   'common.tryAgain': 'Try again',
@@ -305,6 +328,7 @@ export const en = {
   'final.rematch.waiting': 'Waiting for {host} to start the rematch',
   'final.hostOwn': 'Host your own game',
   'final.leave': 'Leave',
+  'final.news': 'Get Quiz Crown news by email',
   'final.share': 'Share',
   'final.shareFailed': "Couldn't make the result card. Try again.",
   'feedback.title': 'Quick question',

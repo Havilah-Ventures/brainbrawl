@@ -48,6 +48,7 @@ erDiagram
 | `game_events` | Something that happened | Every write function, append-only |
 | `metrics_daily` | Day of anonymous totals | Nightly roll-up |
 | `rate_limits` | Key and time window | `hit_rate_limit` ([security](06-security-model.md#rate-limits)) |
+| `mailing_list` | Adult who asked for news (ADR-0019), not linked to any player | `join_mailing_list` |
 
 ## Content
 
@@ -310,6 +311,23 @@ create table game_feedback (
 ```
 
 The three questions after every game ([Playtest 1](../playtest/playtest-1.md)): how fun it was, whether they'd play again with this group, and an optional moment. Only the team reads it; players never see each other's ratings. Sending again replaces the rating. It goes with the room after 30 days, like everything else in it.
+
+### `mailing_list`
+
+```sql
+create table mailing_list (
+  email             text primary key,       -- lowercased, at most 254 characters
+  country           text,                   -- ISO code, optional
+  consent_version   text not null,          -- the wording agreed to: v1, v2…
+  source            text not null check (source in ('home', 'privacy', 'results')),
+  signed_up_at      timestamptz not null default now(),
+  consented_at      timestamptz not null default now(),
+  confirmed_at      timestamptz,            -- set by the confirmation email (step 2)
+  unsubscribe_token uuid not null unique default gen_random_uuid()
+);
+```
+
+The opt-in mailing list ([ADR-0019](../adr/0019-tester-mailing-list.md)), kept apart from play: no user id, nickname, room or game is stored with an address, and nothing joins it to the game tables. Signing up again updates the consent and keeps the first source and date. The 30-day clean-up doesn't touch it; step 2 (sending, after a domain and a provider are approved) adds the confirmation email and deletes addresses not confirmed within 30 days. `metrics.mailing_list_signups` counts sign-ups per day and source, with no addresses. The owner exports the list as CSV from the SQL editor.
 
 ## Event log
 

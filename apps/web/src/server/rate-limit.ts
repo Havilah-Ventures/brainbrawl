@@ -16,6 +16,7 @@ export const LIMITS = {
   join: { user: [20, 600], ip: [150, 600] }, // a 30-player room on one Wi-Fi (ADR-0018)
   nicknameRejected: { user: [10, 600] },
   command: { user: [120, 60], ip: [600, 60] },
+  news: { user: [5, 3600], ip: [30, 3600] }, // the mailing list (ADR-0019)
 } as const satisfies Record<string, Limits>;
 
 export type LimitName = keyof typeof LIMITS;
@@ -23,6 +24,20 @@ export type LimitName = keyof typeof LIMITS;
 /** HMAC of the address with the server's secret: stable for counting, useless if leaked. */
 export function hashIp(ip: string, secret: string): string {
   return createHmac('sha256', secret).update(ip).digest('base64url').slice(0, 22);
+}
+
+/** Sign-ups for one address a day: nobody can flood someone else's inbox later (ADR-0019). */
+export const NEWS_ADDRESS_LIMIT: Limit = [3, 86_400];
+
+/** Counts one hit for one key, such as the keyed hash of an email address; true when over. */
+export async function overKeyLimit(db: Db, key: string, [hits, seconds]: Limit): Promise<boolean> {
+  const { data, error } = await db.rpc('hit_rate_limit', {
+    p_key: key,
+    p_limit: hits,
+    p_window_seconds: seconds,
+  });
+  if (error) throw new Error(`hit_rate_limit failed: ${error.message}`);
+  return data;
 }
 
 /** Counts one hit for the user and their IP; true when either is over its limit. */

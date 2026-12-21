@@ -408,9 +408,9 @@ Home ─┬─ Create ─► Player setup (host) ─► Host setup ─► Lobby 
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 
 - **Purpose:** start or join a game in one tap.
-- **Layout:** logo lockup and tagline → avatar crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy).
+- **Layout:** logo lockup and tagline → avatar crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy · Get news).
 - **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
-- **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–30 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.resume` "Back to your game in {code}"
+- **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–30 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.news` "Get news" · `home.resume` "Back to your game in {code}"
 
 ### 1b. How to play
 No mockup: built from the step-card and button components (approved with the copy on 2026-12-18).
@@ -424,9 +424,20 @@ No mockup: built from the step-card and button components (approved with the cop
 No mockup: built from the step-card styles, like How to play (Playtest 1, 2026-12-18).
 
 - **Purpose:** what we keep, who sees it and when it's deleted, in plain words, before anyone outside the family plays (ADR-0009).
-- **Layout:** header with back to Home → one intro line → eight short sections, each a card with a title and one or two sentences → the date it was last updated.
+- **Layout:** header with back to Home → one intro line → nine short sections (*News by email* links to Get news; *Questions or deleting sooner* names Havilah Technologies LLC and links to info@havilahtec.com), each a card with a title and one or two sentences → the date it was last updated.
 - **Rules:** every sentence must stay true of the running app. Change the copy in the same PR as any change to what we keep or for how long. A legal review comes before any commercial launch (ADR-0009).
-- **Copy:** `privacy.title` "Privacy" · `privacy.intro` · `privacy.{keep,feedback,room,delete,phone,services,kids,ask}.title` "What we keep", "Your feedback", "Who sees what", "How long we keep it", "On your phone", "Who runs it", "Kids", "Questions or deleting sooner" · the same keys with `.body` · `privacy.updated`
+- **Copy:** `privacy.title` "Privacy" · `privacy.intro` · `privacy.{keep,feedback,room,delete,phone,news,services,kids,ask}.title` "What we keep", "Your feedback", "Who sees what", "How long we keep it", "On your phone", "News by email", "Who runs it", "Kids", "Questions or deleting sooner" · the same keys with `.body` · `privacy.news.link` "Get news" · `privacy.ask.link` "info@havilahtec.com" (a mailto link; the contact for questions and deletions, ADR-0019) · `privacy.updated`
+
+### 1d. Get news
+No mockup: built from the form components (ADR-0019, approved with the copy on 2026-12-21).
+
+- **Purpose:** adults join the mailing list, apart from play. Nothing in a game asks for it.
+- **Reached from:** the home fine print (`/news?from=home`), the *News by email* card on Privacy (`?from=privacy`) and a quiet text link on Final results (`?from=results`). The source is stored with the sign-up.
+- **Layout:** header with back to Home → one lead line → *Email* → *Country (optional)*, every country by name → two tick rows, *I'm 18 or over* and the consent → the under-18 line → *Sign me up* (gold, enabled once both are ticked and an email is typed) → the privacy line.
+- **Done:** a mail-and-tick icon, *You're on the list* and one line, then *Back to Quiz Crown*. The same whether the address was new or already there, so nobody learns who signed up.
+- **Rules:** adults only; no name; the consent wording is versioned (`v1`), and changing it means a new version. A hidden field catches bots. Each tick row is the label, at least 44 px high.
+- **Errors:** `news.emailInvalid` "Check your email address." under the field · `join.error.rateLimited` · `state.error.title`
+- **Copy:** `news.title` "Get news" · `news.lead` "Be the first to hear about new features, the Daily and events. For adults only." · `news.email` "Email" · `news.country` "Country (optional)" · `news.countryNone` "Choose a country" · `news.adult` "I'm 18 or over" · `news.consent` "Send me news about Quiz Crown: new features, the Daily and events. I can unsubscribe at any time." · `news.minors` "Under 18? Ask a parent to sign up for the family." · `news.submit` "Sign me up" · `news.private` "Kept apart from your games. Never shared." · `news.done.title` "You're on the list" · `news.done.body` "We'll email you when there's news. Every email has a link to leave." · `news.done.home` "Back to Quiz Crown" · `news.trap` (the hidden field's label)
 
 ### 2. Join
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
@@ -509,13 +520,13 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 
 - **Your card:** place ("2nd of 8"), a one-line reaction ("So close. 1,730 behind Zara." / "Champion!" / "Great game!"), then points · correct · best streak.
-- **Order (Phase A B6, ADR-0028):** your card, then the rematch vote, then *Host your own game* (guests only), then Share / Leave, then the standings, then the rating. On a 390 × 700 phone *Rematch* and *Host your own game* are on screen without scrolling.
+- **Order (Phase A B6, ADR-0028):** your card, then the rematch vote, then *Host your own game* (guests only), then Share / Leave, then a quiet *Get Quiz Crown news by email* link for everyone (ADR-0019), then the standings, then the rating. On a 390 × 700 phone *Rematch* and *Host your own game* are on screen without scrolling.
 - **Host your own game (ADR-0028, every room recruits):** for guests, never the host. A full-width secondary link with the crown icon, to `/host?via=room`: the remembered name and avatar are filled in, so it's two taps to their own room. No leave dialog; they stay a member of this room, so the rematch still works if they come back. The room it opens is recorded with referral `room` (ADR-0025). *Play today's Daily* goes under it once the Daily exists (Phase B).
 - **Standings:** top 4, plus "See all {n}".
 - **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The host's primary button reads *Start rematch ({n} ready)*, with *Change settings* beside it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
 - **Feedback (Playtest 1):** under the standings, for everyone who played, a quiet card: *How fun was that?* (1–5, "Meh" to "Loved it") and *Would you play again with this group?* (Yes / No). The two taps send it. *Add a comment* opens an optional *What was the best or worst moment?* (280 characters, with a hint to leave out real names); once it's open, *Send* waits for the first two answers. The card then becomes a one-line thank-you.
 - **Share:** a 1080 × 1350 PNG drawn in the browser from the same tokens: the champion, the top 4 with avatars and scores, the sharer's row ringed, and the game's length and categories. Nicknames, avatars and scores only (ADR-0009). Shared through the Web Share API, with download as the fallback.
-- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.hostOwn` "Host your own game" · `final.share` "Share" · `final.leave` "Leave" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make Quiz Crown better." · `feedback.private` "Only the Quiz Crown team reads this."
+- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.hostOwn` "Host your own game" · `final.share` "Share" · `final.leave` "Leave" · `final.news` "Get Quiz Crown news by email" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make Quiz Crown better." · `feedback.private` "Only the Quiz Crown team reads this."
 
 ### 14. System states
 Mockup: [`states.html`](mockups/states.html)

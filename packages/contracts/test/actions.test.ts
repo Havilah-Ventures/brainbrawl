@@ -3,6 +3,7 @@ import {
   CloseRoundInput,
   CommandError,
   CreateRoomInput,
+  JoinNewsInput,
   JoinRoomInput,
   RemovePlayerInput,
   SubmitAnswerInput,
@@ -92,5 +93,34 @@ describe('game inputs', () => {
     expect(parse({ fun: 6, playAgain: true }).success).toBe(false);
     expect(parse({ fun: 4 }).success).toBe(false);
     expect(parse({ fun: 4, playAgain: true, playerId: gameId }).success).toBe(false);
+  });
+});
+
+describe('JoinNewsInput', () => {
+  const base = { email: 'sam@example.com', adult: true, consent: true, source: 'home' };
+
+  it('normalises the address and defaults the optional fields', () => {
+    const parsed = JoinNewsInput.parse({ ...base, email: '  Sam@Example.COM ' });
+    expect(parsed).toEqual({ ...base, country: null, website: '' });
+  });
+
+  it('keeps a country code and the hidden field as sent', () => {
+    const parsed = JoinNewsInput.parse({ ...base, country: 'GH', website: 'x' });
+    expect([parsed.country, parsed.website]).toEqual(['GH', 'x']);
+  });
+
+  it('needs both ticks, a real address and a known source', () => {
+    expect(JoinNewsInput.safeParse({ ...base, adult: false }).success).toBe(false);
+    expect(JoinNewsInput.safeParse({ ...base, consent: false }).success).toBe(false);
+    expect(JoinNewsInput.safeParse({ ...base, email: 'not-an-email' }).success).toBe(false);
+    expect(JoinNewsInput.safeParse({ ...base, email: `${'a'.repeat(250)}@x.io` }).success).toBe(
+      false,
+    );
+    expect(JoinNewsInput.safeParse({ ...base, source: 'game' }).success).toBe(false);
+    expect(JoinNewsInput.safeParse({ ...base, country: 'gh' }).success).toBe(false);
+  });
+
+  it('refuses anything else, such as a player id', () => {
+    expect(JoinNewsInput.safeParse({ ...base, userId: 'abc' }).success).toBe(false);
   });
 });
