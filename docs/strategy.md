@@ -1,66 +1,83 @@
-# BrainBrawl — Product & Technical Strategy
+# Quiz Crown: product and technical strategy
 
-> **Think Fast. Play Smart. Beat Your People.**
+> **Know more. Win the crown.**
 
 | | |
 |---|---|
-| Status | Approved direction. Design and the detailed technical plan still need approval before implementation |
-| Last updated | 2026-12-17 |
+| Status | Approved direction, being revised for Quiz Crown ([ADR-0022](adr/0022-rename-to-quiz-crown.md), [ADR-0023](adr/0023-daily-first-strategy.md)) |
+| Last updated | 2026-12-21 |
+| Formerly | BrainBrawl (the name is taken) |
 | Decisions | [`docs/adr/`](adr/README.md) |
 
 ---
 
 ## 1. What we are building
 
-BrainBrawl is a multiplayer trivia **party game** for families and friends. One person creates a room and shares a six-character code. The host signs in once; everyone else joins from their own phone with no install and no account, and plays a fast, timed, game-show-style match.
+**Quiz Crown is the daily trivia game the whole world plays, and the party game your friends join in ten seconds.**
 
-> "I'm bored. Let's start a BrainBrawl. Everybody grab your phone."
+- **Every day,** everyone on Earth plays the same 7-question Daily, keeps a streak, sees how rare their knowledge is ("Only 18% got this") and shares a spoiler-free result ([ADR-0024](adr/0024-daily-challenge.md)).
+- **Any time,** a host opens a room and up to 30 people join from their phones with a code: no app, no sign-up, a fast game-show match.
+- **For anyone, anywhere.** Content, language and fairness work for a room on any continent, never for one country by default.
 
-**Long-term vision:** a social trivia platform with themed arenas, game modes, personalized avatars, an AI question engine that learns what players enjoy, and eventually native apps and a 3D arena (the "Trivia Nexus" vision).
+**The bet:** curiosity drives retention. Every question should leave players wanting to know more and wanting to come back tomorrow.
 
-**First release goal:** a Classic Brawl match that people **voluntarily ask to play again**.
+**The standard:** world-class. Every feature is benchmarked against the best game that does something similar (Wordle, Duolingo, Kahoot, Jackbox, Trivia Crack) and must beat it on the moment it's built for.
+
+### Product pillars
+Every feature serves at least one ([ADR-0023](adr/0023-daily-first-strategy.md)):
+1. **Daily habit:** a reason to open the game every day, alone.
+2. **Instant party:** a room anyone can join in seconds.
+3. **Curiosity:** surprising facts, world statistics, "go deeper" moments.
+4. **Fair for the world:** questions, units and language that work for any room on Earth.
+5. **Crown-worthy polish:** a premium game show, never a web form.
+
+### Non-goals
+- No cash prizes, wagering or real-money rewards.
+- No pay-to-win.
+- No mandatory player accounts.
+- No personal data from players beyond what an optional account needs.
 
 ## 2. Guiding principles
 
-1. **Fun beats infrastructure.** Every early decision serves the first playable match. We build only what the current phase needs.
-2. **Architect for the long run, build for now.** Boundaries (engine, contracts, data model) are designed for the full vision. Their implementations stay minimal until a feature needs more.
+1. **Evidence before expansion.** Each phase has a gate. The next phase's big work starts only when the data says so.
+2. **Architect for the long run, build for now.** Boundaries (engine, contracts, data model) are designed for the full vision; implementations stay minimal until a feature needs more.
 3. **The server is authoritative.** The browser never decides timing, correctness or scores.
-4. **One source of truth per concern.** Rules live in the game engine, durable state in Postgres, and delivery in Realtime. Nothing is implemented twice.
-5. **AI improves the game but is never part of live gameplay.** Questions are generated, verified and human-approved ahead of time.
-6. **Safe by default for families.** Collect minimal data, filter nicknames, no child accounts, no public profiles.
-7. **Spend discipline.** $40/month total tooling budget, including Claude Pro. No new paid service without approval.
-8. **Industry-standard workflow.** PR-based work, CI checks, tests on game rules, ADRs for decisions, and migrations in git.
+4. **One source of truth per concern.** Rules live in the game engine, durable state in Postgres, and delivery in Realtime.
+5. **AI helps make content but is never part of live gameplay.** Humans approve every question.
+6. **Safe by default for families.** Minimal data, filtered nicknames, no public profiles; players are guests.
+7. **Spend discipline.** $40/month until revenue or investment changes it. No new paid service without approval.
+8. **Industry-standard workflow.** PRs, CI, tests on every rule, ADRs for decisions, migrations in git.
 
-## 3. Phased roadmap
+<a id="3-phased-roadmap"></a>
 
-| Phase | Name | Scope | Exit criterion |
-|---|---|---|---|
-| **0** | Product foundation | Repo protections ([ADR-0014](adr/0014-public-repository-for-now.md)), monorepo skeleton, Next.js, Supabase (local + hosted), design system, game-engine package with tests, basic CI | App runs locally and in CI. Design approved |
-| **1** | **Classic Brawl** *(highest priority)* | Room codes, host accounts (13+, [ADR-0015](adr/0015-host-accounts.md)), guest join, lobby with presence, 2–30 players ([ADR-0018](adr/0018-larger-rooms-and-more-brawlers.md)), 36 preset avatars, synchronized timed questions, server scoring, live leaderboard, podium, awards, rematch, about 200 curated questions (about 60 in General Knowledge), Maths and Words categories ([ADR-0016](adr/0016-school-subject-categories.md)), How to play | 4–8 real people complete a game on their own phones and ask for a rematch |
-| **2** | AI question engine | OpenAI generation, grounded verification, dedupe, moderation, mandatory human approval | A reviewed, sourced question bank grows without hand-writing |
-| **3** | Identity & personalization | Player accounts (guest-to-account upgrade), game history, avatar builder, photo uploads (with full privacy/consent design) | Returning players keep their identity and stats |
-| **4** | Modes & arenas | Chaos Mode, Family Face-Off, Daily Brawl, Category Wars, extra arenas, spectators | Measurable lift in repeat play |
-| **5** | Commercial expansion | Monetization, native mobile app, dedicated room servers if needed, 3D arena | Sustainable revenue |
+## 3. Roadmap
 
-Phases are milestones, not calendar dates. The quality bar (RLS, server authority, tests, polished design) means Phase 1 takes longer than a weekend.
+Four phases, two gates. The full table is in [ADR-0023](adr/0023-daily-first-strategy.md). Every feature, its benchmark and its phase are listed in [`docs/product/feature-specs.md`](product/feature-specs.md); the Phase A bug list is in [`docs/product/phase-a.md`](product/phase-a.md).
 
-## 4. Product scope: Phase 1 (Classic Brawl)
+| Phase | Scope | Gate |
+|---|---|---|
+| **A · Fix and rebrand** | Playtest bug fixes, link previews, the Quiz Crown rename, analytics events, mailing list | A clean playtest on phone and desktop |
+| **B · Daily and world stats** | Daily challenge, world answer stats, calibrated difficulty, streaks, share grid, content standard | **Habit proven:** players return the next day without reminders |
+| **C · Curiosity and reach** | Go deeper and fact collection, challenge links, knowledge profile, host accounts, Crews, translation layer | Shares bring new players; Daily players host rooms |
+| **D · Monetise** | TV / big-screen mode, Pro plan, first new languages | **Ready to raise:** real retention and first paying hosts |
+| **Later** | Creator and AI packs, modes and power-ups, schools and events, Maths and Words | |
 
-**In scope:**
-- Home: Create game, Join game, How to play
-- Host accounts: email one-time code, hosts 13+ (or the country's higher age of digital consent), players stay guests ([ADR-0015](adr/0015-host-accounts.md))
-- Setup: categories (mixable), difficulty, question count, time per question, family-friendly toggle
-- Six-character room codes and QR join
-- Guest entry: nickname (filtered) and preset avatar
-- Waiting room with live presence; host can remove players; host starts
-- 10 questions by default, 20 s each, four options, answer locking, "X of Y answered" indicator
-- Server-side scoring with speed bonus and streaks ([ADR-0005](adr/0005-scoring-ruleset.md))
-- Round reveal with score animation and live leaderboard
-- Final podium, awards (Brainiac, Speed Demon, Comeback King, Unlucky Genius), rematch, shareable result card
-- Late-join and reconnect handling
-- 11 live categories: General Knowledge, Sports, Music, Movies & TV, Science, Tech & Innovation, Geography, History, Civics & World, Faith & Beliefs, Fun & Weird ([ADR-0017](adr/0017-faith-civics-tech-categories.md)); Maths and Words are designed but paused ([ADR-0016](adr/0016-school-subject-categories.md))
+What's already built (formerly "Phase 1, Classic Brawl") is the foundation every phase stands on: rooms of 2–30, 36 avatars, server-timed questions, `classic@v1` scoring, live leaderboard, podium, awards, rematch, reconnect and late join, sound styles, 11 categories and 1,303 questions.
 
-**Out of scope until a later phase:** player accounts, photo uploads, avatar builder, AI generation, extra modes and arenas, spectators, chat, matchmaking, payments, native apps, 3D.
+<a id="4-product-scope-phase-1-classic-brawl"></a>
+
+## 4. Current scope: Phases A and B
+
+**In scope now:**
+- The playtest fixes: link previews, award cards, the first leaderboard, a 1–2 player podium, rematch before feedback, home-screen icons.
+- The rename to Quiz Crown ([ADR-0022](adr/0022-rename-to-quiz-crown.md)).
+- The opt-in mailing list ([ADR-0019](adr/0019-tester-mailing-list.md)).
+- Analytics events and world answer stats ([ADR-0025](adr/0025-answer-stats-and-analytics.md)).
+- The content standard and an audit of the bank ([ADR-0026](adr/0026-content-standard.md)).
+- The Daily challenge ([ADR-0024](adr/0024-daily-challenge.md)).
+- The translation layer, English only ([ADR-0027](adr/0027-translation-layer.md)).
+
+**Out of scope until their phase, each with its own ADR first:** optional player accounts, payments and Pro, ads, TV mode, uploads, creator and AI packs, power-ups, chat, matchmaking with strangers, native apps, 3D.
 
 ## 5. Architecture overview
 
@@ -140,26 +157,33 @@ Total: **$40/month, including Claude Pro.** ([ADR-0011](adr/0011-cost-policy.md)
 - After every milestone: run the app, type-check, lint, test, fix, and report.
 - Details: [ADR-0013](adr/0013-quality-gates-and-observability.md).
 
-## 10. Success metrics (hypotheses)
+## 10. Success metrics
 
-| Metric | Initial target |
+Built in from the first Daily ([ADR-0025](adr/0025-answer-stats-and-analytics.md)). These are the numbers investors and buyers ask for.
+
+| Metric | Why it matters |
 |---|---|
-| Games completed / started | 80%+ |
-| Players per room | 4+ |
-| Average game duration | 10–15 min |
-| Players returning within 7 days | 25%+ |
-| Rematch rate | 30%+ |
+| Next-day, day-7 and day-30 return, without reminders | The habit. The Phase B gate |
+| Median streak; share of players on 7+ days | Depth of the habit |
+| New players per live game and per shared Daily | Growth built into the game |
+| Daily players who later join or host a room | Solo feeds the party |
+| Repeat hosts who upgrade to Pro | Revenue (Phase D) |
+| Question health: correct rate, flags, times played | The content moat |
 
-The question that matters: **do people come back and play again without being asked?**
+Room health stays tracked too: games finished ÷ started (Playtest 1: 100%), and rooms that rematch (Playtest 1: 54%).
 
-## 11. Open items
+## 11. Open decisions (the owner decides)
 
-- The repo lives under the `Havilah-Ventures` GitHub org, while the brief says BrainBrawl should be a standalone brand. Fine for now; revisit if the product spins out.
-- Vercel Hobby non-commercial terms: re-check before any monetization.
-- OpenAI model selection and pricing: decide by benchmark in Phase 2.
+- Trademark, app-store and handle checks, then the domain (`quizcrown.gg` was free on 2026-12-20; paid, so asked first).
+- Whether avatars stay "Brawlers", become "Crowners", or are simply avatars.
+- The free-tier player cap and Pro prices by region.
+- Sign-in providers for optional accounts.
+- Which community to win first: teachers, pub-quiz and event hosts, remote teams, or streamers.
+- Fundraising: amount, terms and runway.
+- Vercel Hobby is non-commercial: move to Pro before any revenue.
 
 ## 12. Next steps
 
-1. Screen-by-screen design guide and mockups for approval.
-2. Detailed technical plan: folder structure, database schema, state machine, security model.
-3. Phase 0 implementation, **only after both are approved**.
+1. Approve ADR-0022 to ADR-0027.
+2. Phase A, as small PRs: bug fixes and link previews, then the mailing list, then analytics events, then the rename once the name checks pass.
+3. The Daily: design-guide section for the four screens first, then the engine (`daily@v1`), schema, and screens.

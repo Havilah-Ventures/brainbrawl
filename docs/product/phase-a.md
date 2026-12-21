@@ -1,0 +1,34 @@
+# Phase A: fix and rebrand
+
+The first phase of the Daily-first roadmap ([ADR-0023](../adr/0023-daily-first-strategy.md)), targeted at weeks 1–2.
+
+**Gate:** a clean playtest on a phone (390 px) and on desktop, with every item below verified on both.
+
+The bugs come from the product review of 20 December 2026 (a full 10-question, two-player game). Each fix ships as a small PR with a test that would have caught it.
+
+## Bugs and polish
+
+| # | Issue | Fix | Verified by |
+|---|---|---|---|
+| B1 | No `og:title`, `og:description` or `og:image`: an invite shared in a chat app shows a bare URL | Open Graph and Twitter tags site-wide. A **per-room preview image** ("Join my game · code ABC123") generated on the server, with no player data beyond the code. Later, per-Daily images ([ADR-0024](../adr/0024-daily-challenge.md)) | Unit test on the metadata; a manual check in WhatsApp, iMessage and Telegram |
+| B2 | Award cards cut names off ("You (Tester2") and clip the top of the avatar | Names wrap, or end in an ellipsis inside a wider column; the avatar gets room | End-to-end check with a 16-character nickname at 390 px |
+| B3 | After question 1, the leaderboard shows a rank change (down 1) though nobody had a rank yet | No rank-change arrows until there is a previous rank | Engine or unit test: no movement on the first standings |
+| B4 | An empty gap between leaderboard rows 1 and 2 | Fix the row layout or the animation spacing | Visual check at 2, 6 and 30 players |
+| B5 | With 2 players the podium shows 2nd place off-centre, with empty space | Centre the podium for 1–2 players | Visual check with 1 and 2 players |
+| B6 | The feedback form pushes "I want a rematch!" below the fold on phones | **Rematch first.** Feedback becomes a one-tap rating under it, with the comment optional | End-to-end check: Rematch is visible without scrolling at 390 × 700 |
+| B7 | Distractors too easy ("Automatic internet" for AI); Easy mode gave 9/10 to both players | The content audit ([ADR-0026](../adr/0026-content-standard.md)), then calibrated difficulty ([ADR-0025](../adr/0025-answer-stats-and-analytics.md)) | Audit report in the content PR |
+| B8 | General Knowledge leaned regional: 2 of 10 questions on Nigeria and Africa | World-fair rebalance: region tags, a 2% cap per country in each category, a 1-in-10 cap per region in any mixed set, enforced by `seed:build` and the selector ([ADR-0026](../adr/0026-content-standard.md)) | Before and after regional counts in the content PR |
+| B9 | No `apple-touch-icon` | Icons for home-screen installs on iOS and Android | Manual check on both |
+| B10 | "BrainBrawl" branding everywhere | Rename to Quiz Crown: UI, metadata, manifest, emails, preview images and docs ([ADR-0022](../adr/0022-rename-to-quiz-crown.md)), after the name checks pass | A test that no user-facing string says BrainBrawl |
+
+## Also in Phase A
+- The opt-in mailing list ([ADR-0019](../adr/0019-tester-mailing-list.md)).
+- Analytics events ([ADR-0025](../adr/0025-answer-stats-and-analytics.md)), so Phase B starts with a baseline.
+- **Every room recruits** ([ADR-0028](../adr/0028-game-show-polish-and-sharing.md)): the end screen offers guests "Host your own game".
+- Feedback forms remind people to leave out personal details.
+
+## Strengths to protect (no regressions)
+- Joining with no sign-up; the fast pace (the reveal fires as soon as everyone has answered).
+- The points breakdown and explanation; awards; avatars locking when taken.
+- Keys 1–4 answer A–D.
+- No console errors; the home page at about 32 KB.

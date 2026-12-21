@@ -13,7 +13,7 @@ Today BrainBrawl is a well-built quiz, and a quiz alone is easy to forget. Befor
 | Do they come back? | Groups that play again within 7 days, without a nudge from us | 30% or more |
 | What's the moment people talk about? | The "best or worst moment" answers, and what you hear | Funny or surprising moments, more often in Playtest 2 |
 
-**Kill rule:** if after four weeks fewer than about 30% of groups come back, we change direction again before writing more code.
+**Kill rule:** ~~if after four weeks fewer than about 30% of groups come back, we change direction again before writing more code.~~ Replaced on 2026-12-21 by the Phase B gate of the Daily-first roadmap ([ADR-0023](../adr/0023-daily-first-strategy.md)). The playtest runs to its four-week mark as a baseline.
 
 ## Who to invite
 

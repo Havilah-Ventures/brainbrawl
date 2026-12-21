@@ -1,6 +1,6 @@
 # ADR-0016: Maths and Words categories for school subjects
 
-- Status: Accepted
+- Status: Accepted. Paused; scheduled for Later in the Daily-first roadmap ([ADR-0023](0023-daily-first-strategy.md))
 - Date: 2026-12-18
 - Changes: the Phase 1 category list in [`docs/strategy.md`](../strategy.md#4-product-scope-phase-1-classic-brawl), from 8 categories to 10.
 
