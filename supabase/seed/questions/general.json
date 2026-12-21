@@ -11,6 +11,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["shapes", "maths"]
   },
   {
@@ -25,6 +26,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["space"]
   },
   {
@@ -39,6 +41,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["calendar"]
   },
   {
@@ -53,6 +56,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals"]
   },
   {
@@ -67,6 +71,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["space"]
   },
   {
@@ -81,6 +86,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals", "food"]
   },
   {
@@ -95,6 +101,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals"]
   },
   {
@@ -109,6 +116,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals"]
   },
   {
@@ -123,6 +131,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals"]
   },
   {
@@ -137,6 +146,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals"]
   },
   {
@@ -151,6 +161,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals", "words"]
   },
   {
@@ -165,6 +176,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals", "words"]
   },
   {
@@ -184,6 +196,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals"]
   },
   {
@@ -198,6 +211,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["animals", "myths"]
   },
   {
@@ -212,6 +226,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["shapes", "maths"]
   },
   {
@@ -226,6 +241,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["numbers"]
   },
   {
@@ -240,6 +256,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["numbers"]
   },
   {
@@ -254,6 +271,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["numbers", "words"]
   },
   {
@@ -268,6 +286,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["numbers", "words"]
   },
   {
@@ -282,6 +301,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["human-body"]
   },
   {
@@ -296,6 +316,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["human-body"]
   },
   {
@@ -315,6 +336,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["human-body"]
   },
   {
@@ -329,6 +351,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["human-body"]
   },
   {
@@ -343,6 +366,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["human-body"]
   },
   {
@@ -357,6 +381,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["words"]
   },
   {
@@ -371,6 +396,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["words"]
   },
   {
@@ -385,6 +411,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["poetry"]
   },
   {
@@ -399,6 +426,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["poetry"]
   },
   {
@@ -413,6 +441,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["sport", "symbols"]
   },
   {
@@ -427,6 +456,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["games"]
   },
   {
@@ -441,6 +471,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["games"]
   },
   {
@@ -455,6 +486,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["games", "numbers"]
   },
   {
@@ -469,6 +501,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["games"]
   },
   {
@@ -483,6 +516,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["games", "inventions"]
   },
   {
@@ -497,6 +531,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["food"]
   },
   {
@@ -511,6 +546,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["food"]
   },
   {
@@ -525,6 +561,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["food"]
   },
   {
@@ -539,6 +576,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["food", "plants"]
   },
   {
@@ -558,6 +596,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["food", "plants"]
   },
   {
@@ -572,6 +611,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["food", "plants"]
   },
   {
@@ -586,6 +626,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["calendar"]
   },
   {
@@ -600,6 +641,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["inventions"]
   },
   {
@@ -614,6 +656,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["inventions"]
   },
   {
@@ -628,6 +671,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["art"]
   },
   {
@@ -642,6 +686,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["art"]
   },
   {
@@ -656,6 +701,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["art"]
   },
   {
@@ -670,6 +716,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["books"]
   },
   {
@@ -684,6 +731,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["books"]
   },
   {
@@ -698,6 +746,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["books"]
   },
   {
@@ -712,6 +761,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["money"]
   },
   {
@@ -726,6 +776,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["landmarks"]
   },
   {
@@ -740,6 +791,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["landmarks"]
   },
   {
@@ -754,6 +806,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["words"]
   },
   {
@@ -768,6 +821,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["words"]
   },
   {
@@ -782,6 +836,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["words", "hobbies"]
   },
   {
@@ -796,6 +851,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["art", "hobbies"]
   },
   {
@@ -810,6 +866,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["space"]
   },
   {
@@ -824,6 +881,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["books"]
   },
   {
@@ -838,6 +896,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["history"]
   },
   {
@@ -852,6 +911,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["geography"]
   },
   {
@@ -866,6 +926,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["numbers"]
   },
   {
@@ -880,6 +941,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -894,6 +956,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -909,6 +972,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -923,6 +987,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -937,6 +1002,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -951,6 +1017,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -966,6 +1033,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -980,6 +1048,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -994,6 +1063,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1008,6 +1078,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1028,6 +1099,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1042,6 +1114,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1057,6 +1130,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1071,6 +1145,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1085,6 +1160,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1099,6 +1175,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1113,6 +1190,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1127,6 +1205,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1141,6 +1220,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1155,6 +1235,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1169,6 +1250,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1188,6 +1270,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1202,6 +1285,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1216,6 +1300,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1230,6 +1315,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1244,6 +1330,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1258,6 +1345,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1272,6 +1360,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1286,6 +1375,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1300,6 +1390,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1314,6 +1405,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1328,6 +1420,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1342,6 +1435,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1356,6 +1450,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1370,6 +1465,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1384,6 +1480,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1398,6 +1495,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1412,6 +1510,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1426,6 +1525,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1440,6 +1540,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1454,6 +1555,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1469,6 +1571,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1483,6 +1586,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1502,6 +1606,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1516,6 +1621,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1530,6 +1636,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1545,6 +1652,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1559,6 +1667,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1573,6 +1682,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1587,6 +1697,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1601,6 +1712,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1615,6 +1727,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1629,6 +1742,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1643,6 +1757,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1657,6 +1772,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1671,6 +1787,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1685,6 +1802,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1699,6 +1817,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1713,6 +1832,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1732,6 +1852,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1746,6 +1867,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1760,6 +1882,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1774,6 +1897,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1788,6 +1912,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1802,6 +1927,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1816,6 +1942,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1830,6 +1957,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1844,6 +1972,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1863,6 +1992,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1877,6 +2007,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1891,6 +2022,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1905,6 +2037,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1925,6 +2058,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1939,6 +2073,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1953,6 +2088,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1967,6 +2103,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1981,6 +2118,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1995,6 +2133,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -2009,6 +2148,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   }
 ]

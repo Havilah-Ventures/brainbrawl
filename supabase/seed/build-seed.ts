@@ -4,11 +4,12 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import {
-  CATEGORY_IDS,
-  seedQuestionFile,
-  type SeedQuestion,
-} from '../../packages/contracts/src/index.ts';
+import { seedQuestionFile, type SeedQuestion } from '../../packages/contracts/src/bank.ts';
+import { CATEGORY_IDS } from '../../packages/contracts/src/index.ts';
+import { WORLD_REGIONS, regionBalance } from '../../packages/contracts/src/regions.ts';
+
+/** The longest game a host can choose (classic@v1 question counts); every category must fill it. */
+const LONGEST_GAME = 20;
 
 const here = import.meta.dirname;
 const out = join(here, 'seed.sql');
@@ -30,6 +31,7 @@ const row = (category: string, q: SeedQuestion) =>
     lit(q.source.quote),
     lit(q.difficulty),
     lit(q.ageRating),
+    arr(q.regions),
     arr(q.tags),
     lit(q.status),
     'now()',
@@ -38,6 +40,7 @@ const row = (category: string, q: SeedQuestion) =>
 const problems: string[] = [];
 const rows: string[] = [];
 const counts: string[] = [];
+const report: string[] = [];
 
 for (const category of CATEGORY_IDS) {
   const file = join(here, 'questions', `${category}.json`);
@@ -57,6 +60,23 @@ for (const category of CATEGORY_IDS) {
   }
   rows.push(...parsed.data.map((q) => row(category, q)));
   counts.push(`${category} ${String(parsed.data.length)}`);
+
+  // Fair for the world (ADR-0026), over the questions in play.
+  const live = parsed.data.filter((q) => q.status === 'approved');
+  const balance = regionBalance(
+    category,
+    live.map((q) => ({ ref: q.ref, regions: q.regions, familySafe: q.ageRating === 'all' })),
+    LONGEST_GAME,
+  );
+  problems.push(...balance.problems);
+  const shares = WORLD_REGIONS.flatMap((region) => {
+    const n = balance.byRegion[region] ?? 0;
+    return n > 0 ? [`${region} ${String(Math.round((100 * n) / live.length))}%`] : [];
+  });
+  report.push(
+    `  ${category.padEnd(10)} ${String(live.length).padStart(4)} live · ${String(live.length - balance.tagged).padStart(4)} global` +
+      (shares.length > 0 ? ` · ${shares.join(', ')}` : ''),
+  );
 }
 
 if (problems.length > 0) {
@@ -76,7 +96,7 @@ on conflict (id) do update set sort = excluded.sort;
 -- Upsert by ref: editing a question in its JSON file updates it; retiring keeps the row.
 insert into public.questions
   (ref, category_id, text, options, correct_index, explanation, source_url, source_quote,
-   difficulty_declared, age_rating, tags, status, approved_at)
+   difficulty_declared, age_rating, regions, tags, status, approved_at)
 values
 ${rows.join(',\n')}
 on conflict (ref) do update set
@@ -89,6 +109,7 @@ on conflict (ref) do update set
   source_quote = excluded.source_quote,
   difficulty_declared = excluded.difficulty_declared,
   age_rating = excluded.age_rating,
+  regions = excluded.regions,
   tags = excluded.tags,
   status = excluded.status,
   approved_at = coalesce(questions.approved_at, excluded.approved_at);
@@ -96,3 +117,4 @@ on conflict (ref) do update set
 
 await writeFile(out, sql);
 console.log(`seed.sql: ${String(rows.length)} questions (${counts.join(', ')})`);
+console.log(`Regions (ADR-0026), live questions by category:\n${report.join('\n')}`);

@@ -4,6 +4,7 @@
   "private": true,
   "description": "Pure, deterministic game rules: scoring, streaks, ranking, state transitions and awards",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
     "./display": "./src/display/index.ts"

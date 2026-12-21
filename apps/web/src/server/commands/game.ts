@@ -9,6 +9,7 @@ import {
   SubmitAnswerInput,
   type CommandResult,
 } from '@quizcrown/contracts';
+import { Regions } from '@quizcrown/contracts/regions';
 import {
   NotEnoughQuestionsError,
   closeRound as scoreRound,
@@ -42,6 +43,7 @@ const GameStart = z.object({
       categoryId: CategoryId,
       difficulty: Difficulty,
       ageRating: AgeRating,
+      regions: Regions,
       lastSeenAt: z.number().nullable(),
     }),
   ),
