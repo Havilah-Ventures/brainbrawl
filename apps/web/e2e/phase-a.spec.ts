@@ -118,6 +118,13 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
     ratio: 1,
   });
   await expect(host.getByRole('link', { name: 'Host your own game' })).toHaveCount(0);
+  // The mailing list (ADR-0019) is a quiet link for everyone, after Rematch and Host your own.
+  for (const page of [host, guest]) {
+    await expect(page.getByRole('link', { name: 'Get Quiz Crown news by email' })).toHaveAttribute(
+      'href',
+      '/news?from=results',
+    );
+  }
   await shot(host, 'b6-results-host');
   await shot(guest, 'b6-results-guest');
 

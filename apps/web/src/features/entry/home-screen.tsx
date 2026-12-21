@@ -59,6 +59,10 @@ export function HomeScreen() {
           <Link className="text-text-secondary underline" href="/privacy">
             {t('home.privacy')}
           </Link>
+          {' · '}
+          <Link className="text-text-secondary underline" href="/news?from=home">
+            {t('home.news')}
+          </Link>
         </p>
       </div>
     </main>

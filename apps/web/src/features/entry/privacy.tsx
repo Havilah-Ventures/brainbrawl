@@ -1,28 +1,52 @@
+import Link from 'next/link';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { t, type CopyKey } from '@/copy';
 import styles from './privacy.module.css';
 
-const SECTIONS: readonly { title: CopyKey; body: CopyKey }[] = [
+const SECTIONS: readonly {
+  title: CopyKey;
+  body: CopyKey;
+  link?: { href: string; label: CopyKey };
+}[] = [
   { title: 'privacy.keep.title', body: 'privacy.keep.body' },
   { title: 'privacy.feedback.title', body: 'privacy.feedback.body' },
   { title: 'privacy.room.title', body: 'privacy.room.body' },
   { title: 'privacy.delete.title', body: 'privacy.delete.body' },
   { title: 'privacy.phone.title', body: 'privacy.phone.body' },
+  {
+    title: 'privacy.news.title',
+    body: 'privacy.news.body',
+    link: { href: '/news?from=privacy', label: 'privacy.news.link' },
+  },
   { title: 'privacy.services.title', body: 'privacy.services.body' },
   { title: 'privacy.kids.title', body: 'privacy.kids.body' },
-  { title: 'privacy.ask.title', body: 'privacy.ask.body' },
+  {
+    title: 'privacy.ask.title',
+    body: 'privacy.ask.body',
+    link: { href: 'mailto:info@havilahtec.com', label: 'privacy.ask.link' },
+  },
 ];
 
-/** Privacy (design guide §13.1c): what we keep and for how long, as ADR-0006 and ADR-0009 set it. */
+/**
+ * Privacy (design guide §13.1c): what we keep and for how long, as ADR-0006 and ADR-0009 set it,
+ * and the mailing list of ADR-0019.
+ */
 export function Privacy() {
   return (
     <div className="flex flex-1 flex-col gap-4">
       <ScreenHeader title={t('privacy.title')} back="/" />
       <p className={styles.intro}>{t('privacy.intro')}</p>
-      {SECTIONS.map(({ title, body }) => (
+      {SECTIONS.map(({ title, body, link }) => (
         <section key={title} className={styles.section}>
           <h2>{t(title)}</h2>
           <p>{t(body)}</p>
+          {link ? (
+            <p>
+              <Link className="underline" href={link.href}>
+                {t(link.label)}
+              </Link>
+            </p>
+          ) : null}
         </section>
       ))}
       <p className={styles.updated}>{t('privacy.updated')}</p>

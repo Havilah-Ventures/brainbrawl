@@ -155,6 +155,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"mailing_list": {
+                  Row: {
+                    "confirmed_at": string | null,"consent_version": string,"consented_at": string,"country": string | null,"email": string,"signed_up_at": string,"source": string,"unsubscribe_token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmed_at"?: string | null,"consent_version": string,"consented_at"?: string,"country"?: string | null,"email": string,"signed_up_at"?: string,"source": string,"unsubscribe_token"?: string
+                  }
+                  Update: {
+                    "confirmed_at"?: string | null,"consent_version"?: string,"consented_at"?: string,"country"?: string | null,"email"?: string,"signed_up_at"?: string,"source"?: string,"unsubscribe_token"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"metrics_answers_daily": {
                   Row: {
                     "answered": number,"correct": number,"day": string,"difficulty": string,"median_ms": number | null
@@ -406,6 +420,9 @@ isOneToOne: false
                            },
 "is_room_member":
 { Args: { "p_room_id": string }; Returns: boolean
+                           },
+"join_mailing_list":
+{ Args: { "p_consent_version": string,"p_country": string,"p_email": string,"p_source": string,"p_website": string }; Returns: undefined
                            },
 "join_room":
 { Args: { "p_avatar": Json,"p_code": string,"p_nickname": string,"p_nickname_key": string,"p_user_id": string }; Returns: Json

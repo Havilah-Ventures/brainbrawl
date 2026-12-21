@@ -27,11 +27,10 @@ export async function runCommand<T>(
     }
     const request = await headers();
     const ip = request.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+    const secret = serverEnv().RATE_LIMIT_SECRET;
+    const hash = (value: string) => hashIp(value, secret);
     return await withAnalytics(analyticsContextFrom(request), () =>
-      command(
-        { db: adminClient(), userId, ipHash: hashIp(ip, serverEnv().RATE_LIMIT_SECRET) },
-        input,
-      ),
+      command({ db: adminClient(), userId, ipHash: hash(ip), hash }, input),
     );
   } catch (error) {
     log.error('command.failed', {

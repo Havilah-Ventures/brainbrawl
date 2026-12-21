@@ -269,6 +269,9 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
             {t('final.leave')}
           </Button>
         </div>
+        <Link className={styles.newsLink} href="/news?from=results">
+          {t('final.news')}
+        </Link>
       </div>
 
       <h2 className={styles.sectionLabel} id="final-standings">

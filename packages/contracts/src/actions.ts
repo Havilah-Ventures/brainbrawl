@@ -88,3 +88,30 @@ export const SubmitFeedbackInput = z.strictObject({
     .default(null),
 });
 export type SubmitFeedbackInput = z.infer<typeof SubmitFeedbackInput>;
+
+/** Where a mailing-list sign-up started (ADR-0019): the links to /news carry it. */
+export const NEWS_SOURCES = ['home', 'privacy', 'results'] as const;
+export const NewsSource = z.enum(NEWS_SOURCES);
+export type NewsSource = z.infer<typeof NewsSource>;
+
+/** The consent wording agreed to (copy key `news.consent`). A new wording gets a new version. */
+export const NEWS_CONSENT_VERSION = 'v1';
+
+/**
+ * Join the mailing list (ADR-0019). Adults only, both ticks required. `website` is a hidden field
+ * that people leave empty and bots fill in. The country is checked against the country table on
+ * the server.
+ */
+export const JoinNewsInput = z.strictObject({
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+  country: z
+    .string()
+    .regex(/^[A-Z]{2}$/)
+    .nullable()
+    .default(null),
+  adult: z.literal(true),
+  consent: z.literal(true),
+  source: NewsSource,
+  website: z.string().max(200).default(''),
+});
+export type JoinNewsInput = z.infer<typeof JoinNewsInput>;

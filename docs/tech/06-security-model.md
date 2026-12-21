@@ -37,6 +37,7 @@ Phone ──► Server action ────────────────�
 | All tables in [the data model](04-data-model.md) | **No access.** RLS on, no policies, privileges revoked | Full | Players read through the read functions below |
 | `game_events` | No access | `insert` only | No role, not even the server, may `update` or `delete` it; only retention deletes rows, by cascading from rooms |
 | `rate_limits` | No access | Through `hit_rate_limit` only | See [Rate limits](#rate-limits) |
+| `mailing_list` | No access, not even to the caller's own row | Through `join_mailing_list` to write; read only by the owner in the SQL editor | Not linked to any player (ADR-0019). Same reply whether an address is new, known or from a bot |
 
 Supabase grants `anon` and `authenticated` access to new tables in `public` by default. The first migration revokes that and changes the default privileges, so a forgotten `revoke` can't expose a future table. The local config also sets `auto_expose_new_tables: false`:
 
@@ -66,6 +67,7 @@ Every function is `security definer`, sets `search_path = ''` and uses fully qua
 | `submit_answer` | Server | Member, eligible for the round, `revealed_at ≤ now() ≤ ends_at + 500 ms`, round `scheduled`; the unique constraint stops a second answer |
 | `load_game_start` · `load_round_for_close` | Server | Return what the engine needs. The start: host only; settings, connected players and candidate questions with when the room's players last saw them. The close: member; the round, its answers, game players, who is eligible, whether it may close yet, and the correct slot (from `questions.correct_index` through `option_order`) |
 | `start_game` · `apply_round_result` | Server | Write engine output in one transaction with the event and the broadcast. `apply_round_result` is idempotent and rejects stale answer sets ([game flow](05-game-flow.md#why-the-close-is-safe)) |
+| `join_mailing_list` | Server | A filled-in hidden field stores nothing and says nothing. The table checks the address shape, lower case and length |
 | `hit_rate_limit` | Server | |
 | Cleanup jobs | `pg_cron` only | [Retention](#retention) |
 
@@ -131,6 +133,8 @@ Stored in Postgres, so no new service is needed (ADR-0011). A fixed-window count
 | Create room | 5 an hour | 20 an hour |
 | Join attempt (including wrong codes) | 20 in 10 minutes | 150 in 10 minutes (a 30-player room on one Wi-Fi, ADR-0018) |
 | Nickname rejected by the filter | 10 in 10 minutes | — |
+| Mailing-list sign-up | 5 an hour | 30 an hour |
+| Sign-ups for one email address | 3 a day, keyed by `HMAC(RATE_LIMIT_SECRET, email)`; over it, the reply is still "You're on the list" and nothing is stored | — |
 | Any other command | 120 a minute | 600 a minute |
 
 - **Code guessing is hopeless.** With 30⁶ ≈ 730 million codes and, say, 100 open rooms, one guess has about a 1 in 7 million chance; 60 guesses per 10 minutes per IP makes finding a room by luck impractical.

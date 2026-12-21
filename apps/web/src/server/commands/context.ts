@@ -15,6 +15,8 @@ export interface CommandContext {
   userId: string;
   /** HMAC of the caller's IP address. */
   ipHash: string;
+  /** The same keyed hash for any other value counted by a rate limit, such as an email address. */
+  hash: (value: string) => string;
 }
 
 /** The ruleset new games use. Published rulesets never change (ADR-0005). */
