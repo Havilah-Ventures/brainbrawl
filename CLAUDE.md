@@ -62,7 +62,7 @@ Rules today:
 - server-timed questions and `classic@v1` scoring;
 - live leaderboard, podium, awards and rematch;
 - reconnect and late join, sound styles;
-- 11 categories and 1,303 questions;
+- 11 categories and 1,273 live questions;
 - How to play, privacy page, and the rating after each game.
 
 It's live for Playtest 1 (`docs/playtest/`), which runs to its four-week mark as a baseline.

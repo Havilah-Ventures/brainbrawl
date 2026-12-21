@@ -33,10 +33,10 @@
     "ref": "fw-0003",
     "text": "Why are flamingos pink?",
     "options": [
-      "They are born bright pink",
-      "They roll in pink mud",
-      "Because of pigments in the food they eat",
-      "Sunburn from standing in the sun"
+      "They are born pink",
+      "Pink mud they roll in",
+      "Pigments in their food",
+      "The colour of their blood"
     ],
     "correct": 2,
     "explanation": "Flamingo chicks are grey; the pink comes from pigments in algae and shrimp they eat.",
@@ -114,7 +114,7 @@
     "text": "What is unusual about how the platypus has babies?",
     "options": [
       "It gives birth underwater",
-      "It lays eggs, though it's a mammal",
+      "It lays eggs",
       "The father carries the eggs",
       "Its babies hatch from its back"
     ],
@@ -147,7 +147,7 @@
   {
     "ref": "fw-0010",
     "text": "Koalas spend most of the day doing what?",
-    "options": ["Swimming", "Hunting insects", "Climbing mountains", "Sleeping"],
+    "options": ["Swimming", "Hunting insects", "Grooming each other", "Sleeping"],
     "correct": 3,
     "explanation": "Their gum-leaf diet gives them little energy, so koalas sleep up to 20 hours a day.",
     "source": {
@@ -210,7 +210,7 @@
     "options": [
       "Glow in the dark",
       "Change colour like a chameleon",
-      "Breathe fire",
+      "Survive being frozen solid",
       "Regrow lost body parts"
     ],
     "correct": 3,
@@ -323,7 +323,7 @@
     "ref": "fw-0021",
     "text": "What makes popcorn pop?",
     "options": [
-      "Water inside the kernel turning to steam",
+      "Water inside turning to steam",
       "Air pumped in by the machine",
       "The oil exploding",
       "Sugar melting inside"
@@ -523,10 +523,10 @@
     "ref": "fw-0033",
     "text": "What is special about each zebra's stripes?",
     "options": [
-      "No two zebras have the same pattern",
-      "They glow in the dark",
+      "No two zebras are the same",
       "They change with the seasons",
-      "They are all exactly the same"
+      "They fade as zebras age",
+      "Males and females share one pattern"
     ],
     "correct": 0,
     "explanation": "Each zebra's stripe pattern is unique, a bit like a fingerprint.",
@@ -619,7 +619,7 @@
     "text": "How do dolphins sleep?",
     "options": [
       "Upside down on the seabed",
-      "Only on land",
+      "Floating on their backs",
       "With half their brain at a time",
       "They never sleep"
     ],
@@ -698,10 +698,10 @@
     "ref": "fw-0044",
     "text": "What makes the holes in Emmental cheese?",
     "options": [
-      "Mice nibbling it",
-      "Gas bubbles made by bacteria",
       "Air blown in by machines",
-      "Drilling by cheesemakers"
+      "Gas made by bacteria",
+      "Salt crystals dissolving",
+      "Water drying out as it ages"
     ],
     "correct": 1,
     "explanation": "Bacteria in the cheese give off carbon dioxide as it ages, leaving bubbles behind.",
@@ -748,12 +748,12 @@
     "ref": "fw-0047",
     "text": "What is unusual about many glass frogs?",
     "options": [
-      "They are made of glass",
-      "They can fly",
-      "You can see their insides through their belly skin",
-      "They live in snow"
+      "Their belly skin is see-through",
+      "They glow under moonlight",
+      "They glide between trees",
+      "They live under ice"
     ],
-    "correct": 2,
+    "correct": 0,
     "explanation": "On many glass frogs you can see the heart and organs through the belly.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Glass_frog",
@@ -1103,7 +1103,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "fw-0070",
@@ -1138,7 +1139,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "fw-0072",
@@ -1373,7 +1375,7 @@
   {
     "ref": "fw-0087",
     "text": "Many pufferfish species are what?",
-    "options": ["Poisonous to eat", "Able to fly", "Warm-blooded", "Blind"],
+    "options": ["Poisonous to eat", "Warm-blooded", "Blind", "Toothless"],
     "correct": 0,
     "explanation": "In Japan, pufferfish is a delicacy called fugu, prepared by licensed experts.",
     "source": {
@@ -1494,10 +1496,10 @@
     "ref": "fw-0095",
     "text": "In Scotland, what is a \"kilt\"?",
     "options": [
-      "A type of bagpipe",
-      "A knee-length pleated skirt for men",
-      "A Highland dance",
-      "A woollen hat"
+      "A set of Highland bagpipes",
+      "A pleated knee-length garment",
+      "A fast Highland folk dance",
+      "A soft woollen hat"
     ],
     "correct": 1,
     "explanation": "Kilts are often made in a tartan pattern.",
@@ -1713,7 +1715,7 @@
   {
     "ref": "fw-0109",
     "text": "In Greek tradition, what do people sometimes smash at celebrations?",
-    "options": ["Glasses", "Eggs", "Plates", "Pots of honey"],
+    "options": ["Glasses", "Eggs", "Plates", "Bowls"],
     "correct": 2,
     "explanation": "Plate smashing is a custom linked to celebrations like weddings.",
     "source": {
@@ -1758,8 +1760,8 @@
   {
     "ref": "fw-0112",
     "text": "Which country's constitution lists 22 \"scheduled languages\"?",
-    "options": ["India", "South Africa", "Switzerland", "Papua New Guinea"],
-    "correct": 0,
+    "options": ["South Africa", "India", "Switzerland", "Papua New Guinea"],
+    "correct": 1,
     "explanation": "Hindi and English are used by the central government.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Languages_of_India",
@@ -1789,10 +1791,10 @@
     "ref": "fw-0114",
     "text": "What is unusual about the Welsh place name \"Llanfairpwllgwyngyll\"?",
     "options": [
-      "It is one of the longest place names in Europe",
+      "It is one of Europe's longest place names",
       "It has no vowels",
       "It reads the same backwards",
-      "It is in Chinese"
+      "It has no official spelling"
     ],
     "correct": 0,
     "explanation": "Its full name has 58 letters.",
@@ -1833,7 +1835,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "fw-0117",
@@ -1893,6 +1896,7 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["TH"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   }
 ]

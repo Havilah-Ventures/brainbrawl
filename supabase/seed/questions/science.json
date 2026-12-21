@@ -402,7 +402,7 @@
   {
     "ref": "sc-0027",
     "text": "Diamonds are made of which element?",
-    "options": ["Silicon", "Quartz", "Carbon", "Iron"],
+    "options": ["Silicon", "Boron", "Carbon", "Iron"],
     "correct": 2,
     "explanation": "Diamond is carbon with its atoms locked in a very strong crystal pattern.",
     "source": {
@@ -522,7 +522,7 @@
   {
     "ref": "sc-0035",
     "text": "What is a young butterfly called before it changes into its adult form?",
-    "options": ["A tadpole", "A larva fly", "A caterpillar", "A grub worm"],
+    "options": ["A tadpole", "A nymph", "A caterpillar", "A maggot"],
     "correct": 2,
     "explanation": "A caterpillar forms a chrysalis, then emerges as a butterfly.",
     "source": {
@@ -657,7 +657,7 @@
   {
     "ref": "sc-0044",
     "text": "What is the coldest possible temperature called?",
-    "options": ["Deep freeze", "Absolute zero", "The freezing point", "The dew point"],
+    "options": ["The triple point", "Absolute zero", "The freezing point", "The dew point"],
     "correct": 1,
     "explanation": "Absolute zero is 0 kelvin, or −273.15 °C.",
     "source": {
@@ -874,7 +874,7 @@
       "url": "https://en.wikipedia.org/wiki/Oxygen",
       "quote": "Oxygen is a chemical element; it has the symbol O and its atomic number is 8."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -889,7 +889,7 @@
       "url": "https://en.wikipedia.org/wiki/Carbon",
       "quote": "Carbon's abundance, its unique diversity of organic compounds, and its unusual ability to form polymers at the temperatures commonly encountered on Earth, enables it to serve as the common element of all known life."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -949,7 +949,7 @@
       "url": "https://en.wikipedia.org/wiki/Carbon_dioxide",
       "quote": "In turn, oxygen is consumed and CO2 is released as waste by all aerobic organisms when they metabolize organic compounds to produce energy by respiration."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1024,7 +1024,7 @@
       "url": "https://en.wikipedia.org/wiki/Herbivore",
       "quote": "A herbivore is an animal anatomically or physiologically evolved to feed on plants, especially upon vascular tissues such as foliage, fruits or seeds, as the main component of its diet."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1057,7 +1057,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "sc-0071",
@@ -1069,7 +1070,7 @@
       "url": "https://en.wikipedia.org/wiki/Root",
       "quote": "In vascular plants, the roots are the organs of a plant that are modified to provide anchorage for the plant and take in water and nutrients into the plant body, which allows plants to grow taller and faster."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1108,12 +1109,12 @@
     "ref": "sc-0074",
     "text": "What are the three main types of rock?",
     "options": [
-      "Hard, soft and liquid",
+      "Igneous, sedimentary and metamorphic",
       "Granite, marble and chalk",
-      "Lava, sand and clay",
-      "Igneous, sedimentary and metamorphic"
+      "Volcanic, coastal and mountain",
+      "Crystal, fossil and ore"
     ],
-    "correct": 3,
+    "correct": 0,
     "explanation": "Rocks change from one type to another in the rock cycle.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Rock_(geology)",
@@ -1206,7 +1207,7 @@
       "Makes it brighter",
       "Splits it into colours",
       "Turns it into heat",
-      "Makes it invisible"
+      "Focuses it to a point"
     ],
     "correct": 1,
     "explanation": "Isaac Newton studied light with prisms.",
@@ -1424,7 +1425,7 @@
       "url": "https://en.wikipedia.org/wiki/Ibn_al-Haytham",
       "quote": "Referred to as \"the father of modern optics\", he made significant contributions to the principles of optics and visual perception in particular."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1469,7 +1470,7 @@
       "url": "https://en.wikipedia.org/wiki/Tu_Youyou",
       "quote": "She discovered artemisinin and dihydroartemisinin, used to treat malaria; these discoveries were a breakthrough in twentieth-century tropical medicine, saving millions of lives in South China, Southeast Asia, Africa, and South America."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1582,7 +1583,7 @@
   {
     "ref": "sc-0105",
     "text": "What shape is the DNA molecule?",
-    "options": ["A single ring", "A cube", "A double helix", "A flat sheet"],
+    "options": ["A single helix", "A triple helix", "A double helix", "A branched chain"],
     "correct": 2,
     "explanation": "Its two strands twist around each other.",
     "source": {
@@ -1642,7 +1643,7 @@
   {
     "ref": "sc-0109",
     "text": "What is the name of the supercontinent that broke apart about 200 million years ago?",
-    "options": ["Pangaea", "Gondwana", "Atlantis", "Laurasia"],
+    "options": ["Pangaea", "Gondwana", "Rodinia", "Laurasia"],
     "correct": 0,
     "explanation": "Its name means \"all lands\".",
     "source": {
@@ -1694,7 +1695,7 @@
       "url": "https://en.wikipedia.org/wiki/Chien-Shiung_Wu",
       "quote": "She is best known for conducting the Wu experiment, which proved that parity is not conserved."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1824,7 +1825,7 @@
       "url": "https://en.wikipedia.org/wiki/Enhanced_Fujita_scale",
       "quote": "The Enhanced Fujita scale (abbreviated EF-Scale) is a scale that rates tornado intensity based on the severity of the damage a tornado causes."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1877,8 +1878,8 @@
   {
     "ref": "sc-0124",
     "text": "Which Indian space mission made India the first Asian country to reach Mars orbit, in 2014?",
-    "options": ["Chandrayaan-1", "Gaganyaan", "Aditya-L1", "Mangalyaan"],
-    "correct": 3,
+    "options": ["Chandrayaan-1", "Gaganyaan", "Mangalyaan", "Aditya-L1"],
+    "correct": 2,
     "explanation": "It is also called the Mars Orbiter Mission.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",

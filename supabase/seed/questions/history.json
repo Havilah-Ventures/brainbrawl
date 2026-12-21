@@ -77,7 +77,12 @@
   {
     "ref": "hi-0006",
     "text": "Which stone helped scholars decode Egyptian hieroglyphs?",
-    "options": ["The Blarney Stone", "The Stone of Scone", "The Moonstone", "The Rosetta Stone"],
+    "options": [
+      "The Behistun Inscription",
+      "The Narmer Palette",
+      "The Mesha Stele",
+      "The Rosetta Stone"
+    ],
     "correct": 3,
     "explanation": "The same text was carved in three scripts, so the known Greek unlocked the hieroglyphs.",
     "source": {
@@ -416,7 +421,7 @@
   {
     "ref": "hi-0028",
     "text": "In which country did the Industrial Revolution begin?",
-    "options": ["France", "Great Britain", "Germany", "the United States"],
+    "options": ["France", "Great Britain", "Germany", "The United States"],
     "correct": 1,
     "explanation": "Steam power and factories changed Britain first, from about 1760.",
     "source": {
@@ -792,7 +797,7 @@
   {
     "ref": "hi-0052",
     "text": "In which country were the first modern Olympic Games held in 1896?",
-    "options": ["France", "Greece", "England", "the United States"],
+    "options": ["France", "Greece", "England", "The United States"],
     "correct": 1,
     "explanation": "The modern Games began in Athens, honouring the ancient Olympics in Greece.",
     "source": {
@@ -899,7 +904,7 @@
   {
     "ref": "hi-0059",
     "text": "Which great stone city gave its name to a modern African country?",
-    "options": ["Great Ghana", "Great Zimbabwe", "Great Benin", "Great Mali"],
+    "options": ["Mapungubwe", "Great Zimbabwe", "Kilwa Kisiwani", "Aksum"],
     "correct": 1,
     "explanation": "Great Zimbabwe was built between the 11th and 15th centuries.",
     "source": {
@@ -1266,7 +1271,7 @@
   },
   {
     "ref": "hi-0083",
-    "text": "Which Roman emperor moved the capital to Byzantium, renamed Constantinople?",
+    "text": "Which Roman emperor moved the capital to Byzantium in AD 330?",
     "options": ["Augustus", "Hadrian", "Constantine the Great", "Justinian"],
     "correct": 2,
     "explanation": "Constantinople is now Istanbul.",
@@ -1281,8 +1286,13 @@
   },
   {
     "ref": "hi-0084",
-    "text": "Which ancient wonder, a giant statue of the sun god Helios, stood on the Greek island of Rhodes?",
-    "options": ["The Statue of Zeus", "The Mausoleum", "The Pharos", "The Colossus of Rhodes"],
+    "text": "Which ancient wonder was a giant bronze statue of the sun god Helios?",
+    "options": [
+      "The Statue of Zeus at Olympia",
+      "The Mausoleum at Halicarnassus",
+      "The Lighthouse of Alexandria",
+      "The Colossus of Rhodes"
+    ],
     "correct": 3,
     "explanation": "An earthquake toppled it in 226 BC.",
     "source": {
@@ -1437,7 +1447,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "hi-0094",
@@ -1591,7 +1602,7 @@
   },
   {
     "ref": "hi-0104",
-    "text": "Which Chinese dynasty, led by Qin Shi Huang, first unified China in 221 BC?",
+    "text": "Which Chinese dynasty first unified China, in 221 BC?",
     "options": ["The Han dynasty", "The Qin dynasty", "The Ming dynasty", "The Tang dynasty"],
     "correct": 1,
     "explanation": "The name \"China\" may come from \"Qin\".",
@@ -1712,7 +1723,7 @@
   {
     "ref": "hi-0112",
     "text": "Which Mesoamerican civilisation built the pyramid at Chichén Itzá?",
-    "options": ["The Maya", "The Aztecs", "The Incas", "The Toltecs only"],
+    "options": ["The Maya", "The Aztecs", "The Incas", "The Olmecs"],
     "correct": 0,
     "explanation": "Chichén Itzá is on Mexico's Yucatán Peninsula.",
     "source": {
@@ -1803,8 +1814,8 @@
   {
     "ref": "hi-0118",
     "text": "Which Lakota leader is linked with the victory at the Battle of the Little Bighorn in 1876?",
-    "options": ["Geronimo", "Tecumseh", "Sitting Bull", "Pontiac"],
-    "correct": 2,
+    "options": ["Geronimo", "Tecumseh", "Pontiac", "Sitting Bull"],
+    "correct": 3,
     "explanation": "Crazy Horse also fought in the battle.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Sitting_Bull",
@@ -1848,8 +1859,8 @@
   {
     "ref": "hi-0121",
     "text": "Which Muslim leader retook Jerusalem from the Crusaders in 1187?",
-    "options": ["Mehmed II", "Harun al-Rashid", "Saladin", "Baybars"],
-    "correct": 2,
+    "options": ["Saladin", "Harun al-Rashid", "Mehmed II", "Baybars"],
+    "correct": 0,
     "explanation": "Saladin founded the Ayyubid dynasty.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Saladin",
@@ -1863,8 +1874,8 @@
   {
     "ref": "hi-0122",
     "text": "In which city was the House of Wisdom, a great centre of learning in the Islamic Golden Age?",
-    "options": ["Cairo", "Córdoba", "Baghdad", "Damascus"],
-    "correct": 2,
+    "options": ["Cairo", "Córdoba", "Damascus", "Baghdad"],
+    "correct": 3,
     "explanation": "Scholars there translated Greek and Indian works into Arabic.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/House_of_Wisdom",
@@ -1878,8 +1889,8 @@
   {
     "ref": "hi-0123",
     "text": "Which plague killed a huge part of Europe's population in the 1340s and 1350s?",
-    "options": ["Smallpox", "The Spanish flu", "The Black Death", "Cholera"],
-    "correct": 2,
+    "options": ["Smallpox", "The Spanish flu", "Cholera", "The Black Death"],
+    "correct": 3,
     "explanation": "It also struck Asia and North Africa.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Black_Death",
@@ -1913,8 +1924,8 @@
   {
     "ref": "hi-0125",
     "text": "Which Russian tsar founded Saint Petersburg in 1703?",
-    "options": ["Ivan the Terrible", "Catherine the Great", "Peter the Great", "Nicholas II"],
-    "correct": 2,
+    "options": ["Ivan the Terrible", "Catherine the Great", "Nicholas II", "Peter the Great"],
+    "correct": 3,
     "explanation": "It was Russia's capital for about two centuries.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Saint_Petersburg",
@@ -1965,7 +1976,7 @@
       "url": "https://en.wikipedia.org/wiki/Aboriginal_Australians",
       "quote": "Over the millennia, Aboriginal people developed complex trade networks, inter-cultural relationships, law and religions, which make up some of the oldest continuous cultures in the world."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1991,10 +2002,10 @@
     "options": [
       "The Treaty of Paris",
       "The Treaty of Versailles",
-      "The Treaty of Waitangi",
-      "The Treaty of Tordesillas"
+      "The Treaty of Tordesillas",
+      "The Treaty of Waitangi"
     ],
-    "correct": 2,
+    "correct": 3,
     "explanation": "Its Māori name is Te Tiriti o Waitangi.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Treaty_of_Waitangi",
@@ -2023,8 +2034,8 @@
   {
     "ref": "hi-0132",
     "text": "The Khmer Empire built which famous temple complex in Cambodia?",
-    "options": ["Borobudur", "Bagan", "Angkor Wat", "Ayutthaya"],
-    "correct": 2,
+    "options": ["Borobudur", "Bagan", "Ayutthaya", "Angkor Wat"],
+    "correct": 3,
     "explanation": "It is the largest religious monument in the world.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Angkor_Wat",
@@ -2038,7 +2049,7 @@
   {
     "ref": "hi-0133",
     "text": "Which Polish trade union, led by Lech Wałęsa, helped bring an end to communist rule?",
-    "options": ["Solidarity", "Unity", "Freedom", "Workers' Voice"],
+    "options": ["Solidarity", "Civic Forum", "New Forum", "Sąjūdis"],
     "correct": 0,
     "explanation": "It was founded at the Gdańsk shipyard in 1980.",
     "source": {
@@ -2053,14 +2064,14 @@
   {
     "ref": "hi-0134",
     "text": "The Majapahit Empire, a great sea power of South-East Asia, was based on which island?",
-    "options": ["Sumatra", "Borneo", "Java", "Luzon"],
-    "correct": 2,
+    "options": ["Sumatra", "Borneo", "Luzon", "Java"],
+    "correct": 3,
     "explanation": "It flourished in the 1300s.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Majapahit",
       "quote": "Majapahit (Javanese: ꦩꦗꦥꦲꦶꦠ꧀, romanized: Måjåpahit; Javanese pronunciation: [mɔd͡ʒɔpaɪt] (eastern and central dialect) or [mad͡ʒapaɪt] (western dialect)), also known as Wilwatikta (Javanese: ꦮꦶꦭ꧀ꦮꦠꦶꦏ꧀ꦠ; Javanese pronunciation: [wɪlwatɪkta], Sanskrit: विल्वतिक्त, romanized: vilvatikta), was a Javanese Hindu-Buddhist thalassocratic empire in Southeast Asia based on the island of Java (in modern-day Indonesia)."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["ID"],
     "tags": []

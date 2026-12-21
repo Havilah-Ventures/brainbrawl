@@ -804,7 +804,7 @@
       "url": "https://en.wikipedia.org/wiki/Pretoria",
       "quote": "Pretoria ( prih-TOR-ee-ə, pree-; Afrikaans: [prəˈtʉəria] ) is the executive capital of South Africa, serving as the seat of the executive branch of government, and as the host to all foreign embassies to the country."
     },
-    "difficulty": "easy",
+    "difficulty": "medium",
     "ageRating": "all",
     "regions": ["ZA"],
     "tags": []
@@ -819,7 +819,7 @@
       "url": "https://en.wikipedia.org/wiki/Addis_Ababa",
       "quote": "Addis Ababa (  AD-iss AB-ə-bə; Amharic: አዲስ አበባ [adˈdis ˈaβəβa] , lit. 'new flower'; Oromo: Finfinnee, lit. 'fountain of hot mineral water') is the capital and largest city of Ethiopia."
     },
-    "difficulty": "easy",
+    "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -850,7 +850,7 @@
       "url": "https://en.wikipedia.org/wiki/Rabat",
       "quote": "Rabat is the capital city of Morocco, located on the northwestern Atlantic coast."
     },
-    "difficulty": "easy",
+    "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1229,7 +1229,7 @@
   {
     "ref": "geo-0081",
     "text": "The Great Rift Valley runs through which part of Africa?",
-    "options": ["West Africa", "North Africa", "Central Africa only", "East Africa"],
+    "options": ["West Africa", "North Africa", "Southern Africa", "East Africa"],
     "correct": 3,
     "explanation": "The rift is slowly pulling the African plate apart.",
     "source": {
@@ -1851,7 +1851,7 @@
   {
     "ref": "geo-0122",
     "text": "Which giant rock in central Australia is sacred to its Aboriginal owners?",
-    "options": ["Uluru", "Kata Tjuta", "Ayers Peak", "Mount Kosciuszko"],
+    "options": ["Uluru", "Kata Tjuta", "Mount Augustus", "Mount Kosciuszko"],
     "correct": 0,
     "explanation": "It was also called Ayers Rock.",
     "source": {
@@ -2071,7 +2071,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "geo-0136",
@@ -2101,7 +2102,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "geo-0138",

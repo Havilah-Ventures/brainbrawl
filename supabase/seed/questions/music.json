@@ -482,7 +482,7 @@
   {
     "ref": "mu-0031",
     "text": "Which country does the pop group ABBA come from?",
-    "options": ["Norway", "Denmark", "Sweden", "the Netherlands"],
+    "options": ["Norway", "Denmark", "Sweden", "The Netherlands"],
     "correct": 2,
     "explanation": "ABBA's name comes from the first letters of the members' first names.",
     "source": {
@@ -1874,8 +1874,8 @@
   {
     "ref": "mu-0122",
     "text": "\"Despacito\" (2017) is sung mainly in which language?",
-    "options": ["Portuguese", "English", "Spanish", "Italian"],
-    "correct": 2,
+    "options": ["Portuguese", "Spanish", "English", "Italian"],
+    "correct": 1,
     "explanation": "It was recorded by Puerto Rican singers Luis Fonsi and Daddy Yankee.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Despacito",
@@ -2014,7 +2014,7 @@
   {
     "ref": "mu-0131",
     "text": "Which Argentine composer is famous for \"nuevo tango\" and \"Libertango\"?",
-    "options": ["Carlos Gardel", "Ástor Gómez", "Alberto Ginastera", "Astor Piazzolla"],
+    "options": ["Carlos Gardel", "Osvaldo Pugliese", "Alberto Ginastera", "Astor Piazzolla"],
     "correct": 3,
     "explanation": "Piazzolla played the bandoneon.",
     "source": {
@@ -2054,7 +2054,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "mu-0134",
@@ -2069,7 +2070,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "mu-0135",
@@ -2084,7 +2086,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "mu-0136",
@@ -2099,7 +2102,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "mu-0137",
@@ -2129,7 +2133,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["MN"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "mu-0139",
@@ -2144,6 +2149,7 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   }
 ]

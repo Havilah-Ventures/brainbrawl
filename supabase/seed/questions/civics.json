@@ -36,7 +36,7 @@
       "Federal, state and local",
       "Army, navy and air force",
       "Legislative, executive and judicial",
-      "Upper, lower and middle"
+      "Elected, appointed and hereditary"
     ],
     "correct": 2,
     "explanation": "Separating these powers stops any one group from holding all of them.",
@@ -508,12 +508,12 @@
     "ref": "cv-0033",
     "text": "What was apartheid?",
     "options": [
-      "A South African trading company",
-      "A treaty that ended a war",
-      "A type of election",
-      "A system of racial segregation in South Africa"
+      "A system of racial segregation",
+      "A programme of land reform",
+      "A set of trade sanctions",
+      "A form of proportional voting"
     ],
-    "correct": 3,
+    "correct": 0,
     "explanation": "Apartheid lasted from 1948 until the early 1990s.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Apartheid",
@@ -639,7 +639,7 @@
       "url": "https://en.wikipedia.org/wiki/Sirimavo_Bandaranaike",
       "quote": "She was the first woman in the world to be democratically elected prime minister in 1960."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -684,9 +684,9 @@
     "text": "What is a coalition government?",
     "options": [
       "One run by the army",
-      "One formed by two or more parties working together",
-      "One with no parliament",
-      "One led by a king"
+      "One formed by two or more parties",
+      "One with no opposition",
+      "One led by a monarch"
     ],
     "correct": 1,
     "explanation": "Coalitions often form when no party wins a majority.",
@@ -734,9 +734,9 @@
     "text": "The Geneva Conventions set rules for what?",
     "options": [
       "How people are treated in war",
-      "International trade",
-      "Air travel",
-      "The internet"
+      "Trade between countries",
+      "Use of the oceans",
+      "The rights of workers"
     ],
     "correct": 0,
     "explanation": "They protect the wounded, prisoners of war and civilians.",
@@ -891,10 +891,10 @@
     "ref": "cv-0056",
     "text": "What was the Cold War?",
     "options": [
-      "A long rivalry between the US and the Soviet Union",
-      "A war fought in the Arctic",
-      "A trade war over oil",
-      "A war in Antarctica"
+      "A rivalry between the US and the Soviet Union",
+      "A war between Britain and Argentina",
+      "A trade war between the US and Japan",
+      "A border dispute between China and India"
     ],
     "correct": 0,
     "explanation": "It lasted from the late 1940s until the Soviet Union broke up in 1991.",
@@ -1301,7 +1301,7 @@
       "Collecting taxes",
       "Managing a country's money and interest rates",
       "Running elections",
-      "Printing newspapers"
+      "Setting the national budget"
     ],
     "correct": 1,
     "explanation": "Nigeria's central bank is the Central Bank of Nigeria.",
@@ -1453,10 +1453,10 @@
     "ref": "cv-0090",
     "text": "What is a federation, like Nigeria, Germany or the US?",
     "options": [
-      "A union of states with shared and separate powers",
-      "A country with no states",
-      "A group of monarchies",
-      "A military alliance"
+      "States that share power with a central government",
+      "A country run entirely from its capital",
+      "Independent countries in a trade bloc",
+      "A country with several monarchs"
     ],
     "correct": 0,
     "explanation": "In a federation, power is shared between national and state governments.",
@@ -1604,7 +1604,7 @@
       "url": "https://en.wikipedia.org/wiki/Althing",
       "quote": "Established in 930, it is the oldest legislature in the world."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["IS"],
     "tags": []
@@ -1619,7 +1619,7 @@
       "url": "https://en.wikipedia.org/wiki/Kiribati",
       "quote": "Kiribati consists of 32 atolls and one solitary island (Banaba), extending into the eastern and western hemispheres, as well as the northern and southern hemispheres."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1682,7 +1682,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["NZ"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "cv-0105",
@@ -1709,7 +1710,7 @@
       "url": "https://en.wikipedia.org/wiki/Women's_suffrage",
       "quote": "The first place in Europe to introduce women's suffrage was the Grand Duchy of Finland in 1906, and it also became the first place in continental Europe to implement racially-equal suffrage for women."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1807,7 +1808,12 @@
   {
     "ref": "cv-0112",
     "text": "Which body of eight countries works with Arctic Indigenous peoples on issues in the far north?",
-    "options": ["The Nordic Council", "The Barents Forum", "The Arctic Council", "The Polar Union"],
+    "options": [
+      "The Nordic Council",
+      "The Barents Euro-Arctic Council",
+      "The Arctic Council",
+      "The Northern Forum"
+    ],
     "correct": 2,
     "explanation": "Six Indigenous peoples' organisations sit at its table as Permanent Participants.",
     "source": {
@@ -1829,7 +1835,7 @@
       "url": "https://en.wikipedia.org/wiki/Timor-Leste",
       "quote": "On 20 May 2002, Timor-Leste became the first new sovereign state of the 21st century."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1837,8 +1843,8 @@
   {
     "ref": "cv-0114",
     "text": "In which city was the United Nations Charter signed in 1945?",
-    "options": ["New York", "Geneva", "London", "San Francisco"],
-    "correct": 3,
+    "options": ["New York", "Geneva", "San Francisco", "London"],
+    "correct": 2,
     "explanation": "Fifty countries signed it on 26 June 1945.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations",
@@ -1867,8 +1873,8 @@
   {
     "ref": "cv-0116",
     "text": "Which organisation's flag shows a map of the world framed by two olive branches?",
-    "options": ["The Red Cross", "The Olympic movement", "The World Bank", "The United Nations"],
-    "correct": 3,
+    "options": ["The Red Cross", "The Olympic movement", "The United Nations", "The World Bank"],
+    "correct": 2,
     "explanation": "The olive branches stand for peace.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Flag_of_the_United_Nations",
