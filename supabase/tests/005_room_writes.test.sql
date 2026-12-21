@@ -1,5 +1,5 @@
 -- Room write functions (docs/tech/06#functions): who may do what, the 12-player limit, names and
--- Brawlers unique per room, host hand-over, events and broadcasts.
+-- Avatars unique per room, host hand-over, events and broadcasts.
 begin;
 create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
@@ -34,7 +34,7 @@ select is((select count(*)::int from public.room_players where room_id = :'room'
 select throws_ok(format($$ select public.join_room(%L, %L, 'SAM', 'sam', '{"kind":"preset","presetId":"pip"}') $$, :'u_kim', :'code'),
   'P0001', 'setup.player.nameTaken', 'A name already in the room is refused, whatever its case');
 select throws_ok(format($$ select public.join_room(%L, %L, 'Kim', 'kim', '{"kind":"preset","presetId":"hoot"}') $$, :'u_kim', :'code'),
-  'P0001', 'setup.player.taken', 'A Brawler already in the room is refused');
+  'P0001', 'setup.player.taken', 'An avatar already in the room is refused');
 select throws_ok(format($$ select public.join_room(%L, 'ZZZZZZ', 'Kim', 'kim', '{"kind":"preset","presetId":"pip"}') $$, :'u_kim'),
   'P0001', 'join.error.notFound', 'A code with no room');
 select public.join_room(:'u_kim', :'code', 'Kim', 'kim', '{"kind":"preset","presetId":"pip"}') ->> 'playerId' as kim \gset

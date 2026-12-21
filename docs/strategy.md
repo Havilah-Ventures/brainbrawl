@@ -6,7 +6,7 @@
 |---|---|
 | Status | Approved direction, being revised for Quiz Crown ([ADR-0022](adr/0022-rename-to-quiz-crown.md), [ADR-0023](adr/0023-daily-first-strategy.md)) |
 | Last updated | 2026-12-21 |
-| Formerly | BrainBrawl (the name is taken) |
+| Formerly | Quiz Crown (the name is taken) |
 | Decisions | [`docs/adr/`](adr/README.md) |
 
 ---
@@ -62,7 +62,7 @@ Four phases, two gates. The full table is in [ADR-0023](adr/0023-daily-first-str
 | **D · Monetise** | TV / big-screen mode, Pro plan, first new languages | **Ready to raise:** real retention and first paying hosts |
 | **Later** | Creator and AI packs, modes and power-ups, schools and events, Maths and Words | |
 
-What's already built (formerly "Phase 1, Classic Brawl") is the foundation every phase stands on: rooms of 2–30, 36 avatars, server-timed questions, `classic@v1` scoring, live leaderboard, podium, awards, rematch, reconnect and late join, sound styles, 11 categories and 1,303 questions.
+What's already built (Phase 1) is the foundation every phase stands on: rooms of 2–30, 36 avatars, server-timed questions, `classic@v1` scoring, live leaderboard, podium, awards, rematch, reconnect and late join, sound styles, 11 categories and 1,303 questions.
 
 <a id="4-product-scope-phase-1-classic-brawl"></a>
 
@@ -175,7 +175,7 @@ Room health stays tracked too: games finished ÷ started (Playtest 1: 100%), and
 ## 11. Open decisions (the owner decides)
 
 - Trademark, app-store and handle checks, then the domain (`quizcrown.gg` was free on 2026-12-20; paid, so asked first).
-- Whether avatars stay "Brawlers", become "Crowners", or are simply avatars.
+- Whether avatars stay "Avatars", become "Crowners", or are simply avatars.
 - The free-tier player cap and Pro prices by region.
 - Sign-in providers for optional accounts.
 - Which community to win first: teachers, pub-quiz and event hosts, remote teams, or streamers.

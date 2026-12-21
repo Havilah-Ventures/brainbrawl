@@ -19,7 +19,7 @@ The bugs come from the product review of 20 December 2026 (a full 10-question, t
 | B7 | Distractors too easy ("Automatic internet" for AI); Easy mode gave 9/10 to both players | The content audit ([ADR-0026](../adr/0026-content-standard.md)), then calibrated difficulty ([ADR-0025](../adr/0025-answer-stats-and-analytics.md)) | Audit report in the content PR |
 | B8 | General Knowledge leaned regional: 2 of 10 questions on Nigeria and Africa | World-fair rebalance: region tags, a 2% cap per country in each category, a 1-in-10 cap per region in any mixed set, enforced by `seed:build` and the selector ([ADR-0026](../adr/0026-content-standard.md)) | Before and after regional counts in the content PR |
 | B9 | No `apple-touch-icon` | Icons for home-screen installs on iOS and Android | Manual check on both. **Done** 2026-12-21 with the rename (180 px Apple icon, 192 and 512 px manifest icons, maskable) |
-| B10 | "BrainBrawl" branding everywhere | Rename to Quiz Crown: UI, metadata, manifest, emails, preview images and docs ([ADR-0022](../adr/0022-rename-to-quiz-crown.md)), after the name checks pass | A test that no user-facing string says BrainBrawl. **Done** 2026-12-21: UI copy, metadata, manifest, favicon, Apple touch icon, site link preview, share card and docs. |
+| B10 | "Quiz Crown" branding everywhere | Rename to Quiz Crown: UI, metadata, manifest, emails, preview images and docs ([ADR-0022](../adr/0022-rename-to-quiz-crown.md)), after the name checks pass | A test that no user-facing string says Quiz Crown. **Done** 2026-12-21: UI copy, metadata, manifest, favicon, Apple touch icon, site link preview, share card and docs. |
 
 ## Also in Phase A
 - The opt-in mailing list ([ADR-0019](../adr/0019-tester-mailing-list.md)).

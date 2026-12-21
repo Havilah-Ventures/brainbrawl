@@ -1,4 +1,4 @@
-/* BrainBrawl mockup styles. Uses only variables from tokens.css (generated from tokens.json).
+/* Quiz Crown mockup styles. Uses only variables from tokens.css (generated from tokens.json).
    These are reference mockups, not production code; the app will map the same tokens into Tailwind. */
 
 *, *::before, *::after { box-sizing: border-box; }

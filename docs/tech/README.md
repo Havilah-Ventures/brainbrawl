@@ -1,9 +1,9 @@
-# BrainBrawl Technical Plan
+# Quiz Crown Technical Plan
 
 | | |
 |---|---|
 | Status | Steps 1 and 2 committed. **Step 3 (security, testing and delivery) for review.** Then the whole plan goes for approval; Phase 0 starts only after that |
-| Scope | Phase 0 (foundation) and Phase 1 (Classic Brawl) from [`strategy.md`](../strategy.md) |
+| Scope | Phase 0 (foundation) and Phase 1 (the party game) from [`strategy.md`](../strategy.md) |
 | Binding inputs | The [ADRs](../adr/README.md) and the approved [design guide](../design/design-guide.md). Where this plan and an ADR disagree, the ADR wins and this plan is wrong |
 | Last updated | 2026-12-17 |
 
@@ -36,7 +36,7 @@ Choices below ADR level: they follow from the ADRs and can change through a norm
 | P9 | "Open" is never stored: a round is open while `revealed_at ≤ now() ≤ ends_at + grace`. The question text is served only from `revealed_at` | [04](04-data-model.md#rounds), [05](05-game-flow.md#question-delivery) |
 | P10 | Presence drives the UI; a 15 s heartbeat (`last_seen_at`) is what server rules trust for "connected" | [05](05-game-flow.md#presence-and-connection) |
 | P11 | Answer options are shuffled per round from the game seed, so the right answer isn't always in the same slot | [04](04-data-model.md#rounds) |
-| P12 | Nicknames and Brawlers are unique among a room's active players, enforced by partial unique indexes | [04](04-data-model.md#room_players) |
+| P12 | Nicknames and avatars are unique among a room's active players, enforced by partial unique indexes | [04](04-data-model.md#room_players) |
 | P13 | Anonymous totals roll up nightly into `metrics_daily`, so success metrics outlive the 30-day data deletion | [04](04-data-model.md#metrics_daily) |
 | P14 | Pacing and award thresholds complete `classic@v1` before it is first published | [05](05-game-flow.md#classicv1-completed) |
 | P15 | Default deny: tables have RLS on with no player policies, and default privileges are revoked, so a new table is never exposed by accident | [06](06-security-model.md#tables) |

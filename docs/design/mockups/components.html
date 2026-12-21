@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Components · BrainBrawl mockups</title>
+<title>Components · Quiz Crown mockups</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@
 
 <main class="page">
   <header class="page-head">
-    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
     <div>
       <a class="back" href="index.html">← All screens</a>
       <h1 class="page-title">Component sheet</h1>
@@ -68,17 +68,17 @@
     <h2>Avatar</h2>
     <p>One <code>&lt;Avatar&gt;</code> component for every avatar kind (ADR-0008). Status flags and cosmetics sit <em>around</em> the picture, so they work the same for presets now and for the builder and uploads later. Every flag pairs a colour with an icon.</p>
     <div class="panel row-flex">
-      <figure class="demo-fig"><span class="avatar" style="--s:96px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>96 · podium</figure>
-      <figure class="demo-fig"><span class="avatar" style="--s:64px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>64</figure>
-      <figure class="demo-fig"><span class="avatar" style="--s:48px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>48</figure>
-      <figure class="demo-fig"><span class="avatar" style="--s:32px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>32</figure>
-      <figure class="demo-fig"><span class="avatar" style="--s:24px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>24 (min)</figure>
-      <figure class="demo-fig"><span class="avatar is-you" style="--s:64px"><img src="../assets/avatars/hoot.svg" alt="Hoot (you)"></span>You</figure>
-      <figure class="demo-fig"><span class="avatar" style="--s:64px"><img src="../assets/avatars/taro.svg" alt="Taro, host"><span class="flag host" aria-hidden="true"><svg><use href="#i-crown"/></svg></span></span>Host</figure>
-      <figure class="demo-fig"><span class="avatar" style="--s:64px"><img src="../assets/avatars/blip.svg" alt="Blip, answered"><span class="flag answered" aria-hidden="true"><svg><use href="#i-check"/></svg></span></span>Answered</figure>
-      <figure class="demo-fig"><span class="avatar is-offline" style="--s:64px"><img src="../assets/avatars/chip.svg" alt="Chip, offline"><span class="flag offline" aria-hidden="true"><svg><use href="#i-offline"/></svg></span></span>Offline</figure>
-      <figure class="demo-fig"><span class="avatar has-streak" style="--s:64px"><img src="../assets/avatars/spark.svg" alt="Spark, on a streak"></span>Streak aura (3+)</figure>
-      <figure class="demo-fig"><span class="avatar" style="--s:64px;margin-top:34px"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 5l5 4 5-8 5 8 5-4-2 10H4z" fill="#FFC53D" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/></svg><img src="../assets/avatars/comet.svg" alt="Comet, champion"></span>Champion crown</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:96px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>96 · podium</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:64px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>64</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:48px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>48</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:32px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>32</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:24px"><img src="../assets/avatars/ember.svg" alt="Ember"></span>24 (min)</figure>
+      <figure class="demo-fig"><span class="Avatar is-you" style="--s:64px"><img src="../assets/avatars/hoot.svg" alt="Hoot (you)"></span>You</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:64px"><img src="../assets/avatars/taro.svg" alt="Taro, host"><span class="flag host" aria-hidden="true"><svg><use href="#i-crown"/></svg></span></span>Host</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:64px"><img src="../assets/avatars/blip.svg" alt="Blip, answered"><span class="flag answered" aria-hidden="true"><svg><use href="#i-check"/></svg></span></span>Answered</figure>
+      <figure class="demo-fig"><span class="Avatar is-offline" style="--s:64px"><img src="../assets/avatars/chip.svg" alt="Chip, offline"><span class="flag offline" aria-hidden="true"><svg><use href="#i-offline"/></svg></span></span>Offline</figure>
+      <figure class="demo-fig"><span class="Avatar has-streak" style="--s:64px"><img src="../assets/avatars/spark.svg" alt="Spark, on a streak"></span>Streak aura (3+)</figure>
+      <figure class="demo-fig"><span class="Avatar" style="--s:64px;margin-top:34px"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 5l5 4 5-8 5 8 5-4-2 10H4z" fill="#FFC53D" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/></svg><img src="../assets/avatars/comet.svg" alt="Comet, champion"></span>Champion crown</figure>
     </div>
   </section>
 
@@ -102,11 +102,11 @@
       <div class="col">
         <p class="cap">Player cards (host view)</p>
         <ul class="players">
-          <li class="player is-you"><span class="avatar"><img src="../assets/avatars/taro.svg" alt=""><span class="flag host" aria-hidden="true"><svg><use href="#i-crown"/></svg></span></span><span class="player-name">Dad</span><span class="player-tag you">You · Host</span></li>
-          <li class="player"><span class="avatar"><img src="../assets/avatars/ember.svg" alt=""></span><span class="player-name">Ama</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Ama"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
-          <li class="player"><span class="avatar"><img src="../assets/avatars/fizz.svg" alt=""></span><span class="player-name">Kwesi_the_Great</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Kwesi_the_Great"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
-          <li class="player"><span class="avatar is-offline"><img src="../assets/avatars/chip.svg" alt=""><span class="flag offline" aria-hidden="true"><svg><use href="#i-offline"/></svg></span></span><span class="player-name">Tobi</span><span class="player-tag offline">Reconnecting…</span><button class="player-remove" aria-label="Remove Tobi"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
-          <li class="player"><span class="avatar"><img src="../assets/avatars/mango.svg" alt=""></span><span class="player-name">Zara</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Zara"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player is-you"><span class="Avatar"><img src="../assets/avatars/taro.svg" alt=""><span class="flag host" aria-hidden="true"><svg><use href="#i-crown"/></svg></span></span><span class="player-name">Dad</span><span class="player-tag you">You · Host</span></li>
+          <li class="player"><span class="Avatar"><img src="../assets/avatars/ember.svg" alt=""></span><span class="player-name">Ama</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Ama"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player"><span class="Avatar"><img src="../assets/avatars/fizz.svg" alt=""></span><span class="player-name">Kwesi_the_Great</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Kwesi_the_Great"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player"><span class="Avatar is-offline"><img src="../assets/avatars/chip.svg" alt=""><span class="flag offline" aria-hidden="true"><svg><use href="#i-offline"/></svg></span></span><span class="player-name">Tobi</span><span class="player-tag offline">Reconnecting…</span><button class="player-remove" aria-label="Remove Tobi"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
+          <li class="player"><span class="Avatar"><img src="../assets/avatars/mango.svg" alt=""></span><span class="player-name">Zara</span><span class="player-tag">Ready</span><button class="player-remove" aria-label="Remove Zara"><span><svg aria-hidden="true"><use href="#i-x"/></svg></span></button></li>
           <li class="player is-empty">Waiting for players…</li>
         </ul>
       </div>
@@ -191,10 +191,10 @@
     <div class="panel cols">
       <div class="col">
         <ul class="board">
-          <li class="row is-first"><span class="row-rank">1</span><span class="row-move up" aria-label="up 2"><svg aria-hidden="true"><use href="#i-up"/></svg>2</span><span class="avatar"><img src="../assets/avatars/mango.svg" alt=""></span><span class="row-name">Zara<small><svg aria-hidden="true"><use href="#i-flame"/></svg>4 streak</small></span><span class="row-score">6,940</span></li>
-          <li class="row is-you"><span class="row-rank">2</span><span class="row-move down" aria-label="down 1"><svg aria-hidden="true"><use href="#i-down"/></svg>1</span><span class="avatar"><img src="../assets/avatars/hoot.svg" alt=""></span><span class="row-name">You (Ama)</span><span class="row-score">6,474</span></li>
-          <li class="row"><span class="row-rank">3</span><span class="row-move same" aria-label="no change"><svg aria-hidden="true"><use href="#i-same"/></svg></span><span class="avatar"><img src="../assets/avatars/taro.svg" alt=""></span><span class="row-name">Dad</span><span class="row-score">5,102</span></li>
-          <li class="row"><span class="row-rank">4</span><span class="row-move down" aria-label="down 1"><svg aria-hidden="true"><use href="#i-down"/></svg>1</span><span class="avatar is-offline"><img src="../assets/avatars/chip.svg" alt=""></span><span class="row-name">Tobi</span><span class="row-score">4,388</span></li>
+          <li class="row is-first"><span class="row-rank">1</span><span class="row-move up" aria-label="up 2"><svg aria-hidden="true"><use href="#i-up"/></svg>2</span><span class="Avatar"><img src="../assets/avatars/mango.svg" alt=""></span><span class="row-name">Zara<small><svg aria-hidden="true"><use href="#i-flame"/></svg>4 streak</small></span><span class="row-score">6,940</span></li>
+          <li class="row is-you"><span class="row-rank">2</span><span class="row-move down" aria-label="down 1"><svg aria-hidden="true"><use href="#i-down"/></svg>1</span><span class="Avatar"><img src="../assets/avatars/hoot.svg" alt=""></span><span class="row-name">You (Ama)</span><span class="row-score">6,474</span></li>
+          <li class="row"><span class="row-rank">3</span><span class="row-move same" aria-label="no change"><svg aria-hidden="true"><use href="#i-same"/></svg></span><span class="Avatar"><img src="../assets/avatars/taro.svg" alt=""></span><span class="row-name">Dad</span><span class="row-score">5,102</span></li>
+          <li class="row"><span class="row-rank">4</span><span class="row-move down" aria-label="down 1"><svg aria-hidden="true"><use href="#i-down"/></svg>1</span><span class="Avatar is-offline"><img src="../assets/avatars/chip.svg" alt=""></span><span class="row-name">Tobi</span><span class="row-score">4,388</span></li>
         </ul>
       </div>
       <div class="col">
@@ -202,7 +202,7 @@
         <div class="pips" role="img" aria-label="Question 4 of 10"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <p class="cap" style="margin-top:14px">Button states</p>
         <div class="row-flex" style="gap:10px">
-          <button class="btn btn-primary">Start brawl</button>
+          <button class="btn btn-primary">Start game</button>
           <button class="btn btn-primary" aria-disabled="true">Need 2 players</button>
           <button class="btn btn-primary" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Starting…</button>
           <button class="btn btn-ghost btn-icon" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -225,7 +225,7 @@
       <div class="col">
         <div class="backdrop">
           <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
-            <span class="avatar" style="--s:64px"><img src="../assets/avatars/fizz.svg" alt=""></span>
+            <span class="Avatar" style="--s:64px"><img src="../assets/avatars/fizz.svg" alt=""></span>
             <h3 id="dlg-t">Remove Kwesi_the_Great?</h3>
             <p>They'll leave the room and can't rejoin this game.</p>
             <div class="actions"><button class="btn btn-ghost">Keep</button><button class="btn btn-danger">Remove</button></div>
