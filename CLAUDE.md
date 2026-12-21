@@ -24,7 +24,7 @@ Quiz Crown is for anyone, of any age, in any country, and in more languages over
 - Write **Quiz Crown**: two words, both capitalised. Never "QuizCrown", "Quizcrown" or "QUIZ CROWN" in running text.
 - Voice: warm, quick, a little playful, never mocking. A wrong answer is "Not this time", never "Wrong!". Plain words that translate.
 - Colours and type come from `docs/design/tokens.json` and the design guide, not from colour values in notes. No emoji in the interface; icons are our own inline SVG.
-- The rename lands in Phase A, after the trademark checks. Until then, the live UI still says BrainBrawl.
+- The rename landed in Phase A (B10) after the trademark checks: the live UI, metadata, icons and link previews say Quiz Crown. The repo, the folder, the `@brainbrawl/*` package names and the Supabase project keep the old name (ADR-0022). Avatars are called "avatars" in the interface; the code still calls them Brawlers.
 
 ## What's live, and what to protect
 

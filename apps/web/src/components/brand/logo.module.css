@@ -15,11 +15,11 @@
   flex: none;
 }
 
-.brain {
+.quiz {
   color: var(--bb-semantic-text-primary);
 }
 
-.brawl {
+.crown {
   background: linear-gradient(180deg, var(--bb-color-gold-300), var(--bb-color-gold-400));
   background-clip: text;
   color: transparent;

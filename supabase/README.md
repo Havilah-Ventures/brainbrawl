@@ -1,6 +1,6 @@
 # Supabase
 
-The local database for BrainBrawl. Commands run from the repo root and need Docker Desktop.
+The local database for Quiz Crown. Commands run from the repo root and need Docker Desktop.
 
 | Command | Does |
 |---|---|

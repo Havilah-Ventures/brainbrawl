@@ -4,14 +4,16 @@
  * Keys are added screen by screen as each one is built.
  */
 export const en = {
-  'app.name': 'BrainBrawl',
+  'app.name': 'Quiz Crown',
   'app.description':
-    'A multiplayer trivia party game. One host, everyone on their phone, a fast game-show match.',
+    'The trivia game everyone plays on their own phone. Open a room in seconds, answer fast, win the crown.',
+  'app.tagline': 'Know more. Win the crown.',
+  'og.alt': 'Quiz Crown: a gold crown with a purple gem, and the words Know more. Win the crown.',
 
-  'logo.brain': 'BRAIN',
-  'logo.brawl': 'BRAWL',
+  'logo.quiz': 'Quiz',
+  'logo.crown': 'Crown',
 
-  'home.tagline': 'Think fast. Play smart. Beat your people.',
+  'home.tagline': 'Know more. Win the crown.',
   'home.create': 'Create game',
   'home.join': 'Join game',
   'home.fine': '2–30 players · no app, no sign-up',
@@ -20,7 +22,7 @@ export const en = {
   'howto.gather.title': 'Gather your people',
   'howto.gather.body':
     'One person hosts on their phone and gets a six-character code. Everyone else joins on their own phone with the code or by scanning the QR code. No app and no sign-up for players. 2 to 30 can play.',
-  'howto.pick.title': 'Pick a name and a Brawler',
+  'howto.pick.title': 'Pick a name and an avatar',
   'howto.pick.body': 'Nicknames only, please. No real names needed.',
   'howto.answer.title': 'Answer fast',
   'howto.answer.body':
@@ -30,30 +32,30 @@ export const en = {
     'A right answer is worth 1,000 points, plus up to 500 more the faster you are. Get several right in a row for a streak bonus of up to +500. Wrong or missed answers score nothing and end your streak, but you never lose points.',
   'howto.board.title': 'Climb the board',
   'howto.board.body': "After each question you'll see the answer and the leaderboard.",
-  'howto.win.title': 'Win the brawl',
+  'howto.win.title': 'Win the crown',
   'howto.win.body':
     'The top three take the podium, awards go to the Brainiac, the Speed Demon, the Comeback King and the Unlucky Genius, and then you can vote for a rematch.',
   'howto.late': "Joining late? You'll jump in at the next question. Missed questions just score 0.",
   'home.privacy': 'Privacy',
   'privacy.title': 'Privacy',
-  'privacy.updated': 'Updated 18 December 2026',
+  'privacy.updated': 'Updated 21 December 2026',
   'privacy.intro':
-    "BrainBrawl is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
+    "Quiz Crown (formerly BrainBrawl) is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
   'privacy.keep.title': 'What we keep',
   'privacy.keep.body':
-    'Your nickname and Brawler, your answers and scores, and when you played. We never ask for your real name, email, location or contacts, and our database never stores your IP address.',
+    'Your nickname and avatar, your answers and scores, and when you played. We never ask for your real name, email, location or contacts, and our database never stores your IP address.',
   'privacy.feedback.title': 'Your feedback',
   'privacy.feedback.body':
-    'If you rate a game, we keep your rating and anything you type. Only the BrainBrawl team reads it. Please leave out real names and personal details.',
+    'If you rate a game, we keep your rating and anything you type. Only the Quiz Crown team reads it. Please leave out real names and personal details.',
   'privacy.room.title': 'Who sees what',
   'privacy.room.body':
-    'Players in your room see your nickname, Brawler and score. A shared result card shows the same, nothing more.',
+    'Players in your room see your nickname, avatar and score. A shared result card shows the same, nothing more.',
   'privacy.delete.title': 'How long we keep it',
   'privacy.delete.body':
     'Rooms, games and feedback are deleted 30 days after the room was last used. After that we keep only daily totals, like how many games were played, with nothing that points to you.',
   'privacy.phone.title': 'On your phone',
   'privacy.phone.body':
-    'Your phone keeps a sign-in token, your nickname and your Brawler, so you can get back into a game. No ads and no tracking cookies.',
+    'Your phone keeps a sign-in token, your nickname and your avatar, so you can get back into a game. No ads and no tracking cookies.',
   'privacy.services.title': 'Who runs it',
   'privacy.services.body':
     'The game is hosted by Vercel, and the data is stored by Supabase. They store it for us and nothing else.',
@@ -89,14 +91,14 @@ export const en = {
 
   'setup.player.title': 'Room {code}',
   'setup.player.hostTitle': "You're hosting",
-  'setup.player.pick': 'Pick your Brawler',
+  'setup.player.pick': 'Pick your avatar',
   'setup.player.taken': '{name}, taken',
   'setup.player.nameTaken': 'Someone here already has that name.',
   'setup.player.submit': 'Join the room',
   'setup.player.hostSubmit': 'Next',
-  'setup.player.privacy': 'Only your name and Brawler are shared with the room.',
+  'setup.player.privacy': 'Only your name and avatar are shared with the room.',
 
-  'setup.host.title': 'Set up your brawl',
+  'setup.host.title': 'Set up your game',
   'setup.host.categories': 'Categories',
   'setup.host.selected': '{n} selected',
   'setup.host.selectAll': 'Select all',
@@ -143,18 +145,18 @@ export const en = {
   'lobby.waitingFor': 'Waiting for {host} to start',
   'lobby.copy': 'Copy',
   'lobby.share': 'Share invite',
-  'lobby.shareText': 'Join my BrainBrawl game! Room code {code}',
+  'lobby.shareText': 'Join my Quiz Crown game! Room code {code}',
   'lobby.qr': 'QR code to join room {code}',
   'lobby.edit': 'Edit',
   'lobby.settings': 'Game settings',
   'lobby.summary.categories': '{n} categories',
   'lobby.summary.questions': '{n} Q',
   'lobby.summary.family': 'Family',
-  'lobby.start': 'Start brawl',
+  'lobby.start': 'Start game',
   'lobby.remove': 'Remove {name}',
   'lobby.leave.label': 'Leave room',
   'lobby.leave.title': 'Leave this room?',
-  'lobby.leave.body': 'Your spot and your Brawler go back to the room.',
+  'lobby.leave.body': 'Your spot and your avatar go back to the room.',
   'lobby.leave.cancel': 'Stay',
   'lobby.leave.confirm': 'Leave',
 
@@ -243,7 +245,7 @@ export const en = {
   'moment.streak': '{name} is on a {n}-answer streak!',
   'moment.allCorrect': 'Everyone got it!',
 
-  'state.late.title': "The brawl's already on!",
+  'state.late.title': "The game's already on!",
   'state.late.at': "You'll jump in at question {n} of {total}.",
   'state.late.missed':
     "Questions you missed give 0 points. You don't lose anything, so you can still climb.",
@@ -253,7 +255,7 @@ export const en = {
   'place.few': '{n}rd',
   'place.other': '{n}th',
 
-  'podium.kicker': 'Brawl champion',
+  'podium.kicker': 'Crown winner',
   'podium.wins': '{name} wins!',
   'podium.tie': "It's a tie!",
   'podium.champion': "You're the champion!",
@@ -308,18 +310,18 @@ export const en = {
   'feedback.moment': 'What was the best or worst moment?',
   'feedback.momentHint': 'Optional. Please leave out real names and personal details.',
   'feedback.send': 'Send',
-  'feedback.thanks': 'Thanks! That helps us make BrainBrawl better.',
-  'feedback.private': 'Only the BrainBrawl team reads this.',
+  'feedback.thanks': 'Thanks! That helps us make Quiz Crown better.',
+  'feedback.private': 'Only the Quiz Crown team reads this.',
   'share.champion': 'Champion',
   'share.champions': 'Champions',
   'share.points': '{points} pts',
   'share.questions': '{n} questions',
   'share.categories': '{n} categories',
-  'share.tagline': 'BEAT YOUR PEOPLE.',
-  'share.title': 'BrainBrawl results',
+  'share.tagline': 'KNOW MORE. WIN THE CROWN.',
+  'share.title': 'Quiz Crown results',
   'share.alt': 'Result card. {rows}',
   'share.altRow': '{place}: {name}, {points} points',
-  'share.fileName': 'brainbrawl-results.png',
+  'share.fileName': 'quiz-crown-results.png',
 
   'answer.slot': 'Answer {letter}',
   'answer.yours': 'Your answer',

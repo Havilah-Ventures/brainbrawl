@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
 /**
- * shadcn/ui-style button, restyled with BrainBrawl tokens (design guide §12).
+ * shadcn/ui-style button, restyled with Quiz Crown tokens (design guide §12).
  * Gold is the one primary action per screen; purple is the secondary path.
  */
 const buttonVariants = cva(

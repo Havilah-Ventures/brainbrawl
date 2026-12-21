@@ -1,23 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
-  <title id="t">BrainBrawl</title>
-  <defs>
-    <linearGradient id="bb-ring" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#A78BFA"/>
-      <stop offset="0.55" stop-color="#8B5CF6"/>
-      <stop offset="1" stop-color="#22D3EE"/>
-    </linearGradient>
-    <linearGradient id="bb-bolt" x1="22" y1="10" x2="42" y2="54" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFD873"/>
-      <stop offset="1" stop-color="#FF7A1A"/>
-    </linearGradient>
-  </defs>
-  <!-- Arena hexagon -->
-  <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18" fill="#0B1026" stroke="url(#bb-ring)" stroke-width="4" stroke-linejoin="round"/>
-  <!-- Inner track -->
-  <polygon points="32,11 50.2,21.5 50.2,42.5 32,53 13.8,42.5 13.8,21.5" fill="none" stroke="#2C3770" stroke-width="1.5" stroke-linejoin="round"/>
-  <!-- Bolt: think fast -->
-  <path d="M37 10 L19 35 H30 L26 54 L45 27 H34 Z" fill="url(#bb-bolt)" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/>
-  <!-- Sparks -->
-  <circle cx="47" cy="14" r="2" fill="#22D3EE"/>
-  <circle cx="15" cy="50" r="1.6" fill="#A78BFA"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56" width="32" height="32">
+  <title>Quiz Crown</title>
+  <defs><linearGradient id="qc-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE29A"/><stop offset=".45" stop-color="#FFC53D"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="qc-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/></linearGradient></defs>
+  <path d="M11 46 L8 20 L21 31 L32 11 L43 31 L56 20 L53 46 Z" fill="url(#qc-gold)" stroke="#060918" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="10" y="45" width="44" height="9" rx="3" fill="url(#qc-gold)" stroke="#060918" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="8" cy="19" r="3.4" fill="url(#qc-gold)" stroke="#060918" stroke-width="1.6"/>
+  <circle cx="32" cy="10" r="3.8" fill="url(#qc-gold)" stroke="#060918" stroke-width="1.6"/>
+  <circle cx="56" cy="19" r="3.4" fill="url(#qc-gold)" stroke="#060918" stroke-width="1.6"/>
+  <path d="M32 26 L38.5 35 L32 44 L25.5 35 Z" fill="url(#qc-gem)" stroke="#060918" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M32 26 L35 31 L29.5 31 Z" fill="#EDE9FE" opacity=".85"/>
 </svg>

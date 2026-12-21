@@ -28,7 +28,7 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
   }
 
   async function invite() {
-    const shareData = { title: 'BrainBrawl', text: t('lobby.shareText', { code }), url: link };
+    const shareData = { title: t('app.name'), text: t('lobby.shareText', { code }), url: link };
     if ('share' in navigator && navigator.canShare(shareData)) {
       try {
         await navigator.share(shareData);

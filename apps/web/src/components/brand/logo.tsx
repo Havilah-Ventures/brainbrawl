@@ -8,7 +8,7 @@ interface LogoProps {
 }
 
 /**
- * The BrainBrawl lockup: the hexagon mark plus the wordmark in Unbounded.
+ * The Quiz Crown lockup: the crown mark plus the wordmark in Unbounded (design guide §2).
  * The wordmark is live text in the self-hosted font, so it is crisp at any size and needs
  * no outlined SVG (the design guide's lockup.svg remains the reference drawing).
  */
@@ -18,8 +18,8 @@ export function Logo({ className }: LogoProps) {
       {/* eslint-disable-next-line @next/next/no-img-element -- a fixed SVG needs no optimisation */}
       <img className={styles.mark} src="/brand/mark.svg" alt="" width={64} height={64} />
       <span aria-hidden="true">
-        <span className={styles.brain}>{t('logo.brain')}</span>
-        <span className={styles.brawl}>{t('logo.brawl')}</span>
+        <span className={styles.quiz}>{t('logo.quiz')}</span>{' '}
+        <span className={styles.crown}>{t('logo.crown')}</span>
       </span>
     </span>
   );

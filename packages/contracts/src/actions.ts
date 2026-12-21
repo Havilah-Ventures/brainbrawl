@@ -63,7 +63,7 @@ export const FEEDBACK_MOMENT_MAX = 280;
 
 /**
  * The rating after a game (Playtest 1): how fun it was (1–5), whether they'd play again with
- * this group, and an optional moment. Private to the BrainBrawl team; deleted with the room.
+ * this group, and an optional moment. Private to the Quiz Crown team; deleted with the room.
  */
 export const SubmitFeedbackInput = z.strictObject({
   gameId: z.uuid(),

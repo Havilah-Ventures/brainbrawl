@@ -45,7 +45,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
   await joinRoom(kim, code, 'Kim', 'code');
   const phones = [host, sam, kim];
 
-  await host.getByRole('button', { name: 'Start brawl' }).click();
+  await host.getByRole('button', { name: 'Start game' }).click();
 
   for (let no = 1; no <= QUESTIONS; no++) {
     // Everyone gets the same question number, after the intro.
@@ -85,7 +85,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
 
   // Podium, then the awards: Brainiac always goes to the top score.
   for (const page of phones) {
-    await expect(page.getByText('Brawl champion')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Crown winner')).toBeVisible({ timeout: 15_000 });
     await expect(
       page.getByRole('heading', { name: new RegExp(`${champion} wins!|It's a tie!`) }),
     ).toBeVisible();
@@ -126,7 +126,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
   const download = kim.waitForEvent('download');
   await kim.getByRole('button', { name: 'Share' }).click();
   const card = await download;
-  expect(card.suggestedFilename()).toBe('brainbrawl-results.png');
+  expect(card.suggestedFilename()).toBe('quiz-crown-results.png');
   const png = await readFile(await card.path());
   expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1350]);
@@ -144,7 +144,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
     .click();
   await kim.getByLabel('What was the best or worst moment?').fill('The photo finish');
   await send.click();
-  await expect(kim.getByText('Thanks! That helps us make BrainBrawl better.')).toBeVisible();
+  await expect(kim.getByText('Thanks! That helps us make Quiz Crown better.')).toBeVisible();
   const [rating] = await sql<{ fun: number; play_again: boolean; moment: string }[]>`
     select f.fun, f.play_again, f.moment
     from public.game_feedback f

@@ -14,6 +14,7 @@ export const RESERVED: readonly string[] = [
   'moderator',
   'mod',
   'brainbrawl',
+  'quizcrown',
   'system',
   'staff',
   'support',

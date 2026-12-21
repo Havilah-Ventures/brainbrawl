@@ -1,5 +1,5 @@
 /* Tailwind entry. Every value comes from tokens.css (generated from docs/design/tokens.json).
-   Tailwind's default palette is switched off, so only BrainBrawl colours exist as classes. */
+   Tailwind's default palette is switched off, so only Quiz Crown colours exist as classes. */
 
 @import 'tailwindcss';
 @import './tokens.css';

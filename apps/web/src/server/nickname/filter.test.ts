@@ -60,6 +60,8 @@ describe('checkNickname', () => {
     'BlowJob',
     'Admin',
     'The Host',
+    'QuizCrown',
+    'Quiz Crown',
     'BrainBrawl',
     'Mod',
   ])('rejects %s', (name) => {

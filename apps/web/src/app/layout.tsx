@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Unbounded } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { ArenaBackdrop } from '@/components/brand/arena-backdrop';
-import { t } from '@/copy';
+import { siteMetadata } from '@/lib/site-metadata';
 import '@/styles/globals.css';
 
 // Downloaded at build time and served from our own domain: players' browsers never call Google.
@@ -18,11 +18,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: { default: t('app.name'), template: `%s · ${t('app.name')}` },
-  description: t('app.description'),
-  applicationName: t('app.name'),
-};
+export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
   themeColor: '#060918',

@@ -1,4 +1,6 @@
-# BrainBrawl Design Guide
+# Quiz Crown Design Guide
+
+*Formerly the BrainBrawl design guide; renamed with [ADR-0022](../adr/0022-rename-to-quiz-crown.md).*
 
 > **Think Fast. Play Smart. Beat Your People.**
 
@@ -38,12 +40,12 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 | We are | We are not |
 |---|---|
 | Energetic: short lines, active verbs | Shouty: no all-caps sentences, no stacked "!!!" |
-| Playful rivalry ("Beat your people") | Mocking: we never shame a wrong answer or a last place |
+| Playful rivalry ("Win the crown") | Mocking: we never shame a wrong answer or a last place |
 | Clear first: the rules are always obvious | Clever at the cost of clarity |
 | Family-safe | Edgy |
 
 **Copy rules**
-- Short. Buttons use 1–3 words with a verb: *Create game*, *Join*, *Start brawl*, *Rematch*.
+- Short. Buttons use 1–3 words with a verb: *Create game*, *Join*, *Start game*, *Rematch*.
 - Speak to the player as "you". Name other players only by nickname.
 - Wrong answers get warm, short lines (*"So close."*, *"Shake it off."*). Correct answers can brag a little (*"Big brain!"*).
 - Error messages say what happened and what to do next: *"That code doesn't match a room. Check it with your host."*
@@ -52,12 +54,12 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 
 ## 2. Logo
 
-### Quiz Crown (approved 2026-12-21; ships with the rename, ADR-0022)
+### Quiz Crown (approved 2026-12-21, live since the rename, ADR-0022)
 
-Files in [`assets/logo/quiz-crown/`](assets/logo/quiz-crown/):
+Files in [`assets/logo/`](assets/logo/) (`pnpm design:sync` copies them into the app):
 - `mark.svg`: the mark;
 - `lockup.svg`: mark plus wordmark;
-- `favicon.svg` and `favicon-32.png`;
+- `favicon.svg` (browser tab) and `favicon-32.png`;
 - `app-icon.svg`, plus `icon-180.png` (Apple touch icon) and `icon-192.png` / `icon-512.png` (web app manifest).
 
 - **Mark: the Classic Crown.**
@@ -70,7 +72,8 @@ Files in [`assets/logo/quiz-crown/`](assets/logo/quiz-crown/):
 - **Lockup:**
   - the mark, then the wordmark **Quiz Crown** in Unbounded 800, with "Quiz" in white (`#F5F7FF`) and "Crown" in gold-400;
   - always written as two words.
-  - **Before shipping:** the wordmark in `lockup.svg` is live text and must be outlined to paths (tracked in the Phase A rename, B10).
+  - In the app the wordmark is live text in the self-hosted Unbounded, so it stays crisp and translatable. `lockup.svg` also uses live text; outline it to paths before sending it outside the project (print, press kits).
+  - The link-preview image (`apps/web/src/app/opengraph-image.tsx`) draws the same lockup from the bundled font file.
 - **Clear space:** at least half the mark's height on every side. **Minimum size:** 16 px for the favicon, 24 px for the mark, 140 px wide for the lockup.
 - **Don't:**
   - recolour the crown or the gem;
@@ -80,16 +83,9 @@ Files in [`assets/logo/quiz-crown/`](assets/logo/quiz-crown/):
   - write "QuizCrown" as one word.
 - Original artwork, drawn for this project ([ADR-0010](../adr/0010-visual-identity-and-assets.md)).
 
-### BrainBrawl (live until the rename)
+### BrainBrawl (retired)
 
-Files: [`assets/logo/mark.svg`](assets/logo/mark.svg) and [`assets/logo/lockup.svg`](assets/logo/lockup.svg).
-
-- **Mark:** an arena hexagon (purple to cyan ring) around a gold-to-orange bolt, standing for *think fast*. The hexagon echoes answer A and gives the brand a shape the app can repeat. It reads at 20 px (favicon) and works as the PWA icon on navy.
-- **Lockup:** the mark plus an Unbounded wordmark, with BRAIN in white and BRAWL in gold.
-- **Clear space:** at least half the mark's height on every side. **Minimum size:** 20 px for the mark, 120 px wide for the lockup.
-- **Backgrounds:** the logo sits on navy. A light-background version is not needed in Phase 1.
-- **Before shipping:** the wordmark is live text in the draft. It must be converted to outlined paths so it renders without the font. This is tracked for Phase 0.
-- **Don't:** recolour, stretch, add effects beyond the glow tokens, or put the logo on busy imagery.
+The hexagon-and-bolt mark was retired with the rename. It stays in git history only.
 
 ## 3. Colour
 
@@ -424,7 +420,7 @@ No mockup: built from the step-card and button components (approved with the cop
 - **Purpose:** the whole game in under a minute, before or between games.
 - **Layout:** header with back to Home → six step cards in an ordered list, each with an icon, its number on a gold badge, a title and one or two sentences → the late-join note → *Create game* (gold) and *Join game* (purple).
 - **Rules:** the scoring text matches the ruleset (ADR-0005): 1,000 points for a right answer, up to 500 for speed, a streak bonus up to +500, nothing lost for a wrong or missed answer. Change the copy whenever a new ruleset changes these.
-- **Copy:** `howto.title` "How to play" · `howto.{gather,pick,answer,score,board,win}.title` "Gather your people", "Pick a name and a Brawler", "Answer fast", "Score big", "Climb the board", "Win the brawl" · the same keys with `.body` · `howto.late` "Joining late? You'll jump in at the next question. Missed questions just score 0."
+- **Copy:** `howto.title` "How to play" · `howto.{gather,pick,answer,score,board,win}.title` "Gather your people", "Pick a name and an avatar", "Answer fast", "Score big", "Climb the board", "Win the crown" · the same keys with `.body` · `howto.late` "Joining late? You'll jump in at the next question. Missed questions just score 0."
 
 ### 1c. Privacy
 No mockup: built from the step-card styles, like How to play (Playtest 1, 2026-12-18).
@@ -448,9 +444,9 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 
 - **Purpose:** choose how you appear: a name and a Brawler. Nothing else is collected (ADR-0009).
-- **Layout:** back + room code → name field with counter → "Pick your Brawler" with the chosen name → 6 × 4 picker → *Join the room* → privacy line.
+- **Layout:** back + room code → name field with counter → "Pick your avatar" with the chosen name → 6 × 4 picker → *Join the room* → privacy line.
 - **Behaviour:** a random free Brawler is pre-selected. Taken Brawlers are greyed with a lock and announced as "taken". The name is checked on the server when submitted; the filter message never repeats the word. The device remembers the last name and Brawler. Hosts see this screen first, titled "You're hosting".
-- **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your Brawler" · `setup.player.taken` "{name}, taken" · `setup.player.nameTaken` "Someone here already has that name." · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and Brawler are shared with the room."
+- **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your avatar" · `setup.player.taken` "{name}, taken" · `setup.player.nameTaken` "Someone here already has that name." · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and Brawler are shared with the room."
 
 ### 4. Host setup
 Mockup: [`flow-host.html`](mockups/flow-host.html)
@@ -459,13 +455,13 @@ Mockup: [`flow-host.html`](mockups/flow-host.html)
 - **Layout (scrolls, button pinned):** categories (11 chips, 2 columns, "Select all"; Tech, Civics and Faith from ADR-0017) → difficulty → questions → time per question → family-friendly → time estimate → *Open the room*.
 - **Defaults:** General Knowledge (broad, and quick to change) · Mixed · 10 questions · 20 s · family-friendly on. A host can tap *Open the room* without touching anything.
 - **Behaviour:** at least one category stays selected; tapping the last one shows "Pick at least one category". The time estimate updates live. Settings stay editable from the lobby until the game starts.
-- **Copy:** `setup.host.title` "Set up your brawl" · `setup.host.categories` "Categories" · `setup.host.selectAll` "Select all" · `setup.host.minOne` "Pick at least one category" · `setup.host.difficulty` "Difficulty" (`easy` / `mixed` / `hard`) · `setup.host.questions` "Questions" · `setup.host.time` "Time per question" · `setup.host.estimate` "About {min} minutes · {n} questions" · `setup.host.submit` "Open the room"
+- **Copy:** `setup.host.title` "Set up your game" · `setup.host.categories` "Categories" · `setup.host.selectAll` "Select all" · `setup.host.minOne` "Pick at least one category" · `setup.host.difficulty` "Difficulty" (`easy` / `mixed` / `hard`) · `setup.host.questions` "Questions" · `setup.host.time` "Time per question" · `setup.host.estimate` "About {min} minutes · {n} questions" · `setup.host.submit` "Open the room"
 
 ### 5. Lobby
 Mockup: [`flow-host.html`](mockups/flow-host.html)
 
 - **Purpose:** get everyone in, then start.
-- **Host view:** a code card (code, Copy, Invite, QR) → settings summary with *Edit* → "Players n / 12" grid → *Start brawl*.
+- **Host view:** a code card (code, Copy, Invite, QR) → settings summary with *Edit* → "Players n / 12" grid → *Start game*.
 - **Player view:** your Brawler, big → "You're in, {name}!" → "Waiting for {host} to start" → settings summary (read-only) → player grid. A *Leave* icon sits top-left, behind a confirm.
 - **Sound:** a speaker button sits top-right for everyone (`sound.label` "Sound", pressed = on). Below the settings, a *Sound style* choice (Classic, Arcade, Soft) is open to everyone, for their own phone only. The question's top bar carries a small one too, so a player can mute mid-game.
 - **Realtime:** Presence drives the grid and the Reconnecting tags. Joins and leaves show toasts. Snapshot on load and on reconnect (ADR-0004).
@@ -499,10 +495,10 @@ Mockup: [`flow-round.html`](mockups/flow-round.html)
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 
 - **Purpose:** crown the winner in front of everyone.
-- **Layout:** "Brawl champion" / "{name} wins!" → podium with 2nd · 1st · 3rd (numbers and "1ST / 2ND / 3RD" on the pedestals) → "Awards in {s}…".
+- **Layout:** "Crown winner" / "{name} wins!" → podium with 2nd · 1st · 3rd (numbers and "1ST / 2ND / 3RD" on the pedestals) → "Awards in {s}…".
 - **Behaviour:** 3rd, then 2nd, then a pause, then 1st with the crown and sparks. Ties share a pedestal. With 2 players, only 1st and 2nd. Reduced motion: all together, no sparks.
 - **Celebration:** as 1st rises, confetti in the arena's colours (purple, cyan, gold, white) falls on every phone, and the fanfare plays. On the champion's own phone, a splash ("You're the champion!", or "You share the crown!" in a tie) pops over the podium with a crown, then fades after about 3 s so the podium shows again; their phone adds a sparkle sound. Every phone gets the same burst. Reduced motion: no confetti; the splash fades in and out.
-- **Copy:** `podium.kicker` "Brawl champion" · `podium.wins` "{name} wins!" · `podium.tie` "It's a tie!" · `podium.next` "Awards in {s}…" · `podium.champion` "You're the champion!" · `podium.shared` "You share the crown!"
+- **Copy:** `podium.kicker` "Crown winner" · `podium.wins` "{name} wins!" · `podium.tie` "It's a tie!" · `podium.next` "Awards in {s}…" · `podium.champion` "You're the champion!" · `podium.shared` "You share the crown!"
 
 ### 12. Awards
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
@@ -527,14 +523,14 @@ Mockup: [`states.html`](mockups/states.html)
 | State | Trigger | What the player sees | Next step |
 |---|---|---|---|
 | Reconnecting | Realtime channel drops | Current screen dimmed and frozen, toast "Reconnecting… Hang tight. Your score is safe." | Auto-resync from the snapshot; "Reload" after 20 s |
-| Late join | Joining a running game | Your Brawler, "The brawl's already on!", "You'll jump in at question {n} of {total}", how missed questions score | Waits for the next round intro |
+| Late join | Joining a running game | Your avatar, "The game's already on!", "You'll jump in at question {n} of {total}", how missed questions score | Waits for the next round intro |
 | Removed | Host removes you | "You've been removed from this room", neutral, no reason | Create a game · Home |
 | Room closed | Room expired or long finished | "This room has closed" | Create a game · Home |
 | Offline | No network | "You're offline" | Try again (also retries automatically) |
 | Error | Unexpected failure | "Something went wrong" + short reference id (matches Sentry, ADR-0013) | Try again · Home |
 | Host left | Host disconnects for good | Toast "{old} left. {new} is the host now." | Game continues |
 
-**Copy:** `state.reconnecting.*` · `state.late.title` "The brawl's already on!" · `state.late.at` "You'll jump in at question {n} of {total}." · `state.late.missed` "Questions you missed give 0 points. You don't lose anything, so you can still climb." · `state.late.nextGame` "This game's nearly over. You'll play in the next one." · `state.removed.title` "You've been removed from this room" · `state.removed.body` "The host removed you from this game. You can start your own game or join another one." · `state.closed.title` "This room has closed" · `state.offline.title` "You're offline" · `state.error.title` "Something went wrong" · `state.error.body` "We couldn't load the game. Check your connection and try again." · `state.error.ref` "Ref: {id}" · `toast.newHost` "{old} left. {new} is the host now."
+**Copy:** `state.reconnecting.*` · `state.late.title` "The game's already on!" · `state.late.at` "You'll jump in at question {n} of {total}." · `state.late.missed` "Questions you missed give 0 points. You don't lose anything, so you can still climb." · `state.late.nextGame` "This game's nearly over. You'll play in the next one." · `state.removed.title` "You've been removed from this room" · `state.removed.body` "The host removed you from this game. You can start your own game or join another one." · `state.closed.title` "This room has closed" · `state.offline.title` "You're offline" · `state.error.title` "Something went wrong" · `state.error.body` "We couldn't load the game. Check your connection and try again." · `state.error.ref` "Ref: {id}" · `toast.newHost` "{old} left. {new} is the host now."
 
 ### Larger screens
 Phase 1 is designed for phones. On tablets and laptops the same layouts sit in a centred column (max 480 px) on the full-width arena backdrop. A dedicated "TV mode" for a shared screen is a later idea, not Phase 1.

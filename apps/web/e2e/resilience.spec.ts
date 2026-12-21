@@ -35,7 +35,7 @@ test('players drop out, come back and join late, and the game still finishes', a
   });
   let sam = await phone(browser);
   await joinRoom(sam, code, 'Sam', 'link');
-  await host.getByRole('button', { name: 'Start brawl' }).click();
+  await host.getByRole('button', { name: 'Start game' }).click();
 
   // Round 1: Sam's first tap never reaches the server. The phone says so; the second tap counts.
   await seeQuestion([host, sam], 1);
@@ -69,7 +69,7 @@ test('players drop out, come back and join late, and the game still finishes', a
   await kim.goto(`/join/${code}`);
   await kim.getByLabel('Your name').fill('Kim');
   await kim.getByRole('button', { name: 'Join the room' }).click();
-  await expect(kim.getByRole('heading', { name: "The brawl's already on!" })).toBeVisible();
+  await expect(kim.getByRole('heading', { name: "The game's already on!" })).toBeVisible();
   await expect(
     kim.getByText(`You'll jump in at question 3 of ${String(QUESTIONS)}.`),
   ).toBeVisible();
