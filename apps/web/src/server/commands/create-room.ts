@@ -1,6 +1,7 @@
 import 'server-only';
 import { CreateRoomInput, RoomCode, type CommandResult } from '@quizcrown/contracts';
 import { z } from 'zod';
+import { ANALYTICS_HEADERS } from '../analytics';
 import { overLimit } from '../rate-limit';
 import {
   badInput,
@@ -27,13 +28,17 @@ export async function createRoom(
   const name = await checkName(ctx, input.data.nickname);
   if (!name.ok) return name;
 
-  const { data, error } = await ctx.db.rpc('create_room', {
+  const create = ctx.db.rpc('create_room', {
     p_user_id: ctx.userId,
     p_settings: input.data.settings,
     p_nickname: name.nickname,
     p_nickname_key: name.key,
     p_avatar: input.data.avatar,
   });
+  // A guest recruited by a game's end screen (ADR-0028), for room_created (ADR-0025).
+  const { data, error } = await (input.data.via
+    ? create.setHeader(ANALYTICS_HEADERS.referral, input.data.via)
+    : create);
   if (error) return dbFailure('create_room', error);
   const reply = Reply.safeParse(data);
   return reply.success ? ok(reply.data) : badReply('create_room');
