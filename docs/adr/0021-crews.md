@@ -1,6 +1,6 @@
 # ADR-0021: Crews, groups that keep their scores between games
 
-- Status: Accepted
+- Status: Accepted. Scheduled in Phase C of the Daily-first roadmap ([ADR-0023](0023-daily-first-strategy.md))
 - Date: 2026-12-20
 - Changes:
   - [ADR-0009](0009-children-and-privacy.md) and [ADR-0006](0006-guest-identity.md): play data is deleted after 30 days of inactivity. Crew results are kept while the crew is active (below).

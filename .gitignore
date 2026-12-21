@@ -59,5 +59,8 @@ desktop.ini
 # Kept locally as a private mood board; never committed, so they can't leak if the repo is ever opened up.
 docs/design/references/
 
+# Investor material and strategy drafts (private; the repo is public, ADR-0014)
+change-of-plan/
+
 # Owner feedback and third-party images: local only, never committed (ADR-0010)
 Feedback/
