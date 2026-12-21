@@ -11,6 +11,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["oceans"]
   },
   {
@@ -25,6 +26,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals"]
   },
   {
@@ -39,6 +41,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "europe"]
   },
   {
@@ -53,6 +56,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "asia"]
   },
   {
@@ -67,6 +71,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "oceania"]
   },
   {
@@ -81,6 +86,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "europe"]
   },
   {
@@ -95,6 +101,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "africa"]
   },
   {
@@ -109,6 +116,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "africa"]
   },
   {
@@ -123,6 +131,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "south-america"]
   },
   {
@@ -137,6 +146,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "africa"]
   },
   {
@@ -151,6 +161,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "africa"]
   },
   {
@@ -165,6 +176,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "europe"]
   },
   {
@@ -179,6 +191,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "europe"]
   },
   {
@@ -193,6 +206,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "south-america"]
   },
   {
@@ -207,6 +221,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "oceania"]
   },
   {
@@ -221,6 +236,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "europe", "asia"]
   },
   {
@@ -235,6 +251,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["capitals", "asia"]
   },
   {
@@ -249,6 +266,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["rivers", "africa"]
   },
   {
@@ -263,6 +281,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["countries"]
   },
   {
@@ -277,6 +296,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["mountains", "asia"]
   },
   {
@@ -291,6 +311,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["deserts", "africa"]
   },
   {
@@ -305,6 +326,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["forests", "south-america"]
   },
   {
@@ -319,6 +341,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["countries", "europe"]
   },
   {
@@ -333,6 +356,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["continents"]
   },
   {
@@ -347,6 +371,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["oceans", "oceania"]
   },
   {
@@ -361,6 +386,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["oceans"]
   },
   {
@@ -375,6 +401,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["mountains", "africa"]
   },
   {
@@ -389,6 +416,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["rivers", "africa"]
   },
   {
@@ -408,6 +436,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["rivers", "north-america"]
   },
   {
@@ -422,6 +451,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["north-america"]
   },
   {
@@ -436,6 +466,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["cities", "europe"]
   },
   {
@@ -450,6 +481,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["landmarks", "europe"]
   },
   {
@@ -464,6 +496,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["landmarks", "south-america"]
   },
   {
@@ -478,6 +511,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["landmarks", "asia"]
   },
   {
@@ -492,6 +526,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["landmarks", "asia"]
   },
   {
@@ -506,6 +541,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["seas", "asia"]
   },
   {
@@ -520,6 +556,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["islands"]
   },
   {
@@ -539,6 +576,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["islands", "africa"]
   },
   {
@@ -553,6 +591,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["seas", "europe", "africa"]
   },
   {
@@ -572,6 +611,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["oceans", "north-america"]
   },
   {
@@ -586,6 +626,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["africa"]
   },
   {
@@ -600,6 +641,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["mountains", "asia"]
   },
   {
@@ -614,6 +656,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["mountains", "south-america"]
   },
   {
@@ -628,6 +671,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["mountains", "europe"]
   },
   {
@@ -642,6 +686,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["lakes", "africa"]
   },
   {
@@ -656,6 +701,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["lakes", "asia"]
   },
   {
@@ -670,6 +716,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["cities", "south-america"]
   },
   {
@@ -684,6 +731,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["maps", "europe"]
   },
   {
@@ -698,6 +746,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["south-america"]
   },
   {
@@ -712,6 +761,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["rivers", "north-america"]
   },
   {
@@ -726,6 +776,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["islands", "europe"]
   },
   {
@@ -740,6 +791,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["landmarks", "oceania"]
   },
   {
@@ -754,6 +806,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -768,6 +821,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -782,6 +836,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -797,6 +852,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -811,6 +867,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -826,6 +883,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -841,6 +899,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -856,6 +915,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -871,6 +931,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -886,6 +947,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -901,6 +963,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -916,6 +979,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -930,6 +994,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -944,6 +1009,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -958,6 +1024,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -972,6 +1039,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -986,6 +1054,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1000,6 +1069,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1014,6 +1084,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1028,6 +1099,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1042,6 +1114,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1056,6 +1129,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1070,6 +1144,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1084,6 +1159,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1099,6 +1175,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1113,6 +1190,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1128,6 +1206,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1143,6 +1222,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1158,6 +1238,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1172,6 +1253,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1186,6 +1268,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1200,6 +1283,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1214,6 +1298,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1229,6 +1314,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1243,6 +1329,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1262,6 +1349,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1277,6 +1365,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1291,6 +1380,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1305,6 +1395,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1319,6 +1410,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1333,6 +1425,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1347,6 +1440,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1361,6 +1455,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1375,6 +1470,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1389,6 +1485,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1403,6 +1500,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1417,6 +1515,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1431,6 +1530,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1445,6 +1545,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1459,6 +1560,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1473,6 +1575,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1487,6 +1590,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1501,6 +1605,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1515,6 +1620,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1529,6 +1635,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1543,6 +1650,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1557,6 +1665,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1571,6 +1680,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1585,6 +1695,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1599,6 +1710,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1613,6 +1725,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1627,6 +1740,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1641,6 +1755,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1655,6 +1770,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1669,6 +1785,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1683,6 +1800,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1697,6 +1815,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1711,6 +1830,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1725,6 +1845,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1739,6 +1860,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1758,6 +1880,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1772,6 +1895,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1786,6 +1910,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1800,6 +1925,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1819,6 +1945,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1833,6 +1960,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1847,6 +1975,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1861,6 +1990,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1880,6 +2010,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1894,6 +2025,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1908,6 +2040,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1922,6 +2055,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1936,6 +2070,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1950,6 +2085,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1964,6 +2100,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1978,6 +2115,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -1992,6 +2130,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -2011,6 +2150,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -2025,6 +2165,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -2039,6 +2180,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -2053,6 +2195,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -2067,6 +2210,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   },
   {
@@ -2081,6 +2225,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
+    "regions": ["global"],
     "tags": []
   }
 ]

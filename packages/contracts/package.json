@@ -4,8 +4,11 @@
   "private": true,
   "description": "Zod schemas and inferred types shared by the browser, the server and the game engine",
   "type": "module",
+  "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./regions": "./src/regions.ts",
+    "./bank": "./src/bank.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json",

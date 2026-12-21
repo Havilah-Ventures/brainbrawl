@@ -5,6 +5,7 @@ import type {
   GameSettings,
   Ruleset,
 } from '@quizcrown/contracts';
+import { capKeys, regionCap } from '@quizcrown/contracts/regions';
 import { newPlayerState, type PlayerState } from './player-state';
 import { seededRandom, shuffle } from './rng';
 import { assertSettings } from './settings';
@@ -14,6 +15,8 @@ export interface CandidateQuestion {
   categoryId: CategoryId;
   difficulty: Difficulty;
   ageRating: AgeRating;
+  /** `["global"]`, or the countries and regions the question needs knowledge of (ADR-0026). */
+  regions: readonly string[];
   /** When this room last saw the question (epoch ms), or null if it never has. */
   lastSeenAt: number | null;
 }
@@ -55,6 +58,7 @@ const PREFERENCE: Record<GameSettings['difficulty'], Difficulty[][]> = {
  * Chooses and orders a game's questions and shuffles each question's options (docs/tech/05).
  *
  * - Only the host's categories; family-friendly draws only `all`-rated questions.
+ * - At most 1 in 10 questions from any one country or world region (ADR-0026).
  * - Questions the room has never seen come first, spread across the chosen categories; then
  *   the least recently seen. So a game always starts while the bank has enough questions.
  * - Same input and seed → same plan, so a game can be replayed exactly.
@@ -82,11 +86,23 @@ export function planGame(input: {
       (!settings.familyFriendly || c.ageRating === 'all'),
   );
 
+  // Fair for the world (ADR-0026): at most 1 in 10 questions from one country or region. Global
+  // questions count against nothing. A question that would break the cap is skipped, never
+  // squeezed in; seed:build checks that every category can fill a game within it.
+  const cap = regionCap(settings.questionCount);
+  const used = new Map<string, number>();
+  const fits = (q: CandidateQuestion) => capKeys(q.regions).every((k) => (used.get(k) ?? 0) < cap);
+
   const picked: CandidateQuestion[] = [];
   for (const levels of PREFERENCE[settings.difficulty]) {
     if (picked.length >= settings.questionCount) break;
     const group = pool.filter((c) => levels.includes(c.difficulty));
-    picked.push(...order(group, random).slice(0, settings.questionCount - picked.length));
+    for (const q of order(group, random)) {
+      if (picked.length >= settings.questionCount) break;
+      if (!fits(q)) continue;
+      picked.push(q);
+      for (const key of capKeys(q.regions)) used.set(key, (used.get(key) ?? 0) + 1);
+    }
   }
   if (picked.length < settings.questionCount) {
     throw new NotEnoughQuestionsError(picked.length, settings.questionCount);

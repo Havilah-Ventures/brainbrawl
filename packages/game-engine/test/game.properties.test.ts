@@ -1,5 +1,6 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
+import { capKeys, regionCap } from '@quizcrown/contracts/regions';
 import {
   classicV1,
   closeRound,
@@ -115,12 +116,14 @@ describe('game properties', () => {
     );
   });
 
-  it('planGame is deterministic and never repeats a question within a game', async () => {
+  it('planGame is deterministic, never repeats a question, and keeps 1 in 10 per region', async () => {
     const pool: CandidateQuestion[] = Array.from({ length: 40 }, (_, i) => ({
       id: `q${String(i)}`,
       categoryId: i % 2 ? 'general' : 'science',
       difficulty: (['easy', 'medium', 'hard'] as const)[i % 3] ?? 'easy',
       ageRating: i % 5 ? 'all' : 'adult',
+      // Every seventh question needs one country's knowledge; NG and GH share a region.
+      regions: i % 7 ? ['global'] : [(['NG', 'GH', 'JP'] as const)[i % 3] ?? 'NG'],
       lastSeenAt: i % 4 ? null : i * 1000,
     }));
     await fc.assert(
@@ -145,6 +148,14 @@ describe('game properties', () => {
           const plan = planGame(input);
           expect(planGame(input)).toEqual(plan);
           expect(new Set(plan.rounds.map((r) => r.questionId)).size).toBe(questionCount);
+          const keys = plan.rounds.flatMap((r) =>
+            capKeys(pool.find((c) => c.id === r.questionId)?.regions ?? []),
+          );
+          for (const key of new Set(keys)) {
+            expect(keys.filter((k) => k === key).length).toBeLessThanOrEqual(
+              regionCap(questionCount),
+            );
+          }
         },
       ),
     );

@@ -8,6 +8,7 @@ const q = (change: Partial<CandidateQuestion> = {}): CandidateQuestion => ({
   categoryId: 'general',
   difficulty: 'medium',
   ageRating: 'all',
+  regions: ['global'],
   lastSeenAt: null,
   ...change,
 });
@@ -178,5 +179,74 @@ describe('planGame', () => {
     ],
   ])('refuses %s', (_name, input) => {
     expect(() => planGame(input)).toThrow(RangeError);
+  });
+
+  describe('fair for the world (ADR-0026): at most 1 in 10 from one country or region', () => {
+    const count = (ids: string[], pool: CandidateQuestion[], tag: string) =>
+      ids.filter((id) => pool.find((c) => c.id === id)?.regions.includes(tag)).length;
+
+    it('takes one question from a country in a game of 10, however many are unseen', () => {
+      const pool = [...many(12, { regions: ['NG'] }), ...many(9)];
+      const ids = plan(pool, { questionCount: 10 }).rounds.map((r) => r.questionId);
+      expect(count(ids, pool, 'NG')).toBe(1);
+    });
+
+    it('counts every country of a region against the region', () => {
+      const pool = [
+        ...many(4, { regions: ['NG'] }),
+        ...many(4, { regions: ['GH'] }),
+        ...many(4, { regions: ['africa'] }),
+        ...many(9),
+      ];
+      const ids = plan(pool, { questionCount: 10 }).rounds.map((r) => r.questionId);
+      const african = ids.filter((id) =>
+        pool.find((c) => c.id === id)?.regions.some((t) => ['NG', 'GH', 'africa'].includes(t)),
+      );
+      expect(african).toHaveLength(1);
+    });
+
+    it('allows two in a game of 20', () => {
+      const pool = [...many(10, { regions: ['JP'] }), ...many(18)];
+      const ids = plan(pool, { questionCount: 20 }).rounds.map((r) => r.questionId);
+      expect(count(ids, pool, 'JP')).toBe(2);
+    });
+
+    it('lets different regions each have their share', () => {
+      const pool = [
+        ...many(3, { regions: ['BR'] }),
+        ...many(3, { regions: ['JP'] }),
+        ...many(3, { regions: ['FR'] }),
+        ...many(3, { regions: ['IN'] }),
+        ...many(3, { regions: ['NG'] }),
+      ];
+      const ids = plan(pool, { questionCount: 5 }).rounds.map((r) => r.questionId);
+      for (const tag of ['BR', 'JP', 'FR', 'IN', 'NG']) expect(count(ids, pool, tag)).toBe(1);
+    });
+
+    it('never lets global questions run out the cap', () => {
+      expect(plan(many(10), { questionCount: 10 }).rounds).toHaveLength(10);
+    });
+
+    it('holds across the difficulty top-up', () => {
+      const pool = [
+        ...many(3, { regions: ['MX'], difficulty: 'easy' }),
+        ...many(3, { regions: ['MX'], difficulty: 'hard' }),
+        ...many(4, { difficulty: 'easy' }),
+      ];
+      const ids = plan(pool, { questionCount: 5, difficulty: 'easy' }).rounds.map(
+        (r) => r.questionId,
+      );
+      expect(count(ids, pool, 'MX')).toBe(1);
+    });
+
+    it('says how many fit when the cap leaves too few', () => {
+      const pool = [...many(10, { regions: ['US'] }), ...many(3)];
+      expect(() => plan(pool, { questionCount: 5 })).toThrow(NotEnoughQuestionsError);
+      try {
+        plan(pool, { questionCount: 5 });
+      } catch (error) {
+        expect(error).toMatchObject({ available: 4, needed: 5 });
+      }
+    });
   });
 });

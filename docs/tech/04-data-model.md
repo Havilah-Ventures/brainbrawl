@@ -117,11 +117,14 @@ Curated questions live in the repo as `supabase/seed/questions/{category}.json`,
   "source": { "url": "https://…", "quote": "…" },
   "difficulty": "medium",
   "ageRating": "all",
+  "regions": ["global"],
   "tags": ["space"]
 }
 ```
 
-`pnpm seed:build` validates every file against the `contracts` question schema (lengths, exactly four distinct options, an `https` source and a quote) and regenerates `seed.sql`, which upserts by `ref`. A question is retired by setting `"status": "retired"`, never by deleting it, so past games can still be replayed.
+`regions` ([ADR-0026](../adr/0026-content-standard.md)) is `["global"]`, or the ISO country codes (`["NG"]`, `["NG", "GH"]`) or world regions (`["africa"]`) a question needs knowledge of. A question is tagged with a country only when it needs knowledge specific to that country; things known around the world stay `global`, wherever they come from. The ten world regions and the country-to-region table are in `packages/contracts/src/regions.ts` (UN M49, with Iran in the Middle East and the Caribbean in Latin America). The `questions.regions` column checks the shape and defaults to `{global}`.
+
+`pnpm seed:build` validates every file against the `contracts` question schema (lengths, exactly four distinct options, an `https` source and a quote) and regenerates `seed.sql`, which upserts by `ref`. It also fails the build if any country is over about 2% of a category's live questions (rounded up), or if a category on its own can't fill a 20-question family-friendly game within the per-game region cap; it prints each category's share by world region. A question is retired by setting `"status": "retired"`, never by deleting it, so past games can still be replayed.
 
 ## Rooms and players
 

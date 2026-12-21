@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORY_IDS, QUESTION_REF_PREFIX, SeedQuestion, seedQuestionFile } from '../src';
+import { SeedQuestion, seedQuestionFile } from '../src/bank';
+import { CATEGORY_IDS, QUESTION_REF_PREFIX } from '../src';
 
 const valid = {
   ref: 'gk-0001',
@@ -13,6 +14,7 @@ const valid = {
   },
   difficulty: 'easy',
   ageRating: 'all',
+  regions: ['global'],
 };
 
 describe('categories', () => {
