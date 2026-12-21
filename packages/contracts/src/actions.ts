@@ -28,10 +28,18 @@ export const CreateRoomInput = z.strictObject({
 });
 export type CreateRoomInput = z.infer<typeof CreateRoomInput>;
 
+/**
+ * How a player reached the game (ADR-0025, ADR-0028): the invite link, its QR code or the share
+ * sheet. Carried in the link as `?via=`; absent when the code was typed.
+ */
+export const Referral = z.enum(['link', 'qr', 'share']);
+export type Referral = z.infer<typeof Referral>;
+
 export const JoinRoomInput = z.strictObject({
   code: RoomCodeInput,
   nickname: NicknameInput,
   avatar: Avatar,
+  via: Referral.optional(),
 });
 export type JoinRoomInput = z.infer<typeof JoinRoomInput>;
 

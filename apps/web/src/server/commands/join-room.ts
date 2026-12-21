@@ -7,6 +7,7 @@ import {
 } from '@quizcrown/contracts';
 import { firstEligibleRound, latePlayerState, type PlayerState } from '@quizcrown/game-engine';
 import { z } from 'zod';
+import { ANALYTICS_HEADERS } from '../analytics';
 import { overLimit } from '../rate-limit';
 import { badInput, badReply, checkName, dbFailure, fail, ok, type CommandContext } from './context';
 
@@ -52,13 +53,17 @@ export async function joinRoom(
   const name = await checkName(ctx, input.data.nickname);
   if (!name.ok) return name;
 
-  const { data, error } = await ctx.db.rpc('join_room', {
+  const join = ctx.db.rpc('join_room', {
     p_user_id: ctx.userId,
     p_code: code.data,
     p_nickname: name.nickname,
     p_nickname_key: name.key,
     p_avatar: input.data.avatar,
   });
+  // How they arrived, for room_joined (ADR-0025): the invite link, its QR code or the share sheet.
+  const { data, error } = await (input.data.via
+    ? join.setHeader(ANALYTICS_HEADERS.referral, input.data.via)
+    : join);
   if (error) return dbFailure('join_room', error);
   const reply = Reply.safeParse(data);
   if (!reply.success) return badReply('join_room');

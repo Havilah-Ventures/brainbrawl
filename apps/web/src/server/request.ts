@@ -2,6 +2,7 @@ import 'server-only';
 import type { CommandResult } from '@quizcrown/contracts';
 import { headers } from 'next/headers';
 import { serverEnv } from '@/env';
+import { analyticsContextFrom, withAnalytics } from './analytics';
 import type { CommandContext } from './commands/context';
 import { log } from './log';
 import { hashIp } from './rate-limit';
@@ -24,11 +25,13 @@ export async function runCommand<T>(
       log.warn('command.noSession', { command: command.name });
       return { ok: false, error: 'state.error.title' };
     }
-    const forwarded = (await headers()).get('x-forwarded-for');
-    const ip = forwarded?.split(',')[0]?.trim() ?? 'unknown';
-    return await command(
-      { db: adminClient(), userId, ipHash: hashIp(ip, serverEnv().RATE_LIMIT_SECRET) },
-      input,
+    const request = await headers();
+    const ip = request.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+    return await withAnalytics(analyticsContextFrom(request), () =>
+      command(
+        { db: adminClient(), userId, ipHash: hashIp(ip, serverEnv().RATE_LIMIT_SECRET) },
+        input,
+      ),
     );
   } catch (error) {
     log.error('command.failed', {

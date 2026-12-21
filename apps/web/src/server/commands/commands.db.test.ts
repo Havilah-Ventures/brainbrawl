@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { AVATAR_IDS, type Avatar } from '@quizcrown/contracts';
 import { createClient } from '@supabase/supabase-js';
 import { afterAll, describe, expect, it } from 'vitest';
+import { fetchWithAnalytics, withAnalytics } from '../analytics';
 import type { Database } from '../database.types';
 import type { CommandContext } from './context';
 import { createRoom } from './create-room';
@@ -614,5 +615,67 @@ describe('game commands', () => {
       ok: false,
       error: 'state.error.title',
     });
+  });
+});
+
+describe('analytics events (ADR-0025)', () => {
+  it('records each player’s language, country and referral, set by the server', async () => {
+    // The server's own client: each command's context travels as request headers.
+    const tracked = createClient<Database>(status.API_URL ?? '', status.SECRET_KEY ?? '', {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: fetchWithAnalytics },
+    });
+    const host = { ...(await player()), db: tracked };
+    const created = await withAnalytics({ lang: 'pt-BR', country: 'BR' }, () =>
+      createRoom(host, { settings, nickname: 'Ana', avatar: avatar(AVATARS[0]) }),
+    );
+    if (!created.ok) throw new Error(created.error);
+    const sam = { ...(await player()), db: tracked };
+    const joined = await withAnalytics({ lang: 'en', country: 'KE' }, () =>
+      joinRoom(sam, {
+        code: created.value.code,
+        nickname: 'Sam',
+        avatar: avatar(AVATARS[1]),
+        via: 'qr',
+      }),
+    );
+    expect(joined.ok).toBe(true);
+
+    const { data } = await db
+      .from('game_events')
+      .select('type, user_id, lang, country, mode, referral')
+      .eq('room_id', created.value.roomId)
+      .in('type', ['room_created', 'room_joined'])
+      .order('id');
+    expect(data).toEqual([
+      {
+        type: 'room_created',
+        user_id: host.userId,
+        lang: 'pt-BR',
+        country: 'BR',
+        mode: 'room',
+        referral: null,
+      },
+      {
+        type: 'room_joined',
+        user_id: sam.userId,
+        lang: 'en',
+        country: 'KE',
+        mode: 'room',
+        referral: 'qr',
+      },
+    ]);
+  });
+
+  it('refuses a referral the link never carries', async () => {
+    const { code } = await hostRoom();
+    expect(
+      await joinRoom(await player(), {
+        code,
+        nickname: 'Kim',
+        avatar: avatar(AVATARS[2]),
+        via: 'ad',
+      }),
+    ).toEqual({ ok: false, error: 'state.error.title' });
   });
 });

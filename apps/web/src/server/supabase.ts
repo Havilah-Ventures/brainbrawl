@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { clientEnv, serverEnv } from '@/env';
+import { fetchWithAnalytics } from './analytics';
 import type { Database } from './database.types';
 
 // The only file that uses the secret key (docs/tech/03#rules, enforced by lint).
@@ -38,6 +39,8 @@ export function adminClient(): Db {
   const env = serverEnv();
   admin ??= createClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SECRET_KEY, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    // Each command's language and country reach the analytics events (ADR-0025).
+    global: { fetch: fetchWithAnalytics },
   });
   return admin;
 }

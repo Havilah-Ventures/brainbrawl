@@ -27,10 +27,13 @@ export async function joinRoom(
   page: Page,
   code: string,
   name: string,
-  via: 'link' | 'code',
+  via: 'link' | 'qr' | 'code',
 ): Promise<void> {
   if (via === 'link') {
     await page.goto(`/join/${code}`);
+  } else if (via === 'qr') {
+    // What the lobby's QR code holds (ADR-0025 referral).
+    await page.goto(`/join/${code}?via=qr`);
   } else {
     await page.goto('/join');
     await page.getByLabel('Room code').pressSequentially(code.toLowerCase());

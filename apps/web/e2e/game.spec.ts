@@ -7,7 +7,7 @@ import { answer, correctSlot, revealedAnswer } from './rounds';
 // A whole game with a host and two players (docs/tech/07#e2e): everyone sees the same question,
 // the reveal marks the right answer, the leaderboard follows the scores, the podium, awards and
 // final standings agree with the server, the result card downloads as a PNG, a rating is saved,
-// and a voted rematch starts with new questions. Every round closes early because everyone answers, so the test
+// and a voted rematch starts with new questions; the analytics events are recorded (ADR-0025). Every round closes early because everyone answers, so the test
 // doesn't wait out the timer.
 
 const QUESTIONS = 5;
@@ -40,7 +40,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
     await page.getByText('10 s', { exact: true }).click();
   });
   const sam = await phone(browser);
-  await joinRoom(sam, code, 'Sam', 'link');
+  await joinRoom(sam, code, 'Sam', 'qr');
   const kim = await phone(browser);
   await joinRoom(kim, code, 'Kim', 'code');
   const phones = [host, sam, kim];
@@ -177,4 +177,30 @@ test('a host and two players play a whole game', async ({ browser }) => {
         select r1.question_id from public.rounds r1 join public.games g1 on g1.id = r1.game_id
         where g1.room_id = m.id and g1.seq = 1)`;
   expect(fresh?.repeats).toBe(0);
+
+  // Analytics (ADR-0025): each event once, from the right player, with how they arrived.
+  const counted = await sql<{ type: string; n: number }[]>`
+    select e.type, count(*)::int as n
+    from public.game_events e join public.rooms m on m.id = e.room_id
+    where m.code = ${code} and e.mode = 'room'
+    group by e.type`;
+  expect(Object.fromEntries(counted.map((e) => [e.type, e.n]))).toEqual({
+    room_created: 1,
+    room_joined: 2,
+    game_started: 2,
+    question_answered: phones.length * QUESTIONS,
+    game_finished: 1,
+    rematch_voted: 2,
+  });
+  const joins = await sql<{ nickname: string; referral: string | null; lang: string | null }[]>`
+    select p.nickname, e.referral, e.lang
+    from public.game_events e
+    join public.room_players p on p.id = e.player_id
+    join public.rooms m on m.id = e.room_id
+    where m.code = ${code} and e.type = 'room_joined'
+    order by p.nickname`;
+  expect(joins).toEqual([
+    { nickname: 'Kim', referral: null, lang: 'en-US' },
+    { nickname: 'Sam', referral: 'qr', lang: 'en-US' },
+  ]);
 });

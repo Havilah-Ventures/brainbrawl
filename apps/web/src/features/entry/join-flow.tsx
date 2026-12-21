@@ -1,6 +1,6 @@
 'use client';
 
-import { RoomCode, type AvatarId, type CommandError } from '@quizcrown/contracts';
+import { RoomCode, type AvatarId, type CommandError, type Referral } from '@quizcrown/contracts';
 import { CircleAlert, QrCode } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -23,7 +23,7 @@ type Step =
   { at: 'code' } | { at: 'setup'; code: RoomCode; taken: AvatarId[]; suggested: AvatarId | null };
 
 /** Screens 2 and 3: a code, then a name and a avatar, then the lobby. */
-export function JoinFlow({ initialCode }: { initialCode: string }) {
+export function JoinFlow({ initialCode, via }: { initialCode: string; via?: Referral }) {
   const router = useRouter();
   const messageId = useId();
   const [step, setStep] = useState<Step>({ at: 'code' });
@@ -39,6 +39,8 @@ export function JoinFlow({ initialCode }: { initialCode: string }) {
       code: room,
       nickname: choice.nickname,
       avatar: { kind: 'preset', presetId: choice.avatar },
+      // Only for the room the link was for: a code typed afterwards arrived another way.
+      ...(via && room === initialCode ? { via } : {}),
     });
     if (!joined.ok) return joined.error;
     saveProfile(choice);
