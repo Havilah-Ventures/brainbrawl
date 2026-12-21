@@ -71,9 +71,13 @@ export function serverEnv(): ServerEnv {
  * the deployment's own address on a Vercel preview (Vercel sets VERCEL_URL), localhost otherwise.
  */
 export function siteBaseUrl(): URL {
+  // Needs only these two settings, so pages build without the Supabase ones (as in CI).
+  const site = ClientEnv.shape.NEXT_PUBLIC_SITE_URL.safeParse(
+    process.env.NEXT_PUBLIC_SITE_URL === '' ? undefined : process.env.NEXT_PUBLIC_SITE_URL,
+  );
+  if (!site.success) throw new Error('Invalid NEXT_PUBLIC_SITE_URL. See .env.example.');
   const vercel = z.string().min(1).safeParse(process.env.VERCEL_URL);
   return new URL(
-    clientEnv().NEXT_PUBLIC_SITE_URL ??
-      (vercel.success ? `https://${vercel.data}` : 'http://localhost:3000'),
+    site.data ?? (vercel.success ? `https://${vercel.data}` : 'http://localhost:3000'),
   );
 }
