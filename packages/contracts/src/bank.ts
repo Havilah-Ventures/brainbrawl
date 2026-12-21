@@ -64,3 +64,27 @@ export const seedQuestionFile = (category: CategoryId) =>
         seen.add(q.ref);
       });
     });
+
+/** ADR-0026 rule 8: across a category's live questions, each answer slot holds 20–30% of answers. */
+export const ANSWER_POSITION_SHARE = { min: 0.2, max: 0.3 } as const;
+
+/**
+ * How often the correct answer sits in each slot (A–D), with a problem for every slot outside
+ * {@link ANSWER_POSITION_SHARE}. Play shuffles options anyway; this keeps the bank itself honest.
+ */
+export function answerPositionBalance(
+  category: CategoryId,
+  correct: readonly number[],
+): { counts: [number, number, number, number]; problems: string[] } {
+  const counts: [number, number, number, number] = [0, 0, 0, 0];
+  for (const slot of correct) counts[slot] = (counts[slot] ?? 0) + 1;
+  const problems = counts.flatMap((n, slot) => {
+    const share = correct.length === 0 ? 0 : n / correct.length;
+    return share < ANSWER_POSITION_SHARE.min || share > ANSWER_POSITION_SHARE.max
+      ? [
+          `${category}: ${'ABCD'.charAt(slot)} is the answer to ${String(Math.round(share * 100))}% of live questions (ADR-0026: 20–30%)`,
+        ]
+      : [];
+  });
+  return { counts, problems };
+}

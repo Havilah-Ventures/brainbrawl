@@ -2,7 +2,7 @@
   {
     "ref": "te-0001",
     "text": "What does \"www\" stand for at the start of a web address?",
-    "options": ["World Wireless Web", "World Wide Web", "Wide Web World", "Web of World Words"],
+    "options": ["World Wireless Web", "World Wide Web", "Wide Web World", "World Web Wire"],
     "correct": 1,
     "explanation": "The World Wide Web is the system of linked pages that we browse on the internet.",
     "source": {
@@ -492,7 +492,12 @@
   {
     "ref": "te-0032",
     "text": "How does a 3D printer usually build an object?",
-    "options": ["By carving a block", "By folding paper", "Layer by layer", "By blowing glass"],
+    "options": [
+      "By carving a block",
+      "By pouring into a mould",
+      "Layer by layer",
+      "By pressing a sheet"
+    ],
     "correct": 2,
     "explanation": "3D printing adds material in thin layers, guided by a computer design.",
     "source": {
@@ -629,9 +634,9 @@
     "text": "What is a QR code?",
     "options": [
       "A square barcode read by cameras",
-      "A type of battery",
-      "A computer password",
-      "A computer virus"
+      "A kind of wireless chip",
+      "A secure password",
+      "A screen resolution"
     ],
     "correct": 0,
     "explanation": "QR codes were invented in Japan in 1994 to track car parts.",
@@ -683,12 +688,12 @@
     "ref": "te-0044",
     "text": "In computing, what is \"the cloud\"?",
     "options": [
-      "Weather data",
-      "A type of screen",
-      "Wi-Fi on aeroplanes",
-      "Computers and storage reached over the internet"
+      "Storage inside your phone",
+      "Wi-Fi from satellites",
+      "Servers you reach over the internet",
+      "A backup on a USB stick"
     ],
-    "correct": 3,
+    "correct": 2,
     "explanation": "Cloud computing lets people use remote servers instead of their own machines.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Cloud_computing",
@@ -877,7 +882,7 @@
   {
     "ref": "te-0056",
     "text": "Who became the first African to travel to space, in 2002?",
-    "options": ["Elon Musk", "Mark Shuttleworth", "Patrice Motsepe", "Jeff Bezos"],
+    "options": ["Mae Jemison", "Mark Shuttleworth", "Patrice Motsepe", "Elon Musk"],
     "correct": 1,
     "explanation": "The South African entrepreneur flew to the International Space Station on a Russian Soyuz.",
     "source": {
@@ -1029,7 +1034,7 @@
       "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson",
       "quote": "To achieve this, he used the @ sign to separate the username from the name of their machine, a scheme which has been used in email addresses ever since."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1088,10 +1093,10 @@
     "ref": "te-0069",
     "text": "What is \"phishing\"?",
     "options": [
-      "Tricking people into giving away passwords or details",
-      "A kind of computer game",
-      "A way to speed up the internet",
-      "Fishing with a drone"
+      "Tricking people into giving away passwords",
+      "Copying games without paying",
+      "Flooding a website with fake traffic",
+      "Tracking where a phone is"
     ],
     "correct": 0,
     "explanation": "Phishing messages often pretend to come from a bank.",
@@ -1144,7 +1149,7 @@
       "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop",
       "quote": "The Dartmouth Summer Research Project on Artificial Intelligence was a 1956 summer workshop widely considered to be the founding event of artificial intelligence as a field."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1236,7 +1241,7 @@
       "url": "https://en.wikipedia.org/wiki/Transistor",
       "quote": "The first working device was a point-contact transistor invented in 1947 by physicists John Bardeen, Walter Brattain, and William Shockley at Bell Labs who shared the 1956 Nobel Prize in Physics for their achievement."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1244,8 +1249,8 @@
   {
     "ref": "te-0079",
     "text": "Moore's law predicted that the number of transistors on a chip would double roughly how often?",
-    "options": ["Every ten years", "Every two years", "Every month", "Every 50 years"],
-    "correct": 1,
+    "options": ["Every ten years", "Every month", "Every two years", "Every 50 years"],
+    "correct": 2,
     "explanation": "It is named after Gordon Moore, a co-founder of Intel.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Moore's_law",
@@ -1266,7 +1271,7 @@
       "url": "https://en.wikipedia.org/wiki/IPad",
       "quote": "The iPad is a brand of tablet computers developed and marketed by Apple since 2010."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1350,12 +1355,12 @@
     "ref": "te-0086",
     "text": "What is a computer virus?",
     "options": [
-      "A broken screen",
-      "A slow internet connection",
       "A program that spreads and damages computers",
-      "A cold caught from a keyboard"
+      "A fault in the screen",
+      "A slow internet connection",
+      "A full hard drive"
     ],
-    "correct": 2,
+    "correct": 0,
     "explanation": "Antivirus software helps protect against viruses.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Computer_virus",
@@ -1426,7 +1431,7 @@
       "url": "https://en.wikipedia.org/wiki/Skype",
       "quote": "Skype was created by Niklas Zennström, Janus Friis, and four Estonian developers, and first released on August 29, 2003."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []

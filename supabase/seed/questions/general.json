@@ -184,8 +184,8 @@
     "text": "In which half of the world do almost all wild penguins live?",
     "options": [
       "The Northern Hemisphere",
-      "The Arctic",
-      "Along the equator only",
+      "Equally in both hemispheres",
+      "Mostly along the equator",
       "The Southern Hemisphere"
     ],
     "correct": 3,
@@ -202,7 +202,7 @@
   {
     "ref": "gk-0014",
     "text": "What does a camel store in its hump?",
-    "options": ["Water", "Milk", "Fat", "Air"],
+    "options": ["Water", "Muscle", "Fat", "Salt"],
     "correct": 2,
     "explanation": "It's a common myth that the hump holds water: it's fatty tissue the camel can use for energy.",
     "source": {
@@ -939,7 +939,7 @@
       "url": "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
       "quote": "The United Nations comprise 193 sovereign states and the world's largest intergovernmental organization."
     },
-    "difficulty": "easy",
+    "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1121,7 +1121,12 @@
   {
     "ref": "gk-0074",
     "text": "Which document begins with the words \"We the People\"?",
-    "options": ["The Magna Carta", "The Communist Manifesto", "The US Constitution", "The Bible"],
+    "options": [
+      "The Magna Carta",
+      "The Communist Manifesto",
+      "The US Constitution",
+      "The US Declaration of Independence"
+    ],
     "correct": 2,
     "explanation": "The Preamble of the United States Constitution opens with \"We the People\".",
     "source": {
@@ -1258,9 +1263,9 @@
     "text": "In technology, what does \"AI\" stand for?",
     "options": [
       "Artificial intelligence",
-      "Automatic internet",
-      "Advanced input",
-      "Applied information"
+      "Automated information",
+      "Artificial interface",
+      "Advanced integration"
     ],
     "correct": 0,
     "explanation": "AI is the ability of computer systems to learn, reason and solve problems.",
@@ -1778,7 +1783,7 @@
   {
     "ref": "gk-0117",
     "text": "What is the name for a scientist who studies earthquakes?",
-    "options": ["A volcanologist", "A meteorologist", "A seismologist", "A geologist only"],
+    "options": ["A volcanologist", "A meteorologist", "A seismologist", "An oceanographer"],
     "correct": 2,
     "explanation": "They use seismometers to record the shaking.",
     "source": {
@@ -1808,7 +1813,7 @@
   {
     "ref": "gk-0119",
     "text": "What does a cartographer make?",
-    "options": ["Cartoons", "Carts", "Cards", "Maps"],
+    "options": ["Barrels", "Clocks", "Pottery", "Maps"],
     "correct": 3,
     "explanation": "The word comes from the French \"carte\", meaning map.",
     "source": {
@@ -1830,7 +1835,7 @@
       "url": "https://en.wikipedia.org/wiki/Chess",
       "quote": "Chess is a board game for two players, played on a square board consisting of 64 squares arranged in an 8×8 grid."
     },
-    "difficulty": "medium",
+    "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1973,16 +1978,17 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0130",
     "text": "What is a \"polyglot\"?",
     "options": [
       "A person who speaks many languages",
-      "A many-sided shape",
-      "A type of parrot",
-      "A famous poem"
+      "A shape with many sides",
+      "Someone who studies many religions",
+      "Someone who has lived in many countries"
     ],
     "correct": 0,
     "explanation": "The word comes from Greek for \"many tongues\".",
@@ -2013,7 +2019,7 @@
   {
     "ref": "gk-0132",
     "text": "Which city is known as the \"City of Light\"?",
-    "options": ["Rome", "Paris", "Las Vegas", "Lagos"],
+    "options": ["Rome", "Paris", "Las Vegas", "Vienna"],
     "correct": 1,
     "explanation": "The name links to its early street lighting and its role in the Enlightenment.",
     "source": {
@@ -2056,7 +2062,7 @@
       "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Australia",
       "quote": "It depicts a shield, containing symbols of Australia's six states, and is held up by native Australian animals, the kangaroo and the emu."
     },
-    "difficulty": "easy",
+    "difficulty": "medium",
     "ageRating": "all",
     "regions": ["AU"],
     "tags": []
@@ -2101,7 +2107,7 @@
       "url": "https://en.wikipedia.org/wiki/Mount_Everest",
       "quote": "On the Nepalese side, Everest is protected as part of Sagarmatha National Park, while on the Chinese side the mountain is protected as part of Qomolangma National Nature Reserve."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["NP"],
     "tags": []

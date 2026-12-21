@@ -4,7 +4,11 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { seedQuestionFile, type SeedQuestion } from '../../packages/contracts/src/bank.ts';
+import {
+  answerPositionBalance,
+  seedQuestionFile,
+  type SeedQuestion,
+} from '../../packages/contracts/src/bank.ts';
 import { CATEGORY_IDS } from '../../packages/contracts/src/index.ts';
 import { WORLD_REGIONS, regionBalance } from '../../packages/contracts/src/regions.ts';
 
@@ -69,6 +73,13 @@ for (const category of CATEGORY_IDS) {
     LONGEST_GAME,
   );
   problems.push(...balance.problems);
+  // Answer positions (ADR-0026 rule 8): each of A–D holds 20–30% of the answers.
+  problems.push(
+    ...answerPositionBalance(
+      category,
+      live.map((q) => q.correct),
+    ).problems,
+  );
   const shares = WORLD_REGIONS.flatMap((region) => {
     const n = balance.byRegion[region] ?? 0;
     return n > 0 ? [`${region} ${String(Math.round((100 * n) / live.length))}%`] : [];

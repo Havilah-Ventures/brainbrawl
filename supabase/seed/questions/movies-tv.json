@@ -919,7 +919,7 @@
       "url": "https://en.wikipedia.org/wiki/Wings_(1927_film)",
       "quote": "Wings is a 1927 American war film which won the first Academy Award for Best Picture."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -972,7 +972,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "tv-0065",
@@ -991,7 +992,7 @@
   },
   {
     "ref": "tv-0066",
-    "text": "Which character says \"I'll be back\" in \"The Terminator\"?",
+    "text": "Which film character's famous line is \"I'll be back\"?",
     "options": ["RoboCop", "Darth Vader", "Rocky Balboa", "The Terminator"],
     "correct": 3,
     "explanation": "Arnold Schwarzenegger played the Terminator.",
@@ -1424,7 +1425,7 @@
       "url": "https://en.wikipedia.org/wiki/Panafrican_Film_and_Television_Festival_of_Ouagadougou",
       "quote": "The Panafrican Film and Television Festival of Ouagadougou (French: Festival panafricain du cinéma et de la télévision de Ouagadougou, or FESPACO) is a film festival in Burkina Faso, held biennially in Ouagadougou, where the organization is based."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["BF"],
     "tags": []
@@ -1624,7 +1625,7 @@
       "url": "https://en.wikipedia.org/wiki/A_Separation",
       "quote": "A Separation won the Academy Award for Best Foreign Language Film in 2012, becoming the first Iranian film to win the award."
     },
-    "difficulty": "medium",
+    "difficulty": "hard",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1712,8 +1713,8 @@
   {
     "ref": "tv-0113",
     "text": "Which British comedy character, played by Rowan Atkinson, barely speaks?",
-    "options": ["Mr. Bean", "Blackadder", "Basil Fawlty", "Del Boy"],
-    "correct": 0,
+    "options": ["Basil Fawlty", "Blackadder", "Mr. Bean", "Del Boy"],
+    "correct": 2,
     "explanation": "Mr. Bean has a teddy bear called Teddy.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Mr._Bean",
@@ -1742,8 +1743,8 @@
   {
     "ref": "tv-0115",
     "text": "Which Australian film series follows Max Rockatansky in a wasteland?",
-    "options": ["Mad Max", "Crocodile Dundee", "Babe", "The Matrix"],
-    "correct": 0,
+    "options": ["Babe", "Crocodile Dundee", "Mad Max", "The Matrix"],
+    "correct": 2,
     "explanation": "The first film came out in 1979.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Mad_Max",
@@ -1756,7 +1757,7 @@
   },
   {
     "ref": "tv-0116",
-    "text": "Which Disney film follows a Polynesian girl who sails the ocean with the demigod Maui?",
+    "text": "Which Disney film follows a Polynesian girl who sails the ocean to save her island?",
     "options": ["Moana", "Lilo & Stitch", "Encanto", "Brave"],
     "correct": 0,
     "explanation": "Dwayne Johnson voices Maui.",
@@ -1832,8 +1833,8 @@
   {
     "ref": "tv-0121",
     "text": "Which Japanese anime and manga follows a boy who wants to become Hokage of his ninja village?",
-    "options": ["Naruto", "Dragon Ball", "One Piece", "Bleach"],
-    "correct": 0,
+    "options": ["One Piece", "Dragon Ball", "Naruto", "Bleach"],
+    "correct": 2,
     "explanation": "Naruto Uzumaki carries the Nine-Tailed Fox inside him.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Naruto",
@@ -1952,7 +1953,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "tv-0129",
@@ -1982,6 +1984,7 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   }
 ]

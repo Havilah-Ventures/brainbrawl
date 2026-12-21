@@ -347,7 +347,7 @@
   {
     "ref": "sp-0024",
     "text": "Which country does sprinter Usain Bolt come from?",
-    "options": ["the United States", "Jamaica", "Trinidad and Tobago", "Kenya"],
+    "options": ["The United States", "Jamaica", "Trinidad and Tobago", "Kenya"],
     "correct": 1,
     "explanation": "Usain Bolt won the 100 m and 200 m at three Olympic Games.",
     "source": {
@@ -980,7 +980,7 @@
       "url": "https://en.wikipedia.org/wiki/Rugby_league",
       "quote": "Rugby league football, commonly known as rugby league, is a full-contact sport played by two teams of thirteen players on a rectangular field measuring 68 m (74 yd) wide and 112–122 m (122–133 yd) long with H-shaped posts at both ends."
     },
-    "difficulty": "easy",
+    "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
@@ -1473,7 +1473,7 @@
   {
     "ref": "sp-0097",
     "text": "What is the traditional Māori dance performed by the All Blacks before games?",
-    "options": ["The siva", "The hula", "The haka", "The tango"],
+    "options": ["The siva", "The hula", "The haka", "The poi"],
     "correct": 2,
     "explanation": "The best-known haka is \"Ka Mate\".",
     "source": {
@@ -2013,7 +2013,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "sp-0133",
@@ -2058,7 +2059,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "sp-0136",
@@ -2078,12 +2080,7 @@
   {
     "ref": "sp-0137",
     "text": "Lacrosse was first played by which peoples?",
-    "options": [
-      "Scottish Highlanders",
-      "The Aztecs",
-      "The Vikings",
-      "Indigenous peoples of North America"
-    ],
+    "options": ["Scottish Highlanders", "The Aztecs", "The Vikings", "Indigenous North Americans"],
     "correct": 3,
     "explanation": "Some peoples called it \"the Creator's game\".",
     "source": {
