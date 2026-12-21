@@ -721,7 +721,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["film-industry"]
   },
   {
@@ -796,7 +796,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -812,7 +812,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -828,7 +828,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -844,7 +844,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -860,7 +860,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -876,7 +876,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["ZA"],
     "tags": []
   },
   {
@@ -1426,7 +1426,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["BF"],
     "tags": []
   },
   {
@@ -1471,7 +1471,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["IN"],
     "tags": []
   },
   {
@@ -1486,7 +1486,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["IN"],
     "tags": []
   },
   {
@@ -1501,7 +1501,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["IN"],
     "tags": []
   },
   {
@@ -1886,7 +1886,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["AU"],
     "tags": []
   },
   {

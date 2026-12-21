@@ -546,7 +546,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": []
   },
   {
@@ -561,7 +561,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -577,7 +577,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -718,7 +718,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["GB"],
     "tags": []
   },
   {
@@ -863,7 +863,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["EG"],
     "tags": []
   },
   {
@@ -883,7 +883,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -899,7 +899,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1060,7 +1060,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["ET"],
     "tags": []
   },
   {
@@ -1405,7 +1405,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["BJ"],
     "tags": []
   },
   {
@@ -1450,7 +1450,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["oceania"],
     "tags": []
   },
   {
@@ -1465,7 +1465,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["latin-america"],
     "tags": []
   },
   {
@@ -1500,7 +1500,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NZ"],
     "tags": []
   }
 ]

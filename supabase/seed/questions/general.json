@@ -956,7 +956,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["ET"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1017,7 +1017,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1063,7 +1063,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["US"],
     "tags": []
   },
   {
@@ -1078,7 +1078,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1114,7 +1114,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["GH"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1130,7 +1130,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["US"],
     "tags": []
   },
   {
@@ -1250,7 +1250,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["KE"],
     "tags": []
   },
   {
@@ -1480,7 +1480,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["europe"],
     "tags": []
   },
   {
@@ -1555,7 +1555,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1636,7 +1636,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -2037,7 +2037,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -2058,7 +2058,7 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["AU"],
     "tags": []
   },
   {
@@ -2103,7 +2103,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NP"],
     "tags": []
   },
   {

@@ -1036,7 +1036,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1427,7 +1427,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["TH"],
     "tags": []
   },
   {
@@ -1522,7 +1522,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["GB"],
     "tags": []
   },
   {
@@ -1537,7 +1537,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["CA"],
     "tags": []
   },
   {
@@ -1802,7 +1802,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["GB"],
     "tags": []
   },
   {
@@ -1817,7 +1817,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["GB"],
     "tags": []
   },
   {
@@ -1877,7 +1877,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["JP"],
     "tags": []
   },
   {
@@ -1892,7 +1892,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["TH"],
     "tags": []
   }
 ]
