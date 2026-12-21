@@ -1,7 +1,7 @@
-// @brainbrawl/game-engine/display: the only engine entry point the browser may import.
+// @quizcrown/game-engine/display: the only engine entry point the browser may import.
 // Pure helpers for showing the right screen at the right time. Nothing here scores.
 
-import type { Pacing } from '@brainbrawl/contracts';
+import type { Pacing } from '@quizcrown/contracts';
 
 export type Beat =
   | 'waiting'

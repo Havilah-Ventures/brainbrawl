@@ -161,7 +161,7 @@ create table room_players (
   nickname          text not null check (char_length(nickname) between 2 and 16),
   nickname_key      text not null,       -- normalised for uniqueness: NFKC, lower case, single spaces
   avatar            jsonb not null,      -- ADR-0008 Avatar; Phase 1 accepts only { kind: 'preset', presetId }
-  avatar_preset_id  text generated always as (avatar ->> 'presetId') stored,
+  avatar_preset_id  text generated always as (Avatar ->> 'presetId') stored,
   status            text not null default 'active' check (status in ('active', 'left', 'removed')),
   joined_at         timestamptz not null default now(),
   last_seen_at      timestamptz not null default now(),
@@ -176,7 +176,7 @@ alter table rooms add foreign key (host_player_id) references room_players defer
 ```
 
 - **One row per person per room.** `unique (room_id, user_id)` makes rejoining a reconnect, never a duplicate (ADR-0006). Coming back after leaving sets `status` back to `active` and keeps the score.
-- **Names and Brawlers are unique among active players.** Two "Sam"s or two Hoots on one leaderboard would confuse everyone. The partial indexes make this race-free: two people tapping the same Brawler at once can't both get it.
+- **Names and avatars are unique among active players.** Two "Sam"s or two Hoots on one leaderboard would confuse everyone. The partial indexes make this race-free: two people tapping the same avatar at once can't both get it.
 - **Nicknames:** 2–16 characters of letters (any language), digits, spaces and `.'_-`, checked against the filter on the server (ADR-0009, step 3). No emoji in Phase 1.
 - `last_seen_at` is refreshed by a heartbeat every 15 s while the page is visible. It is the server's view of who is connected; Realtime Presence is the client's view and drives the UI only ([game flow](05-game-flow.md#presence-and-connection)).
 - **Removed players** can't rejoin until the room starts a later game: `join_room` refuses while `removed_at` is newer than the current game's start.

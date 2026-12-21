@@ -1,5 +1,5 @@
-import type { Pacing, RoomSnapshot, RoundResult } from '@brainbrawl/contracts';
-import { beatAt } from '@brainbrawl/game-engine/display';
+import type { Pacing, RoomSnapshot, RoundResult } from '@quizcrown/contracts';
+import { beatAt } from '@quizcrown/game-engine/display';
 
 // Which game screen a phone shows at a moment (docs/tech/05#timeline). Every beat is a time in
 // the snapshot, so this is a pure function of the snapshot and the estimated database time.

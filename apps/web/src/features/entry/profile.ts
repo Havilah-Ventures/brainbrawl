@@ -1,14 +1,14 @@
-import { BrawlerId, RoomCode } from '@brainbrawl/contracts';
+import { AvatarId, RoomCode } from '@quizcrown/contracts';
 import { z } from 'zod';
 
-// What this device remembers (design guide §13.3, §13.1): the last name and Brawler, and the
+// What this device remembers (design guide §13.3, §13.1): the last name and avatar, and the
 // room it was last in. Only on the device; validated on the way back in, since storage can hold
 // anything.
 
-const PROFILE_KEY = 'bb.profile';
-const ROOM_KEY = 'bb.lastRoom';
+const PROFILE_KEY = 'qc.profile';
+const ROOM_KEY = 'qc.lastRoom';
 
-const Profile = z.object({ nickname: z.string().max(64), avatar: BrawlerId });
+const Profile = z.object({ nickname: z.string().max(64), avatar: AvatarId });
 export type Profile = z.infer<typeof Profile>;
 
 function read<S extends z.ZodType>(key: string, schema: S): z.output<S> | null {

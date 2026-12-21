@@ -4,7 +4,7 @@ import {
   RoomInput,
   UpdateSettingsInput,
   type CommandResult,
-} from '@brainbrawl/contracts';
+} from '@quizcrown/contracts';
 import { overLimit } from '../rate-limit';
 import { badInput, dbFailure, fail, ok, settingsAllowed, type CommandContext } from './context';
 

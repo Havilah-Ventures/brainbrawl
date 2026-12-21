@@ -6,25 +6,25 @@
   gap: 14px;
   align-items: center;
   padding: 16px;
-  border-radius: var(--bb-radius-xl);
+  border-radius: var(--qc-radius-xl);
   background: linear-gradient(
     160deg,
-    color-mix(in srgb, var(--bb-semantic-accent-electric) 10%, transparent),
-    color-mix(in srgb, var(--bb-semantic-bg-raised) 90%, transparent) 50%
+    color-mix(in srgb, var(--qc-semantic-accent-electric) 10%, transparent),
+    color-mix(in srgb, var(--qc-semantic-bg-raised) 90%, transparent) 50%
   );
-  border: 1px solid var(--bb-semantic-border-subtle);
+  border: 1px solid var(--qc-semantic-border-subtle);
 }
 .codeLabel {
-  font: var(--bb-typography-caption);
+  font: var(--qc-typography-caption);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
 }
 .codeValue {
-  font: var(--bb-typography-displayXl);
+  font: var(--qc-typography-displayXl);
   font-size: 34px;
   letter-spacing: 0.1em;
-  background: linear-gradient(180deg, #fff, var(--bb-color-cyan-300));
+  background: linear-gradient(180deg, #fff, var(--qc-color-cyan-300));
   background-clip: text;
   color: transparent;
   margin: 4px 0 10px;
@@ -38,7 +38,7 @@
   width: 132px;
   height: 132px;
   padding: 8px;
-  border-radius: var(--bb-radius-md);
+  border-radius: var(--qc-radius-md);
   background: #fff;
 }
 .qr svg {
@@ -62,12 +62,12 @@
   gap: 5px;
   min-height: 28px;
   padding: 0 10px;
-  border-radius: var(--bb-radius-pill);
-  background: var(--bb-semantic-bg-raised);
-  border: 1px solid var(--bb-semantic-border-subtle);
-  font: var(--bb-typography-caption);
+  border-radius: var(--qc-radius-pill);
+  background: var(--qc-semantic-bg-raised);
+  border: 1px solid var(--qc-semantic-border-subtle);
+  font: var(--qc-typography-caption);
   font-weight: 600;
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
 }
 .tag svg {
   width: 14px;
@@ -76,19 +76,19 @@
 .edit {
   min-height: 44px;
   cursor: pointer;
-  color: var(--bb-semantic-accent-electric);
-  border-color: color-mix(in srgb, var(--bb-semantic-accent-electric) 40%, transparent);
+  color: var(--qc-semantic-accent-electric);
+  border-color: color-mix(in srgb, var(--qc-semantic-accent-electric) 40%, transparent);
   background: transparent;
 }
 .edit:focus-visible {
-  outline: 3px solid var(--bb-semantic-border-focus);
+  outline: 3px solid var(--qc-semantic-border-focus);
   outline-offset: 3px;
 }
 
 .players {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--bb-space-3);
+  gap: var(--qc-space-3);
   list-style: none;
   padding: 0;
   margin: 0;
@@ -100,43 +100,43 @@
   align-items: center;
   gap: 6px;
   padding: 14px 6px 10px;
-  border-radius: var(--bb-radius-lg);
-  background: var(--bb-semantic-bg-raised);
-  border: 1px solid var(--bb-semantic-border-subtle);
+  border-radius: var(--qc-radius-lg);
+  background: var(--qc-semantic-bg-raised);
+  border: 1px solid var(--qc-semantic-border-subtle);
   text-align: center;
   min-width: 0;
 }
 .isYou {
-  border-color: var(--bb-semantic-accent-electric);
-  box-shadow: var(--bb-shadow-glowCyan);
+  border-color: var(--qc-semantic-accent-electric);
+  box-shadow: var(--qc-shadow-glowCyan);
 }
 .empty {
   background: transparent;
-  border: 2px dashed var(--bb-semantic-border-subtle);
-  color: var(--bb-semantic-text-muted);
+  border: 2px dashed var(--qc-semantic-border-subtle);
+  color: var(--qc-semantic-text-muted);
   justify-content: center;
   min-height: 112px;
-  font: var(--bb-typography-caption);
+  font: var(--qc-typography-caption);
 }
 .name {
-  font: var(--bb-typography-label);
+  font: var(--qc-typography-label);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .playerTag {
-  font: var(--bb-typography-caption);
-  color: var(--bb-semantic-text-secondary);
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
 }
 .tagYou {
-  color: var(--bb-semantic-accent-electric);
+  color: var(--qc-semantic-accent-electric);
 }
 .tagHost {
-  color: var(--bb-semantic-accent-highlight);
+  color: var(--qc-semantic-accent-highlight);
 }
 .tagOffline {
-  color: var(--bb-semantic-text-muted);
+  color: var(--qc-semantic-text-muted);
 }
 .remove {
   position: absolute;
@@ -149,8 +149,8 @@
   background: none;
   border: 0;
   cursor: pointer;
-  color: var(--bb-semantic-text-secondary);
-  border-radius: var(--bb-radius-lg);
+  color: var(--qc-semantic-text-secondary);
+  border-radius: var(--qc-radius-lg);
 }
 .remove span {
   display: grid;
@@ -158,7 +158,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--bb-semantic-bg-input);
+  background: var(--qc-semantic-bg-input);
 }
 .remove svg {
   width: 14px;
@@ -166,11 +166,11 @@
 }
 .remove:hover span,
 .remove:focus-visible span {
-  background: var(--bb-semantic-feedback-wrong);
-  color: var(--bb-semantic-text-onAccent);
+  background: var(--qc-semantic-feedback-wrong);
+  color: var(--qc-semantic-text-onAccent);
 }
 .remove:focus-visible {
-  outline: 3px solid var(--bb-semantic-border-focus);
+  outline: 3px solid var(--qc-semantic-border-focus);
   outline-offset: -3px;
 }
 
@@ -180,10 +180,10 @@
   justify-content: center;
   gap: 10px;
   padding: 14px;
-  border-radius: var(--bb-radius-lg);
-  background: color-mix(in srgb, var(--bb-semantic-bg-raised) 90%, transparent);
-  border: 1px solid var(--bb-semantic-border-strong);
-  font: var(--bb-typography-bodyStrong);
+  border-radius: var(--qc-radius-lg);
+  background: color-mix(in srgb, var(--qc-semantic-bg-raised) 90%, transparent);
+  border: 1px solid var(--qc-semantic-border-strong);
+  font: var(--qc-typography-bodyStrong);
 }
 .dots {
   display: inline-flex;
@@ -193,7 +193,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--bb-semantic-accent-electric);
+  background: var(--qc-semantic-accent-electric);
   animation: dot 1.2s infinite ease-in-out;
 }
 .dots i:nth-child(2) {

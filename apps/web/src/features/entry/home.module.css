@@ -1,4 +1,4 @@
-/* Home (design guide §13.1): the crew of Brawlers, placed as in the approved mockup. */
+/* Home (design guide §13.1): the crew of avatars, placed as in the approved mockup. */
 .crew {
   position: relative;
   height: 270px;
@@ -16,7 +16,7 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--bb-semantic-accent-electric) 33%, transparent),
+    color-mix(in srgb, var(--qc-semantic-accent-electric) 33%, transparent),
     transparent
   );
 }

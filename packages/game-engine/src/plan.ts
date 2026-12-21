@@ -4,7 +4,7 @@ import type {
   Difficulty,
   GameSettings,
   Ruleset,
-} from '@brainbrawl/contracts';
+} from '@quizcrown/contracts';
 import { newPlayerState, type PlayerState } from './player-state';
 import { seededRandom, shuffle } from './rng';
 import { assertSettings } from './settings';

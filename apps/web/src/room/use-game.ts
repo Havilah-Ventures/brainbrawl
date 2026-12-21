@@ -1,6 +1,6 @@
 'use client';
 
-import { QuestionView, type RoomSnapshot } from '@brainbrawl/contracts';
+import { QuestionView, type RoomSnapshot } from '@quizcrown/contracts';
 import { useCallback, useEffect, useState } from 'react';
 import { z } from 'zod';
 import { closeRoundAction, submitAnswerAction } from '@/features/lobby/actions';

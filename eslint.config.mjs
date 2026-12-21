@@ -50,7 +50,7 @@ const frameworkImports = [
     message: 'Packages do no I/O; the web app talks to Supabase (ADR-0004).',
   },
   {
-    group: ['@brainbrawl/web', '@brainbrawl/web/*', '**/apps/**'],
+    group: ['@quizcrown/web', '@quizcrown/web/*', '**/apps/**'],
     message: 'Packages never import from apps (ADR-0002).',
   },
 ];
@@ -128,7 +128,7 @@ export default defineConfig([
         {
           patterns: [
             ...frameworkImports,
-            { group: ['@brainbrawl/*'], message: 'contracts depends only on zod (ADR-0002).' },
+            { group: ['@quizcrown/*'], message: 'contracts depends only on zod (ADR-0002).' },
           ],
         },
       ],
@@ -176,7 +176,7 @@ export default defineConfig([
               message: 'Inputs arrive validated; the engine uses contracts types only.',
             },
             {
-              group: ['@brainbrawl/*', '!@brainbrawl/contracts', '!@brainbrawl/contracts/*'],
+              group: ['@quizcrown/*', '!@quizcrown/contracts', '!@quizcrown/contracts/*'],
               message: 'The engine depends only on contracts (ADR-0002).',
             },
           ],
@@ -198,9 +198,9 @@ export default defineConfig([
               group: [
                 'zod',
                 'zod/*',
-                '@brainbrawl/*',
-                '!@brainbrawl/contracts',
-                '!@brainbrawl/contracts/*',
+                '@quizcrown/*',
+                '!@quizcrown/contracts',
+                '!@quizcrown/contracts/*',
               ],
               message: 'The display helpers depend only on contracts types.',
             },
@@ -291,9 +291,9 @@ export default defineConfig([
         {
           paths: [
             {
-              name: '@brainbrawl/game-engine',
+              name: '@quizcrown/game-engine',
               message:
-                'Components render snapshots; only @brainbrawl/game-engine/display is allowed here (docs/tech/02).',
+                'Components render snapshots; only @quizcrown/game-engine/display is allowed here (docs/tech/02).',
             },
           ],
         },

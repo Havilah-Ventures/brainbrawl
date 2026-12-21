@@ -4,8 +4,8 @@ import {
   RoomCode,
   normaliseRoomCodeInput,
   type CommandResult,
-} from '@brainbrawl/contracts';
-import { firstEligibleRound, latePlayerState, type PlayerState } from '@brainbrawl/game-engine';
+} from '@quizcrown/contracts';
+import { firstEligibleRound, latePlayerState, type PlayerState } from '@quizcrown/game-engine';
 import { z } from 'zod';
 import { overLimit } from '../rate-limit';
 import { badInput, badReply, checkName, dbFailure, fail, ok, type CommandContext } from './context';

@@ -3,7 +3,7 @@
 
 import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { BRAWLER_IDS, type Avatar } from '@brainbrawl/contracts';
+import { AVATAR_IDS, type Avatar } from '@quizcrown/contracts';
 import { createClient } from '@supabase/supabase-js';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { Database } from '../database.types';
@@ -63,12 +63,12 @@ const settings = {
   timeLimitMs: 20_000,
   familyFriendly: true,
 } as const;
-const brawler = (presetId: string) => ({ kind: 'preset', presetId }) as Avatar;
-const BRAWLERS = ['bolt', 'hoot', 'pip', 'ember'] as const;
+const avatar = (presetId: string) => ({ kind: 'preset', presetId }) as Avatar;
+const AVATARS = ['bolt', 'hoot', 'pip', 'ember'] as const;
 
 async function hostRoom(nickname = 'Ada') {
   const host = await player();
-  const created = await createRoom(host, { settings, nickname, avatar: brawler(BRAWLERS[0]) });
+  const created = await createRoom(host, { settings, nickname, avatar: avatar(AVATARS[0]) });
   if (!created.ok) throw new Error(created.error);
   return { host, ...created.value };
 }
@@ -90,7 +90,7 @@ describe('createRoom', () => {
       await createRoom(await player(), {
         settings: { ...settings, questionCount: 7 },
         nickname: 'Ada',
-        avatar: brawler('bolt'),
+        avatar: avatar('bolt'),
       }),
     ).toEqual({
       ok: false,
@@ -100,7 +100,7 @@ describe('createRoom', () => {
 
   it('refuses a blocked name with one neutral message', async () => {
     expect(
-      await createRoom(await player(), { settings, nickname: 'Admin', avatar: brawler('bolt') }),
+      await createRoom(await player(), { settings, nickname: 'Admin', avatar: avatar('bolt') }),
     ).toEqual({
       ok: false,
       error: 'join.nickname.rejected',
@@ -112,7 +112,7 @@ describe('createRoom', () => {
     const results = [];
     for (let i = 0; i < 6; i++)
       results.push(
-        (await createRoom(host, { settings, nickname: 'Ada', avatar: brawler('bolt') })).ok,
+        (await createRoom(host, { settings, nickname: 'Ada', avatar: avatar('bolt') })).ok,
       );
     expect(results).toEqual([true, true, true, true, true, false]);
   });
@@ -126,10 +126,10 @@ describe('joinRoom', () => {
     const joined = await joinRoom(sam, {
       code: typed,
       nickname: '  Sam ',
-      avatar: brawler('hoot'),
+      avatar: avatar('hoot'),
     });
     expect(joined).toMatchObject({ ok: true, value: { code, rejoined: false, late: null } });
-    const again = await joinRoom(sam, { code, nickname: 'Sam', avatar: brawler('hoot') });
+    const again = await joinRoom(sam, { code, nickname: 'Sam', avatar: avatar('hoot') });
     expect(
       again.ok &&
         joined.ok &&
@@ -143,23 +143,23 @@ describe('joinRoom', () => {
     ['a code with no room', '222222'],
   ])('says "not found" for %s', async (_, code) => {
     expect(
-      await joinRoom(await player(), { code, nickname: 'Sam', avatar: brawler('hoot') }),
+      await joinRoom(await player(), { code, nickname: 'Sam', avatar: avatar('hoot') }),
     ).toEqual({
       ok: false,
       error: 'join.error.notFound',
     });
   });
 
-  it('refuses a name or Brawler already in the room', async () => {
+  it('refuses a name or avatar already in the room', async () => {
     const { code } = await hostRoom('Sam');
     expect(
-      await joinRoom(await player(), { code, nickname: 'SAM', avatar: brawler('pip') }),
+      await joinRoom(await player(), { code, nickname: 'SAM', avatar: avatar('pip') }),
     ).toEqual({
       ok: false,
       error: 'setup.player.nameTaken',
     });
     expect(
-      await joinRoom(await player(), { code, nickname: 'Kim', avatar: brawler('bolt') }),
+      await joinRoom(await player(), { code, nickname: 'Kim', avatar: avatar('bolt') }),
     ).toEqual({
       ok: false,
       error: 'setup.player.taken',
@@ -171,7 +171,7 @@ describe('joinRoom', () => {
     const { code } = await hostRoom();
     const named = [];
     for (let i = 0; i < 11; i++) {
-      const r = await joinRoom(sam, { code, nickname: 'fuck', avatar: brawler('hoot') });
+      const r = await joinRoom(sam, { code, nickname: 'fuck', avatar: avatar('hoot') });
       named.push(r.ok ? 'ok' : r.error);
     }
     expect(named.slice(0, 10).every((e) => e === 'join.nickname.rejected')).toBe(true);
@@ -180,11 +180,11 @@ describe('joinRoom', () => {
 
   it('puts a late joiner into the running game from the next round', async () => {
     const { host, roomId, code } = await hostRoom();
-    await joinRoom(await player(), { code, nickname: 'Sam', avatar: brawler('hoot') });
+    await joinRoom(await player(), { code, nickname: 'Sam', avatar: avatar('hoot') });
 
     expect(await startGame(host, { roomId })).toMatchObject({ ok: true });
 
-    const late = await joinRoom(await player(), { code, nickname: 'Kim', avatar: brawler('pip') });
+    const late = await joinRoom(await player(), { code, nickname: 'Kim', avatar: avatar('pip') });
     expect(late).toMatchObject({ ok: true, value: { late: { firstRoundNo: 2 } } });
     const playerId = late.ok ? late.value.playerId : '';
     const { data } = await db
@@ -200,7 +200,7 @@ describe('lobby commands', () => {
   it('lets only the host change settings and remove players; anyone may leave', async () => {
     const { host, roomId, code } = await hostRoom();
     const sam = await player();
-    const joined = await joinRoom(sam, { code, nickname: 'Sam', avatar: brawler('hoot') });
+    const joined = await joinRoom(sam, { code, nickname: 'Sam', avatar: avatar('hoot') });
     const samId = joined.ok ? joined.value.playerId : '';
 
     const harder = { roomId, settings: { ...settings, difficulty: 'hard' } };
@@ -216,7 +216,7 @@ describe('lobby commands', () => {
       ok: true,
       value: null,
     });
-    expect(await joinRoom(sam, { code, nickname: 'Sam', avatar: brawler('hoot') })).toEqual({
+    expect(await joinRoom(sam, { code, nickname: 'Sam', avatar: avatar('hoot') })).toEqual({
       ok: false,
       error: 'state.removed.title',
     });
@@ -240,7 +240,7 @@ describe('lobby commands', () => {
 });
 
 describe('peekRoom', () => {
-  it('shows which Brawlers are taken, and no names', async () => {
+  it('shows which avatars are taken, and no names', async () => {
     const { code } = await hostRoom();
     const peek = await peekRoom(await player(), { code: code.toLowerCase() });
     expect(peek).toEqual({ ok: true, value: { code, taken: ['bolt'], you: null } });
@@ -262,17 +262,17 @@ describe('peekRoom', () => {
 
     const { host, roomId, code } = await hostRoom();
     const kim = await player();
-    const joined = await joinRoom(kim, { code, nickname: 'Kim', avatar: brawler('pip') });
+    const joined = await joinRoom(kim, { code, nickname: 'Kim', avatar: avatar('pip') });
     await removePlayer(host, { roomId, playerId: joined.ok ? joined.value.playerId : '' });
     expect(await peekRoom(kim, { code })).toEqual({ ok: false, error: 'state.removed.title' });
 
     // Fill the room to 30 (ADR-0018): the host holds Bolt, so 29 others.
-    const presets = BRAWLER_IDS.filter((id) => id !== 'bolt').slice(0, 29);
+    const presets = AVATAR_IDS.filter((id) => id !== 'bolt').slice(0, 29);
     for (const [i, presetId] of presets.entries()) {
       await joinRoom(await player(), {
         code,
         nickname: `Player ${String(i)}`,
-        avatar: brawler(presetId),
+        avatar: avatar(presetId),
       });
     }
     expect(await peekRoom(await player(), { code })).toEqual({
@@ -324,7 +324,7 @@ async function currentRound(gameId: string) {
 async function twoPlayerGame() {
   const room = await hostRoom();
   const sam = await player();
-  await joinRoom(sam, { code: room.code, nickname: 'Sam', avatar: brawler('hoot') });
+  await joinRoom(sam, { code: room.code, nickname: 'Sam', avatar: avatar('hoot') });
   const started = await startGame(room.host, { roomId: room.roomId });
   if (!started.ok) throw new Error(started.error);
   return { ...room, sam, gameId: started.value.gameId };
@@ -336,7 +336,7 @@ describe('game commands', () => {
     expect(await startGame(host, { roomId })).toEqual({ ok: false, error: 'lobby.needPlayers' });
 
     const sam = await player();
-    await joinRoom(sam, { code, nickname: 'Sam', avatar: brawler('hoot') });
+    await joinRoom(sam, { code, nickname: 'Sam', avatar: avatar('hoot') });
     expect(await startGame(sam, { roomId })).toEqual({ ok: false, error: 'stale' });
 
     const started = await startGame(host, { roomId });
@@ -355,13 +355,13 @@ describe('game commands', () => {
     const created = await createRoom(host, {
       settings: { ...settings, categories: ['general'], questionCount: 10 },
       nickname: 'Ada',
-      avatar: brawler('bolt'),
+      avatar: avatar('bolt'),
     });
     if (!created.ok) throw new Error(created.error);
     await joinRoom(await player(), {
       code: created.value.code,
       nickname: 'Sam',
-      avatar: brawler('hoot'),
+      avatar: avatar('hoot'),
     });
     const started = await startGame(host, { roomId: created.value.roomId });
     if (!started.ok) throw new Error(started.error);
@@ -390,13 +390,13 @@ describe('game commands', () => {
       const created = await createRoom(host, {
         settings: { ...settings, categories: ['sports'] },
         nickname: 'Ada',
-        avatar: brawler('bolt'),
+        avatar: avatar('bolt'),
       });
       if (!created.ok) throw new Error(created.error);
       await joinRoom(await player(), {
         code: created.value.code,
         nickname: 'Sam',
-        avatar: brawler('hoot'),
+        avatar: avatar('hoot'),
       });
       expect(await startGame(host, { roomId: created.value.roomId })).toEqual({
         ok: false,
@@ -560,9 +560,9 @@ describe('game commands', () => {
     const samJoin = await joinRoom(sam, {
       code: room.code,
       nickname: 'Sam',
-      avatar: brawler('hoot'),
+      avatar: avatar('hoot'),
     });
-    await joinRoom(kim, { code: room.code, nickname: 'Kim', avatar: brawler('pip') });
+    await joinRoom(kim, { code: room.code, nickname: 'Kim', avatar: avatar('pip') });
     const started = await startGame(room.host, { roomId: room.roomId });
     if (!started.ok || !samJoin.ok) throw new Error('setup failed');
     const round = await currentRound(started.value.gameId);

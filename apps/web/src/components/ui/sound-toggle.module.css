@@ -6,10 +6,10 @@
   place-content: center;
   width: 48px;
   height: 48px;
-  border: 1px solid var(--bb-semantic-border-subtle);
+  border: 1px solid var(--qc-semantic-border-subtle);
   border-radius: 50%;
   background: transparent;
-  color: var(--bb-semantic-text-secondary);
+  color: var(--qc-semantic-text-secondary);
   cursor: pointer;
 }
 .toggle svg {
@@ -17,10 +17,10 @@
   height: 22px;
 }
 .toggle[aria-pressed='true'] {
-  color: var(--bb-semantic-text-primary);
+  color: var(--qc-semantic-text-primary);
 }
 .toggle:focus-visible {
-  outline: 3px solid var(--bb-semantic-border-focus);
+  outline: 3px solid var(--qc-semantic-border-focus);
   outline-offset: 3px;
 }
 
@@ -28,7 +28,7 @@
 .compact {
   width: 32px;
   height: 32px;
-  background: color-mix(in srgb, var(--bb-semantic-bg-raised) 80%, transparent);
+  background: color-mix(in srgb, var(--qc-semantic-bg-raised) 80%, transparent);
 }
 .compact svg {
   width: 16px;

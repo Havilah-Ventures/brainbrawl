@@ -1,6 +1,6 @@
 # Quiz Crown — Claude Code instructions
 
-**Quiz Crown** (formerly BrainBrawl; the name is taken) is the daily trivia game the whole world plays, and the party game your friends join in ten seconds. Every day everyone on Earth plays the same 7-question Daily; any time, a host opens a room and up to 30 people join from their phones with a six-character code. **Tagline:** Know more. Win the crown.
+**Quiz Crown** is the daily trivia game the whole world plays, and the party game your friends join in ten seconds. Every day everyone on Earth plays the same 7-question Daily; any time, a host opens a room and up to 30 people join from their phones with a six-character code. **Tagline:** Know more. Win the crown.
 
 ## The standard
 
@@ -24,7 +24,7 @@ Quiz Crown is for anyone, of any age, in any country, and in more languages over
 - Write **Quiz Crown**: two words, both capitalised. Never "QuizCrown", "Quizcrown" or "QUIZ CROWN" in running text.
 - Voice: warm, quick, a little playful, never mocking. A wrong answer is "Not this time", never "Wrong!". Plain words that translate.
 - Colours and type come from `docs/design/tokens.json` and the design guide, not from colour values in notes. No emoji in the interface; icons are our own inline SVG.
-- The rename landed in Phase A (B10) after the trademark checks: the live UI, metadata, icons and link previews say Quiz Crown. The repo, the folder, the `@brainbrawl/*` package names and the Supabase project keep the old name (ADR-0022). Avatars are called "avatars" in the interface; the code still calls them Brawlers.
+- Quiz Crown everywhere (ADR-0029): the live UI, the address `quizcrown.vercel.app`, the repo `Havilah-Ventures/quizcrown`, the folder `C:\dev\quizcrown`, the `@quizcrown/*` packages, design tokens `--qc-*` and phone storage keys `qc.*`. The avatars are "avatars" in copy and code. Only dated records (accepted ADRs, `docs/product/source/`, the Playtest 1 findings) and applied migrations keep the old name.
 
 ## What's live, and what to protect
 
@@ -57,7 +57,7 @@ Rules today:
 
 ## Current status
 
-**Daily-first roadmap (ADR-0023), Phase A next.** The game built so far, formerly "Phase 1, Classic Brawl", is the foundation:
+**Daily-first roadmap (ADR-0023), Phase A next.** The party game built so far (Phase 1) is the foundation:
 - rooms of 2–30 and 36 avatars;
 - server-timed questions and `classic@v1` scoring;
 - live leaderboard, podium, awards and rematch;
@@ -122,7 +122,7 @@ Planned packages (`ai`, `ui`, `mobile`, `room-server`) are created only when the
 
 1. Works on a 390 px phone and on desktop, fast on a mid-range Android over slow 4G.
 2. Uses the design tokens and fonts; no new colours without reason.
-3. Copy goes through `t()` (ADR-0027), says the product's current name, and has no leftover old name once the rename lands.
+3. Copy goes through `t()` (ADR-0027) and says Quiz Crown; a test fails on any copy that names the old brand.
 4. Fires its analytics events (ADR-0025).
 5. Accessible: real buttons and links, labels on icon buttons, contrast 4.5:1, never colour alone, keys 1–4 to answer, reduced motion, screen-reader announcements for timer warnings and results.
 6. Tests added or updated (engine rules first), no console errors, `pnpm check` passes.
@@ -172,22 +172,22 @@ Run from the repo root. pnpm 12 downloads the pinned Node (26) for this repo by 
 | `pnpm lint` / `pnpm lint:fix` | ESLint over the whole repo, including the architecture rules |
 | `pnpm format` | Prettier (Markdown and `docs/` are formatted by hand) |
 | `pnpm typecheck` / `pnpm test` / `pnpm build` / `pnpm dev` | Through Turborepo |
-| `pnpm --filter @brainbrawl/game-engine test` | One package's tests (engine tests run with the 95% coverage gate) |
+| `pnpm --filter @quizcrown/game-engine test` | One package's tests (engine tests run with the 95% coverage gate) |
 | `pnpm dev` | Web app at http://localhost:3000 (Next dev server) |
 | `pnpm design:build` / `pnpm design:check` | Regenerate design files from `tokens.json` / WCAG contrast check |
-| `pnpm design:sync` | Copy tokens, Brawlers and brand assets from `docs/design` into the app; commit the result |
+| `pnpm design:sync` | Copy tokens, avatars and brand assets from `docs/design` into the app; commit the result |
 | `pnpm db:start` / `pnpm db:stop` | Local Supabase in Docker (Studio at http://localhost:54323) |
 | `pnpm db:reset` / `pnpm db:test` | Rebuild the local database from migrations and seed / pgTAP tests, the integration tests in `supabase/integration`, and the web app's command tests (`*.db.test.ts`) |
 | `pnpm db:new <name>` / `pnpm db:types` | New migration / regenerate `apps/web/src/server/database.types.ts` |
-| `pnpm e2e` | Playwright against local Supabase (`pnpm db:start` first); starts the dev server on port 3005, or reuses one. First run: `pnpm --filter @brainbrawl/web exec playwright install chromium` |
+| `pnpm e2e` | Playwright against local Supabase (`pnpm db:start` first); starts the dev server on port 3005, or reuses one. First run: `pnpm --filter @quizcrown/web exec playwright install chromium` |
 | `pnpm seed:build` | Validate `supabase/seed/questions/*.json` and regenerate `seed.sql`; commit the result |
 
 The full planned list is in `docs/tech/02-tooling-and-ci.md#scripts`; add rows here as they land.
 
 ## Environment notes
 
-- The developer runs Windows 11 with PowerShell and Git Bash. The repo lives at `C:\dev\brainbrawl`, deliberately outside OneDrive, so sync doesn't fight `node_modules`. Don't move it back into a synced folder.
+- The developer runs Windows 11 with PowerShell and Git Bash. The repo lives at `C:\dev\quizcrown`, deliberately outside OneDrive, so sync doesn't fight `node_modules`. Don't move it back into a synced folder.
 - Line endings are LF in the repo, enforced by `.gitattributes`. Don't commit CRLF changes.
 - `change-of-plan/` (investor material and strategy drafts) is gitignored: never commit it. Its decisions live in ADR-0022 to ADR-0027.
 - `docs/design/references/` is gitignored: it's a local-only mood board of third-party images (ADR-0010).
-- Remote: `Havilah-Ventures/brainbrawl` (public for now, ADR-0014), default branch `main`. Treat every commit as world-readable.
+- Remote: `Havilah-Ventures/quizcrown` (public for now, ADR-0014), default branch `main`. Treat every commit as world-readable.

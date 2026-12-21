@@ -1,6 +1,6 @@
-import type { StandingEntry } from '@brainbrawl/contracts';
+import type { StandingEntry } from '@quizcrown/contracts';
 import { type CSSProperties, useEffect, useState } from 'react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import { formatPlace, formatPoints } from '@/lib/format';
@@ -100,7 +100,7 @@ export function PodiumScreen(props: PodiumScreenProps) {
                 {place.map((s) => {
                   const player = players.get(s.playerId);
                   return player ? (
-                    <BrawlerAvatar
+                    <AvatarPortrait
                       key={s.playerId}
                       id={player.avatar.presetId}
                       size={rank === 1 ? 88 : 64}

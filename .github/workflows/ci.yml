@@ -134,10 +134,10 @@ jobs:
           } > apps/web/.env.local
 
       - name: Build the app
-        run: pnpm --filter @brainbrawl/web build
+        run: pnpm --filter @quizcrown/web build
 
       - name: Install Chromium for Playwright
-        run: pnpm --filter @brainbrawl/web exec playwright install --with-deps chromium
+        run: pnpm --filter @quizcrown/web exec playwright install --with-deps chromium
 
       - name: End-to-end tests (Playwright)
         run: pnpm e2e

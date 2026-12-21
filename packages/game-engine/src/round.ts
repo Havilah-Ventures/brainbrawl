@@ -1,4 +1,4 @@
-import type { Award, Moment, Ruleset } from '@brainbrawl/contracts';
+import type { Award, Moment, Ruleset } from '@quizcrown/contracts';
 import { computeAwards } from './awards';
 import { pickMoment } from './moments';
 import type { PlayerState } from './player-state';

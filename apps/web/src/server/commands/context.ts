@@ -1,6 +1,6 @@
 import 'server-only';
-import type { CommandError, CommandResult, GameSettings } from '@brainbrawl/contracts';
-import { assertSettings, classicV1 } from '@brainbrawl/game-engine';
+import type { CommandError, CommandResult, GameSettings } from '@quizcrown/contracts';
+import { assertSettings, classicV1 } from '@quizcrown/game-engine';
 import type { PostgrestError } from '@supabase/supabase-js';
 import { commandErrorFrom } from '../db-errors';
 import { log } from '../log';

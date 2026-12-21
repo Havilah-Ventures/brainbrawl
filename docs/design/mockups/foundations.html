@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foundations · BrainBrawl mockups</title>
+<title>Foundations · Quiz Crown mockups</title>
 <!-- Mockup only: fonts load from Google Fonts here. The app self-hosts them via next/font. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,38 +12,38 @@
 <link rel="stylesheet" href="mockup.css">
 <style>
   section.block { margin-bottom: 56px; }
-  .block > h2 { font: var(--bb-typography-displayM); margin-bottom: 6px; }
-  .block > p { color: var(--bb-semantic-text-secondary); margin-bottom: 20px; max-width: 72ch; }
-  .panel { background: var(--bb-semantic-bg-base); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-xl); padding: 28px; }
+  .block > h2 { font: var(--qc-typography-displayM); margin-bottom: 6px; }
+  .block > p { color: var(--qc-semantic-text-secondary); margin-bottom: 20px; max-width: 72ch; }
+  .panel { background: var(--qc-semantic-bg-base); border: 1px solid var(--qc-semantic-border-subtle); border-radius: var(--qc-radius-xl); padding: 28px; }
   .logos { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-  .logos .on-light { background: #F5F7FF; border-radius: var(--bb-radius-lg); padding: 16px; }
-  .tagline { font: var(--bb-typography-displayS); color: var(--bb-semantic-accent-electric); letter-spacing: 0.04em; }
+  .logos .on-light { background: #F5F7FF; border-radius: var(--qc-radius-lg); padding: 16px; }
+  .tagline { font: var(--qc-typography-displayS); color: var(--qc-semantic-accent-electric); letter-spacing: 0.04em; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-  .sw { border-radius: var(--bb-radius-lg); overflow: hidden; border: 1px solid var(--bb-semantic-border-subtle); background: var(--bb-semantic-bg-surface); }
+  .sw { border-radius: var(--qc-radius-lg); overflow: hidden; border: 1px solid var(--qc-semantic-border-subtle); background: var(--qc-semantic-bg-surface); }
   .sw i { display: block; height: 64px; }
-  .sw div { padding: 8px 10px; font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); }
-  .sw b { display: block; color: var(--bb-semantic-text-primary); font: var(--bb-typography-label); }
-  .group-title { font: var(--bb-typography-label); text-transform: uppercase; letter-spacing: 0.12em; color: var(--bb-semantic-text-muted); margin: 22px 0 10px; }
-  .type-row { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--bb-semantic-border-subtle); }
+  .sw div { padding: 8px 10px; font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); }
+  .sw b { display: block; color: var(--qc-semantic-text-primary); font: var(--qc-typography-label); }
+  .group-title { font: var(--qc-typography-label); text-transform: uppercase; letter-spacing: 0.12em; color: var(--qc-semantic-text-muted); margin: 22px 0 10px; }
+  .type-row { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--qc-semantic-border-subtle); }
   .type-row:last-child { border-bottom: 0; }
-  .type-row code { font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); }
+  .type-row code { font: var(--qc-typography-caption); color: var(--qc-semantic-text-muted); }
   .answer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
   .shapes { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 20px; }
-  .shapes figure { margin: 0; text-align: center; font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); }
+  .shapes figure { margin: 0; text-align: center; font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); }
   .shapes .badge { width: 64px; height: 64px; margin: 0 auto 8px; }
   .shapes .badge b { font-size: 24px; }
   .shapes .badge[data-shape="b"] b { font-size: 20px; padding-top: 6px; }
   .buttons { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .motion { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .motion .card { background: var(--bb-semantic-bg-surface); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-lg); padding: 14px; }
-  .motion .card b { font: var(--bb-typography-label); display: block; }
-  .motion .card span { font: var(--bb-typography-caption); color: var(--bb-semantic-text-secondary); }
-  .track-demo { height: 36px; margin-top: 12px; border-radius: var(--bb-radius-pill); background: var(--bb-semantic-bg-input); position: relative; }
-  .track-demo i { position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--bb-semantic-accent-electric); }
+  .motion .card { background: var(--qc-semantic-bg-surface); border: 1px solid var(--qc-semantic-border-subtle); border-radius: var(--qc-radius-lg); padding: 14px; }
+  .motion .card b { font: var(--qc-typography-label); display: block; }
+  .motion .card span { font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); }
+  .track-demo { height: 36px; margin-top: 12px; border-radius: var(--qc-radius-pill); background: var(--qc-semantic-bg-input); position: relative; }
+  .track-demo i { position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--qc-semantic-accent-electric); }
   .motion .card:hover .track-demo i { transform: translateX(calc(100% * 6)); }
   .sp-demo { display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; }
-  .sp-demo i { display: block; background: var(--bb-semantic-accent-brand); height: 14px; border-radius: 3px; }
-  .sp-demo span { font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); display: block; text-align: center; margin-top: 4px; }
+  .sp-demo i { display: block; background: var(--qc-semantic-accent-brand); height: 14px; border-radius: 3px; }
+  .sp-demo span { font: var(--qc-typography-caption); color: var(--qc-semantic-text-muted); display: block; text-align: center; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -56,7 +56,7 @@
 
 <main class="page">
   <header class="page-head">
-    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
     <div>
       <a class="back" href="index.html">← All screens</a>
       <h1 class="page-title">Foundations</h1>
@@ -66,14 +66,14 @@
 
   <section class="block">
     <h2>Logo</h2>
-    <p>An arena hexagon with a bolt: <em>think fast</em>. The mark works alone as the app icon and favicon. The lockup pairs it with an Unbounded wordmark, with BRAWL in gold.</p>
+    <p>The Classic Crown: a gold crown with a purple gem. The mark works alone as the app icon and favicon. The lockup pairs it with an Unbounded wordmark, with Crown in gold.</p>
     <div class="panel logos">
-      <img src="../assets/logo/mark.svg" alt="BrainBrawl mark" width="96" height="96">
+      <img src="../assets/logo/mark.svg" alt="Quiz Crown mark" width="96" height="96">
       <img src="../assets/logo/mark.svg" alt="" width="40" height="40">
       <img src="../assets/logo/mark.svg" alt="" width="20" height="20">
       <div>
-        <img src="../assets/logo/lockup.svg" alt="BrainBrawl" height="72">
-        <p class="tagline">THINK FAST. PLAY SMART. BEAT YOUR PEOPLE.</p>
+        <img src="../assets/logo/lockup.svg" alt="Quiz Crown" height="72">
+        <p class="tagline">KNOW MORE. WIN THE CROWN.</p>
       </div>
     </div>
   </section>
@@ -84,28 +84,28 @@
     <div class="panel">
       <p class="group-title" style="margin-top:0">Stage (backgrounds and borders)</p>
       <div class="swatches">
-        <div class="sw"><i style="background:var(--bb-color-navy-950)"></i><div><b>bg.base</b>navy-950 #060918</div></div>
-        <div class="sw"><i style="background:var(--bb-color-navy-900)"></i><div><b>bg.surface</b>navy-900 #0B1026</div></div>
-        <div class="sw"><i style="background:var(--bb-color-navy-800)"></i><div><b>bg.raised</b>navy-800 #131A3A</div></div>
-        <div class="sw"><i style="background:var(--bb-color-navy-700)"></i><div><b>bg.input</b>navy-700 #1D2652</div></div>
-        <div class="sw"><i style="background:var(--bb-color-navy-600)"></i><div><b>border.subtle</b>navy-600 #2C3770</div></div>
-        <div class="sw"><i style="background:var(--bb-color-navy-400)"></i><div><b>border.strong</b>navy-400 #5562A6</div></div>
+        <div class="sw"><i style="background:var(--qc-color-navy-950)"></i><div><b>bg.base</b>navy-950 #060918</div></div>
+        <div class="sw"><i style="background:var(--qc-color-navy-900)"></i><div><b>bg.surface</b>navy-900 #0B1026</div></div>
+        <div class="sw"><i style="background:var(--qc-color-navy-800)"></i><div><b>bg.raised</b>navy-800 #131A3A</div></div>
+        <div class="sw"><i style="background:var(--qc-color-navy-700)"></i><div><b>bg.input</b>navy-700 #1D2652</div></div>
+        <div class="sw"><i style="background:var(--qc-color-navy-600)"></i><div><b>border.subtle</b>navy-600 #2C3770</div></div>
+        <div class="sw"><i style="background:var(--qc-color-navy-400)"></i><div><b>border.strong</b>navy-400 #5562A6</div></div>
       </div>
       <p class="group-title">Light (accents and actions)</p>
       <div class="swatches">
-        <div class="sw"><i style="background:var(--bb-color-purple-500)"></i><div><b>accent.brand</b>purple-500 #8B5CF6</div></div>
-        <div class="sw"><i style="background:var(--bb-color-purple-600)"></i><div><b>action.secondary</b>purple-600 #7C3AED</div></div>
-        <div class="sw"><i style="background:var(--bb-color-cyan-400)"></i><div><b>accent.electric</b>cyan-400 #22D3EE</div></div>
-        <div class="sw"><i style="background:var(--bb-color-gold-400)"></i><div><b>action.primary</b>gold-400 #FFC53D</div></div>
-        <div class="sw"><i style="background:var(--bb-color-orange-500)"></i><div><b>accent.heat</b>orange-500 #FF7A1A</div></div>
+        <div class="sw"><i style="background:var(--qc-color-purple-500)"></i><div><b>accent.brand</b>purple-500 #8B5CF6</div></div>
+        <div class="sw"><i style="background:var(--qc-color-purple-600)"></i><div><b>action.secondary</b>purple-600 #7C3AED</div></div>
+        <div class="sw"><i style="background:var(--qc-color-cyan-400)"></i><div><b>accent.electric</b>cyan-400 #22D3EE</div></div>
+        <div class="sw"><i style="background:var(--qc-color-gold-400)"></i><div><b>action.primary</b>gold-400 #FFC53D</div></div>
+        <div class="sw"><i style="background:var(--qc-color-orange-500)"></i><div><b>accent.heat</b>orange-500 #FF7A1A</div></div>
       </div>
       <p class="group-title">Text and feedback</p>
       <div class="swatches">
-        <div class="sw"><i style="background:var(--bb-color-ink-50)"></i><div><b>text.primary</b>ink-50 #F5F7FF</div></div>
-        <div class="sw"><i style="background:var(--bb-color-ink-300)"></i><div><b>text.secondary</b>ink-300 #B4BCE3</div></div>
-        <div class="sw"><i style="background:var(--bb-color-ink-400)"></i><div><b>text.muted</b>ink-400 #8C96C7</div></div>
-        <div class="sw"><i style="background:var(--bb-color-green-400)"></i><div><b>feedback.correct</b>green-400 #2EE59D</div></div>
-        <div class="sw"><i style="background:var(--bb-color-red-400)"></i><div><b>feedback.wrong</b>red-400 #FF5470</div></div>
+        <div class="sw"><i style="background:var(--qc-color-ink-50)"></i><div><b>text.primary</b>ink-50 #F5F7FF</div></div>
+        <div class="sw"><i style="background:var(--qc-color-ink-300)"></i><div><b>text.secondary</b>ink-300 #B4BCE3</div></div>
+        <div class="sw"><i style="background:var(--qc-color-ink-400)"></i><div><b>text.muted</b>ink-400 #8C96C7</div></div>
+        <div class="sw"><i style="background:var(--qc-color-green-400)"></i><div><b>feedback.correct</b>green-400 #2EE59D</div></div>
+        <div class="sw"><i style="background:var(--qc-color-red-400)"></i><div><b>feedback.wrong</b>red-400 #FF5470</div></div>
       </div>
     </div>
   </section>
@@ -114,15 +114,15 @@
     <h2>Typography</h2>
     <p><strong>Unbounded</strong> (wide, chunky, game-show) for headings, the timer, scores and the room code. <strong>Inter</strong> for everything people read quickly: questions, answers, controls. Numbers use tabular figures so scores don't jitter as they count up. Both fonts are free (SIL OFL) and self-hosted.</p>
     <div class="panel">
-      <div class="type-row"><code>displayXl · 40/800</code><span style="font:var(--bb-typography-displayXl);letter-spacing:0.12em">K7RX4M</span></div>
-      <div class="type-row"><code>displayL · 32/800</code><span style="font:var(--bb-typography-displayL)">Round 3 of 10</span></div>
-      <div class="type-row"><code>displayM · 24/700</code><span style="font:var(--bb-typography-displayM)">Waiting for players</span></div>
-      <div class="type-row"><code>displayS · 18/700</code><span style="font:var(--bb-typography-displayS);color:var(--bb-semantic-accent-highlight)">12,480 pts</span></div>
-      <div class="type-row"><code>question · 22/700</code><span style="font:var(--bb-typography-question)">Which is the largest ocean on Earth?</span></div>
-      <div class="type-row"><code>answer · 18/600</code><span style="font:var(--bb-typography-answer)">Pacific</span></div>
-      <div class="type-row"><code>body · 16/400</code><span style="font:var(--bb-typography-body)">Share the code. Everyone joins from their own phone, with no app and no account.</span></div>
-      <div class="type-row"><code>label · 14/600</code><span style="font:var(--bb-typography-label)">5 of 8 answered</span></div>
-      <div class="type-row"><code>caption · 12/500</code><span style="font:var(--bb-typography-caption);color:var(--bb-semantic-text-secondary)">QUESTION 3 · EASY (smallest size allowed)</span></div>
+      <div class="type-row"><code>displayXl · 40/800</code><span style="font:var(--qc-typography-displayXl);letter-spacing:0.12em">K7RX4M</span></div>
+      <div class="type-row"><code>displayL · 32/800</code><span style="font:var(--qc-typography-displayL)">Round 3 of 10</span></div>
+      <div class="type-row"><code>displayM · 24/700</code><span style="font:var(--qc-typography-displayM)">Waiting for players</span></div>
+      <div class="type-row"><code>displayS · 18/700</code><span style="font:var(--qc-typography-displayS);color:var(--qc-semantic-accent-highlight)">12,480 pts</span></div>
+      <div class="type-row"><code>question · 22/700</code><span style="font:var(--qc-typography-question)">Which is the largest ocean on Earth?</span></div>
+      <div class="type-row"><code>answer · 18/600</code><span style="font:var(--qc-typography-answer)">Pacific</span></div>
+      <div class="type-row"><code>body · 16/400</code><span style="font:var(--qc-typography-body)">Share the code. Everyone joins from their own phone, with no app and no account.</span></div>
+      <div class="type-row"><code>label · 14/600</code><span style="font:var(--qc-typography-label)">5 of 8 answered</span></div>
+      <div class="type-row"><code>caption · 12/500</code><span style="font:var(--qc-typography-caption);color:var(--qc-semantic-text-secondary)">QUESTION 3 · EASY (smallest size allowed)</span></div>
     </div>
   </section>
 
@@ -131,10 +131,10 @@
     <p>Four fixed slots (ADR-0010). Each one is a <strong>colour + letter + shape</strong>, so the answer is never shown by colour alone. The letter sits inside the shape in dark text, and every fill passes 4.5:1 against it.</p>
     <div class="panel">
       <div class="shapes">
-        <figure><span class="badge" data-shape="a" style="--c:var(--bb-color-answer-a)"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span>Amber hexagon</figure>
-        <figure><span class="badge" data-shape="b" style="--c:var(--bb-color-answer-b)"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span>Purple star</figure>
-        <figure><span class="badge" data-shape="c" style="--c:var(--bb-color-answer-c)"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span>Blue circle</figure>
-        <figure><span class="badge" data-shape="d" style="--c:var(--bb-color-answer-d)"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span>Green diamond</figure>
+        <figure><span class="badge" data-shape="a" style="--c:var(--qc-color-answer-a)"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span>Amber hexagon</figure>
+        <figure><span class="badge" data-shape="b" style="--c:var(--qc-color-answer-b)"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span>Purple star</figure>
+        <figure><span class="badge" data-shape="c" style="--c:var(--qc-color-answer-c)"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span>Blue circle</figure>
+        <figure><span class="badge" data-shape="d" style="--c:var(--qc-color-answer-d)"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span>Green diamond</figure>
       </div>
       <ul class="answer-grid">
         <li><button class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Default</span></button></li>
@@ -151,7 +151,7 @@
     <div class="panel buttons">
       <button class="btn btn-primary btn-lg">Create game</button>
       <button class="btn btn-secondary btn-lg">Join game</button>
-      <button class="btn btn-primary">Start brawl</button>
+      <button class="btn btn-primary">Start game</button>
       <button class="btn btn-secondary">Rematch</button>
       <button class="btn btn-ghost">Share code</button>
     </div>
@@ -169,10 +169,10 @@
     <h2>Motion</h2>
     <p>Quick, confident and bouncy only at moments that earn it. Hover a card to preview its easing. Under <em>reduced motion</em>, movement and scaling become plain fades or instant changes, and nothing pulses.</p>
     <div class="motion">
-      <div class="card"><b>standard · base 240 ms</b><span>Most transitions</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-base) var(--bb-motion-easing-standard)"></i></div></div>
-      <div class="card"><b>enter · slow 400 ms</b><span>Screens and cards arriving</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-slow) var(--bb-motion-easing-enter)"></i></div></div>
-      <div class="card"><b>exit · fast 150 ms</b><span>Things leaving</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-fast) var(--bb-motion-easing-exit)"></i></div></div>
-      <div class="card"><b>pop · dramatic 700 ms</b><span>Correct, podium, awards</span><div class="track-demo"><i style="transition:transform var(--bb-motion-duration-dramatic) var(--bb-motion-easing-pop)"></i></div></div>
+      <div class="card"><b>standard · base 240 ms</b><span>Most transitions</span><div class="track-demo"><i style="transition:transform var(--qc-motion-duration-base) var(--qc-motion-easing-standard)"></i></div></div>
+      <div class="card"><b>enter · slow 400 ms</b><span>Screens and cards arriving</span><div class="track-demo"><i style="transition:transform var(--qc-motion-duration-slow) var(--qc-motion-easing-enter)"></i></div></div>
+      <div class="card"><b>exit · fast 150 ms</b><span>Things leaving</span><div class="track-demo"><i style="transition:transform var(--qc-motion-duration-fast) var(--qc-motion-easing-exit)"></i></div></div>
+      <div class="card"><b>pop · dramatic 700 ms</b><span>Correct, podium, awards</span><div class="track-demo"><i style="transition:transform var(--qc-motion-duration-dramatic) var(--qc-motion-easing-pop)"></i></div></div>
     </div>
   </section>
 </main>

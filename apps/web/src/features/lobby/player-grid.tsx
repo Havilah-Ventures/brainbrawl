@@ -1,6 +1,6 @@
-import type { RoomSnapshot } from '@brainbrawl/contracts';
+import type { RoomSnapshot } from '@quizcrown/contracts';
 import { X } from 'lucide-react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { t } from '@/copy';
 import { MAX_PLAYERS } from '@/features/entry/limits';
 import { cn } from '@/lib/cn';
@@ -37,7 +37,7 @@ export function PlayerGrid({ players, meId, hostId, online, onRemove }: PlayerGr
                 : [t('lobby.ready'), undefined];
         return (
           <li key={player.id} className={cn(styles.player, you && styles.isYou)}>
-            <BrawlerAvatar id={player.avatar.presetId} size={56} decorative offline={offline} />
+            <AvatarPortrait id={player.avatar.presetId} size={56} decorative offline={offline} />
             <span className={styles.name}>{player.nickname}</span>
             <span className={cn(styles.playerTag, tagClass)}>{tag}</span>
             {onRemove && !you ? (

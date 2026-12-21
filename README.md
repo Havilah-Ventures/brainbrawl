@@ -8,7 +8,7 @@
 
 Quiz Crown is the daily trivia game the whole world plays, and the party game your friends join in ten seconds. One person opens a room and shares a six-character code; up to 30 people join from their own phones, with no install and no account, and play a fast, timed, game-show-style match. Next comes the Daily: the same seven questions for everyone on Earth, every day.
 
-Quiz Crown was called BrainBrawl until December 2026 ([ADR-0022](docs/adr/0022-rename-to-quiz-crown.md)). The repository and the internal package names keep the old name.
+Live at <https://quizcrown.vercel.app>. The name, brand and code follow [ADR-0022](docs/adr/0022-rename-to-quiz-crown.md) and [ADR-0029](docs/adr/0029-quiz-crown-everywhere.md).
 
 ## Status
 
@@ -18,7 +18,7 @@ Quiz Crown was called BrainBrawl until December 2026 ([ADR-0022](docs/adr/0022-r
 |---|---|
 | Strategy, architecture, design guide, technical plan | Approved |
 | Phase 0: foundation (repo, CI, design system, scoring engine, database) | Done |
-| The party game (formerly "Classic Brawl"): rooms of 2–30, 36 avatars, 11 categories, 1,303 questions | Live, Playtest 1 |
+| The party game: rooms of 2–30, 36 avatars, 11 categories, 1,303 questions | Live, Playtest 1 |
 | Phase A: playtest fixes, rename to Quiz Crown, mailing list, analytics | In progress |
 | Phase B: the Daily and world answer stats | Next |
 
@@ -90,7 +90,7 @@ pnpm db:start   # local Supabase in Docker
 pnpm db:test    # database and integration tests
 ```
 
-To run the web app, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in from `pnpm exec supabase status`, then run `pnpm dev`. Never commit a file with values. With the app configured, `pnpm e2e` runs the Playwright tests (install Chromium once with `pnpm --filter @brainbrawl/web exec playwright install chromium`).
+To run the web app, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in from `pnpm exec supabase status`, then run `pnpm dev`. Never commit a file with values. With the app configured, `pnpm e2e` runs the Playwright tests (install Chromium once with `pnpm --filter @quizcrown/web exec playwright install chromium`).
 
 ## Contributing
 

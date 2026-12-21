@@ -1,4 +1,4 @@
-import { ROOM_CODE_LENGTH, RoomCode, normaliseRoomCodeInput } from '@brainbrawl/contracts';
+import { ROOM_CODE_LENGTH, RoomCode, normaliseRoomCodeInput } from '@quizcrown/contracts';
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/ui/page-shell';
 import { t } from '@/copy';

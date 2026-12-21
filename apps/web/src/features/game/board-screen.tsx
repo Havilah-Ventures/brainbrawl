@@ -1,7 +1,7 @@
-import type { Moment, RoomSnapshot } from '@brainbrawl/contracts';
+import type { Moment, RoomSnapshot } from '@quizcrown/contracts';
 import { ArrowDown, ArrowUp, Flame, Minus, Sparkles } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
@@ -67,7 +67,7 @@ export function BoardScreen(props: BoardScreenProps) {
             >
               <span className={styles.rank}>{s.rank}</span>
               <Movement moved={moved} />
-              <BrawlerAvatar id={player.avatar.presetId} size={40} you={you} decorative />
+              <AvatarPortrait id={player.avatar.presetId} size={40} you={you} decorative />
               <span className={styles.name}>
                 {you ? t('board.you', { name: player.nickname }) : player.nickname}
                 {s.streak >= 2 ? (

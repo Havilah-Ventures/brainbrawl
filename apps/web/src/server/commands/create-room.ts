@@ -1,5 +1,5 @@
 import 'server-only';
-import { CreateRoomInput, RoomCode, type CommandResult } from '@brainbrawl/contracts';
+import { CreateRoomInput, RoomCode, type CommandResult } from '@quizcrown/contracts';
 import { z } from 'zod';
 import { overLimit } from '../rate-limit';
 import {

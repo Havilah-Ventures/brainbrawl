@@ -33,7 +33,7 @@ After the last round, the leaderboard reads "Final results in {s}…" and is fol
 
 | Transition | Trigger | Command | Server guard | What the transaction does |
 |---|---|---|---|---|
-| Lobby → game | Host taps *Start brawl* | `startGame` | Caller is host; room in `lobby` or `results`; ≥ 2 connected players | Creates the game, its players and all rounds (questions and shuffles from the engine); schedules round 1: `intro_at = now()` |
+| Lobby → game | Host taps *Start game* | `startGame` | Caller is host; room in `lobby` or `results`; ≥ 2 connected players | Creates the game, its players and all rounds (questions and shuffles from the engine); schedules round 1: `intro_at = now()` |
 | Intro → question | **Time** (`revealed_at`) | none | Question text is served only when `now() ≥ revealed_at` | — |
 | Question → closed | All eligible answered, **or** time (`ends_at` + grace) has passed and a phone asks | `closeRound` | Round `scheduled`; `now() > ends_at + grace` or all eligible answered; answer set unchanged since the engine read it | Writes results, standings and the moment; closes the round; schedules the next round, or finishes the game |
 | Reveal → board → next intro | **Time** (`closed_at` + pacing) | none | — | — |
@@ -105,7 +105,7 @@ Commands are server actions that run the four steps in the [repository structure
 | Command | Caller | Engine | Persists through | Errors (copy keys) |
 |---|---|---|---|---|
 | `createRoom(settings, profile)` | Anyone signed in | — | `create_room` | `rateLimited` |
-| `peekRoom(code)` | Anyone signed in | — | none: reads `rooms` and `room_players` with the admin client, returning only the taken Brawlers and, for a returning player, their own name; counts against the join limit | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `state.removed.title` |
+| `peekRoom(code)` | Anyone signed in | — | none: reads `rooms` and `room_players` with the admin client, returning only the taken avatars and, for a returning player, their own name; counts against the join limit | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `state.removed.title` |
 | `joinRoom(code, profile)` | Anyone signed in | `firstEligibleRound` when a game is running | `join_room`, then `add_late_player` if needed | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `join.nickname.rejected` · `setup.player.nameTaken` · `setup.player.taken` |
 | `updateSettings(settings)` | Host, in lobby or results | — | `update_settings` | — |
 | `removePlayer(playerId)` | Host | — | `remove_player` | — |
@@ -126,7 +126,7 @@ Functions raise errors as their message. A dotted message is a copy key the phon
 
 ## Engine API
 
-The public surface of `@brainbrawl/game-engine`. Times are epoch milliseconds passed in by the caller; the seed is a number. Every function is pure and deterministic.
+The public surface of `@quizcrown/game-engine`. Times are epoch milliseconds passed in by the caller; the seed is a number. Every function is pure and deterministic.
 
 ```ts
 // Rulesets: frozen data, looked up by id and version (ADR-0005)
@@ -174,7 +174,7 @@ export function pickMoment(ruleset: Ruleset, input: { allCorrect: boolean; playe
 export function computeAwards(ruleset: Ruleset, players: PlayerState[]): Award[];
 ```
 
-A second entry point, `@brainbrawl/game-engine/display`, holds the few pure helpers the browser needs and nothing that scores: `beatAt(pacing, game, round, now)` (which screen to show and until when), `secondsLeft(endsAt, now)` and `estimateMinutes(pacing, settings)` for host setup. It is the only part of the engine client code may import, and a lint rule stops it importing the rest of the engine ([lint rules](02-tooling-and-ci.md#enforcing-the-architecture)).
+A second entry point, `@quizcrown/game-engine/display`, holds the few pure helpers the browser needs and nothing that scores: `beatAt(pacing, game, round, now)` (which screen to show and until when), `secondsLeft(endsAt, now)` and `estimateMinutes(pacing, settings)` for host setup. It is the only part of the engine client code may import, and a lint rule stops it importing the rest of the engine ([lint rules](02-tooling-and-ci.md#enforcing-the-architecture)).
 
 **Rules the design left open, settled in milestone 1.1:**
 
@@ -199,7 +199,7 @@ ADR-0005 fixes the scoring. The design guide (§13 and §14) adds pacing and awa
 
 ## Contracts
 
-The main shapes in `@brainbrawl/contracts`. Each is a Zod schema; the types are inferred.
+The main shapes in `@quizcrown/contracts`. Each is a Zod schema; the types are inferred.
 
 ```ts
 // The one thing every screen renders from

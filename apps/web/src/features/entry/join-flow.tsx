@@ -1,6 +1,6 @@
 'use client';
 
-import { RoomCode, type BrawlerId, type CommandError } from '@brainbrawl/contracts';
+import { RoomCode, type AvatarId, type CommandError } from '@quizcrown/contracts';
 import { CircleAlert, QrCode } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -13,16 +13,16 @@ import { ensureSignedIn } from '@/lib/supabase-browser';
 import { joinRoomAction, peekRoomAction } from './actions';
 import { CodeField } from './code-field';
 import { errorText } from './error-text';
-import { pickBrawler } from './pick-brawler';
+import { pickAvatar } from './pick-avatar';
 import { PlayerSetup, type PlayerChoice } from './player-setup';
 import { loadProfile, saveLastRoom, saveProfile } from './profile';
 
 const NAME_ERRORS: readonly CommandError[] = ['join.nickname.rejected', 'setup.player.nameTaken'];
 
 type Step =
-  { at: 'code' } | { at: 'setup'; code: RoomCode; taken: BrawlerId[]; suggested: BrawlerId | null };
+  { at: 'code' } | { at: 'setup'; code: RoomCode; taken: AvatarId[]; suggested: AvatarId | null };
 
-/** Screens 2 and 3: a code, then a name and a Brawler, then the lobby. */
+/** Screens 2 and 3: a code, then a name and a avatar, then the lobby. */
 export function JoinFlow({ initialCode }: { initialCode: string }) {
   const router = useRouter();
   const messageId = useId();
@@ -66,7 +66,7 @@ export function JoinFlow({ initialCode }: { initialCode: string }) {
         at: 'setup',
         code: peek.value.code,
         taken: peek.value.taken,
-        suggested: pickBrawler(peek.value.taken, profile?.avatar ?? null),
+        suggested: pickAvatar(peek.value.taken, profile?.avatar ?? null),
       });
     } catch {
       setError('state.error.title');
@@ -82,13 +82,13 @@ export function JoinFlow({ initialCode }: { initialCode: string }) {
     try {
       const failed = await enter(step.code, choice);
       if (failed === 'setup.player.taken') {
-        // Someone took that Brawler a moment ago: refresh which ones are free.
+        // Someone took that avatar a moment ago: refresh which ones are free.
         const peek = await peekRoomAction({ code: step.code });
         if (peek.ok)
           setStep({
             ...step,
             taken: peek.value.taken,
-            suggested: pickBrawler(peek.value.taken, choice.avatar),
+            suggested: pickAvatar(peek.value.taken, choice.avatar),
           });
       }
       if (failed?.startsWith('join.error') || failed === 'state.removed.title')

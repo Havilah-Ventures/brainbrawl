@@ -1,4 +1,4 @@
-import { RoomSnapshot, parseRoomEvent, type RoomEvent } from '@brainbrawl/contracts';
+import { RoomSnapshot, parseRoomEvent, type RoomEvent } from '@quizcrown/contracts';
 import { describe, expect, it } from 'vitest';
 import { decide, isNewer, onlineIds, rosterChanges } from './decide';
 

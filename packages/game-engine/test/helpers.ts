@@ -1,4 +1,4 @@
-import type { GameSettings } from '@brainbrawl/contracts';
+import type { GameSettings } from '@quizcrown/contracts';
 import { newPlayerState, type PlayerState } from '../src';
 
 export const settings = (change: Partial<GameSettings> = {}): GameSettings => ({

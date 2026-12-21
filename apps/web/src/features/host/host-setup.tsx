@@ -1,7 +1,7 @@
 'use client';
 
-import type { GameDifficulty, GameSettings } from '@brainbrawl/contracts';
-import { estimateMinutes } from '@brainbrawl/game-engine/display';
+import type { GameDifficulty, GameSettings } from '@quizcrown/contracts';
+import { estimateMinutes } from '@quizcrown/game-engine/display';
 import { Check, CircleAlert, Clock } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';

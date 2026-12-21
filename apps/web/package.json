@@ -1,5 +1,5 @@
 {
-  "name": "@brainbrawl/web",
+  "name": "@quizcrown/web",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,8 +14,8 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@brainbrawl/contracts": "workspace:*",
-    "@brainbrawl/game-engine": "workspace:*",
+    "@quizcrown/contracts": "workspace:*",
+    "@quizcrown/game-engine": "workspace:*",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "class-variance-authority": "^0.7.1",
