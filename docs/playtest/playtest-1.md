@@ -1,10 +1,10 @@
 # Playtest 1: does anyone come back?
 
-Started 2026-12-18. The first time people outside the house play BrainBrawl.
+Started 2026-12-18. The first time people outside the house play Quiz Crown.
 
 ## What we want to learn
 
-Today BrainBrawl is a well-built quiz, and a quiz alone is easy to forget. Before building anything new, we find out how real groups react to what exists, and we test the "know your crew" idea for free over WhatsApp. Playtest 2 then adds the first crew round to the game, and the **same groups** play again, so we can compare.
+Today Quiz Crown is a well-built quiz, and a quiz alone is easy to forget. Before building anything new, we find out how real groups react to what exists, and we test the "know your crew" idea for free over WhatsApp. Playtest 2 then adds the first crew round to the game, and the **same groups** play again, so we can compare.
 
 | Question | How we'll know | Keep going if |
 |---|---|---|
@@ -25,7 +25,7 @@ Today BrainBrawl is a well-built quiz, and a quiz alone is easy to forget. Befor
 
 Send this to the group's chat, with the link:
 
-> We're testing a new party trivia game, BrainBrawl. It runs in the browser on your phone: no app, no sign-up, about 10 minutes. One of us creates a game and shares the code; everyone else joins. After the game there are three quick questions, please be honest!
+> We're testing a new party trivia game, Quiz Crown. It runs in the browser on your phone: no app, no sign-up, about 10 minutes. One of us creates a game and shares the code; everyone else joins. After the game there are three quick questions, please be honest!
 > [link]
 
 ## Running a session

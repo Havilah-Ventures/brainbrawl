@@ -1,4 +1,4 @@
-import { FEEDBACK_MOMENT_MAX } from '@brainbrawl/contracts';
+import { FEEDBACK_MOMENT_MAX } from '@quizcrown/contracts';
 import { Check } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -152,7 +152,7 @@ export function FeedbackCard({ gameId, showToast }: FeedbackCardProps) {
 }
 
 // Remembered for the tab, so a reload doesn't ask again. Storage can be off; then it just asks.
-const sentKey = (gameId: string) => `bb.feedback.${gameId}`;
+const sentKey = (gameId: string) => `qc.feedback.${gameId}`;
 
 function wasSent(gameId: string): boolean {
   try {

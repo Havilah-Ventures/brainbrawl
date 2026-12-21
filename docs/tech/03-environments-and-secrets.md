@@ -39,7 +39,7 @@ Checked again at Phase 0 and before any public launch (ADR-0011).
 |---|---|---|---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | No | Browser + server | `.env.local` (from `supabase status`) | Set by the job | Vercel env |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | No (public by design; RLS protects data) | Browser + server | `.env.local` | Set by the job | Vercel env |
-| `NEXT_PUBLIC_SITE_URL` | No | Browser: invite links and QR codes | Leave unset (links use the opened address) | Unset | Vercel env: `https://brainbrawl-psi.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | No | Browser: invite links and QR codes | Leave unset (links use the opened address) | Unset | Vercel env: `https://quizcrown.vercel.app` |
 | `SUPABASE_SECRET_KEY` | **Yes** | Server only: `server/supabase.ts` | `.env.local` | Set by the job | Vercel env (sensitive) |
 | `RATE_LIMIT_SECRET` | **Yes** | Server only: keys IP addresses for rate limits so raw IPs are never stored | `.env.local` (any random value) | Set by the job | Vercel env (sensitive) |
 | `NEXT_PUBLIC_SENTRY_DSN` | No | Browser + server | Unset (Sentry off) | Unset | Vercel env |
@@ -71,8 +71,8 @@ So **every write function is executable only by the server** (`revoke execute â€
 
 Production went live before the release workflow below was built, so for now:
 
-- **Vercel deploys from GitHub on every merge to `main`** (Git integration; preview deployments off). Project `brainbrawl` in the `havilah-ventures-projects` team, root `apps/web`, functions in London (`lhr1`), at <https://brainbrawl-psi.vercel.app> (the address to share; invite links use it through `NEXT_PUBLIC_SITE_URL`).
-- **The database is updated by hand, before the merge.** Vercel deploys the moment a PR merges, so a PR that adds a migration must have it applied to production first: `supabase db push --remote` (the linked project, `brainbrawl` in London, `eu-west-2`). "Expand, then contract" keeps the old app working against the new schema in between.
+- **Vercel deploys from GitHub on every merge to `main`** (Git integration; preview deployments off). Project `quizcrown` in the `havilah-ventures-projects` team, root `apps/web`, functions in London (`lhr1`), at <https://quizcrown.vercel.app> (the address to share; invite links use it through `NEXT_PUBLIC_SITE_URL`).
+- **The database is updated by hand, before the merge.** Vercel deploys the moment a PR merges, so a PR that adds a migration must have it applied to production first: `supabase db push --remote` (the linked project, `quizcrown` in London, `eu-west-2`). "Expand, then contract" keeps the old app working against the new schema in between.
 - **Question bank changes are loaded the same way, before the merge**: `supabase db push --remote --include-seed`. The CLI remembers the seed file in `supabase_migrations.seed_files`, and when the file changes it only updates that record ("Updating seed hash") without running it. So first delete the record (`delete from supabase_migrations.seed_files where path = 'supabase/seed/seed.sql'`), then push, and check the per-category counts afterwards. The seed upserts by `ref`, so running it again is safe.
 - **Settings** were set once: anonymous sign-ins turned on by pushing a config that declares only that setting (a full `supabase config push` would copy local-only values to production), and the two secrets added to Vercel as sensitive variables straight from the CLI, never printed.
 

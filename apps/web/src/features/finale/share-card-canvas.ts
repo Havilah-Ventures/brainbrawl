@@ -1,4 +1,4 @@
-import type { BrawlerId } from '@brainbrawl/contracts';
+import type { AvatarId } from '@quizcrown/contracts';
 import { t } from '@/copy';
 import type { ShareCardContent } from '@/room/share-card';
 
@@ -27,15 +27,15 @@ function palette(): Palette {
   const style = getComputedStyle(document.documentElement);
   const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
   return {
-    base: read('--bb-semantic-bg-base', '#060918'),
-    raised: read('--bb-semantic-bg-raised', '#131A3A'),
-    text: read('--bb-semantic-text-primary', '#F5F7FF'),
-    secondary: read('--bb-semantic-text-secondary', '#B4BCE3'),
-    electric: read('--bb-semantic-accent-electric', '#22D3EE'),
-    highlight: read('--bb-semantic-accent-highlight', '#FFC53D'),
-    brand: read('--bb-semantic-accent-brand', '#8B5CF6'),
-    display: read('--bb-font-family-display', 'system-ui, sans-serif'),
-    ui: read('--bb-font-family-ui', 'system-ui, sans-serif'),
+    base: read('--qc-semantic-bg-base', '#060918'),
+    raised: read('--qc-semantic-bg-raised', '#131A3A'),
+    text: read('--qc-semantic-text-primary', '#F5F7FF'),
+    secondary: read('--qc-semantic-text-secondary', '#B4BCE3'),
+    electric: read('--qc-semantic-accent-electric', '#22D3EE'),
+    highlight: read('--qc-semantic-accent-highlight', '#FFC53D'),
+    brand: read('--qc-semantic-accent-brand', '#8B5CF6'),
+    display: read('--qc-font-family-display', 'system-ui, sans-serif'),
+    ui: read('--qc-font-family-ui', 'system-ui, sans-serif'),
   };
 }
 
@@ -116,15 +116,15 @@ export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
     document.fonts.load(`600 44px ${ui}`),
     document.fonts.load(`500 34px ${ui}`),
   ]);
-  const brawlers = new Set<BrawlerId>([
-    ...card.champions.map((c) => c.brawler),
-    ...card.rows.map((r) => r.brawler),
+  const avatars = new Set<AvatarId>([
+    ...card.champions.map((c) => c.avatar),
+    ...card.rows.map((r) => r.avatar),
   ]);
   const [mark, ...pictures] = await Promise.all([
     loadImage('/brand/mark.svg'),
-    ...[...brawlers].map((b) => loadImage(`/avatars/${b}.svg`)),
+    ...[...avatars].map((b) => loadImage(`/avatars/${b}.svg`)),
   ]);
-  const picture = new Map([...brawlers].map((b, i) => [b, pictures[i]]));
+  const picture = new Map([...avatars].map((b, i) => [b, pictures[i]]));
 
   const canvas = document.createElement('canvas');
   canvas.width = CARD_WIDTH;
@@ -153,7 +153,7 @@ export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
   ctx.fillStyle = gold;
   ctx.fillText(t('logo.crown'), PAD_X + 124 + quizWidth, 146);
 
-  // Champion: Brawler with the crown, then the label, name(s) and points.
+  // Champion: avatar with the crown, then the label, name(s) and points.
   const avatarSize = 252;
   const avatarY = 300;
   const shown = card.champions.slice(0, 3);
@@ -162,7 +162,7 @@ export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
     const size = shown.length === 1 ? avatarSize : 180;
     const x = PAD_X + i * size * overlap;
     const y = avatarY + (avatarSize - size) / 2;
-    const img = picture.get(c.brawler);
+    const img = picture.get(c.avatar);
     if (!img) return;
     ctx.save();
     ctx.beginPath();
@@ -191,7 +191,7 @@ export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
   ctx.font = `700 46px ${p.display}`;
   ctx.fillText(card.championPoints, textX, avatarY + 228);
 
-  // Standings: rank, Brawler, name, score. The sharer's row is ringed in cyan.
+  // Standings: rank, avatar, name, score. The sharer's row is ringed in cyan.
   const gap = 18;
   const top = 630;
   const space = CARD_HEIGHT - 170 - top;
@@ -217,7 +217,7 @@ export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
     ctx.font = `700 40px ${p.display}`;
     ctx.textAlign = 'center';
     ctx.fillText(String(row.rank), PAD_X + 60, mid + 2);
-    const img = picture.get(row.brawler);
+    const img = picture.get(row.avatar);
     if (img) ctx.drawImage(img, PAD_X + 108, mid - avatar / 2, avatar, avatar);
     ctx.textAlign = 'right';
     ctx.fillStyle = p.highlight;

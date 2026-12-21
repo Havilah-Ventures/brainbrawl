@@ -1,5 +1,5 @@
 {
-  "name": "@brainbrawl/contracts",
+  "name": "@quizcrown/contracts",
   "version": "0.0.0",
   "private": true,
   "description": "Zod schemas and inferred types shared by the browser, the server and the game engine",

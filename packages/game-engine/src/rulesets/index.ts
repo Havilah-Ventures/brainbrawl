@@ -1,4 +1,4 @@
-import type { Ruleset, RulesetRef } from '@brainbrawl/contracts';
+import type { Ruleset, RulesetRef } from '@quizcrown/contracts';
 import { classicV1 } from './classic-v1';
 
 export { classicV1 };

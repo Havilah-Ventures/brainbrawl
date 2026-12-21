@@ -1,4 +1,4 @@
-import { ROOM_EVENTS, RoomSnapshot } from '@brainbrawl/contracts';
+import { ROOM_EVENTS, RoomSnapshot } from '@quizcrown/contracts';
 import { describe, expect, it } from 'vitest';
 import { applyRoundClosed } from './decide';
 import { boardRows, stageAt } from './game-view';

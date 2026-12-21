@@ -1,6 +1,6 @@
 'use client';
 
-import { parseRoomEvent, roomTopic, type RoomSnapshot } from '@brainbrawl/contracts';
+import { parseRoomEvent, roomTopic, type RoomSnapshot } from '@quizcrown/contracts';
 import { REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { peekRoomAction } from '@/features/entry/actions';

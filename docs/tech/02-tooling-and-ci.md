@@ -38,12 +38,12 @@ Rules in CLAUDE.md that a machine can check are checked by a machine, so they su
 
 | Rule | Enforced by |
 |---|---|
-| The engine has no I/O, clock or randomness | 1. Its `tsconfig` has `types: []` and no DOM lib, so `window`, `fetch`, `process` and `setTimeout` don't type-check. 2. ESLint bans `Date.now()`, `new Date()`, `Math.random()`, `crypto`, `performance` and `console` in `packages/game-engine/src`. 3. Its `package.json` lists only `@brainbrawl/contracts`, and ESLint's `import-x/no-extraneous-dependencies` rejects anything else |
+| The engine has no I/O, clock or randomness | 1. Its `tsconfig` has `types: []` and no DOM lib, so `window`, `fetch`, `process` and `setTimeout` don't type-check. 2. ESLint bans `Date.now()`, `new Date()`, `Math.random()`, `crypto`, `performance` and `console` in `packages/game-engine/src`. 3. Its `package.json` lists only `@quizcrown/contracts`, and ESLint's `import-x/no-extraneous-dependencies` rejects anything else |
 | `contracts` depends only on Zod | Same `package.json` and lint rule |
-| Packages never import from apps | `no-restricted-imports` on `@brainbrawl/web` and relative paths that climb out of a package |
+| Packages never import from apps | `no-restricted-imports` on `@quizcrown/web` and relative paths that climb out of a package |
 | Server code never reaches the browser | Every file in `apps/web/src/server/` imports `server-only`, so a client import fails the build. The secret key is read only in `server/supabase.ts` |
 | Environment variables are read in one place | ESLint bans `process.env` outside `src/env.ts`; `env.ts` validates with Zod at startup |
-| Components contain no game rules | `features/**/components` and `components/**` may not import `@brainbrawl/game-engine` (lint rule). Commands import it; components render snapshots |
+| Components contain no game rules | `features/**/components` and `components/**` may not import `@quizcrown/game-engine` (lint rule). Commands import it; components render snapshots |
 | No hard-coded UI strings | `react/jsx-no-literals` in `features/` and `components/`, with an allow-list for punctuation and numbers. Strings come from `copy/en.ts` |
 | Colours only through tokens | Tailwind config exposes only token-based colours; raw hex in `className` is flagged by a lint rule |
 
@@ -96,7 +96,7 @@ Root `package.json`, so every command is `pnpm <name>` from the repo root.
 | `db:test` | pgTAP tests |
 | `seed:build` | Validate the question JSON and regenerate `seed.sql` |
 | `design:build` · `design:check` | Regenerate the design guide's generated files; run the contrast check |
-| `design:sync` | Copy tokens (typography converted to `rem`), Brawlers, the Brawler id list and brand assets into the app |
+| `design:sync` | Copy tokens (typography converted to `rem`), avatars, the avatar id list and brand assets into the app |
 | `e2e` | Playwright against local Supabase: starts the dev server on port 3005 (or reuses one) locally; CI runs the production build |
 
 `CLAUDE.md`'s Commands section gets this table when Phase 0 lands.

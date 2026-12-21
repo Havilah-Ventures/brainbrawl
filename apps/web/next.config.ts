@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   // The internal packages ship TypeScript source (docs/tech/01-repo-structure.md#packages).
-  transpilePackages: ['@brainbrawl/contracts', '@brainbrawl/game-engine'],
+  transpilePackages: ['@quizcrown/contracts', '@quizcrown/game-engine'],
   poweredByHeader: false,
   // Link-preview images read the font and the mark from disk at request time (src/lib/og-card.tsx).
   outputFileTracingIncludes: {

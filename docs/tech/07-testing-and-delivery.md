@@ -33,7 +33,7 @@ Run by `supabase test db` against a freshly reset local database, as several use
 | **Grants and RLS** | `anon` and `authenticated` can't select, insert, update or delete any table; can't execute any server-only function; can execute exactly the three read functions and `is_room_member`. New tables in `public` get no player privileges by default |
 | **Answer key** | Every row of the [answer-key table](06-security-model.md#answer-key-protection): no `questions` access; `get_round_question` refuses before `revealed_at` and never returns the key; the snapshot hides `correct_choice` until close; `round.answered` carries no choice |
 | **Membership** | An outsider gets nothing from the snapshot, question or heartbeat functions for a room they're not in; Realtime policies refuse a non-member and refuse broadcast inserts from anyone |
-| **Joining** | The 13th player is refused, also when two join at the same moment; duplicate nickname (case and spacing ignored) refused; duplicate Brawler refused; rejoining returns the same player; a removed player can't rejoin until a later game |
+| **Joining** | The 13th player is refused, also when two join at the same moment; duplicate nickname (case and spacing ignored) refused; duplicate avatar refused; rejoining returns the same player; a removed player can't rejoin until a later game |
 | **Answers** | A second answer refused; an answer before `revealed_at` refused; at `ends_at + 499 ms` accepted; at `+ 501 ms` refused; an answer from a non-eligible late joiner refused |
 | **Closing** | Closing twice is a no-op; a stale answer set returns `stale`; closing before the deadline without all answers returns `too_early`; a close writes results, the next round's times, one event and one broadcast in one transaction |
 | **Host** | `transfer_host_if_absent` does nothing while the host's heartbeat is fresh, and transfers to the earliest connected player once it is 45 s old. A command test does it mid-game: the two players left then close the round between them |
@@ -95,7 +95,7 @@ Everything in this plan runs on free tiers (ADR-0011). Limits as published at th
 | Vercel Hobby | Web app and server actions | Generous function and bandwidth allowances; non-commercial use only | About 200 server-action calls per 12-player game |
 | GitHub | Repo, Actions, Dependabot | Public repo: unlimited standard Actions minutes | No limit while public ([ADR-0014](../adr/0014-public-repository-for-now.md)) |
 | Sentry | Errors | 5,000 errors a month | Ample if errors are fixed |
-| Fonts, icons, Brawlers | Unbounded, Inter (OFL); Lucide (ISC); our own SVGs | — | Free, licences allow commercial use |
+| Fonts, icons, avatars | Unbounded, Inter (OFL); Lucide (ISC); our own SVGs | — | Free, licences allow commercial use |
 | Docker Desktop | Local Supabase | Free for personal use and small businesses | Already installed |
 | Sound (polish milestone) | Original or licensed effects | — | Any paid pack needs approval first |
 
@@ -117,7 +117,7 @@ Exit: the app runs locally and in CI (strategy §3).
 | 0.4 | Web shell | Next app, tokens synced from the design guide, fonts, Tailwind theme, shadcn base, brand components (logo, avatar, answer tile, timer ring, arena), copy module, Home screen |
 | 0.5 | Local Supabase | `supabase init`, first migration (default privileges, categories, questions), seed pipeline with a starter set of questions, pgTAP harness, the database CI job |
 
-### Phase 1: Classic Brawl
+### Phase 1: the party game
 
 Exit: 4–8 real people finish a game on their own phones and ask for a rematch (strategy §3).
 

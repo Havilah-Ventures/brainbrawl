@@ -1,5 +1,5 @@
 import 'server-only';
-import { SubmitFeedbackInput, type CommandResult } from '@brainbrawl/contracts';
+import { SubmitFeedbackInput, type CommandResult } from '@quizcrown/contracts';
 import { overLimit } from '../rate-limit';
 import { badInput, dbFailure, fail, ok, type CommandContext } from './context';
 

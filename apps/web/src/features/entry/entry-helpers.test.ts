@@ -1,24 +1,24 @@
-import { BRAWLER_IDS } from '@brainbrawl/contracts';
+import { AVATAR_IDS } from '@quizcrown/contracts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { toggleCategory } from '@/features/host/categories';
 import { errorText } from './error-text';
-import { pickBrawler } from './pick-brawler';
+import { pickAvatar } from './pick-avatar';
 import { forgetLastRoom, loadLastRoom, loadProfile, saveLastRoom, saveProfile } from './profile';
 
-describe('pickBrawler', () => {
-  it('keeps the Brawler this device used last when it is free', () => {
-    expect(pickBrawler(['bolt'], 'hoot', () => 0)).toBe('hoot');
+describe('pickAvatar', () => {
+  it('keeps the avatar this device used last when it is free', () => {
+    expect(pickAvatar(['bolt'], 'hoot', () => 0)).toBe('hoot');
   });
 
   it('picks a free one at random when it is taken', () => {
-    expect(pickBrawler(['hoot', 'bolt'], 'hoot', () => 0)).toBe(
-      BRAWLER_IDS.find((id) => id !== 'bolt' && id !== 'hoot'),
+    expect(pickAvatar(['hoot', 'bolt'], 'hoot', () => 0)).toBe(
+      AVATAR_IDS.find((id) => id !== 'bolt' && id !== 'hoot'),
     );
-    expect(pickBrawler([], null, () => 0.9999)).toBe(BRAWLER_IDS.at(-1));
+    expect(pickAvatar([], null, () => 0.9999)).toBe(AVATAR_IDS.at(-1));
   });
 
-  it('has nothing to offer when every Brawler is taken', () => {
-    expect(pickBrawler(BRAWLER_IDS, null)).toBeNull();
+  it('has nothing to offer when every avatar is taken', () => {
+    expect(pickAvatar(AVATAR_IDS, null)).toBeNull();
   });
 });
 
@@ -58,7 +58,7 @@ describe('profile storage', () => {
     store.clear();
   });
 
-  it('remembers the last name, Brawler and room', () => {
+  it('remembers the last name, avatar and room', () => {
     saveProfile({ nickname: 'Sam', avatar: 'hoot' });
     saveLastRoom(loadLastRoomCode('K7RX4M'));
     expect(loadProfile()).toEqual({ nickname: 'Sam', avatar: 'hoot' });
@@ -68,8 +68,8 @@ describe('profile storage', () => {
   });
 
   it('ignores anything else found in storage', () => {
-    store.set('bb.profile', '{"nickname":"Sam","avatar":"dragon"}');
-    store.set('bb.lastRoom', 'not json');
+    store.set('qc.profile', '{"nickname":"Sam","avatar":"dragon"}');
+    store.set('qc.lastRoom', 'not json');
     expect(loadProfile()).toBeNull();
     expect(loadLastRoom()).toBeNull();
   });

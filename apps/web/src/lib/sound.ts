@@ -10,8 +10,8 @@ export type SoundName =
 export const SOUND_STYLES = ['classic', 'arcade', 'soft'] as const;
 export type SoundStyle = (typeof SOUND_STYLES)[number];
 
-const STORAGE_KEY = 'bb.sound';
-const STYLE_KEY = 'bb.soundStyle';
+const STORAGE_KEY = 'qc.sound';
+const STYLE_KEY = 'qc.soundStyle';
 const VOLUME = 0.5;
 
 let ctx: AudioContext | null = null;

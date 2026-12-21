@@ -23,17 +23,18 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0015](0015-host-accounts.md) | Host accounts from age 13; players stay guests | Accepted |
 | [0016](0016-school-subject-categories.md) | Maths and Words categories for school subjects | Accepted |
 | [0017](0017-faith-civics-tech-categories.md) | Faith & Beliefs, Civics & World, and Tech & Innovation categories | Accepted |
-| [0018](0018-larger-rooms-and-more-brawlers.md) | Rooms of up to 30 players, and 36 Brawlers | Accepted |
+| [0018](0018-larger-rooms-and-more-avatars.md) | Rooms of up to 30 players, and 36 avatars | Accepted |
 | [0019](0019-tester-mailing-list.md) | An opt-in mailing list for adults, kept apart from play | Accepted |
 | [0020](0020-solo-mode.md) | Solo mode | Superseded by [0024](0024-daily-challenge.md) |
 | [0021](0021-crews.md) | Crews: groups that keep their scores between games | Accepted |
-| [0022](0022-rename-to-quiz-crown.md) | Rename to Quiz Crown | Accepted |
+| [0022](0022-rename-to-quiz-crown.md) | Rename to Quiz Crown | Accepted; its kept-names list superseded by 0029 |
 | [0023](0023-daily-first-strategy.md) | Daily-first strategy: a habit, a party, and curiosity | Accepted |
 | [0024](0024-daily-challenge.md) | The Daily challenge | Accepted |
 | [0025](0025-answer-stats-and-analytics.md) | World answer stats, calibrated difficulty and analytics | Accepted |
 | [0026](0026-content-standard.md) | The content standard | Accepted |
 | [0027](0027-translation-layer.md) | A translation layer from now on | Accepted |
 | [0028](0028-game-show-polish-and-sharing.md) | Game-show polish, share images, and every room recruits | Accepted |
+| [0029](0029-quiz-crown-everywhere.md) | Quiz Crown everywhere: repo, address, packages, tokens | Accepted |
 
 ## Template
 

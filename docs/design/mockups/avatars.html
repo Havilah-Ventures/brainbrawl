@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avatars · BrainBrawl mockups</title>
+<title>Avatars · Quiz Crown mockups</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -11,33 +11,33 @@
 <link rel="stylesheet" href="mockup.css">
 <style>
   .block { margin-bottom: 48px; }
-  .block > h2 { font: var(--bb-typography-displayM); margin-bottom: 6px; }
-  .block > p { color: var(--bb-semantic-text-secondary); margin-bottom: 20px; max-width: 72ch; }
-  .panel { background: var(--bb-semantic-bg-base); border: 1px solid var(--bb-semantic-border-subtle); border-radius: var(--bb-radius-xl); padding: 28px; }
+  .block > h2 { font: var(--qc-typography-displayM); margin-bottom: 6px; }
+  .block > p { color: var(--qc-semantic-text-secondary); margin-bottom: 20px; max-width: 72ch; }
+  .panel { background: var(--qc-semantic-bg-base); border: 1px solid var(--qc-semantic-border-subtle); border-radius: var(--qc-radius-xl); padding: 28px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 22px 14px; list-style: none; margin: 0; padding: 0; }
   .grid li { text-align: center; }
   .grid img { width: 96px; height: 96px; display: block; margin: 0 auto 8px; }
-  .grid b { display: block; font: var(--bb-typography-label); }
-  .grid small { font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); }
+  .grid b { display: block; font: var(--qc-typography-label); }
+  .grid small { font: var(--qc-typography-caption); color: var(--qc-semantic-text-muted); }
   .sizes { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
-  .sizes figure { margin: 0; text-align: center; font: var(--bb-typography-caption); color: var(--bb-semantic-text-muted); }
+  .sizes figure { margin: 0; text-align: center; font: var(--qc-typography-caption); color: var(--qc-semantic-text-muted); }
   .sizes .row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
 </style>
 </head>
 <body>
 <main class="page">
   <header class="page-head">
-    <img src="../assets/logo/lockup.svg" alt="BrainBrawl">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
     <div>
       <a class="back" href="index.html">← All screens</a>
-      <h1 class="page-title">Preset avatars: the Brawlers</h1>
+      <h1 class="page-title">Preset avatars: the avatars</h1>
       <p class="page-sub">36 original creatures for Phase 1 (ADR-0008, ADR-0018). Players pick one when they join; there are no photos or uploads in the MVP (ADR-0009). Generated from shared parts by <code>scripts/build-avatars.mjs</code>.</p>
     </div>
   </header>
 
   <section class="block">
     <h2>The set</h2>
-    <p>Eight background colours, three Brawlers each, so neighbours in a lobby are easy to tell apart. Each has a name used as its accessible label.</p>
+    <p>Eight background colours, three avatars each, so neighbours in a lobby are easy to tell apart. Each has a name used as its accessible label.</p>
     <div class="panel"><ul class="grid" id="grid"></ul></div>
   </section>
 

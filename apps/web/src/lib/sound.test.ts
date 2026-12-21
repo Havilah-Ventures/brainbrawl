@@ -29,12 +29,12 @@ describe('sound style', () => {
   it('remembers the choice on this device', () => {
     const store = stubStorage();
     setSoundStyle('arcade');
-    expect(store.get('bb.soundStyle')).toBe('arcade');
+    expect(store.get('qc.soundStyle')).toBe('arcade');
     expect(soundStyle()).toBe('arcade');
   });
 
   it('falls back to Classic for an unknown stored value', () => {
-    stubStorage({ 'bb.soundStyle': 'disco' });
+    stubStorage({ 'qc.soundStyle': 'disco' });
     expect(soundStyle()).toBe('classic');
   });
 

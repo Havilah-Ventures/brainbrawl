@@ -1,6 +1,6 @@
 # 6. Security model
 
-How BrainBrawl keeps scores honest, answer keys hidden, children's data minimal and secrets on the server. It implements [ADR-0004](../adr/0004-game-authority-boundary.md), [ADR-0006](../adr/0006-guest-identity.md), [ADR-0009](../adr/0009-children-and-privacy.md) and the CLAUDE.md security rules.
+How Quiz Crown keeps scores honest, answer keys hidden, children's data minimal and secrets on the server. It implements [ADR-0004](../adr/0004-game-authority-boundary.md), [ADR-0006](../adr/0006-guest-identity.md), [ADR-0009](../adr/0009-children-and-privacy.md) and the CLAUDE.md security rules.
 
 ## The rule in one paragraph
 
@@ -25,7 +25,7 @@ Phone ──► Server action ────────────────�
 | Nickname filter | Offensive names (ADR-0009) |
 | Engine | Any score not produced by the rules |
 | Function guards | Wrong room, wrong state, too late, duplicates, more than 30 players |
-| Constraints and indexes | Double answers, duplicate names and Brawlers, impossible times |
+| Constraints and indexes | Double answers, duplicate names and avatars, impossible times |
 | RLS and grants | Everything else: direct table access, calling server-only functions |
 
 ## Database access
@@ -144,7 +144,7 @@ Checked on the server in `joinRoom` and `createRoom`, never only in the browser 
 1. **Shape:** 2–16 characters after trimming; letters of any language, digits, spaces and `.'_-`; no more than 3 repeated characters in a row.
 2. **Normalise a copy for matching:** Unicode NFKC, lower case, accents removed, leetspeak mapped (`0→o 1→i 3→e 4→a 5→s 7→t @→a $→s`), separators and repeats collapsed.
 3. **Match** against a blocklist kept in the repo: strong words match anywhere in the name; words that are also innocent substrings match whole words only, so "Scunthorpe"-style names aren't rejected.
-4. **Reserved names:** `host`, `admin`, `moderator`, `brainbrawl` and the like.
+4. **Reserved names:** `host`, `admin`, `moderator`, `quizcrown` and the like.
 5. **Message:** always "Let's pick a different name." The rejected word is never repeated or described (design guide §12).
 
 The blocklist is the English [LDNOOBW](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) list (CC BY 4.0, credited in `THIRD-PARTY-NOTICES.md`) plus our own additions in `apps/web/src/server/nickname/additions.ts`. It lives on the server only and never ships to browsers. Settled in milestone 1.3:
@@ -193,7 +193,7 @@ False positives are fixed in `additions.ts`, with a test for each one in `filter
 | Exhaust free tiers | Many fake rooms using Realtime | Rate limits; quota alerts ([testing and delivery](07-testing-and-delivery.md#cost-check)) |
 | Leaked secret | Key in a commit or a log | Never in the browser or git; gitleaks and push protection; log redaction; rotate on any exposure |
 | Malicious dependency | Hijacked package version | Lockfile, `minimumReleaseAge`, blocked install scripts, Dependabot review, SHA-pinned actions ([tooling](02-tooling-and-ci.md#dependency-hygiene)) |
-| Children's data | Collecting more than needed | Nickname and Brawler only; no IPs stored; 30-day deletion; no chat, uploads or profiles (ADR-0009) |
+| Children's data | Collecting more than needed | Nickname and avatar only; no IPs stored; 30-day deletion; no chat, uploads or profiles (ADR-0009) |
 
 ## Before any public launch
 

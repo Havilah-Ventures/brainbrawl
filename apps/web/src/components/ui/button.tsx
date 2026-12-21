@@ -23,7 +23,7 @@ const buttonVariants = cva(
           'bg-action-primary text-text-on-accent shadow-glow-gold hover:bg-action-primary-hover',
         secondary: 'bg-action-secondary text-text-on-purple hover:bg-action-secondary-hover',
         ghost:
-          'bg-transparent text-text-primary shadow-[inset_0_0_0_2px_var(--bb-semantic-border-strong)]',
+          'bg-transparent text-text-primary shadow-[inset_0_0_0_2px_var(--qc-semantic-border-strong)]',
         danger: 'bg-feedback-wrong text-text-on-accent',
       },
       size: {

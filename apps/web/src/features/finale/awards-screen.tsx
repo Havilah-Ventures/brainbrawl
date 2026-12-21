@@ -1,6 +1,6 @@
-import type { Award } from '@brainbrawl/contracts';
+import type { Award } from '@quizcrown/contracts';
 import { type CSSProperties, useState } from 'react';
-import { BrawlerAvatar } from '@/components/brand/brawler-avatar';
+import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import { formatPlace, formatPoints } from '@/lib/format';
@@ -58,7 +58,7 @@ export function AwardsScreen(props: AwardsScreenProps) {
               </div>
               {player ? (
                 <span className={styles.awardWho}>
-                  <BrawlerAvatar
+                  <AvatarPortrait
                     id={player.avatar.presetId}
                     size={40}
                     you={award.playerId === meId}

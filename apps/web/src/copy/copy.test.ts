@@ -20,13 +20,10 @@ describe('t', () => {
     for (const key of Object.keys(en)) expect(key).toMatch(/^[a-z]+(\.[a-zA-Z]+)+$/);
   });
 
-  // ADR-0022 and Phase A B10: the product is Quiz Crown. The privacy page names the old name once,
-  // so returning testers know it's the same game.
-  it('never shows the old name or the old tagline', () => {
-    const allowed = new Set(['privacy.intro']);
+  // ADR-0022, ADR-0029 and Phase A B10: the product is Quiz Crown, with no trace of the old brand.
+  it('never shows the old name, its fighting words or the old tagline', () => {
     for (const [key, text] of Object.entries(en)) {
-      if (allowed.has(key)) continue;
-      expect(text, key).not.toMatch(/brain\s*brawl|beat your people/i);
+      expect(text, key).not.toMatch(/brain\s*brawl|brawl|beat your people/i);
     }
   });
 

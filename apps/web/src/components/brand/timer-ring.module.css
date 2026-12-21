@@ -10,13 +10,13 @@
   transform: rotate(-90deg);
 }
 .track {
-  stroke: var(--bb-semantic-border-subtle);
+  stroke: var(--qc-semantic-border-subtle);
 }
 .fill {
-  stroke: var(--bb-semantic-accent-electric);
+  stroke: var(--qc-semantic-accent-electric);
   stroke-linecap: round;
   filter: drop-shadow(
-    0 0 6px color-mix(in srgb, var(--bb-semantic-accent-electric) 67%, transparent)
+    0 0 6px color-mix(in srgb, var(--qc-semantic-accent-electric) 67%, transparent)
   );
   transition: stroke-dashoffset 1s linear;
 }
@@ -26,31 +26,31 @@
   display: grid;
   place-content: center;
   text-align: center;
-  font: var(--bb-typography-displayL);
+  font: var(--qc-typography-displayL);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 .number small {
   display: block;
   margin-top: 4px;
-  font: var(--bb-typography-caption);
-  color: var(--bb-semantic-text-secondary);
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
 
 .urgent .fill {
-  stroke: var(--bb-semantic-feedback-timerUrgent);
+  stroke: var(--qc-semantic-feedback-timerUrgent);
   filter: drop-shadow(
-    0 0 8px color-mix(in srgb, var(--bb-semantic-feedback-timerUrgent) 67%, transparent)
+    0 0 8px color-mix(in srgb, var(--qc-semantic-feedback-timerUrgent) 67%, transparent)
   );
 }
 .urgent .number {
-  color: var(--bb-semantic-feedback-timerUrgent);
-  animation: pulse 1s var(--bb-motion-easing-standard) infinite;
+  color: var(--qc-semantic-feedback-timerUrgent);
+  animation: pulse 1s var(--qc-motion-easing-standard) infinite;
 }
 .done .fill {
-  stroke: var(--bb-semantic-text-muted);
+  stroke: var(--qc-semantic-text-muted);
   filter: none;
 }
 

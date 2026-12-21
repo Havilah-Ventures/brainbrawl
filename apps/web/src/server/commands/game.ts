@@ -8,13 +8,13 @@ import {
   RoomInput,
   SubmitAnswerInput,
   type CommandResult,
-} from '@brainbrawl/contracts';
+} from '@quizcrown/contracts';
 import {
   NotEnoughQuestionsError,
   closeRound as scoreRound,
   getRuleset,
   planGame,
-} from '@brainbrawl/game-engine';
+} from '@quizcrown/game-engine';
 import { randomInt } from 'node:crypto';
 import { z } from 'zod';
 import type { Json } from '../database.types';

@@ -2,9 +2,9 @@
 
 /** The arena's confetti colours (design guide §8, "sparks-purple-cyan"), with gold for the crown. */
 const COLOURS = [
-  'var(--bb-color-purple-400)',
-  'var(--bb-semantic-accent-electric)',
-  'var(--bb-semantic-accent-highlight)',
+  'var(--qc-color-purple-400)',
+  'var(--qc-semantic-accent-electric)',
+  'var(--qc-semantic-accent-highlight)',
   '#ffffff',
 ] as const;
 

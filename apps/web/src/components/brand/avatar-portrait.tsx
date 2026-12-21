@@ -1,10 +1,10 @@
-import { BRAWLERS, type BrawlerId } from '@brainbrawl/contracts';
+import { AVATARS, type AvatarId } from '@quizcrown/contracts';
 import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
-import styles from './brawler-avatar.module.css';
+import styles from './avatar-portrait.module.css';
 
-interface BrawlerAvatarProps {
-  id: BrawlerId;
+interface AvatarPortraitProps {
+  id: AvatarId;
   /** Diameter in px. */
   size?: number;
   you?: boolean;
@@ -16,7 +16,7 @@ interface BrawlerAvatarProps {
   className?: string;
 }
 
-export function BrawlerAvatar({
+export function AvatarPortrait({
   id,
   size = 64,
   you = false,
@@ -24,8 +24,8 @@ export function BrawlerAvatar({
   streak = false,
   decorative = false,
   className,
-}: BrawlerAvatarProps) {
-  const brawler = BRAWLERS.find((b) => b.id === id);
+}: AvatarPortraitProps) {
+  const avatar = AVATARS.find((b) => b.id === id);
   return (
     <span
       className={cn(
@@ -40,7 +40,7 @@ export function BrawlerAvatar({
       {/* eslint-disable-next-line @next/next/no-img-element -- fixed SVGs need no optimisation */}
       <img
         src={`/avatars/${id}.svg`}
-        alt={decorative ? '' : (brawler?.name ?? '')}
+        alt={decorative ? '' : (avatar?.name ?? '')}
         width={size}
         height={size}
       />

@@ -1,4 +1,4 @@
-import type { GameSettings } from '@brainbrawl/contracts';
+import type { GameSettings } from '@quizcrown/contracts';
 import { Pencil } from 'lucide-react';
 import { t } from '@/copy';
 import { CATEGORIES } from '@/features/host/categories';

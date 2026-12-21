@@ -1,4 +1,4 @@
-import { Ruleset } from '@brainbrawl/contracts';
+import { Ruleset } from '@quizcrown/contracts';
 import { describe, expect, it } from 'vitest';
 import { classicV1, getRuleset } from '../src';
 

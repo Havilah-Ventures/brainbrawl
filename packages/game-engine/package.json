@@ -1,5 +1,5 @@
 {
-  "name": "@brainbrawl/game-engine",
+  "name": "@quizcrown/game-engine",
   "version": "0.0.0",
   "private": true,
   "description": "Pure, deterministic game rules: scoring, streaks, ranking, state transitions and awards",
@@ -13,7 +13,7 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@brainbrawl/contracts": "workspace:*"
+    "@quizcrown/contracts": "workspace:*"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",

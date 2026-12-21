@@ -1,27 +1,27 @@
 /* Answer tile (design guide §7): colour + letter + shape, never colour alone. */
 .tile {
-  --c: var(--bb-color-answer-a);
+  --c: var(--qc-color-answer-a);
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--bb-space-3);
+  gap: var(--qc-space-3);
   width: 100%;
-  min-height: var(--bb-size-answerTile);
-  padding: 10px var(--bb-space-4) 10px 12px;
+  min-height: var(--qc-size-answerTile);
+  padding: 10px var(--qc-space-4) 10px 12px;
   text-align: left;
-  color: var(--bb-semantic-text-primary);
-  border-radius: var(--bb-radius-lg);
+  color: var(--qc-semantic-text-primary);
+  border-radius: var(--qc-radius-lg);
   border: 2px solid color-mix(in srgb, var(--c) 70%, transparent);
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--c) 22%, var(--bb-color-navy-800)),
-    color-mix(in srgb, var(--c) 8%, var(--bb-color-navy-800))
+    color-mix(in srgb, var(--c) 22%, var(--qc-color-navy-800)),
+    color-mix(in srgb, var(--c) 8%, var(--qc-color-navy-800))
   );
   cursor: pointer;
   transition:
-    transform var(--bb-motion-duration-instant) var(--bb-motion-easing-standard),
-    opacity var(--bb-motion-duration-base) var(--bb-motion-easing-standard),
-    box-shadow var(--bb-motion-duration-base) var(--bb-motion-easing-standard);
+    transform var(--qc-motion-duration-instant) var(--qc-motion-easing-standard),
+    opacity var(--qc-motion-duration-base) var(--qc-motion-easing-standard),
+    box-shadow var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
 }
 
 .tile:active:not(:disabled) {
@@ -32,13 +32,13 @@
 }
 
 .b {
-  --c: var(--bb-color-answer-b);
+  --c: var(--qc-color-answer-b);
 }
 .c {
-  --c: var(--bb-color-answer-c);
+  --c: var(--qc-color-answer-c);
 }
 .d {
-  --c: var(--bb-color-answer-d);
+  --c: var(--qc-color-answer-d);
 }
 
 .badge {
@@ -61,8 +61,8 @@
   display: grid;
   place-content: center;
   padding-top: 1px;
-  font: 800 0.9375rem/1 var(--bb-font-family-display);
-  color: var(--bb-semantic-text-onAccent);
+  font: 800 0.9375rem/1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-onAccent);
 }
 .b .badge b {
   padding-top: 4px;
@@ -71,14 +71,14 @@
 
 .text {
   flex: 1;
-  font: var(--bb-typography-answer);
+  font: var(--qc-typography-answer);
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font: var(--bb-typography-caption);
+  font: var(--qc-typography-caption);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -94,31 +94,31 @@
   opacity: 0.45;
 }
 .picked {
-  border-color: var(--bb-semantic-feedback-locked);
+  border-color: var(--qc-semantic-feedback-locked);
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--bb-semantic-feedback-locked) 20%, transparent),
-    var(--bb-shadow-card);
+    0 0 0 3px color-mix(in srgb, var(--qc-semantic-feedback-locked) 20%, transparent),
+    var(--qc-shadow-card);
 }
 .correct {
-  border-color: var(--bb-semantic-feedback-correct);
+  border-color: var(--qc-semantic-feedback-correct);
   background:
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--bb-semantic-feedback-correct) 22%, transparent),
-      color-mix(in srgb, var(--bb-semantic-feedback-correct) 8%, transparent)
+      color-mix(in srgb, var(--qc-semantic-feedback-correct) 22%, transparent),
+      color-mix(in srgb, var(--qc-semantic-feedback-correct) 8%, transparent)
     ),
-    var(--bb-color-navy-800);
-  box-shadow: var(--bb-shadow-glowCorrect);
+    var(--qc-color-navy-800);
+  box-shadow: var(--qc-shadow-glowCorrect);
 }
 .correct .tag {
-  color: var(--bb-semantic-feedback-correct);
+  color: var(--qc-semantic-feedback-correct);
 }
 .wrong {
-  border-color: var(--bb-semantic-feedback-wrong);
-  box-shadow: var(--bb-shadow-glowWrong);
+  border-color: var(--qc-semantic-feedback-wrong);
+  box-shadow: var(--qc-shadow-glowWrong);
 }
 .wrong .tag {
-  color: var(--bb-semantic-feedback-wrong);
+  color: var(--qc-semantic-feedback-wrong);
 }
 
 @media (prefers-reduced-motion: reduce) {

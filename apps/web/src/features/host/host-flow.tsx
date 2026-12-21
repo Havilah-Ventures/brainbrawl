@@ -1,12 +1,12 @@
 'use client';
 
-import type { CommandError, GameSettings } from '@brainbrawl/contracts';
+import type { CommandError, GameSettings } from '@quizcrown/contracts';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { t } from '@/copy';
 import { createRoomAction } from '@/features/entry/actions';
 import { errorText } from '@/features/entry/error-text';
-import { pickBrawler } from '@/features/entry/pick-brawler';
+import { pickAvatar } from '@/features/entry/pick-avatar';
 import { PlayerSetup, type PlayerChoice } from '@/features/entry/player-setup';
 import { loadProfile, saveLastRoom, saveProfile } from '@/features/entry/profile';
 import { ensureSignedIn } from '@/lib/supabase-browser';
@@ -16,14 +16,14 @@ import { HostSetup } from './host-setup';
 
 /** Create: Player setup ("You're hosting"), then Host setup, then the lobby (design guide §13 flow). */
 export function HostFlow({ options }: { options: SettingsOptions }) {
-  // The remembered profile and the random Brawler exist only in the browser.
+  // The remembered profile and the random avatar exist only in the browser.
   return useMounted() ? <HostSteps options={options} /> : null;
 }
 
 function HostSteps({ options }: { options: SettingsOptions }) {
   const router = useRouter();
   const [profile] = useState(loadProfile);
-  const [suggested] = useState(() => pickBrawler([], profile?.avatar ?? null));
+  const [suggested] = useState(() => pickAvatar([], profile?.avatar ?? null));
   const [player, setPlayer] = useState<PlayerChoice | null>(null);
   const [editingPlayer, setEditingPlayer] = useState(true);
   const [settings, setSettings] = useState<GameSettings>(options.defaults);

@@ -1,4 +1,4 @@
-import type { Moment, Ruleset } from '@brainbrawl/contracts';
+import type { Moment, Ruleset } from '@quizcrown/contracts';
 import { compareIds } from './compare';
 import type { PlayerState } from './player-state';
 

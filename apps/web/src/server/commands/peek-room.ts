@@ -1,26 +1,26 @@
 import 'server-only';
 import {
-  BrawlerId,
+  AvatarId,
   PeekRoomInput,
   RoomCode,
   normaliseRoomCodeInput,
   type CommandResult,
-} from '@brainbrawl/contracts';
+} from '@quizcrown/contracts';
 import { MAX_PLAYERS } from '@/features/entry/limits';
 import { overLimit } from '../rate-limit';
 import { badInput, dbFailure, fail, ok, type CommandContext } from './context';
 
 export interface RoomPeek {
   code: RoomCode;
-  /** Brawlers held by other active players: greyed out in the picker. */
-  taken: BrawlerId[];
+  /** avatars held by other active players: greyed out in the picker. */
+  taken: AvatarId[];
   /** Set when the caller is already in this room, so the phone can go straight back in. */
-  you: { nickname: string; avatar: BrawlerId } | null;
+  you: { nickname: string; avatar: AvatarId } | null;
 }
 
 /**
  * What the Join and Player setup screens need before joining: whether the room can be joined and
- * which Brawlers are taken. Never names other players. Shares the join limit, so it can't be
+ * which avatars are taken. Never names other players. Shares the join limit, so it can't be
  * used to search for codes (docs/tech/06#rate-limits).
  */
 export async function peekRoom(
@@ -51,7 +51,7 @@ export async function peekRoom(
   // A player coming back keeps their place even in a full room.
   if (!mine && active.length >= MAX_PLAYERS) return fail('join.error.full');
 
-  const preset = (id: string | null) => BrawlerId.safeParse(id);
+  const preset = (id: string | null) => AvatarId.safeParse(id);
   const yours = preset(mine?.avatar_preset_id ?? null);
   return ok({
     code: code.data,

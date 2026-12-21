@@ -1,6 +1,6 @@
 'use client';
 
-import type { RoomCode } from '@brainbrawl/contracts';
+import type { RoomCode } from '@quizcrown/contracts';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';

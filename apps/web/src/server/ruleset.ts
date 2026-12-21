@@ -1,5 +1,5 @@
 import 'server-only';
-import type { GameSettings, Pacing } from '@brainbrawl/contracts';
+import type { GameSettings, Pacing } from '@quizcrown/contracts';
 import { CURRENT_RULESET } from './commands/context';
 
 /** What Host setup may offer, from the current ruleset (presets only, ADR-0005). */

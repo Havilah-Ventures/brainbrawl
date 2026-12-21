@@ -5,12 +5,12 @@ Implements [ADR-0002](../adr/0002-monorepo-lean-packages.md): pnpm workspaces an
 ## Tree
 
 ```
-brainbrawl/
+quizcrown/
 ├─ apps/
-│  └─ web/                         Next.js App Router: UI, server actions          (@brainbrawl/web)
+│  └─ web/                         Next.js App Router: UI, server actions          (@quizcrown/web)
 ├─ packages/
-│  ├─ contracts/                   Zod schemas + inferred types                     (@brainbrawl/contracts)
-│  └─ game-engine/                 Pure rules: state machine, scoring, awards       (@brainbrawl/game-engine)
+│  ├─ contracts/                   Zod schemas + inferred types                     (@quizcrown/contracts)
+│  └─ game-engine/                 Pure rules: state machine, scoring, awards       (@quizcrown/game-engine)
 ├─ supabase/
 │  ├─ config.toml                  Local stack config (auth, realtime, ports)
 │  ├─ migrations/                  Timestamped SQL: the only way to change the schema
@@ -59,7 +59,7 @@ The shared vocabulary between browser, server and engine. Schemas first; types a
 src/
 ├─ ids.ts            Branded ids (RoomId, PlayerId, RoundId…) and the room code schema
 ├─ ruleset.ts        Ruleset schema: time-limit options, grace, points, pacing beats
-├─ room.ts           Room settings, player, avatar id (the 24 Brawler ids, generated)
+├─ room.ts           Room settings, player, avatar id (the 24 avatar ids, generated)
 ├─ game.ts           Game, round, answer and result shapes
 ├─ actions.ts        Input schema for every server action (create room, join, answer, advance…)
 ├─ events.ts         Realtime broadcast messages (discriminated union, versioned)
@@ -105,14 +105,14 @@ apps/web/
 │  │  ├─ manifest.ts             PWA manifest
 │  │  └─ global-error.tsx        14 System error state
 │  ├─ features/                  One folder per area, each with components/, hooks/ and actions.ts
-│  │  ├─ entry/                  Home, join, player setup, Brawler picker
+│  │  ├─ entry/                  Home, join, player setup, avatar picker
 │  │  ├─ host/                   Host setup
 │  │  ├─ lobby/                  Lobby (host and player views), QR, remove player
 │  │  ├─ game/                   Intro, question, locked, reveal, time's up, leaderboard
 │  │  └─ finale/                 Podium, awards, final results, rematch, share card
 │  ├─ components/
-│  │  ├─ ui/                     shadcn/ui primitives, restyled with BrainBrawl tokens
-│  │  └─ brand/                  Logo, Brawler avatar, answer tile, timer ring, arena backdrop
+│  │  ├─ ui/                     shadcn/ui primitives, restyled with Quiz Crown tokens
+│  │  └─ brand/                  Logo, avatar avatar, answer tile, timer ring, arena backdrop
 │  ├─ room/                      Client room runtime: snapshot store, realtime channel, clock offset, reconnect
 │  ├─ server/                    Server-only code (each file imports 'server-only')
 │  │  ├─ supabase.ts             Per-request client (user session) and the admin client (secret key)
@@ -126,7 +126,7 @@ apps/web/
 │  ├─ env.ts                     Zod-validated environment (server and client parts)
 │  └─ proxy.ts                   Refreshes the Supabase session cookie
 ├─ public/
-│  ├─ avatars/                   Generated Brawler SVGs (from docs/design)
+│  ├─ avatars/                   Generated avatar SVGs (from docs/design)
 │  └─ icons/                     PWA icons
 ├─ e2e/                          Playwright tests and fixtures
 └─ scripts/sync-design.mjs       Regenerates styles/tokens.css and public/avatars

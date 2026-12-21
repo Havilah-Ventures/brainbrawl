@@ -1,6 +1,6 @@
 'use client';
 
-import type { QuestionView } from '@brainbrawl/contracts';
+import type { QuestionView } from '@quizcrown/contracts';
 import { Check, CircleAlert, Hourglass, LoaderCircle } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
 import { AnswerTile } from '@/components/brand/answer-tile';

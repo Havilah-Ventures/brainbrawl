@@ -1,4 +1,4 @@
-import type { StandingEntry } from '@brainbrawl/contracts';
+import type { StandingEntry } from '@quizcrown/contracts';
 import { describe, expect, it } from 'vitest';
 import { podiumPlaces, reactionFor } from './finale-view';
 

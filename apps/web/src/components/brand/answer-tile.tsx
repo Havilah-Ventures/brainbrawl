@@ -37,7 +37,7 @@ export function AnswerTile({
     >
       <span className={styles.badge}>
         <svg aria-hidden="true">
-          <use href={`/brand/answer-shapes.svg#bb-shape-${slot}`} />
+          <use href={`/brand/answer-shapes.svg#qc-shape-${slot}`} />
         </svg>
         <b aria-hidden="true">{slot.toUpperCase()}</b>
       </span>

@@ -1,5 +1,5 @@
 import 'server-only';
-import { CommandError } from '@brainbrawl/contracts';
+import { CommandError } from '@quizcrown/contracts';
 
 // Database functions raise their error as the message (docs/tech/05#commands): a copy key the
 // phone shows, or a snake_case code for a request that doesn't fit the room's state.

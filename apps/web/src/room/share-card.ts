@@ -1,16 +1,16 @@
-import type { BrawlerId, RoomSnapshot } from '@brainbrawl/contracts';
+import type { AvatarId, RoomSnapshot } from '@quizcrown/contracts';
 import { t } from '@/copy';
 import { CATEGORIES } from '@/features/host/categories';
 import { formatPlace, formatPoints } from '@/lib/format';
 import { RESULTS_TOP } from './finale-view';
 
 // What the share card says (design guide §13): pure, so it's tested without a canvas. Nicknames,
-// Brawlers and scores only (ADR-0009): no room code, no date, nothing else about anyone.
+// avatars and scores only (ADR-0009): no room code, no date, nothing else about anyone.
 
 export interface ShareCardRow {
   rank: number;
   nickname: string;
-  brawler: BrawlerId;
+  avatar: AvatarId;
   score: string;
   /** The sharer's row, drawn with a ring. */
   isMe: boolean;
@@ -18,7 +18,7 @@ export interface ShareCardRow {
 
 export interface ShareCardContent {
   championLabel: string;
-  champions: { nickname: string; brawler: BrawlerId }[];
+  champions: { nickname: string; avatar: AvatarId }[];
   championPoints: string;
   /** The top 4, plus the sharer's own row after them when they placed lower. */
   rows: ShareCardRow[];
@@ -43,7 +43,7 @@ export function shareCardContent(snapshot: RoomSnapshot): ShareCardContent | nul
       {
         rank: s.rank,
         nickname: player.nickname,
-        brawler: player.avatar.presetId,
+        avatar: player.avatar.presetId,
         points: s.score,
         score: formatPoints(s.score),
         isMe: s.playerId === meId,
@@ -65,12 +65,12 @@ export function shareCardContent(snapshot: RoomSnapshot): ShareCardContent | nul
 
   return {
     championLabel: leaders.length > 1 ? t('share.champions') : t('share.champion'),
-    champions: leaders.map((p) => ({ nickname: p.nickname, brawler: p.brawler })),
+    champions: leaders.map((p) => ({ nickname: p.nickname, avatar: p.avatar })),
     championPoints: t('share.points', { points: top.score }),
-    rows: shown.map(({ rank, nickname, brawler, score, isMe }) => ({
+    rows: shown.map(({ rank, nickname, avatar, score, isMe }) => ({
       rank,
       nickname,
-      brawler,
+      avatar,
       score,
       isMe,
     })),

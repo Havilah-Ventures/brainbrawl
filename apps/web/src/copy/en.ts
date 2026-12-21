@@ -46,7 +46,7 @@ export const en = {
   'privacy.title': 'Privacy',
   'privacy.updated': 'Updated 21 December 2026',
   'privacy.intro':
-    "Quiz Crown (formerly BrainBrawl) is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
+    "Quiz Crown is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
   'privacy.keep.title': 'What we keep',
   'privacy.keep.body':
     'Your nickname and avatar, your answers and scores, and when you played. We never ask for your real name, email, location or contacts, and our database never stores your IP address.',

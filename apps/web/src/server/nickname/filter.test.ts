@@ -62,7 +62,7 @@ describe('checkNickname', () => {
     'The Host',
     'QuizCrown',
     'Quiz Crown',
-    'BrainBrawl',
+    'Quiz Crown',
     'Mod',
   ])('rejects %s', (name) => {
     expect(allowed(name)).toBe(false);

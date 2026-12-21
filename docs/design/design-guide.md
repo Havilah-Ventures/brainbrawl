@@ -1,8 +1,6 @@
 # Quiz Crown Design Guide
 
-*Formerly the BrainBrawl design guide; renamed with [ADR-0022](../adr/0022-rename-to-quiz-crown.md).*
-
-> **Think Fast. Play Smart. Beat Your People.**
+> **Know more. Win the crown.**
 
 | | |
 |---|---|
@@ -25,7 +23,7 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 8. [Nexus Arena theme config](#8-nexus-arena-theme-config)
 9. [Accessibility rules](#9-accessibility-rules)
 10. [Screen spec: Question (7–9)](#10-screen-spec-question-79)
-11. [Preset avatars: the Brawlers](#11-preset-avatars-the-brawlers)
+11. [Preset avatars: the avatars](#11-preset-avatars-the-avatars)
 12. [Components](#12-components)
 13. [Screen specs](#13-screen-specs)
 14. [Open decisions](#14-open-decisions)
@@ -83,7 +81,7 @@ Files in [`assets/logo/`](assets/logo/) (`pnpm design:sync` copies them into the
   - write "QuizCrown" as one word.
 - Original artwork, drawn for this project ([ADR-0010](../adr/0010-visual-identity-and-assets.md)).
 
-### BrainBrawl (retired)
+### The earlier mark (retired)
 
 The hexagon-and-bolt mark was retired with the rename. It stays in git history only.
 
@@ -328,7 +326,7 @@ Time's up and wrong are mocked in [`mockups/flow-round.html`](mockups/flow-round
 ### Copy keys
 `question.counter` "Q {n}/{total}" · `question.meta` "Question {n} · {difficulty}" · `question.progress` "{answered} of {total} answered" · `question.locked` "Locked" · `question.lockedAt` "Locked in at {seconds} s" · `question.waitingFor` "Waiting for {count} more player…/players…" · `question.timeUp` "Time's up!" · `question.tooLate` "Too late" · `reveal.correct` "Correct!" · `reveal.wrong` "Not this time" · `reveal.missed` "Missed it" · `reveal.breakdown.base` "Correct" · `reveal.breakdown.speed` "Speed" · `reveal.breakdown.streak` "Streak ×{n}" · `reveal.gotIt` "{count} of {total} got it right" · `reveal.next` "Leaderboard in {seconds}…"
 
-## 11. Preset avatars: the Brawlers
+## 11. Preset avatars: the avatars
 
 Gallery: [`mockups/avatars.html`](mockups/avatars.html). Files: [`assets/avatars/`](assets/avatars/), with [`manifest.json`](assets/avatars/manifest.json) listing every `presetId`.
 
@@ -343,19 +341,19 @@ Gallery: [`mockups/avatars.html`](mockups/avatars.html). Files: [`assets/avatars
 | Leo · Lion | Tusk · Elephant | Shelly · Turtle | Lulu · Llama | Snooze · Sloth | Gumnut · Koala |
 | Stripes · Tiger | Twiga · Giraffe | Splash · Whale | Honey · Bee | Bandit · Raccoon | Fluff · Sheep |
 
-**Why creatures, not people:** they're kid-friendly, they sidestep skin-tone and gender representation in a fixed set, they're instantly recognisable at 24 px, and they give BrainBrawl a cast of its own rather than generic stock faces.
+**Why creatures, not people:** they're kid-friendly, they sidestep skin-tone and gender representation in a fixed set, they're instantly recognisable at 24 px, and they give Quiz Crown a cast of its own rather than generic stock faces.
 
 **Style rules** (they also apply to every future avatar part):
 - 128 × 128 canvas, clipped to a circle. Head and shoulders, centred, facing forward.
 - One outline colour (`#060918`, the app background) at 3.5 px on the 128 canvas. Flat fills, at most one highlight, no gradients on the character.
 - Big, friendly eyes with a white sparkle. Expressions are happy, curious or cheeky, never scary or sad.
-- Background: a radial gradient from one of **eight colour families, three Brawlers each** (purple, cyan, gold, orange, green, blue, pink, teal), so neighbours in a lobby differ.
+- Background: a radial gradient from one of **eight colour families, three avatars each** (purple, cyan, gold, orange, green, blue, pink, teal), so neighbours in a lobby differ.
 - The character's main colour must stand clear of its own background.
 - The name is the accessible label (`<title>`). Name and species are shown in the picker.
 
 **Behaviour** (to confirm in the technical plan):
-- **Unique within a room:** two players can't hold the same Brawler at once. A room has at most 30 players and there are 36 Brawlers (ADR-0018), so the picker always has options. The server enforces this.
-- **Pre-selected:** a random free Brawler is pre-selected when joining, so "Join" is one tap after the nickname.
+- **Unique within a room:** two players can't hold the same avatar at once. A room has at most 30 players and there are 36 avatars (ADR-0018), so the picker always has options. The server enforces this.
+- **Pre-selected:** a random free avatar is pre-selected when joining, so "Join" is one tap after the nickname.
 - **Phase 3 builder:** the generator's parts (head shape, ears, eyes, mouth, accessories, colours) are the starting vocabulary for `AvatarConfig` (ADR-0008).
 
 Regenerate with `node docs/design/scripts/build-avatars.mjs`. Never hand-edit the SVG files.
@@ -410,7 +408,7 @@ Home ─┬─ Create ─► Player setup (host) ─► Host setup ─► Lobby 
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 
 - **Purpose:** start or join a game in one tap.
-- **Layout:** logo lockup and tagline → Brawler crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy).
+- **Layout:** logo lockup and tagline → avatar crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy).
 - **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
 - **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–30 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.resume` "Back to your game in {code}"
 
@@ -443,10 +441,10 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 ### 3. Player setup
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 
-- **Purpose:** choose how you appear: a name and a Brawler. Nothing else is collected (ADR-0009).
+- **Purpose:** choose how you appear: a name and a avatar. Nothing else is collected (ADR-0009).
 - **Layout:** back + room code → name field with counter → "Pick your avatar" with the chosen name → 6 × 4 picker → *Join the room* → privacy line.
-- **Behaviour:** a random free Brawler is pre-selected. Taken Brawlers are greyed with a lock and announced as "taken". The name is checked on the server when submitted; the filter message never repeats the word. The device remembers the last name and Brawler. Hosts see this screen first, titled "You're hosting".
-- **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your avatar" · `setup.player.taken` "{name}, taken" · `setup.player.nameTaken` "Someone here already has that name." · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and Brawler are shared with the room."
+- **Behaviour:** a random free avatar is pre-selected. Taken avatars are greyed with a lock and announced as "taken". The name is checked on the server when submitted; the filter message never repeats the word. The device remembers the last name and avatar. Hosts see this screen first, titled "You're hosting".
+- **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your avatar" · `setup.player.taken` "{name}, taken" · `setup.player.nameTaken` "Someone here already has that name." · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and avatar are shared with the room."
 
 ### 4. Host setup
 Mockup: [`flow-host.html`](mockups/flow-host.html)
@@ -462,11 +460,11 @@ Mockup: [`flow-host.html`](mockups/flow-host.html)
 
 - **Purpose:** get everyone in, then start.
 - **Host view:** a code card (code, Copy, Invite, QR) → settings summary with *Edit* → "Players n / 12" grid → *Start game*.
-- **Player view:** your Brawler, big → "You're in, {name}!" → "Waiting for {host} to start" → settings summary (read-only) → player grid. A *Leave* icon sits top-left, behind a confirm.
+- **Player view:** your avatar, big → "You're in, {name}!" → "Waiting for {host} to start" → settings summary (read-only) → player grid. A *Leave* icon sits top-left, behind a confirm.
 - **Sound:** a speaker button sits top-right for everyone (`sound.label` "Sound", pressed = on). Below the settings, a *Sound style* choice (Classic, Arcade, Soft) is open to everyone, for their own phone only. The question's top bar carries a small one too, so a player can mute mid-game.
 - **Realtime:** Presence drives the grid and the Reconnecting tags. Joins and leaves show toasts. Snapshot on load and on reconnect (ADR-0004).
 - **Rules:** Start needs ≥ 2 connected players ("Need 2 players" otherwise). Offline players at start are skipped, and can join late. The host can remove anyone except themselves, through a confirm dialog.
-- **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}!" · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / 12" · `lobby.start` "Start brawl" · `lobby.edit` "Edit" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
+- **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}!" · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / 12" · `lobby.start` "Start game" · `lobby.edit` "Edit" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
 
 ### 6. Round intro
 Mockup: [`flow-round.html`](mockups/flow-round.html)
@@ -487,7 +485,7 @@ Mockup: [`flow-round.html`](mockups/flow-round.html) (and section 10)
 Mockup: [`flow-round.html`](mockups/flow-round.html)
 
 - **Purpose:** the social payoff of each round: who's up, who's down.
-- **Layout:** progress pips → "Standings · after Q{n} of {total}" → one *moment* banner → rows (rank, movement, Brawler, name and streak, score) → "Question {n} in {s}…".
+- **Layout:** progress pips → "Standings · after Q{n} of {total}" → one *moment* banner → rows (rank, movement, avatar, name and streak, score) → "Question {n} in {s}…".
 - **Behaviour:** rows slide to their new order over 700 ms (instant under reduced motion). With more than 8 players: top 5, a gap marker, then your row with one neighbour above and below. The engine picks one moment per round, in priority: everyone correct → biggest climb (≥ 2 places) → longest active streak (≥ 3) → none.
 - **Copy:** `board.title` "Standings" · `board.after` "after Q{n} of {total}" · `board.next` "Question {n} in {s}…" · `board.last` "Final results in {s}…" · `moment.climb` "{name} climbs {n} places!" · `moment.streak` "{name} is on a {n}-answer streak!" · `moment.allCorrect` "Everyone got it!"
 
@@ -515,8 +513,8 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 - **Standings:** top 4, plus "See all {n}".
 - **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The host's primary button reads *Start rematch ({n} ready)*, with *Change settings* beside it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
 - **Feedback (Playtest 1):** under the standings, for everyone who played, a quiet card: *How fun was that?* (1–5, "Meh" to "Loved it") and *Would you play again with this group?* (Yes / No). The two taps send it. *Add a comment* opens an optional *What was the best or worst moment?* (280 characters, with a hint to leave out real names); once it's open, *Send* waits for the first two answers. The card then becomes a one-line thank-you.
-- **Share:** a 1080 × 1350 PNG drawn in the browser from the same tokens: the champion, the top 4 with Brawlers and scores, the sharer's row ringed, and the game's length and categories. Nicknames, Brawlers and scores only (ADR-0009). Shared through the Web Share API, with download as the fallback.
-- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.share` "Share" · `final.leave` "Leave" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make BrainBrawl better." · `feedback.private` "Only the BrainBrawl team reads this."
+- **Share:** a 1080 × 1350 PNG drawn in the browser from the same tokens: the champion, the top 4 with avatars and scores, the sharer's row ringed, and the game's length and categories. Nicknames, avatars and scores only (ADR-0009). Shared through the Web Share API, with download as the fallback.
+- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.share` "Share" · `final.leave` "Leave" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make Quiz Crown better." · `feedback.private` "Only the Quiz Crown team reads this."
 
 ### 14. System states
 Mockup: [`states.html`](mockups/states.html)

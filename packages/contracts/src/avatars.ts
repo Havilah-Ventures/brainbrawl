@@ -2,7 +2,7 @@
 // Do not edit by hand.
 
 /** The Phase 1 preset avatars (ADR-0008), in picker order. */
-export const BRAWLERS = [
+export const AVATARS = [
   {
     id: 'bolt',
     name: 'Bolt',
@@ -185,4 +185,4 @@ export const BRAWLERS = [
   }
 ] as const;
 
-export const BRAWLER_IDS = ['bolt', 'hoot', 'ember', 'mochi', 'pip', 'fizz', 'chomp', 'nova', 'brick', 'gizmo', 'ziggy', 'sprout', 'blip', 'rocket', 'quill', 'taro', 'comet', 'fang', 'puff', 'spark', 'bubbles', 'chip', 'frost', 'mango', 'leo', 'tusk', 'shelly', 'lulu', 'snooze', 'gumnut', 'stripes', 'twiga', 'splash', 'honey', 'bandit', 'fluff'] as const;
+export const AVATAR_IDS = ['bolt', 'hoot', 'ember', 'mochi', 'pip', 'fizz', 'chomp', 'nova', 'brick', 'gizmo', 'ziggy', 'sprout', 'blip', 'rocket', 'quill', 'taro', 'comet', 'fang', 'puff', 'spark', 'bubbles', 'chip', 'frost', 'mango', 'leo', 'tusk', 'shelly', 'lulu', 'snooze', 'gumnut', 'stripes', 'twiga', 'splash', 'honey', 'bandit', 'fluff'] as const;

@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 const here = dirname(fileURLToPath(import.meta.url));
 const tokens = JSON.parse(readFileSync(join(here, "..", "tokens.json"), "utf8"));
 
-const varName = (path) => `--bb-${path.replace(/\./g, "-")}`;
+const varName = (path) => `--qc-${path.replace(/\./g, "-")}`;
 
 function format(value, type) {
   if (typeof value === "string" && value.startsWith("{")) return `var(${varName(value.slice(1, -1))})`;

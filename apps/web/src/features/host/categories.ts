@@ -1,4 +1,4 @@
-import { CATEGORY_IDS, type CategoryId } from '@brainbrawl/contracts';
+import { CATEGORY_IDS, type CategoryId } from '@quizcrown/contracts';
 import {
   BookOpen,
   Clapperboard,

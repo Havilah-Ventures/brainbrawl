@@ -1,10 +1,10 @@
-import { RoomSnapshot } from '@brainbrawl/contracts';
+import { RoomSnapshot } from '@quizcrown/contracts';
 import { describe, expect, it } from 'vitest';
 import { shareCardContent } from './share-card';
 
 const ROOM = '0b5b8d8e-8b1e-4c5e-9a43-3f1b8d4c2a10';
 const id = (n: number) => `${String(n).repeat(8)}-1111-4111-8111-111111111111`;
-const BRAWLERS = ['mango', 'hoot', 'taro', 'blip', 'fizz', 'bolt'] as const;
+const AVATARS = ['mango', 'hoot', 'taro', 'blip', 'fizz', 'bolt'] as const;
 const NAMES = ['Zara', 'Ama', 'Dad', 'Yaw', 'Kofi', 'Esi'];
 
 interface Options {
@@ -26,7 +26,7 @@ function snapshot({
   const players = ranks.map((_, i) => ({
     id: id(i + 1),
     nickname: NAMES[i],
-    avatar: { kind: 'preset', presetId: BRAWLERS[i] },
+    avatar: { kind: 'preset', presetId: AVATARS[i] },
     status: 'active',
     connected: true,
   }));
@@ -85,7 +85,7 @@ describe('shareCardContent', () => {
   it('shows the champion, the top 4 with the sharer ringed, and what was played', () => {
     const card = shareCardContent(snapshot());
     expect(card?.championLabel).toBe('Champion');
-    expect(card?.champions).toEqual([{ nickname: 'Zara', brawler: 'mango' }]);
+    expect(card?.champions).toEqual([{ nickname: 'Zara', avatar: 'mango' }]);
     expect(card?.championPoints).toBe('14,210 pts');
     expect(card?.rows.map((r) => [r.rank, r.nickname, r.score, r.isMe])).toEqual([
       [1, 'Zara', '14,210', false],

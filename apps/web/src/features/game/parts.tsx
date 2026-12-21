@@ -1,4 +1,4 @@
-import type { RoomSnapshot } from '@brainbrawl/contracts';
+import type { RoomSnapshot } from '@quizcrown/contracts';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import styles from './game.module.css';
@@ -29,7 +29,7 @@ export function Pips({
   );
 }
 
-/** Players by id, for names and Brawlers on every screen. */
+/** Players by id, for names and avatars on every screen. */
 export function playerMap(snapshot: RoomSnapshot): Map<string, Player> {
   return new Map(snapshot.players.map((p) => [p.id, p]));
 }
