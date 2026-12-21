@@ -77,7 +77,13 @@ export function PodiumScreen(props: PodiumScreenProps) {
           {winners.length > 1 ? t('podium.tie') : t('podium.wins', { name: winnerName })}
         </h1>
       </div>
-      <ol className={styles.podium}>
+      <ol
+        className={cn(
+          styles.podium,
+          places.length === 2 && styles.pair,
+          places.length === 1 && styles.solo,
+        )}
+      >
         {places.map((place) => {
           const rank = place[0]?.rank as 1 | 2 | 3;
           const names = place.map((s) => players.get(s.playerId)?.nickname ?? '').join(', ');

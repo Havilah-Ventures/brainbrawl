@@ -52,7 +52,7 @@ export function AwardsScreen(props: AwardsScreenProps) {
                 </svg>
                 <AwardIcon kind={award.kind} />
               </span>
-              <div>
+              <div className={styles.awardText}>
                 <p className={styles.awardName}>{name}</p>
                 <p className={styles.awardWhy}>{why}</p>
               </div>
@@ -64,9 +64,11 @@ export function AwardsScreen(props: AwardsScreenProps) {
                     you={award.playerId === meId}
                     decorative
                   />
-                  {award.playerId === meId
-                    ? t('board.you', { name: player.nickname })
-                    : player.nickname}
+                  <span className={styles.awardWhoName}>
+                    {award.playerId === meId
+                      ? t('board.you', { name: player.nickname })
+                      : player.nickname}
+                  </span>
                 </span>
               ) : null}
             </li>

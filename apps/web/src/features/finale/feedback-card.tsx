@@ -20,15 +20,40 @@ interface FeedbackCardProps {
   showToast: (text: string, tone?: 'info' | 'error') => void;
 }
 
-/** Playtest 1: three questions after every game, about 15 seconds (design guide §13.13). */
+/**
+ * Playtest 1: a quick rating under the rematch (Phase A B6). Two taps send it: how fun, and
+ * whether you'd play again with this group. The comment is optional, behind "Add a comment";
+ * once opened, Send waits for it.
+ */
 export function FeedbackCard({ gameId, showToast }: FeedbackCardProps) {
   const [fun, setFun] = useState<number | null>(null);
   const [again, setAgain] = useState<'yes' | 'no' | null>(null);
   const [moment, setMoment] = useState('');
+  const [commenting, setCommenting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(() => wasSent(gameId));
   const titleId = useId();
   const momentId = useId();
+
+  function send(f: number | null, a: 'yes' | 'no' | null) {
+    if (f === null || a === null || busy) return;
+    setBusy(true);
+    submitFeedbackAction({ gameId, fun: f, playAgain: a === 'yes', moment })
+      .then((result) => {
+        if (result.ok) {
+          markSent(gameId);
+          setSent(true);
+        } else {
+          showToast(errorText(result.error), 'error');
+        }
+      })
+      .catch(() => {
+        showToast(t('state.error.title'), 'error');
+      })
+      .finally(() => {
+        setBusy(false);
+      });
+  }
 
   if (sent) {
     return (
@@ -45,63 +70,77 @@ export function FeedbackCard({ gameId, showToast }: FeedbackCardProps) {
       aria-labelledby={titleId}
       onSubmit={(event) => {
         event.preventDefault();
-        if (fun === null || again === null) return;
-        setBusy(true);
-        submitFeedbackAction({ gameId, fun, playAgain: again === 'yes', moment })
-          .then((result) => {
-            if (result.ok) {
-              markSent(gameId);
-              setSent(true);
-            } else {
-              showToast(errorText(result.error), 'error');
-            }
-          })
-          .catch(() => {
-            showToast(t('state.error.title'), 'error');
-          })
-          .finally(() => {
-            setBusy(false);
-          });
+        send(fun, again);
       }}
     >
       <h2 id={titleId} className={styles.sectionLabel}>
         {t('feedback.title')}
       </h2>
       <div>
-        <Segmented label={t('feedback.fun')} options={FUN} value={fun} onChange={setFun} />
+        <Segmented
+          label={t('feedback.fun')}
+          options={FUN}
+          value={fun}
+          onChange={(value) => {
+            setFun(value);
+            if (!commenting) send(value, again);
+          }}
+        />
         <p className={styles.ends} aria-hidden="true">
           <span>{t('feedback.funLow')}</span>
           <span>{t('feedback.funHigh')}</span>
         </p>
       </div>
-      <Segmented label={t('feedback.again')} options={AGAIN} value={again} onChange={setAgain} />
-      <div className={formStyles.field}>
-        <label className={formStyles.label} htmlFor={momentId}>
-          {t('feedback.moment')}
-        </label>
-        <textarea
-          id={momentId}
-          className={`${formStyles.input} ${styles.moment}`}
-          rows={2}
-          maxLength={FEEDBACK_MOMENT_MAX}
-          value={moment}
-          aria-describedby={`${momentId}-hint`}
-          onChange={(event) => {
-            setMoment(event.target.value);
+      <Segmented
+        label={t('feedback.again')}
+        options={AGAIN}
+        value={again}
+        onChange={(value) => {
+          setAgain(value);
+          if (!commenting) send(fun, value);
+        }}
+      />
+      {commenting ? (
+        <>
+          <div className={formStyles.field}>
+            <label className={formStyles.label} htmlFor={momentId}>
+              {t('feedback.moment')}
+            </label>
+            <textarea
+              id={momentId}
+              className={`${formStyles.input} ${styles.moment}`}
+              rows={2}
+              maxLength={FEEDBACK_MOMENT_MAX}
+              value={moment}
+              aria-describedby={`${momentId}-hint`}
+              onChange={(event) => {
+                setMoment(event.target.value);
+              }}
+            />
+            <p id={`${momentId}-hint`} className={formStyles.message}>
+              {t('feedback.momentHint')}
+            </p>
+          </div>
+          <Button
+            type="submit"
+            variant="secondary"
+            block
+            disabled={busy || fun === null || again === null}
+          >
+            {t('feedback.send')}
+          </Button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className={styles.addComment}
+          onClick={() => {
+            setCommenting(true);
           }}
-        />
-        <p id={`${momentId}-hint`} className={formStyles.message}>
-          {t('feedback.momentHint')}
-        </p>
-      </div>
-      <Button
-        type="submit"
-        variant="secondary"
-        block
-        disabled={busy || fun === null || again === null}
-      >
-        {t('feedback.send')}
-      </Button>
+        >
+          {t('feedback.addComment')}
+        </button>
+      )}
       <p className={styles.private}>
         {t('feedback.private')}{' '}
         <a href="/privacy" target="_blank" rel="noopener">
