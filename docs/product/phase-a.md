@@ -23,7 +23,7 @@ The bugs come from the product review of 20 December 2026 (a full 10-question, t
 
 ## Also in Phase A
 - The opt-in mailing list ([ADR-0019](../adr/0019-tester-mailing-list.md)).
-- Analytics events ([ADR-0025](../adr/0025-answer-stats-and-analytics.md)), so Phase B starts with a baseline.
+- Analytics events ([ADR-0025](../adr/0025-answer-stats-and-analytics.md)), so Phase B starts with a baseline. **Done** 2026-12-21: the six room and game events, with language, country, mode and referral (`?via=` on invite links, the QR code and the share sheet); daily return rates, new players per game, reach and correct rate by difficulty, as views in the `metrics` schema; `/privacy` updated. See [the data model](../tech/04-data-model.md#analytics-events-adr-0025).
 - **Every room recruits** ([ADR-0028](../adr/0028-game-show-polish-and-sharing.md)): the end screen offers guests "Host your own game".
 - Feedback forms remind people to leave out personal details.
 

@@ -4,6 +4,7 @@ import { Copy, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
 import { clientEnv } from '@/env';
+import { inviteLink } from '@/lib/invite';
 import styles from './lobby.module.css';
 import { QrCode } from './qr-code';
 
@@ -15,8 +16,8 @@ interface CodeCardProps {
 /** The host's code card: the biggest thing on screen, to read out or scan (design guide §13.5). */
 export function CodeCard({ code, onNotice }: CodeCardProps) {
   // Always the permanent address, even when the host opened one of Vercel's per-deploy ones,
-  // which friends can't open.
-  const link = `${clientEnv().NEXT_PUBLIC_SITE_URL ?? window.location.origin}/join/${code}`;
+  // which friends can't open. Each way of passing it on is marked, to count new players per share.
+  const origin = clientEnv().NEXT_PUBLIC_SITE_URL ?? window.location.origin;
 
   async function copy(text: string, notice: string) {
     try {
@@ -28,7 +29,11 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
   }
 
   async function invite() {
-    const shareData = { title: t('app.name'), text: t('lobby.shareText', { code }), url: link };
+    const shareData = {
+      title: t('app.name'),
+      text: t('lobby.shareText', { code }),
+      url: inviteLink(origin, code, 'share'),
+    };
     if ('share' in navigator && navigator.canShare(shareData)) {
       try {
         await navigator.share(shareData);
@@ -37,7 +42,7 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
       }
       return;
     }
-    await copy(link, t('toast.linkCopied'));
+    await copy(inviteLink(origin, code, 'link'), t('toast.linkCopied'));
   }
 
   return (
@@ -60,7 +65,7 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
           </Button>
         </div>
       </div>
-      <QrCode value={link} label={t('lobby.qr', { code })} />
+      <QrCode value={inviteLink(origin, code, 'qr')} label={t('lobby.qr', { code })} />
     </section>
   );
 }

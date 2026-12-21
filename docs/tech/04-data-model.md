@@ -344,6 +344,25 @@ Append-only: no role can `update` or `delete`; only the write functions insert, 
 | `rematch.started` | votes, players |
 | `room.closed` | reason (`idle` or `expired`) |
 
+#### Analytics events ([ADR-0025](../adr/0025-answer-stats-and-analytics.md))
+
+The same table holds the analytics events, under ADR-0025's exact names (the dotted names above are the internal game log). Triggers on `rooms`, `room_players`, `games`, `answers` and `rematch_votes` write them, so each lands in the same transaction as what it records and the game functions are untouched (`supabase/migrations/20261221120000_analytics_events.sql`). An analytics failure logs a warning and never breaks a game.
+
+They add five columns: `user_id` (the anonymous user), `lang` (from the browser's `Accept-Language`), `country` (two letters, from Vercel's `x-vercel-ip-country`; the IP address is never stored), `mode` (`room` now; `daily` and `challenge` later) and `referral` (`link`, `qr` or `share`, from the invite link's `?via=`). The server passes them as request headers (`x-qc-lang`, `x-qc-country`, `x-qc-referral`) on its own secret-key client (`apps/web/src/server/analytics.ts`); the database checks their shape again and drops anything else. Events written outside the player's own request (a round closed by another phone) take the player's language and country from their own `room_created` or `room_joined`.
+
+| Event | When | Payload |
+|---|---|---|
+| `room_created` | a room opens | settings |
+| `room_joined` | a player other than the host joins (not a rejoin) | `late`, `newPlayer` |
+| `game_started` | at commit, once the game's players are in | seq, `rematch`, players, question count, categories, difficulty |
+| `question_answered` | an answer is scored as the round closes | `correct`, `tMs`, round, question id, difficulty, category |
+| `game_finished` | a game finishes | seq, players, question count, duration |
+| `rematch_voted` | a vote | none |
+
+`player_firsts` records each anonymous player's first game (when, which room, referral). It is deleted with the anonymous user, and is what makes the cohorts exact after the raw events are gone.
+
+A nightly job (`roll-up-analytics`, 03:10, before the 03:30 deletion) rolls each day into anonymous totals with no ids: `metrics_cohorts` (new players per day and how many came back on days 1, 7 and 30), `metrics_referrals_daily` (joins and new players by referral), `metrics_reach_daily` (players by country and by language; groups under 5 folded into `other`) and `metrics_answers_daily` (correct rate and median time by declared difficulty). The dashboard views live in the `metrics` schema, which the public API does not serve: `return_rates`, `new_players_per_game`, `reach_last_30_days` and `correct_rate_by_difficulty`.
+
 ### `metrics_daily`
 
 Anonymous data is deleted after 30 days (ADR-0006, ADR-0009), but the success metrics need longer trends. A nightly `pg_cron` job (SQL-only, ADR-0004) rolls the previous day into totals with no personal data:

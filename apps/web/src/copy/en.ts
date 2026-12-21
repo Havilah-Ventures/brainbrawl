@@ -49,7 +49,7 @@ export const en = {
     "Quiz Crown is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
   'privacy.keep.title': 'What we keep',
   'privacy.keep.body':
-    'Your nickname and avatar, your answers and scores, and when you played. We never ask for your real name, email, location or contacts, and our database never stores your IP address.',
+    "Your nickname and avatar, your answers and scores, and when you played. With each game we also note your browser's language, your country (two letters, worked out by Vercel from your connection) and whether you came from an invite link, a QR code or the share button. We never ask for your real name, email, exact location or contacts, and our database never stores your IP address.",
   'privacy.feedback.title': 'Your feedback',
   'privacy.feedback.body':
     'If you rate a game, we keep your rating and anything you type. Only the Quiz Crown team reads it. Please leave out real names and personal details.',
@@ -58,7 +58,7 @@ export const en = {
     'Players in your room see your nickname, avatar and score. A shared result card shows the same, nothing more.',
   'privacy.delete.title': 'How long we keep it',
   'privacy.delete.body':
-    'Rooms, games and feedback are deleted 30 days after the room was last used. After that we keep only daily totals, like how many games were played, with nothing that points to you.',
+    'Rooms, games, feedback and those notes are deleted 30 days after the room was last used. After that we keep only daily totals, like how many games were played, how many players came back the next day and how many played in each country, with nothing that points to you. Small groups are counted together, so nobody stands out.',
   'privacy.phone.title': 'On your phone',
   'privacy.phone.body':
     'Your phone keeps a sign-in token, your nickname and your avatar, so you can get back into a game. No ads and no tracking cookies.',

@@ -11,7 +11,7 @@ delete from public.rooms;
 delete from public.metrics_daily;
 
 select is(array(select jobname::text from cron.job order by jobname),
-  array['clear-rate-limits', 'close-idle-rooms', 'delete-old-data', 'roll-up-metrics'], 'The four jobs are scheduled');
+  array['clear-rate-limits', 'close-idle-rooms', 'delete-old-data', 'roll-up-analytics', 'roll-up-metrics'], 'The five jobs are scheduled');
 
 -- ── Idle rooms ───────────────────────────────────────────────────────────────
 select pg_temp.new_user() as u1 \gset
@@ -26,7 +26,7 @@ update public.rooms set last_activity_at = now() - interval '1 hour 59 minutes' 
 select is(internal.close_idle_rooms(), 1, 'Only a room idle for over 2 hours closes');
 select is((select status from public.rooms where id = :'idle_room'), 'closed', 'It is closed');
 select is((select status from public.games where id = :'idle_room'::uuid or id = :'idle_game'), 'abandoned', 'and its running game abandoned');
-select is((select array_agg(type order by id) from public.game_events where room_id = :'idle_room'),
+select is((select array_agg(type order by id) from public.game_events where room_id = :'idle_room' and type like '%.%'),
   array['game.abandoned', 'room.closed'], 'Both are logged');
 select is((select status from public.rooms where id = :'busy_room'), 'lobby', 'A room used recently stays open');
 

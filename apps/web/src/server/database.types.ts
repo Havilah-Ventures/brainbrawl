@@ -47,14 +47,14 @@ isOneToOne: false
                   ]
                 },"game_events": {
                   Row: {
-                    "created_at": string,"game_id": string | null,"id": number,"payload": NonNullable<Json>,"player_id": string | null,"room_id": string,"round_id": string | null,"state_version": number,"type": string
+                    "country": string | null,"created_at": string,"game_id": string | null,"id": number,"lang": string | null,"mode": string | null,"payload": NonNullable<Json>,"player_id": string | null,"referral": string | null,"room_id": string,"round_id": string | null,"state_version": number,"type": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"game_id"?: string | null,"id"?: never,"payload"?: NonNullable<Json>,"player_id"?: string | null,"room_id": string,"round_id"?: string | null,"state_version": number,"type": string
+                    "country"?: string | null,"created_at"?: string,"game_id"?: string | null,"id"?: never,"lang"?: string | null,"mode"?: string | null,"payload"?: NonNullable<Json>,"player_id"?: string | null,"referral"?: string | null,"room_id": string,"round_id"?: string | null,"state_version": number,"type": string,"user_id"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"game_id"?: string | null,"id"?: never,"payload"?: NonNullable<Json>,"player_id"?: string | null,"room_id"?: string,"round_id"?: string | null,"state_version"?: number,"type"?: string
+                    "country"?: string | null,"created_at"?: string,"game_id"?: string | null,"id"?: never,"lang"?: string | null,"mode"?: string | null,"payload"?: NonNullable<Json>,"player_id"?: string | null,"referral"?: string | null,"room_id"?: string,"round_id"?: string | null,"state_version"?: number,"type"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -155,6 +155,34 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"metrics_answers_daily": {
+                  Row: {
+                    "answered": number,"correct": number,"day": string,"difficulty": string,"median_ms": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered": number,"correct": number,"day": string,"difficulty": string,"median_ms"?: number | null
+                  }
+                  Update: {
+                    "answered"?: number,"correct"?: number,"day"?: string,"difficulty"?: string,"median_ms"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"metrics_cohorts": {
+                  Row: {
+                    "cohort_day": string,"day_n": number,"players": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cohort_day": string,"day_n": number,"players": number
+                  }
+                  Update: {
+                    "cohort_day"?: string,"day_n"?: number,"players"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"metrics_daily": {
                   Row: {
                     "day": string,"games_finished": number,"games_started": number,"median_game_s": number | null,"players_per_game": number | null,"players_total": number,"rematch_votes": number,"rematches_started": number,"returning_players": number,"rooms_created": number
@@ -168,6 +196,54 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"metrics_reach_daily": {
+                  Row: {
+                    "day": string,"dimension": string,"players": number,"value": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day": string,"dimension": string,"players": number,"value": string
+                  }
+                  Update: {
+                    "day"?: string,"dimension"?: string,"players"?: number,"value"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"metrics_referrals_daily": {
+                  Row: {
+                    "day": string,"joins": number,"new_players": number,"referral": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day": string,"joins": number,"new_players": number,"referral": string
+                  }
+                  Update: {
+                    "day"?: string,"joins"?: number,"new_players"?: number,"referral"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"player_firsts": {
+                  Row: {
+                    "first_at": string,"referral": string | null,"room_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "first_at"?: string,"referral"?: string | null,"room_id"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "first_at"?: string,"referral"?: string | null,"room_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "player_firsts_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"questions": {
                   Row: {

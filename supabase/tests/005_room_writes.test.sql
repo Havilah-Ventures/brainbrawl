@@ -100,11 +100,11 @@ select is(array[public.hit_rate_limit('test:' || :'u_sam', 2, 60), public.hit_ra
   array[false, false, true], 'The rate limiter allows the limit, then refuses');
 
 -- ── Events and versions ──────────────────────────────────────────────────────
-select is((select array_agg(type order by id) from public.game_events where room_id = :'room'),
+select is((select array_agg(type order by id) from public.game_events where room_id = :'room' and type like '%.%'),
   array['room.created', 'player.joined', 'player.joined', 'settings.changed', 'player.removed', 'host.changed',
         'player.joined', 'player.left', 'host.changed', 'player.rejoined'],
   'Every change is logged in order');
-select is((select array_agg(state_version order by id) from public.game_events where room_id = :'room'),
+select is((select array_agg(state_version order by id) from public.game_events where room_id = :'room' and type like '%.%'),
   array[1, 2, 3, 4, 5, 6, 7, 8, 8, 9]::bigint[],
   'each with the state version of its change (leaving and the host hand-over are one change)');
 select is((select state_version from public.rooms where id = :'room'), 9::bigint, 'and the room''s version counts the changes');
