@@ -81,3 +81,15 @@ export function siteBaseUrl(): URL {
     site.data ?? (vercel.success ? `https://${vercel.data}` : 'http://localhost:3000'),
   );
 }
+
+/**
+ * The public origin that every production request should be on (ADR-0029), or null outside
+ * production (Vercel previews and development keep their own addresses).
+ */
+export function canonicalOrigin(): string | null {
+  if (process.env.VERCEL_ENV !== 'production') return null;
+  const site = ClientEnv.shape.NEXT_PUBLIC_SITE_URL.safeParse(
+    process.env.NEXT_PUBLIC_SITE_URL === '' ? undefined : process.env.NEXT_PUBLIC_SITE_URL,
+  );
+  return site.success && site.data ? site.data : null;
+}
