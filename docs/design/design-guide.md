@@ -52,6 +52,36 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 
 ## 2. Logo
 
+### Quiz Crown (approved 2026-12-21; ships with the rename, ADR-0022)
+
+Files in [`assets/logo/quiz-crown/`](assets/logo/quiz-crown/):
+- `mark.svg`: the mark;
+- `lockup.svg`: mark plus wordmark;
+- `favicon.svg` and `favicon-32.png`;
+- `app-icon.svg`, plus `icon-180.png` (Apple touch icon) and `icon-192.png` / `icon-512.png` (web app manifest).
+
+- **Mark: the Classic Crown.**
+  - **The crown:** a five-point crown in crown gold (`#FFE29A` → gold-400 `#FFC53D` → `#F59E0B`), with a navy outline (navy-950) so it holds its shape on any background.
+  - **The purple gem** (`#C4B5FD` → purple-500 `#8B5CF6` → `#5B21B6`), cut as a diamond, echoes answer D's shape.
+  - **Two cyan sparks** on the band.
+  - **Why it works:** the crown is the prize and the verb ("win the crown"), and it reads in any language without a word.
+- **Favicon:** the mark without the sparks, cropped tight, so it stays crisp at 16–32 px.
+- **App icon:** the mark centred on a navy stage (a radial glow from navy-700 to navy-950). The platform applies its own corner mask, so the artwork is a full square.
+- **Lockup:**
+  - the mark, then the wordmark **Quiz Crown** in Unbounded 800, with "Quiz" in white (`#F5F7FF`) and "Crown" in gold-400;
+  - always written as two words.
+  - **Before shipping:** the wordmark in `lockup.svg` is live text and must be outlined to paths (tracked in the Phase A rename, B10).
+- **Clear space:** at least half the mark's height on every side. **Minimum size:** 16 px for the favicon, 24 px for the mark, 140 px wide for the lockup.
+- **Don't:**
+  - recolour the crown or the gem;
+  - add a second gem;
+  - tilt the crown;
+  - set the wordmark in any other font;
+  - write "QuizCrown" as one word.
+- Original artwork, drawn for this project ([ADR-0010](../adr/0010-visual-identity-and-assets.md)).
+
+### BrainBrawl (live until the rename)
+
 Files: [`assets/logo/mark.svg`](assets/logo/mark.svg) and [`assets/logo/lockup.svg`](assets/logo/lockup.svg).
 
 - **Mark:** an arena hexagon (purple to cyan ring) around a gold-to-orange bolt, standing for *think fast*. The hexagon echoes answer A and gives the brand a shape the app can repeat. It reads at 20 px (favicon) and works as the PWA icon on navy.
