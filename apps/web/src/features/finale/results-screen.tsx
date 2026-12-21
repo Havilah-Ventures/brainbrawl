@@ -1,5 +1,6 @@
 import type { CommandResult, GameSettings, RoomSnapshot } from '@quizcrown/contracts';
-import { Hand, LogOut, Settings2, Share2 } from 'lucide-react';
+import { Crown, Hand, LogOut, Settings2, Share2 } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Button } from '@/components/ui/button';
@@ -229,6 +230,16 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
           <p className="text-text-secondary text-center text-sm">
             {t('final.rematch.waiting', { host: host.nickname })}
           </p>
+        ) : null}
+
+        {/* Every room recruits (ADR-0028): a guest can host their own game in two taps. */}
+        {!isHost ? (
+          <Button asChild variant="secondary" block>
+            <Link href="/host?via=room">
+              <Crown aria-hidden="true" />
+              {t('final.hostOwn')}
+            </Link>
+          </Button>
         ) : null}
 
         <div className={card ? styles.pair : undefined}>

@@ -9,6 +9,7 @@ import { errorText } from '@/features/entry/error-text';
 import { pickAvatar } from '@/features/entry/pick-avatar';
 import { PlayerSetup, type PlayerChoice } from '@/features/entry/player-setup';
 import { loadProfile, saveLastRoom, saveProfile } from '@/features/entry/profile';
+import { referralFrom } from '@/lib/invite';
 import { ensureSignedIn } from '@/lib/supabase-browser';
 import { useMounted } from '@/lib/use-mounted';
 import type { SettingsOptions } from '@/server/ruleset';
@@ -36,10 +37,13 @@ function HostSteps({ options }: { options: SettingsOptions }) {
     setError(null);
     try {
       await ensureSignedIn();
+      // A guest arriving from a game's end screen (/host?via=room), read here so the page stays static.
+      const via = referralFrom(window.location.search);
       const created = await createRoomAction({
         settings,
         nickname: player.nickname,
         avatar: { kind: 'preset', presetId: player.avatar },
+        ...(via ? { via } : {}),
       });
       if (!created.ok) {
         setError(created.error);

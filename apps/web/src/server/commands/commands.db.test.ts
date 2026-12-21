@@ -667,6 +667,27 @@ describe('analytics events (ADR-0025)', () => {
     ]);
   });
 
+  it('records a room opened from a game’s end screen as recruited by a room', async () => {
+    const tracked = createClient<Database>(status.API_URL ?? '', status.SECRET_KEY ?? '', {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: fetchWithAnalytics },
+    });
+    const guest = { ...(await player()), db: tracked };
+    const created = await createRoom(guest, {
+      settings,
+      nickname: 'Sam',
+      avatar: avatar(AVATARS[1]),
+      via: 'room',
+    });
+    if (!created.ok) throw new Error(created.error);
+    const { data } = await db
+      .from('game_events')
+      .select('referral')
+      .eq('room_id', created.value.roomId)
+      .eq('type', 'room_created');
+    expect(data).toEqual([{ referral: 'room' }]);
+  });
+
   it('refuses a referral the link never carries', async () => {
     const { code } = await hostRoom();
     expect(

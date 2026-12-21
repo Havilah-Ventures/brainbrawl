@@ -303,6 +303,7 @@ export const en = {
   'final.rematch.start': 'Start rematch ({n} ready)',
   'final.rematch.settings': 'Change settings',
   'final.rematch.waiting': 'Waiting for {host} to start the rematch',
+  'final.hostOwn': 'Host your own game',
   'final.leave': 'Leave',
   'final.share': 'Share',
   'final.shareFailed': "Couldn't make the result card. Try again.",

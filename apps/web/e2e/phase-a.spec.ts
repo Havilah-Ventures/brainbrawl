@@ -5,8 +5,9 @@ import { answer, correctSlot } from './rounds';
 
 // Phase A playtest fixes on a 390 × 700 phone, with two players and 16-character nicknames
 // (docs/product/phase-a.md): no rank movement on the first standings (B3), award cards that
-// show the whole avatar and name (B2), a centred two-player podium (B5), and Rematch visible
-// without scrolling (B6). Set E2E_SHOTS to a folder to keep screenshots for a visual check (B4).
+// show the whole avatar and name (B2), a centred two-player podium (B5), Rematch visible
+// without scrolling (B6), and Host your own game for guests (ADR-0028). Set E2E_SHOTS to a
+// folder to keep screenshots for a visual check (B4).
 
 const QUESTIONS = 5;
 const PHONE = { width: 390, height: 700 };
@@ -112,6 +113,11 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
     });
     await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
   }
+  // Every room recruits (ADR-0028): a guest, never the host, can host their own game, in view.
+  await expect(guest.getByRole('link', { name: 'Host your own game' })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(host.getByRole('link', { name: 'Host your own game' })).toHaveCount(0);
   await shot(host, 'b6-results-host');
   await shot(guest, 'b6-results-guest');
 
@@ -125,6 +131,19 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
     .getByText('Yes', { exact: true })
     .click();
   await expect(guest.getByText('Thanks! That helps us make Quiz Crown better.')).toBeVisible();
+
+  // The guest hosts their own game: their name is remembered, and the room is recorded as
+  // recruited by a room (ADR-0025).
+  await guest.getByRole('link', { name: 'Host your own game' }).click();
+  await guest.waitForURL(/\/host\?via=room$/);
+  await expect(guest.getByLabel('Your name')).toHaveValue(GUEST);
+  await guest.getByRole('button', { name: 'Next', exact: true }).click();
+  await guest.getByRole('button', { name: 'Open the room' }).click();
+  await guest.waitForURL(/\/r\/[2-9A-Z]{6}$/);
+  const [created] = await sql<{ referral: string | null }[]>`
+    select e.referral from public.game_events e join public.rooms m on m.id = e.room_id
+    where m.code = ${guest.url().slice(-6)} and e.type = 'room_created'`;
+  expect(created?.referral).toBe('room');
 });
 
 // B1: an invite link previews as "Join my game" with its room code, and only a well-formed code

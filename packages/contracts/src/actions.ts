@@ -21,19 +21,21 @@ const RoomId = z.uuid();
 export const PeekRoomInput = z.strictObject({ code: RoomCodeInput });
 export type PeekRoomInput = z.infer<typeof PeekRoomInput>;
 
+/**
+ * How a player reached the game (ADR-0025, ADR-0028): the invite link, its QR code or the share
+ * sheet, or, for a new host, the end screen of a game they played (`room`). Carried in the link
+ * as `?via=`; absent when the code was typed.
+ */
+export const Referral = z.enum(['link', 'qr', 'share', 'room']);
+export type Referral = z.infer<typeof Referral>;
+
 export const CreateRoomInput = z.strictObject({
   settings: GameSettings,
   nickname: NicknameInput,
   avatar: Avatar,
+  via: Referral.optional(),
 });
 export type CreateRoomInput = z.infer<typeof CreateRoomInput>;
-
-/**
- * How a player reached the game (ADR-0025, ADR-0028): the invite link, its QR code or the share
- * sheet. Carried in the link as `?via=`; absent when the code was typed.
- */
-export const Referral = z.enum(['link', 'qr', 'share']);
-export type Referral = z.infer<typeof Referral>;
 
 export const JoinRoomInput = z.strictObject({
   code: RoomCodeInput,

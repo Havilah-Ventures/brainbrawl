@@ -213,14 +213,14 @@ isOneToOne: false
                   ]
                 },"metrics_referrals_daily": {
                   Row: {
-                    "day": string,"joins": number,"new_players": number,"referral": string
+                    "day": string,"joins": number,"new_hosts": number,"new_players": number,"referral": string,"rooms_created": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "day": string,"joins": number,"new_players": number,"referral": string
+                    "day": string,"joins": number,"new_hosts"?: number,"new_players": number,"referral": string,"rooms_created"?: number
                   }
                   Update: {
-                    "day"?: string,"joins"?: number,"new_players"?: number,"referral"?: string
+                    "day"?: string,"joins"?: number,"new_hosts"?: number,"new_players"?: number,"referral"?: string,"rooms_created"?: number
                   }
                   Relationships: [
                     
