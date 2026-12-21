@@ -68,10 +68,7 @@ describe('closeRound', () => {
   });
 
   it('records the previous rank from the second round on', () => {
-    const before = [
-      state('p1', { rank: 1, score: 1500 }),
-      state('p2', { rank: 2, score: 0 }),
-    ];
+    const before = [state('p1', { rank: 1, score: 1500 }), state('p2', { rank: 2, score: 0 })];
     const out = close({ players: before, roundNo: 2, answers: [at('p2', 2, 250)] });
     expect(out.players.map((p) => [p.playerId, p.rank, p.prevRank])).toEqual([
       ['p1', 1, 1],

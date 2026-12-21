@@ -108,6 +108,28 @@
   grid-column: 3;
   grid-row: 1;
 }
+/* B5: with fewer than three places the podium stays centred. Two places stand as a pair
+   (the lower one on the left, as on a three-step podium); one place stands alone. */
+.podium.pair {
+  grid-template-columns: 1fr 1.15fr;
+  width: 68%;
+  margin-inline: auto;
+}
+.pair .p2,
+.pair .p3 {
+  grid-column: 1;
+}
+.pair .p1 {
+  grid-column: 2;
+}
+.podium.solo {
+  grid-template-columns: 1fr;
+  width: 38%;
+  margin-inline: auto;
+}
+.solo .p1 {
+  grid-column: 1;
+}
 .faces {
   display: flex;
   justify-content: center;
@@ -242,16 +264,29 @@
   font: var(--bb-typography-caption);
   color: var(--bb-semantic-text-secondary);
 }
+.awardText {
+  min-width: 0;
+}
+/* B2: the avatar keeps its ring and the name wraps to two lines, ending in an ellipsis only
+   if it is longer still; nothing is clipped at 390 px with a 16-character nickname. */
 .awardWho {
   display: grid;
   justify-items: center;
-  gap: 2px;
-  max-width: 72px;
-  overflow: hidden;
+  gap: 4px;
+  width: 92px;
+  padding-top: 4px;
   font: var(--bb-typography-caption);
   font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-align: center;
+}
+.awardWhoName {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 /* Final results */
@@ -318,8 +353,6 @@ li.finalRow {
 .bottom {
   display: grid;
   gap: 10px;
-  margin-top: auto;
-  padding-top: 12px;
 }
 /* Share and Leave, side by side */
 .pair {
@@ -383,6 +416,18 @@ li.finalRow {
   padding: 12px 16px;
   font: var(--bb-typography-body);
   resize: vertical;
+}
+.addComment {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bb-semantic-text-secondary);
+  font: var(--bb-typography-caption);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }
 .private {
   color: var(--bb-semantic-text-muted);

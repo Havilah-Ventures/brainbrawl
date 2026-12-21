@@ -153,51 +153,7 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
         <p className="text-text-secondary text-center">{t('final.sitOut')}</p>
       )}
 
-      <h2 className={styles.sectionLabel} id="final-standings">
-        {t('final.standings')}
-      </h2>
-      <ol className={gameStyles.board} aria-labelledby="final-standings">
-        {shown.map((s) => {
-          const player = players.get(s.playerId);
-          if (!player) return null;
-          const you = s.playerId === meId;
-          return (
-            <li
-              key={s.playerId}
-              className={cn(
-                gameStyles.row,
-                styles.finalRow,
-                you && gameStyles.isYou,
-                s.rank === 1 && gameStyles.isFirst,
-              )}
-            >
-              <span className={gameStyles.rank}>{s.rank}</span>
-              <BrawlerAvatar id={player.avatar.presetId} size={40} you={you} decorative />
-              <span className={gameStyles.name}>
-                {you ? t('board.you', { name: player.nickname }) : player.nickname}
-              </span>
-              <span className={gameStyles.rowScore}>{formatPoints(s.score)}</span>
-            </li>
-          );
-        })}
-      </ol>
-      {standings.length > RESULTS_TOP ? (
-        <button
-          type="button"
-          className={styles.more}
-          aria-expanded={showAll}
-          onClick={() => {
-            setShowAll(!showAll);
-          }}
-        >
-          {showAll
-            ? t('final.showTop', { n: RESULTS_TOP })
-            : t('final.seeAll', { n: standings.length })}
-        </button>
-      ) : null}
-
-      {mine && game ? <FeedbackCard key={game.id} gameId={game.id} showToast={showToast} /> : null}
-
+      {/* B6 and ADR-0028: Rematch first, above the standings and the rating. */}
       <div className={styles.bottom}>
         <div className={styles.meter} role="status">
           {votes.length > 0 ? (
@@ -303,6 +259,51 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
           </Button>
         </div>
       </div>
+
+      <h2 className={styles.sectionLabel} id="final-standings">
+        {t('final.standings')}
+      </h2>
+      <ol className={gameStyles.board} aria-labelledby="final-standings">
+        {shown.map((s) => {
+          const player = players.get(s.playerId);
+          if (!player) return null;
+          const you = s.playerId === meId;
+          return (
+            <li
+              key={s.playerId}
+              className={cn(
+                gameStyles.row,
+                styles.finalRow,
+                you && gameStyles.isYou,
+                s.rank === 1 && gameStyles.isFirst,
+              )}
+            >
+              <span className={gameStyles.rank}>{s.rank}</span>
+              <BrawlerAvatar id={player.avatar.presetId} size={40} you={you} decorative />
+              <span className={gameStyles.name}>
+                {you ? t('board.you', { name: player.nickname }) : player.nickname}
+              </span>
+              <span className={gameStyles.rowScore}>{formatPoints(s.score)}</span>
+            </li>
+          );
+        })}
+      </ol>
+      {standings.length > RESULTS_TOP ? (
+        <button
+          type="button"
+          className={styles.more}
+          aria-expanded={showAll}
+          onClick={() => {
+            setShowAll(!showAll);
+          }}
+        >
+          {showAll
+            ? t('final.showTop', { n: RESULTS_TOP })
+            : t('final.seeAll', { n: standings.length })}
+        </button>
+      ) : null}
+
+      {mine && game ? <FeedbackCard key={game.id} gameId={game.id} showToast={showToast} /> : null}
 
       <ConfirmDialog
         open={leaving}

@@ -131,7 +131,10 @@ test('a host and two players play a whole game', async ({ browser }) => {
   expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1350]);
 
-  // Kim rates the game (Playtest 1): Send waits for both answers, then the card says thanks.
+  // Kim rates the game (Playtest 1) with a comment: once the comment is open, Send waits for
+  // both answers, then the card says thanks. (Without a comment, the two taps send it.)
+  await expect(kim.getByRole('button', { name: 'Send' })).toHaveCount(0);
+  await kim.getByRole('button', { name: 'Add a comment' }).click();
   const send = kim.getByRole('button', { name: 'Send' });
   await expect(send).toBeDisabled();
   await kim
