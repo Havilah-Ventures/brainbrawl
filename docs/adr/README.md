@@ -33,6 +33,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0025](0025-answer-stats-and-analytics.md) | World answer stats, calibrated difficulty and analytics | Proposed |
 | [0026](0026-content-standard.md) | The content standard | Proposed |
 | [0027](0027-translation-layer.md) | A translation layer from now on | Proposed |
+| [0028](0028-game-show-polish-and-sharing.md) | Game-show polish, share images, and every room recruits | Proposed |
 
 ## Template
 

@@ -52,7 +52,7 @@ Every feature serves at least one ([ADR-0023](adr/0023-daily-first-strategy.md))
 
 ## 3. Roadmap
 
-Four phases, two gates. The full table is in [ADR-0023](adr/0023-daily-first-strategy.md).
+Four phases, two gates. The full table is in [ADR-0023](adr/0023-daily-first-strategy.md). Every feature, its benchmark and its phase are listed in [`docs/product/feature-specs.md`](product/feature-specs.md); the Phase A bug list is in [`docs/product/phase-a.md`](product/phase-a.md).
 
 | Phase | Scope | Gate |
 |---|---|---|

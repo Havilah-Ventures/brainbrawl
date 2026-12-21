@@ -22,7 +22,8 @@ The best trivia brands are trusted because every answer is right and every wrong
 2. **Fair for the world.**
    - A General Knowledge set or a Daily must be answerable by a curious person from any country.
    - Regional questions are tagged with their regions. In a mixed set, **no more than 1 in 10 questions** may come from any one country or region; the selector enforces this.
-   - Regional packs, clearly named, can go deeper.
+   - **Across the bank,** no single country may exceed **about 2% of a category**. No region may exceed its fair share: a world region's questions should roughly follow the share of the world's people and its global cultural footprint, never one region by default.
+   - **Questions only one country would know** (its states, senators, national holidays, currency trivia) go into **opt-in regional packs** that a host chooses by name. They're never served in mixed play.
 3. **Good distractors.** All four options must be plausible to someone who doesn't know the answer. No joke options in Medium or Hard; at most one light-hearted option in Easy, and never one that gives the answer away.
 4. **One clear answer.** No trick wording, no "it depends".
 5. **An explanation.** One line on the reveal, plus a **deeper fact** of 2–4 sentences with an optional source link. The deeper fact is required for Daily questions.
@@ -47,9 +48,18 @@ Adds to what we store today (text, options, correct index, explanation, source U
 - **Measured stats check the rest:** giveaway distractors and miscalibrated questions are flagged automatically ([ADR-0025](0025-answer-stats-and-analytics.md)).
 
 ### An audit of today's bank
+A keyword count on 2026-12-21 found the bank leaning on one country and one continent:
+- Nigeria appears in 73 of 1,303 questions, almost as often as the USA (84) and the UK (78), and more than India (56) or China (44).
+- Brazil appears in 23 and Indonesia in 8.
+- Africa's share is 33% of Civics, 35% of Geography and 24% of History.
+
 All 1,303 questions get one audit pass in Phase A–B:
 - **Distractors:** replace any that give the answer away, starting with Easy, the problem the review found.
-- **Regions:** tag every question, and rebalance General Knowledge.
+- **Regions:** tag every question.
+  - Move single-country trivia into regional packs.
+  - Write replacements from under-represented regions so no category shrinks: Latin America, South and South-East Asia, East Asia, the Middle East, Oceania, Central and Eastern Europe, the Caribbean and Indigenous peoples.
+  - Civics leans toward world institutions (UN, EU, ASEAN, Mercosur, African Union).
+  - `seed:build` fails if a cap is broken, so the skew can't creep back.
 - **Positions:** fix the answer-position balance.
 - **Deeper facts:** add them, starting with the questions most likely to be used in the Daily.
 

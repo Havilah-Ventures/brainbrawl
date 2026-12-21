@@ -14,11 +14,46 @@ This is not an ordinary project. Quiz Crown is built to become a world-class gam
 Every feature serves at least one pillar: **Daily habit**, **Instant party**, **Curiosity**, **Fair for the world**, **Crown-worthy polish**.
 Never build: cash prizes or wagering; pay-to-win (money never buys points, answers, time or rank); mandatory player accounts; collection of players' personal data.
 
+### A global audience
+Quiz Crown is for anyone, of any age, in any country, and in more languages over time. **Never design, write or pick content for one country by default.**
+- The question bank is being rebalanced: Nigeria and Africa are over-represented today (ADR-0026).
+- No country above about 2% of a category; at most 1 in 10 questions from one region in any mixed set or Daily.
+- Single-country trivia goes into opt-in regional packs.
+
 ### Brand (ADR-0022)
 - Write **Quiz Crown**: two words, both capitalised. Never "QuizCrown", "Quizcrown" or "QUIZ CROWN" in running text.
 - Voice: warm, quick, a little playful, never mocking. A wrong answer is "Not this time", never "Wrong!". Plain words that translate.
 - Colours and type come from `docs/design/tokens.json` and the design guide, not from colour values in notes. No emoji in the interface; icons are our own inline SVG.
 - The rename lands in Phase A, after the trademark checks. Until then, the live UI still says BrainBrawl.
+
+## What's live, and what to protect
+
+Routes:
+- `/`: create or join;
+- `/host`: host name and avatar, then settings;
+- `/join`, `/join/[code]`: a player enters a 6-character code, name and avatar;
+- `/r/[code]`: lobby, questions, reveal, standings, podium, awards, results;
+- `/how-to-play`, `/privacy`.
+
+Rules today:
+- 2–30 players, a room code plus QR, late joiners enter at the next question;
+- 11 categories; Easy, Mixed or Hard; 5, 10, 15 or 20 questions; 10, 15, 20 or 30 seconds; the family-friendly filter;
+- sound styles: classic, arcade, soft;
+- `classic@v1` points: 1,000 for correct, up to 500 for speed, up to 500 for a streak; points are never lost;
+- the reveal fires as soon as everyone has answered, with a points breakdown and an explanation;
+- awards: Brainiac, Speed Demon, Comeback King, Unlucky Genius; a rematch vote at the end.
+
+**Strengths to protect; never regress them:**
+- joining with no sign-up, and the fast pace;
+- explanations and the points breakdown, awards, taken avatars locking;
+- keys 1–4 answer A–D;
+- answer shapes: A hexagon, B star, C circle, D diamond;
+- no console errors; the home page at about 32 KB.
+
+**Visual references:**
+- The design guide is the source for screens and tokens.
+- The four approved Daily mockups (Home, Question, Reveal and Go deeper, Result) are the reference for Phase B. They're kept locally in `change-of-plan/daily-loop.jpg` until they're redrawn into the design guide.
+- Their player counts, percentages and ranks are samples; real values come from ADR-0025.
 
 ## Current status
 
@@ -44,6 +79,9 @@ Update this section as phases complete.
 
 | Need | File |
 |---|---|
+| Quiz Crown direction, phases, gates | `docs/adr/0023-daily-first-strategy.md` |
+| Every feature, benchmark and phase | `docs/product/feature-specs.md` |
+| Phase A bugs and polish (B1–B10) | `docs/product/phase-a.md` |
 | Direction, phases, scope, principles | `docs/strategy.md` |
 | Binding decisions | `docs/adr/` (index in `docs/adr/README.md`) |
 | Approved screens, tokens, copy keys | `docs/design/design-guide.md` |
@@ -65,6 +103,13 @@ Accepted ADRs are binding. If a task conflicts with one, stop and say so. To cha
 - **Family safety:** players are guests with no email, whatever their age (adults may opt in to the mailing list, kept apart from play, ADR-0019); only hosts have accounts, from 13 or the country's higher age of digital consent, and hosts under 18 can't turn off family-friendly (ADR-0009, ADR-0015). Nickname filtering; no uploads, profiles or chat in the MVP.
 - **Answer stats are anonymous:** only rounded rates from 50 answers are shown; raw events are deleted after 30 days, aggregates hold no ids (ADR-0025). The Daily is one scored attempt per player, answer keys never reach the phone before lock-in, and the streak lives on the server (ADR-0024).
 - **Content standard:** every public question passes the eight rules of ADR-0026 (correct and sourced, fair for the world, plausible distractors, one clear answer, explanation, family filter, care with sensitive topics, balanced answer positions).
+- **Monetisation rules (ADR-0023, ADR-0028):**
+  - money never buys points, answers, time or rank;
+  - no ads during a question, a reveal or the podium; ads are contextual only, after legal review;
+  - sponsored content is always labelled;
+  - a paywall never blocks joining a friend's room;
+  - invite rewards are streak freezes or cosmetics, never cash;
+  - power-ups are earned, never sold.
 - **Original assets only.** Never ship or imitate the reference images or their branding (ADR-0010).
 - **Cost:** $40/month total, Claude Pro included. **Ask before adding any paid service, plan upgrade or usage-billed feature** (ADR-0011).
 
@@ -83,6 +128,14 @@ Planned packages (`ai`, `ui`, `mobile`, `room-server`) are created only when the
 6. Tests added or updated (engine rules first), no console errors, `pnpm check` passes.
 7. Content passes the standard (ADR-0026). `/privacy` is updated whenever data collection changes.
 
+## Growth built into the product (ADR-0028)
+
+- Every room recruits: the end screen shows Rematch first, then "Host your own game" and today's Daily for guests.
+- Every Daily result is shareable, and every round can become a challenge link.
+- Shared invites carry a per-room preview image.
+- Referral source is recorded, so new players per game and per share are measured.
+- Feature specs, their benchmarks and phases: `docs/product/feature-specs.md`. The Phase A bug list (B1–B10): `docs/product/phase-a.md`.
+
 ## Planned layout (ADR-0002)
 
 ```
@@ -100,7 +153,12 @@ docs/                    Strategy, ADRs, design
 - Engine and scoring tests come **before** UI integration. Multiplayer flows are covered by a Playwright test with a host and at least two players.
 - Git: never commit to `main` directly. Use feature branches, small PRs, and Conventional Commit messages. Commit or push only when asked.
 - Schema changes go through new migration files only, never the Supabase dashboard. Regenerate types after migrations.
-- Keep UI copy in centralized modules rather than scattered string literals.
+- **Confirm before assuming:** read the existing code for the stack, realtime layer and data store before proposing changes. Ask the owner before replacing any of them.
+- Keep UI copy in centralized modules rather than scattered string literals; new copy goes through `t()` (ADR-0027).
+- **Feature flags** for the Daily, TV mode, Pro and new languages, so they roll out gradually (a paid flag service is asked for first).
+- **Measure bundle size on every PR,** against a budget per route; test on a mid-range Android over slow 4G.
+- **Feedback forms remind people to leave out personal details.** Keep `/privacy` accurate whenever data collection changes; comply with GDPR and children's privacy law.
+- **Tests:** unit tests for scoring, streaks, Daily scheduling and time-zone rollover; end-to-end tests for host → join → play → results, the Daily flow and share links.
 - Accessibility basics: semantic HTML, visible focus, contrast, and respect for reduced-motion settings. Answers are never signalled by colour alone.
 
 ## Commands
