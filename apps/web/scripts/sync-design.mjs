@@ -2,9 +2,11 @@
 // Run with `pnpm design:sync`; CI fails if the output differs from what is committed.
 //
 //   docs/design/mockups/tokens.css        → apps/web/src/styles/tokens.css      (CSS variables)
-//   docs/design/assets/avatars/*.svg      → apps/web/public/avatars/            (the 24 Brawlers)
+//   docs/design/assets/avatars/*.svg      → apps/web/public/avatars/            (the 36 avatars)
 //   docs/design/assets/avatars/manifest   → packages/contracts/src/avatars.ts   (ids for validation)
-//   docs/design/assets/logo/mark.svg      → apps/web/src/app/icon.svg + public/brand/mark.svg
+//   docs/design/assets/logo/favicon.svg   → apps/web/src/app/icon.svg               (browser tab)
+//   docs/design/assets/logo/icon-180.png  → apps/web/src/app/apple-icon.png         (iOS home screen)
+//   docs/design/assets/logo/mark.svg, icon-192.png, icon-512.png → apps/web/public/brand/
 //   docs/design/assets/answer-shapes.svg  → apps/web/public/brand/answer-shapes.svg
 //
 // tokens.css is itself generated from tokens.json by docs/design/scripts/build-css.mjs.
@@ -59,14 +61,18 @@ export const BRAWLER_IDS = [${brawlers.map((b) => `'${b.id}'`).join(', ')}] as c
 
 // Brand
 mkdirSync(join(web, 'public', 'brand'), { recursive: true });
-copyFileSync(join(design, 'assets', 'logo', 'mark.svg'), join(web, 'src', 'app', 'icon.svg'));
-copyFileSync(join(design, 'assets', 'logo', 'mark.svg'), join(web, 'public', 'brand', 'mark.svg'));
+const logo = join(design, 'assets', 'logo');
+copyFileSync(join(logo, 'favicon.svg'), join(web, 'src', 'app', 'icon.svg'));
+copyFileSync(join(logo, 'icon-180.png'), join(web, 'src', 'app', 'apple-icon.png'));
+for (const file of ['mark.svg', 'icon-192.png', 'icon-512.png']) {
+  copyFileSync(join(logo, file), join(web, 'public', 'brand', file));
+}
 copyFileSync(
   join(design, 'assets', 'answer-shapes.svg'),
   join(web, 'public', 'brand', 'answer-shapes.svg'),
 );
 
-console.log(`Synced tokens, ${brawlers.length} Brawlers and brand assets.`);
+console.log(`Synced tokens, ${brawlers.length} avatars and brand assets.`);
 
 function write(path, content) {
   mkdirSync(dirname(path), { recursive: true });

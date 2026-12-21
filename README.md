@@ -1,36 +1,34 @@
 <p align="center">
-  <img src="docs/design/assets/logo/mark.svg" width="96" height="96" alt="BrainBrawl logo">
+  <img src="docs/design/assets/logo/mark.svg" width="96" height="96" alt="Quiz Crown logo: a gold crown with a purple gem">
 </p>
 
-<h1 align="center">BrainBrawl</h1>
+<h1 align="center">Quiz Crown</h1>
 
-<p align="center"><strong>Think Fast. Play Smart. Beat Your People.</strong></p>
+<p align="center"><strong>Know more. Win the crown.</strong></p>
 
-BrainBrawl is a multiplayer trivia party game for families and friends. One person opens a room and shares a six-character code. Everyone joins from their own phone, with no install and no account, and plays a fast, timed, game-show-style match.
+Quiz Crown is the daily trivia game the whole world plays, and the party game your friends join in ten seconds. One person opens a room and shares a six-character code; up to 30 people join from their own phones, with no install and no account, and play a fast, timed, game-show-style match. Next comes the Daily: the same seven questions for everyone on Earth, every day.
 
-> "I'm bored. Let's start a BrainBrawl. Everybody grab your phone."
+Quiz Crown was called BrainBrawl until December 2026 ([ADR-0022](docs/adr/0022-rename-to-quiz-crown.md)). The repository and the internal package names keep the old name.
 
 ## Status
 
-**Phase 1 in progress.** The game isn't playable yet.
+**Phase A of the Daily-first roadmap** ([ADR-0023](docs/adr/0023-daily-first-strategy.md)). The party game is live for Playtest 1.
 
 | Stage | State |
 |---|---|
-| Strategy and architecture decisions | Approved |
-| Design guide and mockups | Approved |
-| Technical plan | Approved |
-| Phase 0: foundation (repo skeleton, CI, design system, scoring engine, local database) | Done |
-| Phase 1: Classic Brawl, the first playable game | In progress: engine, database and rooms (create, join, live lobby) done; the game loop is next |
+| Strategy, architecture, design guide, technical plan | Approved |
+| Phase 0: foundation (repo, CI, design system, scoring engine, database) | Done |
+| The party game (formerly "Classic Brawl"): rooms of 2–30, 36 avatars, 11 categories, 1,303 questions | Live, Playtest 1 |
+| Phase A: playtest fixes, rename to Quiz Crown, mailing list, analytics | In progress |
+| Phase B: the Daily and world answer stats | Next |
 
 ## How a game works
 
 1. **Host** picks categories, difficulty, number of questions and time per question, then opens a room.
-2. **Players** join with the code or a QR scan, choose a nickname and one of 24 Brawler avatars, and wait in the lobby.
+2. **Players** join with the code or a QR scan, choose a nickname and one of 36 avatars, and wait in the lobby.
 3. **Each question** gives everyone the same countdown. Answers lock in and the server scores them: points for being right, a bonus for speed and a bonus for streaks.
 4. **After each question** comes the reveal and a live leaderboard.
 5. **At the end** there is a podium, awards (Brainiac, Speed Demon, Comeback King, Unlucky Genius), a shareable result card and a vote for a rematch.
-
-Phase 1 supports 2–12 players, 424 curated questions in 8 categories (at least 50 in each).
 
 ## Documentation
 
@@ -48,7 +46,7 @@ Phase 1 supports 2–12 players, 424 curated questions in 8 categories (at least
 | Layer | Choice |
 |---|---|
 | App | Next.js (App Router), React, TypeScript (strict), installable as a PWA |
-| UI | Tailwind CSS and shadcn/ui, styled from the BrainBrawl design tokens |
+| UI | Tailwind CSS and shadcn/ui, styled from the Quiz Crown design tokens |
 | Backend | Supabase: Postgres with row-level security, Realtime, anonymous sign-in |
 | Game rules | A pure TypeScript engine package with its own tests |
 | Validation | Zod schemas shared by browser and server |
@@ -64,7 +62,7 @@ Details and reasons are in [ADR-0003](docs/adr/0003-technology-stack.md) and the
 - **Rules live in one place.** Scoring, streaks and awards exist only in the game engine.
 - **Safe for families.** Guests only, filtered nicknames, minimal data, no chat, no uploads, no public profiles.
 - **No AI during play.** Questions are prepared and reviewed by a human in advance.
-- **Original art only.** Every logo, avatar and illustration is made for BrainBrawl.
+- **Original art only.** Every logo, avatar and illustration is made for Quiz Crown.
 
 ## Repository layout
 
@@ -102,4 +100,4 @@ To run the web app, copy `apps/web/.env.example` to `apps/web/.env.local` and fi
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved. The code and the BrainBrawl name, logo and artwork may not be reused without permission.
+No licence has been chosen yet, so all rights are reserved. The code and the Quiz Crown name, logo and artwork may not be reused without permission.

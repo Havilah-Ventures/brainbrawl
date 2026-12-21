@@ -25,7 +25,7 @@
     // `postgres` are reachable through the Data API roles (`anon`, `authenticated`, `service_role`)
     // without explicit GRANTs, matching the cloud default. Set to `false` to require explicit GRANTs
     // instead. Left unset, a fresh project falls back to `true`.
-    // BrainBrawl: never. Players get no table privileges; the first migration also revokes them (docs/tech/06).
+    // Quiz Crown: never. Players get no table privileges; the first migration also revokes them (docs/tech/06).
     "auto_expose_new_tables": false,
 
     "tls": {
@@ -131,7 +131,7 @@
     // "sender_name": "Admin",
   },
 
-  // BrainBrawl: no uploads in the MVP (ADR-0009).
+  // Quiz Crown: no uploads in the MVP (ADR-0009).
   "storage": {
     "enabled": false,
     // The maximum file size allowed (e.g. "5MB", "500KB").
@@ -207,7 +207,7 @@
     // Allow/disallow new user signups to your project. Existing users can still sign in.
     "enable_signup": true,
     // Allow/disallow anonymous sign-ins to your project.
-    // BrainBrawl: every player is an anonymous user (ADR-0006).
+    // Quiz Crown: every player is an anonymous user (ADR-0006).
     "enable_anonymous_sign_ins": true,
     // Allow/disallow testing manual linking of accounts
     "enable_manual_linking": false,
@@ -235,7 +235,7 @@
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
       "sms_sent": 30,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
-      "anonymous_users": 100, // BrainBrawl: a 30-player room on one Wi-Fi (ADR-0018)
+      "anonymous_users": 100, // Quiz Crown: a 30-player room on one Wi-Fi (ADR-0018)
       // Number of sessions that can be refreshed in a 5 minute interval per IP address.
       "token_refresh": 150,
       // Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
@@ -256,7 +256,7 @@
     "email": {
       // Allow/disallow the email provider. When false, users can't sign up or sign in with email.
       // To block new signups only, set enable_signup = false under [auth] instead.
-      // BrainBrawl: guests only in Phase 1; accounts come later (ADR-0006, ADR-0009).
+      // Quiz Crown: guests only in Phase 1; accounts come later (ADR-0006, ADR-0009).
       "enabled": false,
       // If enabled, a user will be required to confirm any email change on both the old, and new email
       // addresses. If disabled, only the new email is required to confirm.
@@ -453,7 +453,7 @@
     },
   },
 
-  // BrainBrawl: no edge functions; server code runs in Next.js (ADR-0002).
+  // Quiz Crown: no edge functions; server code runs in Next.js (ADR-0002).
   "edge_runtime": {
     "enabled": false,
     // Supported request policies: `oneshot`, `per_worker`.
@@ -470,7 +470,7 @@
     // },
   },
 
-  // BrainBrawl: log analytics off locally (heavy, and unused).
+  // Quiz Crown: log analytics off locally (heavy, and unused).
   "analytics": {
     "enabled": false,
     "port": 54327,

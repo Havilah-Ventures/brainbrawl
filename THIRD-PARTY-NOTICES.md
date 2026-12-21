@@ -1,6 +1,6 @@
 # Third-party notices
 
-BrainBrawl includes the following third-party material in its source. npm dependencies carry their own licences in `node_modules` and are not listed here.
+Quiz Crown includes the following third-party material in its source. npm dependencies carry their own licences in `node_modules` and are not listed here.
 
 ## List of Dirty, Naughty, Obscene, and Otherwise Bad Words
 
@@ -8,3 +8,9 @@ BrainBrawl includes the following third-party material in its source. npm depend
 - **Source:** the English list from <https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words>, by Shutterstock and contributors.
 - **Licence:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 - **Changes:** two entries are left out, because names cannot contain their characters: an emoji and "s&m". Our own additions, the words matched only as whole words, and the phrases we ignore are kept separately in `apps/web/src/server/nickname/additions.ts`.
+
+## Unbounded (font)
+
+- **Used for:** the link-preview image (`apps/web/assets/fonts/unbounded-latin-800-normal.woff`, the Latin subset of the 800 weight). The pages load the same font through `next/font`, served from our own domain.
+- **Source:** <https://github.com/googlefonts/unbounded>, via the Fontsource package `@fontsource/unbounded`. Copyright 2022 The Unbounded Project Authors.
+- **Licence:** [SIL Open Font License 1.1](https://openfontlicense.org/). Unchanged.

@@ -45,7 +45,7 @@ test('a host and two players gather; the host removes one, the other leaves', as
     await expect(players(page)).toHaveText('Players 3 / 30');
     await expect(page.getByRole('listitem').filter({ hasText: 'Kim' })).toBeVisible();
   }
-  await expect(host.getByRole('button', { name: 'Start brawl' })).toBeVisible();
+  await expect(host.getByRole('button', { name: 'Start game' })).toBeVisible();
 
   // The host removes Kim, behind a confirm.
   await host.getByRole('button', { name: 'Remove Kim' }).click();

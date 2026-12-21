@@ -65,3 +65,15 @@ export function serverEnv(): ServerEnv {
   server ??= parse(ServerEnv, process.env, 'server');
   return server;
 }
+
+/**
+ * The absolute base for link-preview URLs (og:image): the permanent public address in production,
+ * the deployment's own address on a Vercel preview (Vercel sets VERCEL_URL), localhost otherwise.
+ */
+export function siteBaseUrl(): URL {
+  const vercel = z.string().min(1).safeParse(process.env.VERCEL_URL);
+  return new URL(
+    clientEnv().NEXT_PUBLIC_SITE_URL ??
+      (vercel.success ? `https://${vercel.data}` : 'http://localhost:3000'),
+  );
+}

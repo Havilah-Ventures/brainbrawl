@@ -1,4 +1,5 @@
 import type { BrawlerId } from '@brainbrawl/contracts';
+import { t } from '@/copy';
 import type { ShareCardContent } from '@/room/share-card';
 
 // Draws the share card (design guide §13; mockup flow-finale "13 · Share card", here at 3×) as a
@@ -137,19 +138,20 @@ export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
   glow(ctx, CARD_WIDTH / 2, 0, 860, alpha(p.brand, 0.4));
   glow(ctx, CARD_WIDTH / 2, CARD_HEIGHT, 760, alpha(p.electric, 0.27));
 
-  // Logo: the mark and the wordmark, BRAIN in white and BRAWL in gold.
+  // Logo: the crown mark and the wordmark, "Quiz" in white and "Crown" in gold (design guide §2).
   ctx.drawImage(mark, PAD_X, 78, 99, 99);
   ctx.textBaseline = 'alphabetic';
   ctx.font = `800 46px ${p.display}`;
   spacing(ctx, 0);
   ctx.fillStyle = p.text;
-  ctx.fillText('BRAIN', PAD_X + 124, 146);
-  const brainWidth = ctx.measureText('BRAIN').width;
+  const quiz = `${t('logo.quiz')} `;
+  ctx.fillText(quiz, PAD_X + 124, 146);
+  const quizWidth = ctx.measureText(quiz).width;
   const gold = ctx.createLinearGradient(0, 110, 0, 150);
   gold.addColorStop(0, '#FFD873');
   gold.addColorStop(1, p.highlight);
   ctx.fillStyle = gold;
-  ctx.fillText('BRAWL', PAD_X + 124 + brainWidth, 146);
+  ctx.fillText(t('logo.crown'), PAD_X + 124 + quizWidth, 146);
 
   // Champion: Brawler with the crown, then the label, name(s) and points.
   const avatarSize = 252;

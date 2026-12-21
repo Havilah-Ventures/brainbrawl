@@ -97,8 +97,8 @@ describe('shareCardContent', () => {
       full: '10 questions · General Knowledge, Music, Geography',
       short: '10 questions · 3 categories',
     });
-    expect(card?.tagline).toBe('BEAT YOUR PEOPLE.');
-    expect(card?.fileName).toBe('brainbrawl-results.png');
+    expect(card?.tagline).toBe('KNOW MORE. WIN THE CROWN.');
+    expect(card?.fileName).toBe('quiz-crown-results.png');
   });
 
   it("adds the sharer's own row after the top 4 when they placed lower", () => {

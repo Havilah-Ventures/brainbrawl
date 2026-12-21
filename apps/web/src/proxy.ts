@@ -34,6 +34,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Pages and server actions; not static files, images or the manifest.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|avatars/|brand/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|opengraph-image|manifest.webmanifest|avatars/|brand/|fonts/).*)',
   ],
 };
