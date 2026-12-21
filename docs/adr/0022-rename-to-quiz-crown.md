@@ -1,6 +1,6 @@
 # ADR-0022: Rename to Quiz Crown
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Changes: the product name and voice in [`docs/strategy.md`](../strategy.md) and the design guide. The lockup in [ADR-0010](0010-visual-identity-and-assets.md) (BRAIN in white, BRAWL in gold) gets a new crown mark. Everything else in ADR-0010 stands: original assets only.
 

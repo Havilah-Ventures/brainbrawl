@@ -1,6 +1,6 @@
 # ADR-0027: A translation layer from now on
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Context

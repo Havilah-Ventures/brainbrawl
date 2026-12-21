@@ -787,7 +787,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "hi-0056",
@@ -801,7 +802,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "hi-0057",
@@ -857,7 +859,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "hi-0061",
@@ -988,7 +991,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "hi-0070",
@@ -1016,7 +1020,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "hi-0072",
@@ -1873,6 +1878,76 @@
     "source": {
       "url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh",
       "quote": "On his return to Vietnam in 1941, Hồ founded and led the Việt Minh independence movement against the Japanese occupation of Vietnam, and in 1945 led the August Revolution against the Vietnamese monarchy and proclaimed the independence of the Democratic Republic of Vietnam."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0132",
+    "text": "The Khmer Empire built which famous temple complex in Cambodia?",
+    "options": ["Borobudur", "Bagan", "Angkor Wat", "Ayutthaya"],
+    "correct": 2,
+    "explanation": "It is the largest religious monument in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Angkor_Wat",
+      "quote": "Located on a site measuring 162.6 hectares (1.6 km2; 401.8 acres) within the medieval capital of Angkor, it was constructed between 1113 and 1150 CE during the reign of the Khmer king Suryavarman II as a Hindu temple dedicated to Vishnu."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0133",
+    "text": "Which Polish trade union, led by Lech Wałęsa, helped bring an end to communist rule?",
+    "options": ["Solidarity", "Unity", "Freedom", "Workers' Voice"],
+    "correct": 0,
+    "explanation": "It was founded at the Gdańsk shipyard in 1980.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Solidarity_(Polish_trade_union)",
+      "quote": "Solidarity (Polish: „Solidarność”, pronounced [sɔliˈdarnɔɕt͡ɕ] ), full name Independent Self-Governing Trade Union \"Solidarity\" (Niezależny Samorządny Związek Zawodowy „Solidarność” [ɲɛzaˈlɛʐnɨ samɔˈʐɔndnɨ ˈzvjɔ̃zɛɡ zavɔˈdɔvɨ sɔliˈdarnɔɕt͡ɕ], abbreviated NSZZ „Solidarność”), is a Polish trade union founded in August 1980 at the Lenin Shipyard in Gdańsk, Poland."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0134",
+    "text": "The Majapahit Empire, a great sea power of South-East Asia, was based on which island?",
+    "options": ["Sumatra", "Borneo", "Java", "Luzon"],
+    "correct": 2,
+    "explanation": "It flourished in the 1300s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Majapahit",
+      "quote": "Majapahit (Javanese: ꦩꦗꦥꦲꦶꦠ꧀, romanized: Måjåpahit; Javanese pronunciation: [mɔd͡ʒɔpaɪt] (eastern and central dialect) or [mad͡ʒapaɪt] (western dialect)), also known as Wilwatikta (Javanese: ꦮꦶꦭ꧀ꦮꦠꦶꦏ꧀ꦠ; Javanese pronunciation: [wɪlwatɪkta], Sanskrit: विल्वतिक्त, romanized: vilvatikta), was a Javanese Hindu-Buddhist thalassocratic empire in Southeast Asia based on the island of Java (in modern-day Indonesia)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0135",
+    "text": "Which Korean dynasty ruled for more than 500 years, from 1392 to 1897?",
+    "options": ["Goryeo", "Joseon", "Silla", "Baekje"],
+    "correct": 1,
+    "explanation": "Its capital was Hanseong, today's Seoul.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Joseon",
+      "quote": "It was founded by Taejo of Joseon in 1392 and replaced by the Korean Empire in 1897."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "hi-0136",
+    "text": "The Meiji Restoration of 1868 returned power in Japan to whom?",
+    "options": ["The emperor", "The shogun", "The samurai", "An elected parliament"],
+    "correct": 0,
+    "explanation": "It ended more than 250 years of rule by the Tokugawa shoguns.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Meiji_Restoration",
+      "quote": "The Meiji Restoration (明治維新, Meiji Ishin; also translated as the Meiji Reformation]), referred to at the time as the Honorable Restoration (御維新／御一新, Goi(s)shin), restored the Emperor of Japan's executive power in Japan in 1868 under Emperor Meiji and led to the Westernisation of Japan."
     },
     "difficulty": "medium",
     "ageRating": "all",

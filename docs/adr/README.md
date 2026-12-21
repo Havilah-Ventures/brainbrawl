@@ -27,13 +27,13 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0019](0019-tester-mailing-list.md) | An opt-in mailing list for adults, kept apart from play | Accepted |
 | [0020](0020-solo-mode.md) | Solo mode | Superseded by [0024](0024-daily-challenge.md) |
 | [0021](0021-crews.md) | Crews: groups that keep their scores between games | Accepted |
-| [0022](0022-rename-to-quiz-crown.md) | Rename to Quiz Crown | Proposed |
-| [0023](0023-daily-first-strategy.md) | Daily-first strategy: a habit, a party, and curiosity | Proposed |
-| [0024](0024-daily-challenge.md) | The Daily challenge | Proposed |
-| [0025](0025-answer-stats-and-analytics.md) | World answer stats, calibrated difficulty and analytics | Proposed |
-| [0026](0026-content-standard.md) | The content standard | Proposed |
-| [0027](0027-translation-layer.md) | A translation layer from now on | Proposed |
-| [0028](0028-game-show-polish-and-sharing.md) | Game-show polish, share images, and every room recruits | Proposed |
+| [0022](0022-rename-to-quiz-crown.md) | Rename to Quiz Crown | Accepted |
+| [0023](0023-daily-first-strategy.md) | Daily-first strategy: a habit, a party, and curiosity | Accepted |
+| [0024](0024-daily-challenge.md) | The Daily challenge | Accepted |
+| [0025](0025-answer-stats-and-analytics.md) | World answer stats, calibrated difficulty and analytics | Accepted |
+| [0026](0026-content-standard.md) | The content standard | Accepted |
+| [0027](0027-translation-layer.md) | A translation layer from now on | Accepted |
+| [0028](0028-game-show-polish-and-sharing.md) | Game-show polish, share images, and every room recruits | Accepted |
 
 ## Template
 

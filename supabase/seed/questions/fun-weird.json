@@ -972,7 +972,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "fw-0066",
@@ -1755,6 +1756,20 @@
     "source": {
       "url": "https://en.wikipedia.org/wiki/Observance_of_Christmas_by_country",
       "quote": "A successful advertising campaign in the 1970s made eating at KFC around Christmas a national custom."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fw-0120",
+    "text": "In which country is Songkran, the New Year festival famous for huge water fights, celebrated?",
+    "options": ["Japan", "Thailand", "India", "Mexico"],
+    "correct": 1,
+    "explanation": "It falls in mid-April, in the hottest time of the year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Songkran_(Thailand)",
+      "quote": "Celebrations are known for public water fights, which symbolize ritual cleansing."
     },
     "difficulty": "medium",
     "ageRating": "all",

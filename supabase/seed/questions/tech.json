@@ -1089,7 +1089,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "te-0074",
@@ -1103,7 +1104,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "te-0075",
@@ -1306,6 +1308,34 @@
     "source": {
       "url": "https://en.wikipedia.org/wiki/Wind_turbine",
       "quote": "A wind turbine is a device that converts the kinetic energy of wind into electrical energy."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0089",
+    "text": "Which Indian city is often called India's \"Silicon Valley\"?",
+    "options": ["Bengaluru", "Hyderabad", "Pune", "Chennai"],
+    "correct": 0,
+    "explanation": "It is home to thousands of tech companies and start-ups.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bengaluru",
+      "quote": "As the largest hub and exporter of IT services in the country, it is regarded as the \"Silicon Valley of India\"."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "te-0090",
+    "text": "Skype's software was first developed by programmers from which country?",
+    "options": ["Finland", "Sweden", "Estonia", "Latvia"],
+    "correct": 2,
+    "explanation": "It launched in 2003 and was bought by Microsoft in 2011.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Skype",
+      "quote": "Skype was created by Niklas Zennström, Janus Friis, and four Estonian developers, and first released on August 29, 2003."
     },
     "difficulty": "medium",
     "ageRating": "all",

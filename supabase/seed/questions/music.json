@@ -788,7 +788,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "mu-0055",
@@ -816,7 +817,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "mu-0057",
@@ -872,7 +874,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "mu-0061",
@@ -886,7 +889,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "mu-0062",
@@ -914,7 +918,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "mu-0064",
@@ -928,7 +933,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "mu-0065",
@@ -956,7 +962,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "mu-0067",
@@ -1897,6 +1904,104 @@
     "source": {
       "url": "https://en.wikipedia.org/wiki/The_Girl_from_Ipanema",
       "quote": "It was written in 1962, with music by Antônio Carlos Jobim and Portuguese lyrics by Vinícius de Moraes, with English lyrics written later by Norman Gimbel."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0133",
+    "text": "The tango began in the port cities of Argentina and which other country?",
+    "options": ["Chile", "Uruguay", "Spain", "Brazil"],
+    "correct": 1,
+    "explanation": "It grew up along the Río de la Plata in the late 1800s.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tango",
+      "quote": "Tango is a partner and social dance that originated in the 1880s along the Río de la Plata, the natural border between Argentina and Uruguay."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0134",
+    "text": "Bossa nova is a style of music from which country?",
+    "options": ["Brazil", "Cuba", "Portugal", "Argentina"],
+    "correct": 0,
+    "explanation": "It mixes samba rhythms with jazz harmonies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bossa_nova",
+      "quote": "Bossa nova (Portuguese pronunciation: [ˈbɔsɐ ˈnɔvɐ] ) is a relaxed style of samba developed in the late 1950s and early 1960s in Rio de Janeiro, Brazil."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0135",
+    "text": "Gamelan, an orchestra of gongs and metal keyboards, is famous on which islands?",
+    "options": ["Luzon and Mindanao", "Honshu and Kyushu", "Java and Bali", "Sumatra and Borneo"],
+    "correct": 2,
+    "explanation": "Gamelan music often plays at ceremonies and shadow-puppet shows.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gamelan",
+      "quote": "Gamelan (;Javanese: ꦒꦩꦼꦭꦤ꧀, romanized: gamelan (in the ngoko register), ꦒꦁꦱ, gangsa (in the krama register); Balinese: ᬕᬫ᭄ᬩᭂᬮ᭄ᬮᬦ᭄;  Sundanese: ᮌᮙᮨᮜᮔ᮪) is the traditional ensemble music of the Javanese, Sundanese, and Balinese peoples of Indonesia, made up predominantly of percussive instruments."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0136",
+    "text": "The didgeridoo is a traditional wind instrument of which people?",
+    "options": ["Aboriginal Australians", "The Māori", "The Inuit", "The Sámi"],
+    "correct": 0,
+    "explanation": "It is made from a tree trunk hollowed out by termites.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Didgeridoo",
+      "quote": "The didgeridoo was developed by Aboriginal peoples of northern Australia at least 1,000 years ago, and is now in use around the world, though still most strongly associated with Indigenous Australian music."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0137",
+    "text": "What is the traditional song style of the Sámi people of northern Europe called?",
+    "options": ["Yodel", "Joik", "Kulning", "Throat singing"],
+    "correct": 1,
+    "explanation": "A joik is often sung to a person or a place rather than about it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Joik",
+      "quote": "A joik or yoik (anglicised, where the latter spelling in English conforms with the pronunciation; also named luohti, vuolle, vuelie, or juoiggus in the Sámi languages) is a traditional form of song in Sámi music performed by the Sámi people of Sápmi in Northern Europe."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0138",
+    "text": "Throat singing, in which one singer makes two notes at once, is a tradition of which country's herders?",
+    "options": ["Nepal", "Peru", "Mongolia", "Norway"],
+    "correct": 2,
+    "explanation": "Its Mongolian name is khöömei.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Throat_singing",
+      "quote": "The term originates from the translation of the Tuvan word Xöömei and the Mongolian word Xöömi, which mean throat and guttural, respectively."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "mu-0139",
+    "text": "The balalaika, a stringed instrument with a triangular body, comes from which country?",
+    "options": ["Greece", "Poland", "Hungary", "Russia"],
+    "correct": 3,
+    "explanation": "Most balalaikas have three strings.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Balalaika",
+      "quote": "The balalaika (Russian: балала́йка, pronounced [bəɫɐˈɫajkə])  is a Russian stringed musical instrument with a characteristic triangular wooden, hollow body, fretted neck, and three strings."
     },
     "difficulty": "medium",
     "ageRating": "all",

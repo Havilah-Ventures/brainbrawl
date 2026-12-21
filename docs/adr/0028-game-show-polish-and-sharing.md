@@ -1,6 +1,6 @@
 # ADR-0028: Game-show polish, share images, and every room recruits
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Builds on:
   - the sound styles already shipped (classic, arcade, soft);
