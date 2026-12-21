@@ -5,12 +5,13 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { t } from '@/copy';
-import { loadSnapshot } from '@/features/lobby/load-snapshot';
-import { forgetLastRoom, loadLastRoom } from './profile';
+import { forgetLastRoom, loadLastRoom } from './last-room';
 
 /**
  * "Back to your game" (design guide §13.1): shown when this device is still in a live room.
- * The snapshot decides; a room that has closed, or that this device left, is forgotten.
+ * The snapshot decides; a room that has closed, or that this device left, is forgotten. The
+ * snapshot loader (Supabase and the contracts) loads only when this device remembers a room, so a
+ * first visit to the home page downloads none of it.
  */
 export function ResumeBanner() {
   const [code, setCode] = useState<RoomCode | null>(null);
@@ -19,16 +20,21 @@ export function ResumeBanner() {
     const last = loadLastRoom();
     if (!last) return;
     let current = true;
-    void loadSnapshot(last).then((result) => {
-      if (!current) return;
-      const live =
-        result.kind === 'ok' &&
-        result.snapshot.players.some(
-          (p) => p.id === result.snapshot.me?.playerId && p.status === 'active',
-        );
-      if (live) setCode(last);
-      else if (result.kind !== 'error') forgetLastRoom();
-    });
+    void import('@/features/lobby/load-snapshot')
+      .then(({ loadSnapshot }) => loadSnapshot(last))
+      .then((result) => {
+        if (!current) return;
+        const live =
+          result.kind === 'ok' &&
+          result.snapshot.players.some(
+            (p) => p.id === result.snapshot.me?.playerId && p.status === 'active',
+          );
+        if (live) setCode(last);
+        else if (result.kind !== 'error') forgetLastRoom();
+      })
+      .catch(() => {
+        // Offline or the code failed to load: no banner this time, and the room is kept.
+      });
     return () => {
       current = false;
     };

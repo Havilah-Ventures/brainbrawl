@@ -31,4 +31,4 @@ The bugs come from the product review of 20 December 2026 (a full 10-question, t
 - Joining with no sign-up; the fast pace (the reveal fires as soon as everyone has answered).
 - The points breakdown and explanation; awards; avatars locking when taken.
 - Keys 1–4 answer A–D.
-- No console errors; the home page at about 32 KB.
+- No console errors; every page within its JavaScript budget (`pnpm size`, [the budgets](../tech/02-tooling-and-ci.md#javascript-budget)). **Budget added** 2026-12-21: the home page fell from 246 to 145 KB on first load (its own code from 112 to 11 KB), Join from 260 to 192 KB, Host from 263 to 195 KB and Get news from 257 to 158 KB, by loading Supabase and the snapshot code only when needed.

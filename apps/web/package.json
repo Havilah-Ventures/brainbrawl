@@ -11,7 +11,8 @@
     "test": "vitest run",
     "design:sync": "node scripts/sync-design.mjs",
     "test:db": "vitest run --config vitest.db.config.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "size": "node scripts/bundle-budget.ts"
   },
   "dependencies": {
     "@quizcrown/contracts": "workspace:*",

@@ -29,6 +29,7 @@
     "db:new": "supabase migration new",
     "db:test": "supabase test db && vitest run --root supabase && pnpm --filter @quizcrown/web test:db",
     "e2e": "pnpm --filter @quizcrown/web e2e",
+    "size": "pnpm --filter @quizcrown/web size",
     "db:types": "supabase gen types typescript --local --schema public > apps/web/src/server/database.types.ts",
     "seed:build": "node supabase/seed/build-seed.ts"
   },

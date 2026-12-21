@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ROOM_CODE_ALPHABET, RoomCode, normaliseRoomCodeInput } from '../src';
+import { ROOM_CODE_ALPHABET, RoomCode, isRoomCode, normaliseRoomCodeInput } from '../src';
 
 describe('room code alphabet', () => {
   it('has 30 symbols and no look-alikes', () => {
@@ -45,5 +45,25 @@ describe('normaliseRoomCodeInput', () => {
     ['', ''],
   ])('%j → %j', (input, expected) => {
     expect(normaliseRoomCodeInput(input)).toBe(expected);
+  });
+});
+
+describe('isRoomCode', () => {
+  it('agrees with the RoomCode schema, without Zod', () => {
+    const samples: unknown[] = [
+      'K7RX4M',
+      'K0RX4M',
+      'k7rx4m',
+      'K7RX4',
+      'K7RX4MM',
+      'KIRX4M',
+      '',
+      42,
+      null,
+    ];
+    for (const s of ['234567', 'ZZZZZZ', ...ROOM_CODE_ALPHABET.split('').map((c) => c.repeat(6))])
+      samples.push(s);
+    for (const sample of samples)
+      expect(isRoomCode(sample)).toBe(RoomCode.safeParse(sample).success);
   });
 });

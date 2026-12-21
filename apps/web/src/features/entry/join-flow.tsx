@@ -9,13 +9,14 @@ import formStyles from '@/components/ui/form.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
-import { ensureSignedIn } from '@/lib/supabase-browser';
+import { preloadWhenIdle } from '@/lib/preload';
 import { joinRoomAction, peekRoomAction } from './actions';
 import { CodeField } from './code-field';
 import { errorText } from './error-text';
 import { pickAvatar } from './pick-avatar';
 import { PlayerSetup, type PlayerChoice } from './player-setup';
-import { loadProfile, saveLastRoom, saveProfile } from './profile';
+import { saveLastRoom } from './last-room';
+import { loadProfile, saveProfile } from './profile';
 
 const NAME_ERRORS: readonly CommandError[] = ['join.nickname.rejected', 'setup.player.nameTaken'];
 
@@ -32,6 +33,8 @@ export function JoinFlow({ initialCode, via }: { initialCode: string; via?: Refe
   const [error, setError] = useState<CommandError | null>(null);
   // Read in handlers only, never rendered, so it can't differ between server and browser.
   const [profile] = useState(() => (typeof window === 'undefined' ? null : loadProfile()));
+  // Fetch Supabase once the page is idle, so the first tap doesn't wait for it.
+  useEffect(() => preloadWhenIdle(() => import('@/lib/supabase-browser')), []);
   const autoCheckedRef = useRef(false);
 
   async function enter(room: RoomCode, choice: PlayerChoice) {
@@ -53,6 +56,8 @@ export function JoinFlow({ initialCode, via }: { initialCode: string; via?: Refe
     setBusy(true);
     setError(null);
     try {
+      // Supabase loads here, on the first tap, not with the page (bundle budget).
+      const { ensureSignedIn } = await import('@/lib/supabase-browser');
       await ensureSignedIn();
       const peek = await peekRoomAction({ code: typed });
       if (!peek.ok) {

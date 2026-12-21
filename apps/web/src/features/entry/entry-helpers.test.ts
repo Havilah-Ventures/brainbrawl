@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { toggleCategory } from '@/features/host/categories';
 import { errorText } from './error-text';
 import { pickAvatar } from './pick-avatar';
-import { forgetLastRoom, loadLastRoom, loadProfile, saveLastRoom, saveProfile } from './profile';
+import { forgetLastRoom, loadLastRoom, saveLastRoom } from './last-room';
+import { loadProfile, saveProfile } from './profile';
 
 describe('pickAvatar', () => {
   it('keeps the avatar this device used last when it is free', () => {
@@ -71,6 +72,10 @@ describe('profile storage', () => {
     store.set('qc.profile', '{"nickname":"Sam","avatar":"dragon"}');
     store.set('qc.lastRoom', 'not json');
     expect(loadProfile()).toBeNull();
+    expect(loadLastRoom()).toBeNull();
+    store.set('qc.lastRoom', '"K0RX4M"'); // a look-alike 0
+    expect(loadLastRoom()).toBeNull();
+    store.set('qc.lastRoom', '{"code":"K7RX4M"}');
     expect(loadLastRoom()).toBeNull();
   });
 });
