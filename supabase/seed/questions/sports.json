@@ -811,7 +811,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["africa"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -827,7 +827,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["africa"],
     "tags": []
   },
   {
@@ -842,7 +842,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -858,7 +858,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["GH"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -874,7 +874,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -950,7 +950,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -966,7 +966,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1182,7 +1182,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["africa"],
     "tags": []
   },
   {
@@ -1587,7 +1587,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["AU"],
     "tags": []
   },
   {
@@ -1737,7 +1737,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["CA"],
     "tags": []
   },
   {
@@ -1767,7 +1767,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["US"],
     "tags": []
   },
   {
@@ -1782,7 +1782,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["US"],
     "tags": []
   },
   {
@@ -1892,7 +1892,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["JP"],
     "tags": []
   },
   {
@@ -2027,7 +2027,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["latin-america"],
     "tags": []
   },
   {

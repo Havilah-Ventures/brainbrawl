@@ -1886,7 +1886,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["IN"],
     "tags": []
   },
   {
@@ -1901,7 +1901,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["CN"],
     "tags": []
   },
   {
@@ -1916,7 +1916,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["JP"],
     "tags": []
   }
 ]

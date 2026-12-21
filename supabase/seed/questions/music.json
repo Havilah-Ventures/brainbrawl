@@ -551,7 +551,7 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["singers", "genres"]
   },
   {
@@ -826,7 +826,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": []
   },
   {
@@ -841,7 +841,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -857,7 +857,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": []
   },
   {
@@ -872,7 +872,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -888,7 +888,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["ZA"],
     "tags": []
   },
   {
@@ -903,7 +903,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["BJ"],
     "tags": []
   },
   {
@@ -918,7 +918,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["SN"],
     "tags": []
   },
   {
@@ -933,7 +933,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -949,7 +949,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["GH"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -965,7 +965,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["ZA"],
     "tags": []
   },
   {
@@ -980,7 +980,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["TZ"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -996,7 +996,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["CD"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1012,7 +1012,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["africa"],
     "tags": []
   },
   {
@@ -1027,7 +1027,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["NG"],
     "tags": ["pack-africa"],
     "status": "retired"
   },
@@ -1733,7 +1733,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["MN"],
     "tags": []
   },
   {
@@ -1808,7 +1808,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["EG"],
     "tags": []
   },
   {
@@ -1823,7 +1823,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["LB"],
     "tags": []
   },
   {
@@ -2113,7 +2113,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["europe"],
     "tags": []
   },
   {
@@ -2128,7 +2128,7 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "regions": ["global"],
+    "regions": ["MN"],
     "tags": []
   },
   {
