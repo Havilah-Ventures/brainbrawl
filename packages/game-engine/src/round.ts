@@ -98,7 +98,9 @@ export function closeRound(input: {
   const halftime = round.roundNo === Math.floor(questionCount / 2);
   const ranked = updated.map((p) => {
     const rank = rankOf.get(p.playerId) ?? p.rank; // every player is ranked; ?? only satisfies the type
-    return { ...p, rank, prevRank: p.rank, halftimeRank: halftime ? rank : p.halftimeRank };
+    // Before a player's first round, their rank is a placeholder: no movement to show (B3).
+    const prevRank = round.roundNo > p.firstRoundNo ? p.rank : null;
+    return { ...p, rank, prevRank, halftimeRank: halftime ? rank : p.halftimeRank };
   });
 
   const counts: [number, number, number, number] = [0, 0, 0, 0];

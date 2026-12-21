@@ -39,9 +39,9 @@ describe('closeRound', () => {
     expect(
       out.players.map((p) => [p.playerId, p.score, p.streak, p.correctCount, p.rank, p.prevRank]),
     ).toEqual([
-      ['p1', 1250, 1, 1, 3, 1],
-      ['p2', 1500, 1, 1, 1, 1],
-      ['p3', 1375, 1, 1, 2, 1],
+      ['p1', 1250, 1, 1, 3, null],
+      ['p2', 1500, 1, 1, 1, null],
+      ['p3', 1375, 1, 1, 2, null],
     ]);
     expect(out.summary).toEqual({ counts: [0, 0, 3, 0], gotIt: 3, moment: { kind: 'allCorrect' } });
   });
@@ -57,6 +57,38 @@ describe('closeRound', () => {
       [5000, 0, 0],
     ]);
     expect(out.summary).toEqual({ counts: [1, 0, 0, 1], gotIt: 0, moment: null });
+  });
+
+  // Phase A B3: before a player's first round their rank is a placeholder, so the first
+  // standings show no movement.
+  it('shows no rank movement on the first standings', () => {
+    const out = close({ players: players(3), answers: [at('p3', 2, 250), at('p1', 0, 250)] });
+    expect(out.players.map((p) => p.prevRank)).toEqual([null, null, null]);
+    expect(out.summary.moment).toBeNull();
+  });
+
+  it('records the previous rank from the second round on', () => {
+    const before = [
+      state('p1', { rank: 1, score: 1500 }),
+      state('p2', { rank: 2, score: 0 }),
+    ];
+    const out = close({ players: before, roundNo: 2, answers: [at('p2', 2, 250)] });
+    expect(out.players.map((p) => [p.playerId, p.rank, p.prevRank])).toEqual([
+      ['p1', 1, 1],
+      ['p2', 1, 2],
+    ]);
+  });
+
+  it("shows no movement on a late joiner's first round, and movement for everyone else", () => {
+    const before = [
+      state('p1', { rank: 1, score: 3000 }),
+      state('p2', { rank: 2, score: 0, firstRoundNo: 3 }),
+    ];
+    const out = close({ players: before, roundNo: 3, answers: [at('p2', 2, 250)] });
+    expect(out.players.map((p) => [p.playerId, p.prevRank])).toEqual([
+      ['p1', 1],
+      ['p2', null],
+    ]);
   });
 
   it('keeps the best streak when a streak breaks', () => {
