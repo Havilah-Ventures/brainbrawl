@@ -1,6 +1,6 @@
 # ADR-0023: Daily-first strategy: a habit, a party, and curiosity
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Supersedes:
   - the phased roadmap and success metrics in [`docs/strategy.md`](../strategy.md) §3 and §10;

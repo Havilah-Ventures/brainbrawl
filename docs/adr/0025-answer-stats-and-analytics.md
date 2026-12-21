@@ -1,6 +1,6 @@
 # ADR-0025: World answer stats, calibrated difficulty and analytics
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Amends [ADR-0009](0009-children-and-privacy.md):
   - analytics events add a coarse country and a language;

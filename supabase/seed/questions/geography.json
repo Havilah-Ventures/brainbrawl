@@ -782,7 +782,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0056",
@@ -810,7 +811,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0058",
@@ -824,7 +826,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0059",
@@ -838,7 +841,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0060",
@@ -852,7 +856,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0061",
@@ -866,7 +871,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0062",
@@ -880,7 +886,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0063",
@@ -894,7 +901,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0064",
@@ -1076,7 +1084,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0077",
@@ -1104,7 +1113,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0079",
@@ -1118,7 +1128,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0080",
@@ -1132,7 +1143,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0081",
@@ -1202,7 +1214,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0086",
@@ -1249,7 +1262,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "geo-0089",
@@ -1863,6 +1877,207 @@
     "source": {
       "url": "https://en.wikipedia.org/wiki/International_Date_Line",
       "quote": "The International Date Line (IDL) is the line extending between the North and South Poles that is the boundary between one calendar day and the next."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0132",
+    "text": "What is the capital of Kazakhstan?",
+    "options": ["Astana", "Almaty", "Tashkent", "Bishkek"],
+    "correct": 0,
+    "explanation": "It replaced Almaty as the capital in 1997.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Astana",
+      "quote": "With a population of 1.7 million within the city limits, it is the second-largest in the country after Almaty,  the national capital until 1997."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0133",
+    "text": "Which river forms much of the border between Mexico and the United States?",
+    "options": ["The Colorado", "The Mississippi", "The Rio Grande", "The Pecos"],
+    "correct": 2,
+    "explanation": "In Mexico it is called the Río Bravo.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rio_Grande",
+      "quote": "After traversing the length of New Mexico, the Rio Grande becomes the Mexico–United States border, between the U.S."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0134",
+    "text": "Which shrinking inland sea lies between Kazakhstan and Uzbekistan?",
+    "options": ["The Caspian Sea", "The Black Sea", "The Aral Sea", "Lake Balkhash"],
+    "correct": 2,
+    "explanation": "It was once one of the four largest lakes in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Aral_Sea",
+      "quote": "The Aral Sea was an endorheic salt lake lying between Kazakhstan to its north and Uzbekistan to its south, which began shrinking in the 1950s and had largely dried up into desert by 2007."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0135",
+    "text": "Suva is the capital of which Pacific island country?",
+    "options": ["Samoa", "Tonga", "Vanuatu", "Fiji"],
+    "correct": 3,
+    "explanation": "The country is made up of more than 300 islands.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Fiji",
+      "quote": "About three-quarters of Fijians live on Viti Levu's coasts, either in the capital city of Suva, or in smaller urban centres such as Nadi (where tourism is the major local industry) or Lautoka (where the sugar-cane industry is dominant)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0136",
+    "text": "Which capital city is often called the coldest in the world?",
+    "options": ["Ulaanbaatar", "Ottawa", "Reykjavík", "Moscow"],
+    "correct": 0,
+    "explanation": "Mongolia's capital sits on a high, dry steppe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ulaanbaatar",
+      "quote": "It has a population of 1.79 million, and is the coldest capital city in the world by average yearly temperature."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0137",
+    "text": "The Atacama, one of the driest places on Earth, is mostly in which country?",
+    "options": ["Peru", "Argentina", "Bolivia", "Chile"],
+    "correct": 3,
+    "explanation": "Some of its weather stations have never recorded rain.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Atacama_Desert",
+      "quote": "The Atacama Desert (Spanish: Desierto de Atacama [ataˈkama]) is a desert plateau located on the Pacific coast of South America, in the north of Chile."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0138",
+    "text": "What is the capital of Uzbekistan?",
+    "options": ["Samarkand", "Tashkent", "Bishkek", "Dushanbe"],
+    "correct": 1,
+    "explanation": "It is the largest city in Central Asia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tashkent",
+      "quote": "Tashkent, also spelled Toshkent, is the capital and largest city of Uzbekistan."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0139",
+    "text": "Which island country has at least 127 active volcanoes, along the Pacific Ring of Fire?",
+    "options": ["Japan", "Indonesia", "The Philippines", "Chile"],
+    "correct": 1,
+    "explanation": "Its volcanoes have shaped some of the most fertile farmland on Earth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Indonesia",
+      "quote": "The resulting volcanic belt contains at least 127 active volcanoes."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0140",
+    "text": "Which strait separates Asia from North America?",
+    "options": [
+      "The Strait of Magellan",
+      "The Strait of Malacca",
+      "The Bering Strait",
+      "The Davis Strait"
+    ],
+    "correct": 2,
+    "explanation": "It is about 82 km wide at its narrowest.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bering_Strait",
+      "quote": "The Bering Strait is about 82 kilometers (51 mi) wide at its narrowest point, between Cape Dezhnev, Chukchi Peninsula, Russia, the easternmost point (169° 39' W) of the Asian continent and Cape Prince of Wales, Alaska, United States, the westernmost point (168° 05' W) of the North American continent."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0141",
+    "text": "Which country has the longest coastline in the world?",
+    "options": ["Canada", "Russia", "Indonesia", "Australia"],
+    "correct": 0,
+    "explanation": "Its coast winds around thousands of Arctic islands.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Canada",
+      "quote": "Its ten provinces and three territories extend from the Atlantic Ocean to the Pacific Ocean and northward into the Arctic Ocean, making it the second-largest country by total area, with the longest coastline of any country."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0142",
+    "text": "The Iguazu Falls lie on the border of Argentina and which country?",
+    "options": ["Paraguay", "Uruguay", "Bolivia", "Brazil"],
+    "correct": 3,
+    "explanation": "The falls are made up of about 275 separate drops.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Iguazu_Falls",
+      "quote": "The Iguazú Falls or Iguaçu Falls are waterfalls of the Iguazu River on the border of the Argentine province of Misiones and the Brazilian state of Paraná."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0143",
+    "text": "Ha Long Bay, with nearly 2,000 limestone islands, is in which country?",
+    "options": ["Vietnam", "Thailand", "The Philippines", "Malaysia"],
+    "correct": 0,
+    "explanation": "Its name means \"where the dragon descends to the sea\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
+      "quote": "It features thousands of limestone karsts and islets in various shapes and sizes, for which it is listed as a UNESCO World Heritage Site and a popular travel destination."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0144",
+    "text": "The Volga, Europe's longest river, flows into which sea?",
+    "options": ["The Black Sea", "The Baltic Sea", "The Caspian Sea", "The White Sea"],
+    "correct": 2,
+    "explanation": "It flows entirely through Russia.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Volga",
+      "quote": "Situated in Russia, it flows through Central Russia to Southern Russia and into the Caspian Sea."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "geo-0145",
+    "text": "The island of Tierra del Fuego, at the southern tip of South America, is shared by Argentina and which country?",
+    "options": ["Uruguay", "Chile", "Peru", "Brazil"],
+    "correct": 1,
+    "explanation": "Its name means \"Land of Fire\", after the campfires early sailors saw on shore.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tierra_del_Fuego",
+      "quote": "The western part of the Tierra del Fuego archipelago, about two-thirds including its many islands, is part of Chile, and the eastern part is part of Argentina."
     },
     "difficulty": "medium",
     "ageRating": "all",

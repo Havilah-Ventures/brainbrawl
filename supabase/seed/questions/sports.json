@@ -759,7 +759,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "sp-0054",
@@ -787,7 +788,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "sp-0056",
@@ -801,7 +803,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "sp-0057",
@@ -815,7 +818,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "sp-0058",
@@ -885,7 +889,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "sp-0063",
@@ -899,7 +904,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "sp-0064",
@@ -1858,6 +1864,95 @@
     "source": {
       "url": "https://en.wikipedia.org/wiki/The_Open_Championship",
       "quote": "The Open Championship, often referred to as The Open or the British Open outside of the UK, is the oldest golf tournament in the world, and one of the most prestigious."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0132",
+    "text": "In which country was taekwondo developed?",
+    "options": ["Japan", "China", "Thailand", "South Korea"],
+    "correct": 3,
+    "explanation": "It became an Olympic sport at Sydney 2000.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Taekwondo",
+      "quote": "Taekwondo (; Korean: 태권도; [t̪ʰɛ.k͈wʌ̹n.d̪o] ) is a Korean martial art and combat sport involving primarily kicking techniques and punching."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0133",
+    "text": "Which country won the first Copa América, in 1916?",
+    "options": ["Argentina", "Brazil", "Chile", "Uruguay"],
+    "correct": 3,
+    "explanation": "It is the oldest international football tournament between national teams that still runs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/1916_South_American_Championship",
+      "quote": "It concluded the following day when the teams drew 0–0 and Uruguay won the title by a single point."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0134",
+    "text": "Who captained Pakistan to victory in the 1992 Cricket World Cup?",
+    "options": ["Javed Miandad", "Wasim Akram", "Inzamam-ul-Haq", "Imran Khan"],
+    "correct": 3,
+    "explanation": "Pakistan beat England in the final in Melbourne.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Imran_Khan",
+      "quote": "As a cricketer, he captained Pakistan to its first Cricket World Cup title in 1992."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0135",
+    "text": "Sumo wrestling is the national sport of which country?",
+    "options": ["South Korea", "Mongolia", "Japan", "China"],
+    "correct": 2,
+    "explanation": "Its top wrestlers hold the rank of yokozuna.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sumo",
+      "quote": "Sumo originated in Japan, the only country where it is practised professionally and where it is considered the national sport."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0136",
+    "text": "Which martial art is fought with bamboo swords called shinai?",
+    "options": ["Judo", "Aikido", "Kendo", "Karate"],
+    "correct": 2,
+    "explanation": "Fighters wear armour and score by striking set targets.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kendo",
+      "quote": "Kendo (Japanese: 剣道, Hepburn: Kendō; lit. 'sword way' or 'sword path' or 'way of the sword') is a modern Japanese martial art, descended from kenjutsu (one of the old Japanese martial arts, swordsmanship), that uses bamboo swords (shinai) as well as protective armor (bōgu)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "sp-0137",
+    "text": "Lacrosse was first played by which peoples?",
+    "options": [
+      "Scottish Highlanders",
+      "The Aztecs",
+      "The Vikings",
+      "Indigenous peoples of North America"
+    ],
+    "correct": 3,
+    "explanation": "Some peoples called it \"the Creator's game\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lacrosse",
+      "quote": "It is the oldest organized sport in North America, with its origins with the indigenous people of North America as early as the 12th century."
     },
     "difficulty": "medium",
     "ageRating": "all",

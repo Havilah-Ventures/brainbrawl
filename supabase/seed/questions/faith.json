@@ -525,7 +525,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "fb-0038",
@@ -539,7 +540,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "fb-0039",
@@ -825,7 +827,8 @@
     },
     "difficulty": "hard",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "fb-0058",
@@ -839,7 +842,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "fb-0059",
@@ -1336,6 +1340,67 @@
     "source": {
       "url": "https://en.wikipedia.org/wiki/Minaret",
       "quote": "Minarets are generally used to project the Muslim call to prayer (adhan) from a muezzin, but they also served as landmarks and symbols of Islam's presence."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0094",
+    "text": "In Polynesian and Melanesian belief, what is \"mana\"?",
+    "options": ["A sea god", "A coming-of-age ritual", "A sacred spiritual power", "A temple"],
+    "correct": 2,
+    "explanation": "A person, object or place can hold mana.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mana_(Oceanic_cultures)",
+      "quote": "It is believed to be a cultivation or possession of energy and power, rather than being a source of power."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0095",
+    "text": "Pachamama, honoured with offerings in the Andes, is the goddess of what?",
+    "options": ["The sun", "The sea", "The moon", "The earth"],
+    "correct": 3,
+    "explanation": "Her name is often translated as \"Mother Earth\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pachamama",
+      "quote": "Pachamama was commonly worshipped in her earthly manifestation or form called Allpamama or Mama Allpa (goddess of the earth)"
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0096",
+    "text": "Borobudur, often called the world's largest Buddhist temple, is in which country?",
+    "options": ["Cambodia", "Thailand", "Myanmar", "Indonesia"],
+    "correct": 3,
+    "explanation": "It was built in the 9th century on the island of Java.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Borobudur",
+      "quote": "Borobudur is the largest Buddhist temple in the world, and ranks with Bagan in Myanmar and Angkor Wat in Cambodia as one of the great archeological sites of Southeast Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "fb-0097",
+    "text": "For the Māori of New Zealand, what is a marae?",
+    "options": [
+      "A war canoe",
+      "A carved greenstone",
+      "A sacred meeting ground",
+      "A harvest festival"
+    ],
+    "correct": 2,
+    "explanation": "Visitors are welcomed onto it with a ceremony called a pōwhiri.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Marae",
+      "quote": "The word has been reconstructed by linguists to Eastern Oceanic *malaqe with the meaning \"open, cleared space used as meeting-place or ceremonial place\"."
     },
     "difficulty": "medium",
     "ageRating": "all",

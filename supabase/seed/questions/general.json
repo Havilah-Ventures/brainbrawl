@@ -894,7 +894,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "gk-0064",
@@ -950,7 +951,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "gk-0068",
@@ -1006,7 +1008,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "gk-0072",
@@ -1039,7 +1042,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "gk-0074",
@@ -1450,7 +1454,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "gk-0103",
@@ -1525,7 +1530,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "gk-0108",
@@ -1898,6 +1904,110 @@
       "quote": "Lagos (;  LAY-goss; Yoruba: Èkó [èkó]), or Lagos City, is a large metropolitan port city in southwestern Nigeria."
     },
     "difficulty": "medium",
+    "ageRating": "all",
+    "tags": ["pack-africa"],
+    "status": "retired"
+  },
+  {
+    "ref": "gk-0134",
+    "text": "Which two animals hold up the shield on Australia's coat of arms?",
+    "options": [
+      "A koala and a kookaburra",
+      "A kangaroo and a koala",
+      "A wombat and an emu",
+      "A kangaroo and an emu"
+    ],
+    "correct": 3,
+    "explanation": "Neither animal can easily walk backwards.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Australia",
+      "quote": "It depicts a shield, containing symbols of Australia's six states, and is held up by native Australian animals, the kangaroo and the emu."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0135",
+    "text": "What is the official language of Brazil?",
+    "options": ["Spanish", "Portuguese", "Brazilian", "French"],
+    "correct": 1,
+    "explanation": "Brazil is the largest Portuguese-speaking country in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Brazil",
+      "quote": "Brazil has the largest Lusophone population in the world and is the only Portuguese-speaking country in the Americas, where it is the official language."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0136",
+    "text": "Which city hosts what is often called the world's largest carnival, each year before Lent?",
+    "options": ["Venice", "New Orleans", "Salvador", "Rio de Janeiro"],
+    "correct": 3,
+    "explanation": "Around two million people a day fill its streets.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rio_Carnival",
+      "quote": "Street parades, blocos, and bandas take place throughout the city of Rio during Carnival, the most famous and largest carnival celebration of the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0137",
+    "text": "What is Mount Everest called in Nepali?",
+    "options": ["Chomolungma", "Sagarmatha", "Kangchenjunga", "Annapurna"],
+    "correct": 1,
+    "explanation": "Chomolungma is its Tibetan name.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "quote": "On the Nepalese side, Everest is protected as part of Sagarmatha National Park, while on the Chinese side the mountain is protected as part of Qomolangma National Nature Reserve."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0138",
+    "text": "Which ancient Indian game is the ancestor of chess?",
+    "options": ["Pachisi", "Chaturanga", "Ludo", "Shogi"],
+    "correct": 1,
+    "explanation": "Its pieces stood for the four divisions of an army.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chaturanga",
+      "quote": "While there is some uncertainty, the prevailing view among chess historians is that chaturanga is the common ancestor of the board games chess, xiangqi (Chinese), janggi (Korean), shogi (Japanese), sittuyin (Burmese), makruk (Thai), ouk chatrang (Cambodian) and modern Indian chess."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0139",
+    "text": "Which Indigenous people of the Arctic built igloos as winter shelters?",
+    "options": ["The Sámi", "The Ainu", "The Navajo", "The Inuit"],
+    "correct": 3,
+    "explanation": "Snow is a good insulator, so an igloo can be far warmer inside than outside.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Igloo",
+      "quote": "An igloo (Inuit languages: iglu or  illu, Inuktitut syllabics ᐃᒡᓗ [iɣˈlu]; plural: igluit ᐃᒡᓗᐃᑦ [iɣluˈit]), also known as a snow house or snow hut, is a type of shelter built of suitable snow."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "gk-0140",
+    "text": "What is the traditional Japanese robe, tied with a wide sash called an obi?",
+    "options": ["The sari", "The hanbok", "The kimono", "The cheongsam"],
+    "correct": 2,
+    "explanation": "Kimono simply means \"thing to wear\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kimono",
+      "quote": "The kimono is traditionally worn with a broad sash, called an obi, and is commonly worn with accessories such as zōri sandals and tabi socks."
+    },
+    "difficulty": "easy",
     "ageRating": "all",
     "tags": []
   }

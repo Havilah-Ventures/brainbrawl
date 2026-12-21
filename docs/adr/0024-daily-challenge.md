@@ -1,6 +1,6 @@
 # ADR-0024: The Daily challenge
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Supersedes: [ADR-0020](0020-solo-mode.md) (solo mode). The Daily is how one person plays alone; a free-play solo mode can return later on top of it.
 - Builds on:

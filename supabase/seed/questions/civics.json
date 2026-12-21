@@ -212,7 +212,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0016",
@@ -231,7 +232,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0017",
@@ -362,7 +364,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0026",
@@ -376,7 +379,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0027",
@@ -390,7 +394,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0028",
@@ -404,7 +409,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0029",
@@ -418,7 +424,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0030",
@@ -432,7 +439,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0031",
@@ -446,7 +454,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0032",
@@ -742,7 +751,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0051",
@@ -756,7 +766,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0052",
@@ -770,7 +781,8 @@
     },
     "difficulty": "easy",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0053",
@@ -850,7 +862,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0058",
@@ -864,7 +877,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0059",
@@ -878,7 +892,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0060",
@@ -892,7 +907,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0061",
@@ -1019,7 +1035,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0069",
@@ -1033,7 +1050,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0070",
@@ -1047,7 +1065,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0071",
@@ -1061,7 +1080,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0072",
@@ -1075,7 +1095,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0073",
@@ -1117,7 +1138,8 @@
     },
     "difficulty": "medium",
     "ageRating": "all",
-    "tags": []
+    "tags": ["pack-africa"],
+    "status": "retired"
   },
   {
     "ref": "cv-0076",
@@ -1412,6 +1434,329 @@
       "quote": "The World Food Programme was awarded the Nobel Peace Prize in 2020 for its efforts to provide food assistance in areas of conflict and to prevent the use of food as a weapon of war and conflict."
     },
     "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0095",
+    "text": "How many permanent members does the UN Security Council have?",
+    "options": ["Three", "Seven", "Ten", "Five"],
+    "correct": 3,
+    "explanation": "China, France, Russia, the UK and the US each hold a veto.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council",
+      "quote": "The Security Council consists of 15 members: five permanent members – Russia, China, the United States, the United Kingdom, and France – and ten non-permanent members elected by the General Assembly for two-year terms."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0096",
+    "text": "ASEAN is an association of countries in which region?",
+    "options": ["South Asia", "South-East Asia", "Central Asia", "The Pacific Islands"],
+    "correct": 1,
+    "explanation": "It was founded in Bangkok in 1967 by five countries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/ASEAN",
+      "quote": "The Association of Southeast Asian Nations (ASEAN, ) is an intergovernmental forum of all 11 states in Southeast Asia."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0097",
+    "text": "Mercosur, the South American trade bloc, was founded by Argentina, Brazil, Paraguay and which other country?",
+    "options": ["Chile", "Uruguay", "Peru", "Colombia"],
+    "correct": 1,
+    "explanation": "Its name is short for \"Southern Common Market\" in Spanish.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mercosur",
+      "quote": "Paraguay and Uruguay joined the process and the four countries signed the Treaty of Asunción (1991), which established the Southern Common Market, a trade alliance aimed at boosting the regional economy, moving goods, people"
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0098",
+    "text": "Which country is often called the world's largest democracy?",
+    "options": ["India", "The United States", "Indonesia", "Brazil"],
+    "correct": 0,
+    "explanation": "About 640 million people voted in its 2024 general election.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Elections_in_India",
+      "quote": "India's democracy is the largest in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0099",
+    "text": "Iceland's parliament, often called the oldest surviving parliament in the world, has what name?",
+    "options": ["The Storting", "The Riksdag", "The Althing", "The Folketing"],
+    "correct": 2,
+    "explanation": "It was founded in 930 at Þingvellir.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Althing",
+      "quote": "Established in 930, it is the oldest legislature in the world."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0100",
+    "text": "Which Pacific country, once called the Gilbert Islands, is the only one with land in all four hemispheres?",
+    "options": ["Kiribati", "Fiji", "Tuvalu", "Samoa"],
+    "correct": 0,
+    "explanation": "Its islands straddle both the equator and the 180th meridian.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Kiribati",
+      "quote": "Kiribati consists of 32 atolls and one solitary island (Banaba), extending into the eastern and western hemispheres, as well as the northern and southern hemispheres."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0101",
+    "text": "Which country made Gross National Happiness a goal of its government?",
+    "options": ["Bhutan", "Nepal", "Norway", "Costa Rica"],
+    "correct": 0,
+    "explanation": "The idea is written into its 2008 constitution.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gross_National_Happiness",
+      "quote": "Gross National Happiness, (GNH; Dzongkha: རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།) sometimes called Gross Domestic Happiness (GDH), is a philosophy that the government of Bhutan follows."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0102",
+    "text": "Which Central American country abolished its army in 1948?",
+    "options": ["Panama", "Honduras", "Belize", "Costa Rica"],
+    "correct": 3,
+    "explanation": "The money went into schools, health care and the environment.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Costa_Rica",
+      "quote": "The victorious rebels formed a government junta that abolished the military all together and oversaw the drafting of a new constitution by a democratically elected assembly."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0103",
+    "text": "Which group brings together 19 of the largest economies plus the European Union and the African Union?",
+    "options": ["The G7", "OPEC", "The G20", "The OECD"],
+    "correct": 2,
+    "explanation": "Its leaders meet once a year at a summit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/G20",
+      "quote": "The Group of 20 (G20) is an intergovernmental forum comprising 19 sovereign countries, the European Union (EU), and the African Union (AU)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0104",
+    "text": "The Treaty of Waitangi (1840) is a founding document of which country?",
+    "options": ["Australia", "New Zealand", "Canada", "Fiji"],
+    "correct": 1,
+    "explanation": "It was signed by the British Crown and more than 500 Māori chiefs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Waitangi",
+      "quote": "The Treaty of Waitangi (Māori: Te Tiriti o Waitangi), sometimes referred to as Te Tiriti (lit. 'The Treaty'), is an 1840 agreement between the British Crown and Māori rangatira which is part of New Zealand's uncodified constitution and its national mythos."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0105",
+    "text": "Which country, in 2008, became the first to recognise the rights of nature in its constitution?",
+    "options": ["Ecuador", "Bolivia", "Costa Rica", "New Zealand"],
+    "correct": 0,
+    "explanation": "People can go to court on behalf of rivers and forests.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rights_of_nature",
+      "quote": "Ecuador amended its constitution in 2008 to recognize the rights of nature"
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0106",
+    "text": "In 1906, which country became the first in Europe to give women the right both to vote and to stand for parliament?",
+    "options": ["Norway", "Finland", "Sweden", "Iceland"],
+    "correct": 1,
+    "explanation": "Nineteen women were elected to its parliament the next year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Women's_suffrage",
+      "quote": "The first place in Europe to introduce women's suffrage was the Grand Duchy of Finland in 1906, and it also became the first place in continental Europe to implement racially-equal suffrage for women."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0107",
+    "text": "What colour are the helmets worn by United Nations peacekeepers?",
+    "options": ["White", "Green", "Blue", "Orange"],
+    "correct": 2,
+    "explanation": "That is why peacekeepers are often called the \"Blue Helmets\".",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations_peacekeeping",
+      "quote": "Peacekeepers may include soldiers, police, and civilian participants; they wear their home countries' uniforms and Blue Helmets or Blue Berets, which have become synonymous with UN peacekeeping."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0108",
+    "text": "What does \"UN\" stand for?",
+    "options": ["Union of Nations", "United Nations", "United Network", "Universal Nations"],
+    "correct": 1,
+    "explanation": "It was founded in 1945, after the Second World War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations",
+      "quote": "The United Nations (UN) is an international intergovernmental organization established by the signing of the Charter of the United Nations on 26 June 1945 with the articulated mission of maintaining international peace and security, developing friendly relations among nations, achieving international cooperation, promoting respect for fundamental human rights and freedoms for all (\"without distinction as to race, sex, language, or religion\"), and serving as a center for harmonizing the actions of states in achieving these common goals."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0109",
+    "text": "What is the name of Brazil's national legislature?",
+    "options": [
+      "The Federal Assembly",
+      "The Cortes",
+      "The Supreme Council",
+      "The National Congress"
+    ],
+    "correct": 3,
+    "explanation": "It meets in a famous building with twin towers in Brasília.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Brazilian_National_Congress",
+      "quote": "Unlike the state legislative assemblies and municipal chambers, the Congress is bicameral, composed of the Federal Senate (the upper house) and the Chamber of Deputies (the lower house)."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0110",
+    "text": "Which 1959 treaty sets Antarctica aside for peace and science?",
+    "options": [
+      "The Paris Agreement",
+      "The Antarctic Treaty",
+      "The Svalbard Treaty",
+      "The Law of the Sea"
+    ],
+    "correct": 1,
+    "explanation": "It bans military activity and mining on the continent.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System",
+      "quote": "The main treaty was opened for signature on 1 December 1959, and officially entered into force on 23 June 1961."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0111",
+    "text": "Which 2015 agreement aims to limit global warming to well below 2 °C?",
+    "options": [
+      "The Kyoto Protocol",
+      "The Montreal Protocol",
+      "The Rio Declaration",
+      "The Paris Agreement"
+    ],
+    "correct": 3,
+    "explanation": "Almost every country in the world has signed it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+      "quote": "The Paris Agreement was negotiated by 196 parties at the 2015 United Nations Climate Change Conference in the suburbs of Paris (Greater Paris), France."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0112",
+    "text": "Which body of eight countries works with Arctic Indigenous peoples on issues in the far north?",
+    "options": ["The Nordic Council", "The Barents Forum", "The Arctic Council", "The Polar Union"],
+    "correct": 2,
+    "explanation": "Six Indigenous peoples' organisations sit at its table as Permanent Participants.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Arctic_Council",
+      "quote": "At present, eight countries exercise sovereignty over the lands within the Arctic Circle, and these constitute the member states of the council: Canada; Denmark; Finland; Iceland; Norway; Russia; Sweden; and the United States."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0113",
+    "text": "Which country became the first new sovereign state of the 21st century, in 2002?",
+    "options": ["South Sudan", "Kosovo", "East Timor", "Montenegro"],
+    "correct": 2,
+    "explanation": "Its official name is Timor-Leste.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Timor-Leste",
+      "quote": "On 20 May 2002, Timor-Leste became the first new sovereign state of the 21st century."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0114",
+    "text": "In which city was the United Nations Charter signed in 1945?",
+    "options": ["New York", "Geneva", "London", "San Francisco"],
+    "correct": 3,
+    "explanation": "Fifty countries signed it on 26 June 1945.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations",
+      "quote": "Pursuant to this goal, the UN Charter was discussed, prepared, and drafted during the San Francisco Conference that began 25 April 1945, which involved most of the world's sovereign nations."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0115",
+    "text": "Which Nordic country is outside the EU but in the European Economic Area, with Iceland and Liechtenstein?",
+    "options": ["Norway", "Sweden", "Denmark", "Finland"],
+    "correct": 0,
+    "explanation": "Its voters said no to joining the EU twice, in 1972 and 1994.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/European_Economic_Area",
+      "quote": "The European Economic Area (EEA) is an international agreement that extends the common market of the European Union to three non-EU states: Norway, Iceland, and Liechtenstein."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "tags": []
+  },
+  {
+    "ref": "cv-0116",
+    "text": "Which organisation's flag shows a map of the world framed by two olive branches?",
+    "options": ["The Red Cross", "The Olympic movement", "The World Bank", "The United Nations"],
+    "correct": 3,
+    "explanation": "The olive branches stand for peace.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Flag_of_the_United_Nations",
+      "quote": "The map is inscribed in a wreath consisting of crossed conventionalized branches of the olive tree."
+    },
+    "difficulty": "easy",
     "ageRating": "all",
     "tags": []
   }

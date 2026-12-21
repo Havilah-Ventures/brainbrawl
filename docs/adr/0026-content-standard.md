@@ -1,6 +1,6 @@
 # ADR-0026: The content standard
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Extends:
   - [ADR-0007](0007-ai-question-pipeline.md): source, quote and human approval;
