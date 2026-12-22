@@ -59,6 +59,8 @@ erDiagram
 | `daily_players` | Player's recorded zone and streak (ADR-0024) | `daily_start`, `daily_finish` (engine output) |
 | `daily_attempts` | Player's one attempt at a Daily | `daily_start`, `daily_finish` |
 | `daily_answers` | Question of an attempt: opened, answered, scored | `daily_open_question`, `daily_submit_answer`, `daily_apply_answer` |
+| `question_stats` | Question and mode: anonymous first-answer totals (ADR-0025) | Triggers when a round closes or a Daily answer is scored |
+| `question_firsts` | Player and question they've been shown, so only a first answer counts | Same |
 
 ## Content
 
@@ -492,6 +494,38 @@ create table daily_answers (
 **Retention.** Attempts with their answers, and Daily events, are deleted after 30 days. A streak lives in `daily_players` and goes with the anonymous user, who is never deleted while they keep playing.
 
 The pgTAP file `012_daily.test.sql` covers: no answer key before lock-in, one attempt, the time-zone bounds, order and timing, score checks, the streak and catch-up, the exclusion from rooms, the classic mix, and retention.
+
+## World answer stats
+
+How the world answers each question ([ADR-0025](../adr/0025-answer-stats-and-analytics.md), migration `20261222210000_world_stats.sql`).
+
+```sql
+create table question_stats (
+  question_id  uuid references questions on delete cascade,
+  mode         text check (mode in ('room', 'daily', 'challenge')),
+  shown        int,     -- first sightings
+  answered     int,     -- of those, answered in time
+  correct      int,
+  picks        int[4],  -- per authored option, so different display orders add up
+  time_buckets int[31], -- answer times in whole seconds, the last is 30 s and over
+  primary key (question_id, mode)
+);
+create table question_firsts (
+  user_id     uuid references auth.users on delete cascade,
+  question_id uuid references questions on delete cascade,
+  primary key (user_id, question_id)
+);
+```
+
+- **Only a first answer counts.** A player's first sighting of a question, in any room or Daily, marks it in `question_firsts`. Seeing it again in a rematch or a later Daily counts for nothing, so regulars and rematches don't skew the rates.
+- **Counted in the same transaction.** A trigger counts a room round when it closes (everyone in it, answered or not) and a Daily answer when it's scored. A catch-up Daily counts for nothing, since the answers can be looked up by then. A counting error logs a warning and never stops a game.
+- **No ids in the totals.** `question_stats` holds counts only and is kept for good, like the other aggregates. `question_firsts` is tied to the anonymous id and goes with it when it's deleted after 30 days without play. Nobody reads either table: there is no player or server access.
+- **Nothing from small samples.** `internal.world_counts(question, mode, optionOrder)` returns the picks in the display order, the misses and the right slot, or null under 50 first sightings. The Daily reveal carries it as `world`; the server rounds it with the engine's `worldSplit`. Each mode stands alone.
+- **Calibrated difficulty.** Room setup and the classic mix get each question's totals across modes (`answered`, `correct`). The engine's `calibratedDifficulty` replaces the author's label after 200 answers (Easy from 70% right, Hard under 35%).
+- **Dashboard.** `metrics.question_rates`: first answers, correct rate and median answer time per question.
+- **Backfill.** The migration counts the rounds already played, in the order they closed.
+
+The pgTAP file `013_world_stats.test.sql` covers these rules.
 
 ## Reading the question history
 

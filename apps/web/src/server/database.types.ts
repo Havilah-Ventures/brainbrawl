@@ -367,6 +367,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"question_firsts": {
+                  Row: {
+                    "question_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "question_id": string,"user_id": string
+                  }
+                  Update: {
+                    "question_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_firsts_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"question_stats": {
+                  Row: {
+                    "answered": number,"correct": number,"mode": string,"picks": (number)[],"question_id": string,"shown": number,"time_buckets": (number)[],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered"?: number,"correct"?: number,"mode": string,"picks"?: (number)[],"question_id": string,"shown"?: number,"time_buckets"?: (number)[],"updated_at"?: string
+                  }
+                  Update: {
+                    "answered"?: number,"correct"?: number,"mode"?: string,"picks"?: (number)[],"question_id"?: string,"shown"?: number,"time_buckets"?: (number)[],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_stats_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"questions": {
                   Row: {
                     "age_rating": string,"approved_at": string | null,"category_id": string,"confidence": number | null,"correct_index": number,"created_at": string,"deeper": string | null,"difficulty_declared": string,"difficulty_observed": number | null,"explanation": string,"generation_model": string | null,"id": string,"locale": string,"options": (string)[],"prompt_version": string | null,"ref": string,"regions": (string)[],"reviewer_id": string | null,"reviewer_notes": string | null,"source_quote": string,"source_url": string,"status": string,"tags": (string)[],"text": string,"verification_status": string,"verifier_model": string | null
