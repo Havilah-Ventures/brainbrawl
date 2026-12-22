@@ -25,6 +25,14 @@ test('a player plays the Daily, leaves halfway, carries on and sees one result',
   await expect(page.getByText('The world so far today')).toBeVisible();
   await expect(page.getByText('The timer waits while you read')).toBeVisible();
 
+  // Report this question: one tap on a reason, thanks in the same dialog (ADR-0025).
+  await page.getByRole('button', { name: 'Report this question' }).click();
+  const report = page.getByRole('dialog', { name: 'Report this question' });
+  await report.getByRole('button', { name: "It's unclear" }).click();
+  await expect(report.getByText("Thanks. We'll check this question.")).toBeVisible();
+  await report.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByRole('button', { name: 'Reported. Thanks' })).toBeDisabled();
+
   await page.getByRole('button', { name: 'Next question' }).click();
   await answerNext(page, '2');
 

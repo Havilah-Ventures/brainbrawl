@@ -11,7 +11,7 @@ delete from public.rooms;
 delete from public.metrics_daily;
 
 select is(array(select jobname::text from cron.job order by jobname),
-  array['clear-rate-limits', 'close-idle-rooms', 'delete-old-data', 'roll-up-analytics', 'roll-up-metrics'], 'The five jobs are scheduled');
+  array['clear-question-reports', 'clear-rate-limits', 'close-idle-rooms', 'delete-old-data', 'roll-up-analytics', 'roll-up-metrics'], 'The six jobs are scheduled');
 
 -- ── Idle rooms ───────────────────────────────────────────────────────────────
 select pg_temp.new_user() as u1 \gset

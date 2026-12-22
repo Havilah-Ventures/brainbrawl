@@ -17,6 +17,7 @@ export const LIMITS = {
   nicknameRejected: { user: [10, 600] },
   command: { user: [120, 60], ip: [600, 60] },
   news: { user: [5, 3600], ip: [30, 3600] }, // the mailing list (ADR-0019)
+  report: { user: [10, 3600], ip: [100, 3600] }, // question reports (ADR-0025); a room on one Wi-Fi
 } as const satisfies Record<string, Limits>;
 
 export type LimitName = keyof typeof LIMITS;

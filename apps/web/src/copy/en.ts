@@ -58,7 +58,7 @@ export const en = {
     "Your nickname and avatar, your answers and scores, and when you played. With each game we also note your browser's language, your country (two letters, worked out by Vercel from your connection) and whether you came from an invite link, a QR code, the share button or a friend's Daily challenge. To play, we never ask for your real name, email, exact location or contacts, and our database never stores your IP address. We also note which questions you've been asked, so only your first answer to each one counts in the world's totals. If you play the Daily, we also keep your time zone, so your day starts at your own midnight, and your streak. When you share your Daily, we note that you shared it; the link holds only the day and your score, never your name.",
   'privacy.feedback.title': 'Your feedback',
   'privacy.feedback.body':
-    'If you rate a game, we keep your rating and anything you type. Only the Quiz Crown team reads it. Please leave out real names and personal details.',
+    "If you rate a game, we keep your rating and anything you type. Only the Quiz Crown team reads it. Please leave out real names and personal details. If you report a question, we keep the reason you picked and which question it was, linked to your anonymous player id only so the same person isn't counted twice. Reports are deleted after 30 days; after that we keep only how many times each question was reported, with nothing that points to you.",
   'privacy.room.title': 'Who sees what',
   'privacy.room.body':
     'Players in your room see your nickname, avatar and score. A shared result card shows the same, nothing more.',
@@ -265,6 +265,19 @@ export const en = {
   'reveal.gotIt': '{count} of {total} got it right',
   'reveal.next': 'Leaderboard in {seconds}…',
   'reveal.summary': '{title}, {points} points',
+
+  'report.open': 'Report this question',
+  'report.sent': 'Reported. Thanks',
+  'report.title': 'Report this question',
+  'report.body': "What's wrong with it? Reports are anonymous.",
+  'report.reason.wrong': 'The answer is wrong',
+  'report.reason.unclear': "It's unclear",
+  'report.reason.outdated': "It's out of date",
+  'report.reason.offensive': "It's offensive",
+  'report.cancel': 'Cancel',
+  'report.thanks': "Thanks. We'll check this question.",
+  'report.failed': "That didn't send. Try again?",
+  'report.done': 'Done',
 
   'board.title': 'Standings',
   'board.after': 'after Q{n} of {total}',

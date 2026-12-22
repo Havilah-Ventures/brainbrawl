@@ -550,6 +550,35 @@ create table question_firsts (
 
 The pgTAP file `013_world_stats.test.sql` covers these rules.
 
+## Question reports
+
+"Report this question" and the review queue ([ADR-0025](../adr/0025-answer-stats-and-analytics.md), migration `20261223180000_question_reports.sql`).
+
+```sql
+create table question_reports (        -- raw, tied to the anonymous id, 30 days at most
+  question_id uuid references questions on delete cascade,
+  user_id     uuid references auth.users on delete cascade,
+  reason      text check (reason in ('wrong', 'unclear', 'outdated', 'offensive')),
+  mode        text check (mode in ('room', 'daily', 'challenge')),
+  reported_at timestamptz,
+  primary key (question_id, user_id)   -- one report per player per question
+);
+create table question_report_totals (  -- no ids, kept for good
+  question_id uuid, reason text, reports int, primary key (question_id, reason)
+);
+create table question_reviews (        -- the review queue
+  question_id uuid primary key, flagged_at timestamptz, held boolean,
+  resolved_at timestamptz, note text
+);
+```
+
+- **Only after the reveal.** `report_question(user, reason, round | attempt + position)` accepts a closed round of a game the player was in from that round, or a scored question of their own Daily. It names what was shown, never the question, so it can't probe an answer key. Anything else raises `report.notRevealed`, which the phone gets as `stale`. The server rate-limits it (10 an hour per player, 100 per address).
+- **Flagged at 3, held when offensive.** Three reports since the last review put a question in `question_reviews`; it stays in play. One offensive report also sets `held`: the question leaves room setup and new classic mixes at once. A written Daily already scheduled keeps its seven questions; the queue shows its date in `in_daily` so the team can act first.
+- **Reviewing.** `metrics.question_review` lists open reviews, held first, with their reports by reason, and any question that after 200 first sightings is under 5% or over 97% right, or has an option picked under 2% (a giveaway). The team fixes the question in the seed, or retires it, then runs `select internal.resolve_question_review('<ref>', '<note>')`, which puts it back in play. New reports reopen it.
+- **Retention.** A daily job deletes reports after 30 days, and they go with the anonymous id anyway. The totals stay, with no ids.
+
+The pgTAP file `017_question_reports.test.sql` covers these rules.
+
 ## Reading the question history
 
 Rematches use questions nobody in the room has seen (design guide §13). The start command builds the candidate list in one query: approved questions matching the settings, each with the last time any current player saw it (through `rounds → game_players → room_players.user_id`, across all rooms that user played in). The engine then prefers unseen questions and falls back to the least recently seen. It never fails for lack of fresh questions; it only repeats sooner.

@@ -493,6 +493,7 @@ Mockup: [`flow-round.html`](mockups/flow-round.html) (and section 10)
 - **Time's up:** tiles lock and dim, the timer greys out, and "Time's up!" shows (plus "Checking answers…" after 600 ms).
 - **Wrong:** "Not this time", +0, "Your {n}-answer streak ended. Shake it off!" (only when a streak of 2+ ended), the explanation, your tile red with ✕ "Your answer", and the correct tile green with ✓.
 - **Missed:** same as wrong, titled "Missed it".
+- **Report this question:** a quiet underlined link above the footer opens the same report dialog as the Daily (§16, D3). The reveal lasts 5 s, so the dialog belongs to the game: it stays open over the leaderboard and closes when the next question opens.
 
 ### 10. Leaderboard
 Mockup: [`flow-round.html`](mockups/flow-round.html)
@@ -656,7 +657,7 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
   - The reveal waits. *Next* (or Enter or Space) opens the next question. On question 7 it reads *See my result*.
   - The answer key arrives only with this reveal, after the server has locked the answer (ADR-0004).
   - *Go deeper* is a disclosure button (`aria-expanded`), closed when the reveal opens; it shows the question's longer fact (2–4 sentences). Opening it fires `go_deeper_opened`. A question with no longer fact shows no button.
-  - *Report* opens the report sheet from ADR-0025 (wrong answer, unclear, out of date, offensive). It ships with the reports work; until then it isn't shown.
+  - *Report this question* opens the report dialog from ADR-0025: one tap on a reason sends it (The answer is wrong · It's unclear · It's out of date · It's offensive), and the thanks shows in the same dialog. The link then reads "Reported. Thanks". Enter and Space don't move on while the dialog is open.
   - Focus moves to the result card's title. The polite live region says "Correct, plus 1,528 points. 18% of the world got this." (or "…The world's split shows from 50 answers.").
   - Wrong and missed follow §13.8–9: your tile marked "Your answer", the correct one with its check, the streak line when a streak of 2 or more ended.
 

@@ -392,6 +392,7 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
       return (
         <DailyReveal
           key={phase.reveal.position}
+          attemptId={phase.play.attemptId}
           question={phase.question}
           reveal={phase.reveal}
           busy={busy}

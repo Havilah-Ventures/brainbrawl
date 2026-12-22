@@ -1,0 +1,38 @@
+/* "Report this question" (ADR-0025): a quiet link on the reveal, and the reasons in a dialog. */
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--qc-semantic-text-secondary);
+  font: var(--qc-typography-label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: var(--qc-radius-sm);
+}
+.link:hover:not(:disabled) {
+  color: var(--qc-semantic-text-primary);
+}
+.link:disabled {
+  text-decoration: none;
+  cursor: default;
+}
+.link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.reasons {
+  display: grid;
+  gap: 8px;
+}
+.cancel {
+  justify-self: center;
+  margin-top: 4px;
+}

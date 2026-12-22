@@ -25,6 +25,8 @@ const STATE_MISMATCH = new Set([
   'daily.notFinished',
   'daily.outOfOrder',
   'daily.notOpen',
+  // A report from a phone that hasn't seen the reveal yet.
+  'report.notRevealed',
 ]);
 
 /** Maps a raised message to what the phone receives; null for anything unexpected. */
