@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily · Quiz Crown mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Daily-only pieces. Tokens only; they move into mockup.css if a second page needs them. */
+  .phone.tall .screen { padding-bottom: var(--qc-space-8); }
+  .overline { font: var(--qc-typography-caption); text-transform: uppercase; letter-spacing: 0.14em; color: var(--qc-semantic-accent-electric); }
+  .muted { color: var(--qc-semantic-text-secondary); font: var(--qc-typography-label); font-weight: 400; }
+  .card {
+    padding: var(--qc-space-4);
+    border-radius: var(--qc-radius-xl);
+    background: #131A3Ae6;
+    border: 1px solid var(--qc-semantic-border-subtle);
+  }
+  .card.feature { border-color: #8B5CF680; box-shadow: var(--qc-shadow-glowPurple); }
+  .row-between { display: flex; align-items: baseline; justify-content: space-between; gap: var(--qc-space-2); }
+  .theme { font: var(--qc-typography-displayM); margin: 6px 0 4px; }
+  .chip-streak {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px;
+    border-radius: 999px; border: 1px solid #FF7A1A66; background: #FF7A1A14;
+    font: var(--qc-typography-label); color: var(--qc-semantic-text-primary);
+  }
+  .chip-streak svg { width: 16px; height: 16px; color: var(--qc-semantic-accent-heat); }
+  .chip-streak b { color: var(--qc-semantic-accent-heat); font-variant-numeric: tabular-nums; }
+  .home-top { display: flex; align-items: center; justify-content: space-between; }
+  .home-top img { height: 28px; }
+  .h1 { font: var(--qc-typography-displayL); }
+  .btn svg.after { width: 18px; height: 18px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--qc-space-3); }
+  .pair .btn { padding: 0 12px; }
+  .bottom-actions { margin-top: auto; }
+
+  /* Result squares: the grid, the progress bar and the share text share one vocabulary.
+     Never colour alone: every state has its own glyph. */
+  .grid7 { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .grid7.center { justify-content: center; }
+  .sq {
+    width: 36px; height: 36px; flex: none; display: grid; place-content: center;
+    border-radius: 9px; background: var(--qc-semantic-bg-input); border: 2px solid var(--qc-semantic-border-subtle);
+  }
+  .sq svg { width: 20px; height: 20px; }
+  .sq.right, .sq.fast { background: var(--qc-semantic-feedback-correct); border-color: var(--qc-semantic-feedback-correct); color: var(--qc-semantic-text-onAccent); }
+  .sq.wrong { background: var(--qc-semantic-bg-raised); border-color: var(--qc-semantic-feedback-wrong); color: var(--qc-semantic-feedback-wrong); }
+  .sq.missed { border-style: dashed; border-color: var(--qc-semantic-border-strong); color: var(--qc-semantic-text-secondary); }
+  .sq.now { border-color: var(--qc-semantic-accent-electric); box-shadow: var(--qc-shadow-glowCyan); }
+  .grid7.small .sq { width: 26px; height: 26px; border-radius: 7px; }
+  .grid7.small .sq svg { width: 15px; height: 15px; }
+  .grid7.slots .sq { width: 34px; height: 34px; }
+
+  /* Question top bar */
+  .dtop { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: var(--qc-space-2); }
+  .dtop .label { text-align: center; }
+  .dtop .score { font: var(--qc-typography-displayS); color: var(--qc-semantic-accent-highlight); font-variant-numeric: tabular-nums; }
+  .hint { text-align: center; }
+
+  /* World split */
+  .split { list-style: none; padding: 0; margin: var(--qc-space-3) 0 0; display: grid; gap: 8px; }
+  .split li { display: grid; grid-template-columns: 24px 92px 1fr 40px; align-items: center; gap: 8px; font: var(--qc-typography-label); }
+  .split .mini { width: 22px; height: 22px; position: relative; }
+  .split .mini svg { width: 100%; height: 100%; fill: currentColor; }
+  .split .mini[data-k="a"] { color: var(--qc-color-answer-a); }
+  .split .mini[data-k="b"] { color: var(--qc-color-answer-b); }
+  .split .mini[data-k="c"] { color: var(--qc-color-answer-c); }
+  .split .mini[data-k="d"] { color: var(--qc-color-answer-d); }
+  .split .track { height: 12px; border-radius: 6px; background: var(--qc-semantic-bg-input); overflow: hidden; }
+  .split .fill { height: 100%; border-radius: 6px; background: var(--qc-semantic-border-strong); }
+  .split .is-correct .fill { background: var(--qc-semantic-feedback-correct); }
+  .split .is-correct .name { color: var(--qc-semantic-feedback-correct); display: flex; align-items: center; gap: 2px; }
+  .split .is-correct .name svg { width: 14px; height: 14px; }
+  .split .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--qc-semantic-text-secondary); }
+  .split .name { white-space: nowrap; }
+  .split .is-yours .name::after { content: "\00a0· you"; color: var(--qc-semantic-text-secondary); font-weight: 400; }
+  .world-head { font: var(--qc-typography-bodyStrong); margin-top: 6px; }
+  .world-head em { font-style: normal; color: var(--qc-semantic-accent-electric); }
+
+  .deeper-btn {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    min-height: var(--qc-size-touchMin); padding: 0; background: none; border: 0; cursor: pointer;
+    font: var(--qc-typography-label); color: var(--qc-color-purple-400);
+  }
+  .deeper-btn svg { width: 18px; height: 18px; }
+  .deeper p { font: var(--qc-typography-label); font-weight: 400; color: var(--qc-semantic-text-primary); margin-top: 4px; }
+  .report { background: none; border: 0; padding: 12px 0; font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); text-decoration: underline; cursor: pointer; }
+
+  /* Result */
+  .score-big { font: var(--qc-typography-displayXl); font-size: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+  .score-sub { text-align: center; font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); }
+  .score-sub b { color: var(--qc-semantic-accent-electric); font-weight: 700; }
+  .best { display: flex; justify-content: center; }
+  .learned { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+  .learned li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; font: var(--qc-typography-label); font-weight: 400; }
+  .save { min-width: 48px; min-height: 48px; margin: -12px -8px -12px 0; display: grid; place-content: center; background: none; border: 0; color: var(--qc-color-purple-400); cursor: pointer; }
+  .save svg { width: 20px; height: 20px; }
+  .save[aria-pressed="true"] { color: var(--qc-semantic-accent-highlight); }
+  .tomorrow { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--qc-space-3); border-color: #22D3EE55; }
+  .tomorrow .btn { padding: 0 16px; font-size: 14px; }
+  .tomorrow b { display: block; font: var(--qc-typography-displayS); margin-top: 4px; }
+
+  /* Challenge */
+  .challenge { text-align: center; border-color: #FFC53D66; box-shadow: var(--qc-shadow-glowGold); }
+  .challenge .vs { font: var(--qc-typography-displayM); color: var(--qc-semantic-accent-highlight); margin: 4px 0; }
+  .versus { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--qc-space-3); text-align: center; }
+  .versus .who { font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); }
+  .versus .num { font: var(--qc-typography-displayL); font-variant-numeric: tabular-nums; }
+  .versus .num.win { color: var(--qc-semantic-accent-highlight); }
+  .versus .mid { font: var(--qc-typography-caption); color: var(--qc-semantic-text-muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .sharetext { white-space: pre; font: 500 13px/1.5 ui-monospace, Consolas, monospace; background: var(--qc-semantic-bg-surface); border: 1px dashed var(--qc-semantic-border-strong); border-radius: var(--qc-radius-md); padding: 12px 14px; color: var(--qc-semantic-text-primary); }
+</style>
+</head>
+<body>
+<!-- Daily-only icons; the shared sprite comes from mockup.js -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h6.5L9 22l11-13h-6.5z"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5L13 3h3v3l-3.5 3.5M5 14l-2 2 3 3 2-2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">The Daily (Phase B)</h1>
+      <p class="page-sub">The four approved Daily screens, redrawn in our tokens, plus the challenge link a friend opens. 7 questions, about 2 minutes, the same set for everyone on Earth on their own day (ADR-0024). Player counts, percentages and ranks are samples; real values come from ADR-0025 and are hidden below 50. Spec: design guide §16.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- ───────────── D1 HOME ───────────── -->
+    <section class="frame-col" aria-labelledby="d1">
+      <h2 id="d1" class="frame-label">D1 · Home with today's Daily</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="home-top">
+            <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+            <span class="chip-streak" aria-label="12-day streak"><svg aria-hidden="true"><use href="#i-flame"/></svg><b>12</b> day streak</span>
+          </div>
+          <div>
+            <p class="muted">Sunday 20 December</p>
+            <h1 class="h1">Today's Daily</h1>
+          </div>
+
+          <section class="card feature" aria-labelledby="theme1">
+            <div class="row-between"><p class="overline">Today's theme · #142</p><p class="muted">Resets in <b>6h 12m</b></p></div>
+            <h2 id="theme1" class="theme">The deep ocean</h2>
+            <p class="muted">7 questions · about 2 minutes · the same set for everyone on Earth today</p>
+            <ul class="grid7 slots" style="margin:16px 0" aria-label="7 questions, not played yet">
+              <li class="sq"></li><li class="sq"></li><li class="sq"></li><li class="sq"></li><li class="sq"></li><li class="sq"></li><li class="sq"></li>
+            </ul>
+            <button class="btn btn-primary btn-lg btn-block">Play today's Daily <svg class="after" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="muted" style="text-align:center;margin-top:12px"><b>184,203</b> players have played today</p>
+          </section>
+
+          <a class="banner" href="#" style="text-decoration:none;color:inherit">
+            <svg aria-hidden="true" style="color:var(--qc-color-purple-400)"><use href="#i-help"/></svg>
+            <span><span class="overline" style="color:var(--qc-color-purple-400)">Yesterday's stumper</span><small style="color:var(--qc-semantic-text-primary);font-weight:600">Only 9% knew which planet has the longest day. <u style="color:var(--qc-semantic-accent-electric)">See why</u></small></span>
+          </a>
+
+          <div class="bottom-actions">
+            <p class="muted" style="margin-bottom:8px;text-align:center">Playing with friends?</p>
+            <div class="pair">
+              <button class="btn btn-secondary">Create a room</button>
+              <button class="btn btn-ghost">Join a room</button>
+            </div>
+            <p class="fine" style="margin-top:16px;text-align:center"><span class="muted">2–30 players · no app, no sign-up · <u>How to play</u> · <u>Privacy</u> · <u>Get news</u></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The Daily leads; Play is the one gold action. Create and Join step down to purple and outline, side by side.</li>
+        <li>The streak chip shows from a 1-day streak. "Resets in" counts to the player's own midnight.</li>
+        <li>The player count shows from 500 players that day; the stumper card from 50 answers to yesterday's question 7.</li>
+        <li>Left out until Phase C: the mockup's world rank, best topic and facts-collected tiles (they need a profile).</li>
+        <li>Other states in §16: played today, part played, catch-up, streak at risk, freeze used.</li>
+      </ul></div>
+    </section>
+
+    <!-- ───────────── D2 QUESTION ───────────── -->
+    <section class="frame-col" aria-labelledby="d2">
+      <h2 id="d2" class="frame-label">D2 · Daily question</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="dtop">
+            <button class="btn btn-ghost btn-icon" aria-label="Leave the Daily"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            <p class="overline label">Daily · The deep ocean</p>
+            <span class="score" aria-label="5,840 points">5,840</span>
+          </div>
+          <ol class="grid7 small center" aria-label="Question 5 of 7. So far: right and fast, right and fast, not this time, right.">
+            <li class="sq fast"><svg aria-hidden="true"><use href="#i-bolt"/></svg></li>
+            <li class="sq fast"><svg aria-hidden="true"><use href="#i-bolt"/></svg></li>
+            <li class="sq wrong"><svg aria-hidden="true"><use href="#i-x"/></svg></li>
+            <li class="sq right"><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+            <li class="sq now"></li>
+            <li class="sq"></li>
+            <li class="sq"></li>
+          </ol>
+
+          <div class="timer" role="timer" aria-label="14 seconds left">
+            <svg viewBox="0 0 104 104" aria-hidden="true">
+              <circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="8"/>
+              <circle class="fill" cx="52" cy="52" r="46" fill="none" stroke-width="8" stroke-dasharray="289.03" stroke-dashoffset="86.7"/>
+            </svg>
+            <div class="timer-num">14<small>sec</small></div>
+          </div>
+
+          <div class="qcard">
+            <p class="qcard-meta">Question 5 of 7 · Medium</p>
+            <h2>How many hearts does an octopus have?</h2>
+          </div>
+
+          <ul class="answers">
+            <li><button class="answer" data-key="a" aria-label="Answer A: One"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">One</span></button></li>
+            <li><button class="answer" data-key="b" aria-label="Answer B: Two"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Two</span></button></li>
+            <li><button class="answer" data-key="c" aria-label="Answer C: Three"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Three</span></button></li>
+            <li><button class="answer" data-key="d" aria-label="Answer D: Eight"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Eight</span></button></li>
+          </ul>
+          <p class="muted hint">Faster answers earn more points</p>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The same tiles, timer and keys (1–4, A–D) as rooms; 20 seconds, <code>classic@v1</code> points.</li>
+        <li>The progress row is the result grid filling in: check, cross, bolt, dash. Never colour alone.</li>
+        <li>No round intro: the question opens the moment Play or Next is tapped, and its clock starts on the server then.</li>
+        <li>Question 7 reads "Question 7 of 7 · World stumper" with a gold overline.</li>
+      </ul></div>
+    </section>
+
+    <!-- ───────────── D3 REVEAL ───────────── -->
+    <section class="frame-col" aria-labelledby="d3">
+      <h2 id="d3" class="frame-label">D3 · Reveal and Go deeper</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <section class="result" role="status" aria-label="Correct, plus 1,528 points. 18% of the world got this.">
+            <div class="result-head">
+              <p class="result-title"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct</p>
+              <p class="result-total">+1,528</p>
+            </div>
+            <div class="breakdown">
+              <div>Correct<b>1,000</b></div>
+              <div>Speed<b>428</b></div>
+              <div class="heat">Streak ×2<b>100</b></div>
+            </div>
+            <p class="explain">Three hearts. Answered in 2.9 s.</p>
+          </section>
+
+          <section class="card" aria-labelledby="w3">
+            <p class="overline">The world so far today</p>
+            <h2 id="w3" class="world-head">Only <em>18%</em> got this. Most guessed Eight.</h2>
+            <ul class="split">
+              <li><span class="mini" data-k="a"><svg aria-hidden="true"><use href="#shape-a"/></svg></span><span class="name">One</span><span class="track"><span class="fill" style="display:block;width:6%"></span></span><span class="pct">6%</span></li>
+              <li><span class="mini" data-k="b"><svg aria-hidden="true"><use href="#shape-b"/></svg></span><span class="name">Two</span><span class="track"><span class="fill" style="display:block;width:31%"></span></span><span class="pct">31%</span></li>
+              <li class="is-correct is-yours"><span class="mini" data-k="c"><svg aria-hidden="true"><use href="#shape-c"/></svg></span><span class="name"><svg aria-hidden="true"><use href="#i-check"/></svg>Three</span><span class="track"><span class="fill" style="display:block;width:18%"></span></span><span class="pct">18%</span></li>
+              <li><span class="mini" data-k="d"><svg aria-hidden="true"><use href="#shape-d"/></svg></span><span class="name">Eight</span><span class="track"><span class="fill" style="display:block;width:45%"></span></span><span class="pct">45%</span></li>
+            </ul>
+          </section>
+
+          <section class="card deeper">
+            <button class="deeper-btn" aria-expanded="true"><span style="display:flex;gap:6px;align-items:center"><svg aria-hidden="true"><use href="#i-bulb"/></svg>Go deeper</span><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-chevron"/></svg></button>
+            <p>Two hearts push blood through the gills. The third pumps it to the rest of the body, and it stops while the octopus swims. That is one reason octopuses prefer crawling.</p>
+          </section>
+
+          <div class="bottom-actions">
+            <button class="btn btn-primary btn-lg btn-block">Next question <svg class="after" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <div class="row-between"><p class="muted">The timer waits while you read</p><button class="report">Report</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The reveal waits for Next (Enter or Space on a keyboard). Facts never vanish mid-read.</li>
+        <li>Under 50 answers the world card reads "You're one of the first to answer this today" with no bars.</li>
+        <li>Each bar carries the option's shape and name, the correct one a check, yours "· you".</li>
+        <li>Go deeper starts closed when the reveal opens; opening it is <code>go_deeper_opened</code>. Report arrives with ADR-0025's reports.</li>
+      </ul></div>
+    </section>
+
+    <!-- ───────────── D4 RESULT ───────────── -->
+    <section class="frame-col" aria-labelledby="d4">
+      <h2 id="d4" class="frame-label">D4 · Result, share and tomorrow</h2>
+      <div class="phone tall arena">
+        <div class="screen" style="gap:var(--qc-space-4)">
+          <div class="dtop">
+            <a class="btn btn-ghost btn-icon" href="#" aria-label="Home"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+            <p class="overline label">Daily #142 · The deep ocean</p>
+            <span style="width:48px"></span>
+          </div>
+          <div>
+            <h1 class="score-big">6/7</h1>
+            <p class="score-sub">9,684 points · <b>Top 9% worldwide</b> today</p>
+          </div>
+          <ol class="grid7 center" aria-label="Your Daily: 1 right and fast, 2 right and fast, 3 not this time, 4 right, 5 right and fast, 6 right, 7 right.">
+            <li class="sq fast"><svg aria-hidden="true"><use href="#i-bolt"/></svg></li>
+            <li class="sq fast"><svg aria-hidden="true"><use href="#i-bolt"/></svg></li>
+            <li class="sq wrong"><svg aria-hidden="true"><use href="#i-x"/></svg></li>
+            <li class="sq right"><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+            <li class="sq fast"><svg aria-hidden="true"><use href="#i-bolt"/></svg></li>
+            <li class="sq right"><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+            <li class="sq right"><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+          </ol>
+          <div class="best"><span class="chip-streak"><svg aria-hidden="true"><use href="#i-flame"/></svg><span><b>13</b>-day streak · a new best</span></span></div>
+          <div style="display:grid;gap:var(--qc-space-3)">
+            <button class="btn btn-primary btn-block"><svg aria-hidden="true"><use href="#i-share"/></svg>Share my grid</button>
+            <button class="btn btn-secondary btn-block"><svg aria-hidden="true"><use href="#i-swords"/></svg>Challenge a friend</button>
+          </div>
+
+          <section class="card" aria-labelledby="l4">
+            <h2 id="l4" class="overline" style="color:var(--qc-color-purple-400)">3 things you learned today</h2>
+            <ul class="learned">
+              <li><span>An octopus has three hearts, and one stops while it swims.</span><button class="save" aria-pressed="true" aria-label="Saved to your facts"><svg aria-hidden="true" style="fill:currentColor"><use href="#i-bookmark"/></svg></button></li>
+              <li><span>The Mariana Trench is deeper than Mount Everest is tall.</span><button class="save" aria-pressed="false" aria-label="Save to your facts"><svg aria-hidden="true"><use href="#i-bookmark"/></svg></button></li>
+              <li><span>Sound travels about four times faster in water than in air.</span><button class="save" aria-pressed="false" aria-label="Save to your facts"><svg aria-hidden="true"><use href="#i-bookmark"/></svg></button></li>
+            </ul>
+          </section>
+
+          <section class="card tomorrow" aria-labelledby="t4">
+            <div><p class="overline">Tomorrow's theme</p><b id="t4">The human brain</b><p class="muted">Unlocks in 6h 12m</p></div>
+            <button class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-bell"/></svg>Remind me</button>
+          </section>
+
+          <div class="pair">
+            <button class="btn btn-ghost">Create a room</button>
+            <button class="btn btn-ghost">Join a room</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Under 50 players today: "You're one of the first 50 to play today" in place of the standing.</li>
+        <li>Share is the one gold action; Challenge is purple under it (ADR-0024: both come first).</li>
+        <li>"3 things" are picked by the engine: your wrong answers first, then the lowest world rates.</li>
+        <li>Saved facts stay on this phone until accounts exist (Phase C).</li>
+      </ul></div>
+    </section>
+
+    <!-- ───────────── D5 CHALLENGE ───────────── -->
+    <section class="frame-col" aria-labelledby="d5">
+      <h2 id="d5" class="frame-label">D5 · A friend's challenge link</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="home-top"><img src="../assets/logo/lockup.svg" alt="Quiz Crown"></div>
+          <section class="card challenge" aria-labelledby="c5">
+            <p class="overline" style="color:var(--qc-semantic-accent-highlight)">A friend challenged you</p>
+            <h1 id="c5" class="vs">Can you beat 6/7?</h1>
+            <p class="muted">Daily #142 · The deep ocean · 7 questions, about 2 minutes</p>
+            <button class="btn btn-primary btn-lg btn-block" style="margin-top:16px">Play the Daily <svg class="after" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="muted" style="margin-top:10px">No sign-up. The questions stay a surprise.</p>
+          </section>
+
+          <p class="frame-label" style="margin-top:8px">At the end</p>
+          <section class="card" aria-label="You 7 out of 7, your friend 6 out of 7. You win.">
+            <div class="versus">
+              <div><p class="who">You</p><p class="num win">7/7</p></div>
+              <p class="mid">vs</p>
+              <div><p class="who">Your friend</p><p class="num">6/7</p></div>
+            </div>
+            <p class="world-head" style="text-align:center;margin-top:8px">You beat their score!</p>
+          </section>
+
+          <p class="frame-label">The shared text</p>
+          <div class="sharetext">Quiz Crown Daily #142 · 6/7
+⚡⚡🟥🟩⚡🟩🟩
+🔥 13
+quizcrown.vercel.app/d/142?c=…</div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The link names no one: the challenger's score is signed by the server, never their name.</li>
+        <li>Not yet played today: this card leads Home. Already played: the side-by-side shows at once.</li>
+        <li>Emoji appear in the shared text only, never in the interface (ADR-0024).</li>
+        <li>Its preview image shows the theme and "Can you beat 6/7?", never a question.</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>

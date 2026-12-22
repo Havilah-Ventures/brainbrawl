@@ -8,7 +8,7 @@
 | Theme | Nexus Arena (the only Phase 1 arena, [ADR-0010](../adr/0010-visual-identity-and-assets.md)) |
 | Tokens | [`tokens.json`](tokens.json) (W3C DTCG format), the single source of visual truth |
 | Mockups | Open [`mockups/index.html`](mockups/index.html) in a browser |
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-22 (§16, the Daily) |
 
 This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflicts with an ADR, the ADR wins.
 
@@ -28,6 +28,7 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 13. [Screen specs](#13-screen-specs)
 14. [Open decisions](#14-open-decisions)
 15. [Working with the tokens](#15-working-with-the-tokens)
+16. [The Daily (Phase B)](#16-the-daily-phase-b)
 
 ---
 
@@ -410,6 +411,7 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 - **Purpose:** start or join a game in one tap.
 - **Layout:** logo lockup and tagline → avatar crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy · Get news).
 - **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
+- **Phase B:** once the Daily is switched on, Home leads with it (§16, D1). *Create a room* and *Join a room* move under it.
 - **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–30 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.news` "Get news" · `home.resume` "Back to your game in {code}"
 
 ### 1b. How to play
@@ -521,7 +523,7 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 
 - **Your card:** place ("2nd of 8"), a one-line reaction ("So close. 1,730 behind Zara." / "Champion!" / "Great game!"), then points · correct · best streak.
 - **Order (Phase A B6, ADR-0028):** your card, then the rematch vote, then *Host your own game* (guests only), then Share / Leave, then a quiet *Get Quiz Crown news by email* link for everyone (ADR-0019), then the standings, then the rating. On a 390 × 700 phone *Rematch* and *Host your own game* are on screen without scrolling.
-- **Host your own game (ADR-0028, every room recruits):** for guests, never the host. A full-width secondary link with the crown icon, to `/host?via=room`: the remembered name and avatar are filled in, so it's two taps to their own room. No leave dialog; they stay a member of this room, so the rematch still works if they come back. The room it opens is recorded with referral `room` (ADR-0025). *Play today's Daily* goes under it once the Daily exists (Phase B).
+- **Host your own game (ADR-0028, every room recruits):** for guests, never the host. A full-width secondary link with the crown icon, to `/host?via=room`: the remembered name and avatar are filled in, so it's two taps to their own room. No leave dialog; they stay a member of this room, so the rematch still works if they come back. The room it opens is recorded with referral `room` (ADR-0025). *Play today's Daily* goes under it once the Daily exists (Phase B, §16): a ghost button with today's theme, or *See your Daily result* when it's played.
 - **Standings:** top 4, plus "See all {n}".
 - **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The host's primary button reads *Start rematch ({n} ready)*, with *Change settings* beside it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
 - **Feedback (Playtest 1):** under the standings, for everyone who played, a quiet card: *How fun was that?* (1–5, "Meh" to "Loved it") and *Would you play again with this group?* (Yes / No). The two taps send it. *Add a comment* opens an optional *What was the best or worst moment?* (280 characters, with a hint to leave out real names); once it's open, *Send* waits for the first two answers. The card then becomes a one-line thank-you.
@@ -575,3 +577,127 @@ node docs/design/scripts/build-avatars.mjs   # regenerates assets/avatars/*.svg 
 - Edit `tokens.json` only. `mockups/tokens.css` is generated.
 - In Phase 0, the same tokens map into the Tailwind theme (`apps/web`), and the contrast script joins CI.
 - Mockups are reference HTML, not production code. They use only tokens, so what's approved here is what gets built.
+
+## 16. The Daily (Phase B)
+
+Mockup: [`mockups/daily.html`](mockups/daily.html): Home with today's Daily, Question, Reveal and Go deeper, Result, and a friend's challenge link. These are the four approved Daily screens (Home, Question, Reveal, Result) redrawn in our tokens, plus the challenge view. The rules are binding in [ADR-0024](../adr/0024-daily-challenge.md); world stats come from [ADR-0025](../adr/0025-answer-stats-and-analytics.md). Every player count, percentage and rank in the mockups is a sample.
+
+**Benchmark:** Wordle gives one shared puzzle and a spoiler-free grid; Duolingo makes the streak the spine. The Daily keeps both and adds what neither has: the world's answer split at the moment of each reveal, a fact worth retelling that waits until you've read it, a challenge your friend can actually play, and tomorrow's theme as the hook.
+
+### Flow
+
+```
+Home (D1) ─► Question 1 (D2) ─► Reveal (D3) ─► Next ─► … ─► Question 7, the world stumper ─► Reveal ─► Result (D4)
+   ▲                                                                                                   │
+   └──────────────────────── Home shows your grid and "Next Daily in …" ◄─────────────────────────────┘
+Challenge link (D5) ─► the same flow ─► Result with both scores side by side
+```
+
+- **Pacing is the player's:** each question has 20 seconds on the server's clock; the reveal waits for *Next*. A Daily takes about two minutes.
+- **No round intro:** the question opens the moment *Play* or *Next* is tapped. Its clock starts on the server then, so loading time never eats answer time.
+- **Leaving is safe:** the attempt stays open for the rest of the day. A question left on screen runs out and counts as missed; coming back opens the next one.
+
+### Shared pieces
+
+**Result squares.** One vocabulary for the progress row (D2), the result grid (D4), Home after playing (D1) and the shared text (D5). Each state has its own glyph, so colour is never the only cue.
+
+| State | Square | Glyph | Shared text | Screen reader |
+|---|---|---|---|---|
+| Right | `feedback.correct` fill | check, navy | 🟩 | "right" |
+| Right and fast | `feedback.correct` fill | bolt, navy | ⚡ | "right and fast" |
+| Not this time | `bg.raised`, `feedback.wrong` border | cross, red | 🟥 | "not this time" |
+| Missed | `bg.input`, dashed `border.strong` | dash | ⬛ | "missed" |
+| Now (D2 only) | `bg.input`, cyan ring and glow | none | — | "question {n}, now" |
+| To come | `bg.input`, `border.subtle` | none | — | not read |
+
+- **Fast** means a right answer locked within 5 seconds, a quarter of the 20-second timer. The rule lives in the engine (`daily@v1`), not the screen.
+- The row is one `<ol>` with an `aria-label` that reads it as a sentence ("Question 5 of 7. So far: right and fast, right and fast, not this time, right."). The squares themselves are hidden from screen readers.
+
+**Streak chip.** Flame in `accent.heat`, the count in Unbounded, "day streak". Shown on Home from a 1-day streak. On Result it adds "· a new best" when it is one.
+
+**World card.** "The world so far today", then the headline and four bars. Each bar has the option's shape in its answer colour, the option text, the bar and a whole percent. The correct option adds a check and a `feedback.correct` bar; yours adds "· you". The headline picks one line, in order:
+1. under 50 answers: "You're one of the first to answer this today." No bars.
+2. 35% or fewer got it: "Only {pct}% got this." plus "Most guessed {option}." when a wrong option led;
+3. otherwise: "{pct}% got this."
+
+### D1 · Home with today's Daily
+
+- **Purpose:** one tap into today's Daily, and a reason to come back tomorrow.
+- **Layout:** lockup and streak chip → date → *Today's Daily* (the `<h1>`) → the Daily card (overline "Today's theme · #{n}", "Resets in {time}", the theme, "7 questions · about 2 minutes · the same set for everyone on Earth today", seven empty squares, *Play today's Daily* in gold, the player count) → *Yesterday's stumper* → "Playing with friends?", then *Create a room* (purple) and *Join a room* (outline) side by side → the fine print.
+- **Rules:**
+  - *Play* is the one gold action on Home. Create and Join step down.
+  - "Resets in" counts down to the player's own midnight (ADR-0024). Under an hour it shows minutes only.
+  - The player count shows from **500 players that day**, rounded down to a hundred above 10,000 ("12,400 players have played today"). Below 500 it's left out, not faked.
+  - *Yesterday's stumper* shows once yesterday's question 7 has 50 answers. *See why* opens that question's reveal, read-only.
+  - The world rank, best topic and facts tiles in the approved mockup wait for the knowledge profile (Phase C).
+- **States of the Daily card:**
+
+| State | Card shows | Main action |
+|---|---|---|
+| Not played | Seven empty squares, "Resets in" | *Play today's Daily* |
+| Part played | The squares so far, "Question {n} of 7 next" | *Carry on* |
+| Played | Your grid, "{score}/7 · {points} points", "Next Daily in {time}" | *See your result* (gold); Share sits on the result |
+| Streak at risk (played yesterday, not today, after 18:00 local) | "Play today to keep your {n}-day streak" above the button | *Play today's Daily* |
+| Freeze used | "We used a streak freeze for yesterday. Your {n}-day streak is safe." under the chip, once | as above |
+| Catch-up available (yesterday missed, today played) | A quiet link: "Missed yesterday? Play Daily #{n−1}. It won't extend your streak." | link |
+| From a challenge link | The challenge card (D5) above the Daily card | *Play the Daily* |
+
+### D2 · Daily question
+
+- **Layout:** top bar (*Leave* icon button · "Daily · {theme}" · your points) → the progress row of seven squares → timer ring → question card ("Question {n} of 7 · {difficulty}") → four answer tiles → "Faster answers earn more points".
+- **Same as rooms (§10):** answer tiles, shapes, letters, one tap locks, keys 1–4 and A–D, the timer ring drawn from the server's `ends_at`, urgent at 5 seconds, announcements at 10 and 5 seconds, `classic@v1` points.
+- **Different from rooms:** no room progress or avatars; question 7 reads "Question 7 of 7 · World stumper" with the overline in `accent.highlight`.
+- **Leave:** a dialog, *Leave the Daily?* / "You can come back to it today. A question left on screen counts as missed." *Keep playing* comes first and has focus; *Leave* goes Home.
+
+### D3 · Reveal and Go deeper
+
+- **Layout:** the result card (as §10: "Correct" / "Not this time" / "Missed it", the total, the Correct · Speed · Streak breakdown, then the answer and "Answered in {s} s") → the world card → *Go deeper* → *Next question* in gold, pinned low → "The timer waits while you read" and a quiet *Report*.
+- **Rules:**
+  - The reveal waits. *Next* (or Enter or Space) opens the next question. On question 7 it reads *See my result*.
+  - The answer key arrives only with this reveal, after the server has locked the answer (ADR-0004).
+  - *Go deeper* is a disclosure button (`aria-expanded`), closed when the reveal opens; it shows the question's longer fact (2–4 sentences). Opening it fires `go_deeper_opened`. A question with no longer fact shows no button.
+  - *Report* opens the report sheet from ADR-0025 (wrong answer, unclear, out of date, offensive). It ships with the reports work; until then it isn't shown.
+  - Focus moves to the result card's title. The polite live region says "Correct, plus 1,528 points. 18% of the world got this." (or "…The world's split shows from 50 answers.").
+  - Wrong and missed follow §13.8–9: your tile marked "Your answer", the correct one with its check, the streak line when a streak of 2 or more ended.
+
+### D4 · Result, share and tomorrow
+
+- **Layout:** back to Home · "Daily #{n} · {theme}" → the score ("6/7", `displayXl` at 56 px) → "{points} points · {standing}" → the result grid → the streak chip → *Share my grid* (gold, full width) → *Challenge a friend* (purple, full width) → *3 things you learned today* → *Tomorrow's theme* with *Remind me* → *Create a room* and *Join a room* (outline).
+- **Standing:** from 50 players of that Daily, by points among first attempts:
+  - in the top half: "Top {n}% worldwide today" (rounded up to a whole percent, at least 1%);
+  - otherwise: "Better than {n}% of players today", or nothing when that would be 0%. Never "bottom".
+  - Under 50 players: "You're one of the first 50 to play today".
+- **3 things you learned:** picked by the engine (`daily@v1`): the facts of your wrong and missed answers first, then the right answers with the lowest world rate, then the latest questions. Always three. Each has a *Save* toggle (`aria-pressed`, bookmark icon) that keeps the fact on this phone and fires `fact_saved`.
+- **Remind me:** where web push is supported, it asks the browser for permission and fires `reminder_opted_in`; elsewhere it opens a short "Add Quiz Crown to your home screen" how-to. Built in the reminders PR; until then the card shows the theme only.
+- **Catch-up result:** the same screen with "Catch-up · Daily #{n}" in the overline, no streak change and no standing.
+- **Already played:** opening today's Daily again shows this screen, never a second scored attempt.
+
+### Sharing (D5)
+
+- **Share my grid** copies, or opens the share sheet with, this text. Emoji appear only here, never in the interface:
+
+  ```
+  Quiz Crown Daily #142 · 6/7
+  ⚡⚡🟥🟩⚡🟩🟩
+  🔥 13
+  quizcrown.vercel.app/d/142?c=…
+  ```
+
+  The streak line is left out under 2 days. It fires `daily_shared` with method `grid`.
+- **Challenge a friend** shares the same link with "Can you beat 6/7?" as the text. It fires `daily_shared` with method `challenge`.
+- **The link** carries the Daily number and a server-signed score (`c`), never a name or an id. A tampered or expired signature drops the challenge quietly and opens the plain Daily.
+- **The friend** sees the challenge card above the Daily: "A friend challenged you" · *Can you beat 6/7?* · the theme · *Play the Daily* · "No sign-up. The questions stay a surprise." The result adds both scores side by side: "You beat their score!", "It's a tie!" or "They win this one. Tomorrow's yours." If they've already played today, the comparison shows at once.
+- **Preview image:** the theme and "Can you beat 6/7?" on the arena, drawn on the server like the invite image (B1). Never a question.
+
+### Accessibility and speed
+
+- Everything in §9, plus: one `<h1>` per screen (Today's Daily, the question, the score); the progress row and grid read as sentences; Next is reachable with Enter and Space; Save and Go deeper state their state.
+- The first question is on screen within 1 second of *Play* on a mid-range Android over slow 4G (ADR-0024). The Daily gets its own budget in `bundle-budget.json`, as light as the home page.
+
+### Analytics (ADR-0025)
+
+`daily_started` (first question opened) · `daily_finished` (result shown, with score and catch-up or not) · `daily_shared` (method `grid` or `challenge`) · `go_deeper_opened` · `fact_saved` · `reminder_opted_in` · a challenge link sets referral `challenge` on the friend's events.
+
+### Copy keys
+
+`daily.home.title` "Today's Daily" · `daily.home.theme` "Today's theme · #{n}" · `daily.home.resets` "Resets in {time}" · `daily.home.blurb` "7 questions · about 2 minutes · the same set for everyone on Earth today" · `daily.home.play` "Play today's Daily" · `daily.home.carryOn` "Carry on" · `daily.home.next` "Question {n} of 7 next" · `daily.home.played` "{score}/7 · {points} points" · `daily.home.nextDaily` "Next Daily in {time}" · `daily.home.seeResult` "See your result" · `daily.home.count` "{count} players have played today" · `daily.home.atRisk` "Play today to keep your {n}-day streak" · `daily.home.freezeUsed` "We used a streak freeze for yesterday. Your {n}-day streak is safe." · `daily.home.catchUp` "Missed yesterday? Play Daily #{n}. It won't extend your streak." · `daily.home.stumper` "Yesterday's stumper" · `daily.home.seeWhy` "See why" · `daily.home.friends` "Playing with friends?" · `daily.home.create` "Create a room" · `daily.home.join` "Join a room" · `daily.streak` "{n} day streak" · `daily.streakBest` "{n}-day streak · a new best" · `daily.q.top` "Daily · {theme}" · `daily.q.meta` "Question {n} of 7 · {difficulty}" · `daily.q.stumper` "World stumper" · `daily.q.hint` "Faster answers earn more points" · `daily.q.leave` "Leave the Daily" · `daily.leave.title` "Leave the Daily?" · `daily.leave.body` "You can come back to it today. A question left on screen counts as missed." · `daily.leave.stay` "Keep playing" · `daily.leave.go` "Leave" · `daily.reveal.answered` "Answered in {s} s" · `daily.world.title` "The world so far today" · `daily.world.first` "You're one of the first to answer this today." · `daily.world.only` "Only {pct}% got this." · `daily.world.pct` "{pct}% got this." · `daily.world.most` "Most guessed {option}." · `daily.world.you` "you" · `daily.deeper` "Go deeper" · `daily.next` "Next question" · `daily.seeResult` "See my result" · `daily.waits` "The timer waits while you read" · `daily.report` "Report" · `daily.result.title` "Daily #{n} · {theme}" · `daily.result.catchUp` "Catch-up · Daily #{n}" · `daily.result.points` "{points} points" · `daily.result.top` "Top {n}% worldwide today" · `daily.result.better` "Better than {n}% of players today" · `daily.result.first` "You're one of the first 50 to play today" · `daily.result.share` "Share my grid" · `daily.result.challenge` "Challenge a friend" · `daily.result.learned` "3 things you learned today" · `daily.result.save` "Save to your facts" · `daily.result.saved` "Saved to your facts" · `daily.result.tomorrow` "Tomorrow's theme" · `daily.result.unlocks` "Unlocks in {time}" · `daily.result.remind` "Remind me" · `daily.share.challengeText` "Can you beat {score}/7?" · `daily.challenge.kicker` "A friend challenged you" · `daily.challenge.title` "Can you beat {score}/7?" · `daily.challenge.play` "Play the Daily" · `daily.challenge.note` "No sign-up. The questions stay a surprise." · `daily.challenge.you` "You" · `daily.challenge.friend` "Your friend" · `daily.challenge.win` "You beat their score!" · `daily.challenge.tie` "It's a tie!" · `daily.challenge.lose` "They win this one. Tomorrow's yours." · `daily.square.{right,fast,wrong,missed,now}` "right", "right and fast", "not this time", "missed", "question {n}, now"
