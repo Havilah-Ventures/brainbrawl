@@ -16,6 +16,7 @@ import type {
   DailySquares,
 } from '@/server/commands/daily';
 import { StateScreen } from '@/components/ui/state-screen';
+import { Toaster, useToasts } from '@/components/ui/toaster';
 import {
   answerDailyAction,
   closeDailyQuestionAction,
@@ -23,6 +24,7 @@ import {
   loadDailyAction,
   noteDailyAction,
   openDailyQuestionAction,
+  shareDailyAction,
   startDailyAction,
 } from './actions';
 import { DailyHome } from './home-card';
@@ -67,7 +69,12 @@ function timeZone(): string {
 }
 
 /** The Daily, from Home to Result, on one route (design guide §16). */
-export function DailyScreen() {
+/**
+ * `challenge` is the token from a friend's link (`?c=`), passed through untouched: only the server
+ * can read it.
+ */
+export function DailyScreen({ challenge }: { challenge?: string }) {
+  const { toasts, show, dismiss } = useToasts();
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [busy, setBusy] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -98,12 +105,12 @@ export function DailyScreen() {
 
   const loadHome = useCallback(async () => {
     setBusy(true);
-    let loaded = await call(() => loadDailyAction({ timeZone: timeZone() }));
+    let loaded = await call(() => loadDailyAction({ timeZone: timeZone(), challenge }));
     if (!loaded.ok) {
       // The session may have expired: sign in again, then try once more.
       try {
         await signIn();
-        loaded = await call(() => loadDailyAction({ timeZone: timeZone() }));
+        loaded = await call(() => loadDailyAction({ timeZone: timeZone(), challenge }));
       } catch {
         // Shown below.
       }
@@ -114,12 +121,12 @@ export function DailyScreen() {
       return;
     }
     setPhase({ kind: 'home', home: loaded.value, hour: new Date().getHours() });
-  }, [call]);
+  }, [call, challenge]);
 
   const finish = useCallback(
     async (attemptId: string) => {
       setBusy(true);
-      const finished = await call(() => finishDailyAction({ attemptId }));
+      const finished = await call(() => finishDailyAction({ attemptId, challenge }));
       setBusy(false);
       if (!finished.ok) {
         await loadHome();
@@ -127,7 +134,7 @@ export function DailyScreen() {
       }
       setPhase({ kind: 'result', result: finished.value });
     },
-    [call, loadHome],
+    [call, challenge, loadHome],
   );
 
   const showReveal = useCallback(
@@ -191,7 +198,7 @@ export function DailyScreen() {
   const start = useCallback(
     async (kind: 'today' | 'catchup') => {
       setBusy(true);
-      const started = await call(() => startDailyAction({ timeZone: timeZone(), kind }));
+      const started = await call(() => startDailyAction({ timeZone: timeZone(), kind, challenge }));
       setBusy(false);
       if (!started.ok) {
         await loadHome();
@@ -212,7 +219,7 @@ export function DailyScreen() {
         attempt.next,
       );
     },
-    [call, finish, loadHome, open],
+    [call, challenge, finish, loadHome, open],
   );
 
   useEffect(() => {
@@ -279,6 +286,29 @@ export function DailyScreen() {
     if (phase.reveal.position >= 7) await finish(phase.play.attemptId);
     else await open(phase.play, phase.reveal.position + 1);
   }, [finish, open, phase]);
+
+  /** The share sheet where there is one, else the clipboard; `daily_shared` once it's sent. */
+  const share = useCallback(
+    async (attemptId: string, method: 'grid' | 'challenge', text: string) => {
+      try {
+        // Not every browser has a share sheet (most desktops don't).
+        const nav: Partial<Navigator> = navigator;
+        if (nav.share) {
+          await navigator.share({ text });
+        } else {
+          await navigator.clipboard.writeText(text);
+          show(t('daily.share.copied'));
+        }
+      } catch (error) {
+        // Closing the share sheet isn't an error.
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        show(t('daily.share.failed'), 'error');
+        return;
+      }
+      void shareDailyAction({ attemptId, method });
+    },
+    [show],
+  );
 
   switch (phase.kind) {
     case 'loading':
@@ -379,19 +409,25 @@ export function DailyScreen() {
       );
     case 'result':
       return (
-        <DailyResult
-          result={phase.result}
-          onHome={() => {
-            void loadHome();
-          }}
-          onSaved={(item) => {
-            void noteDailyAction({
-              attemptId: phase.result.attemptId,
-              position: item.position,
-              type: 'fact_saved',
-            });
-          }}
-        />
+        <>
+          <Toaster toasts={toasts} onDismiss={dismiss} />
+          <DailyResult
+            result={phase.result}
+            onHome={() => {
+              void loadHome();
+            }}
+            onSaved={(item) => {
+              void noteDailyAction({
+                attemptId: phase.result.attemptId,
+                position: item.position,
+                type: 'fact_saved',
+              });
+            }}
+            onShare={(method, text) => {
+              void share(phase.result.attemptId, method, text);
+            }}
+          />
+        </>
       );
   }
 }

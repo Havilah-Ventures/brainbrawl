@@ -7,6 +7,7 @@ import {
   DailyLoadInput,
   DailyNoteInput,
   DailyQuestionInput,
+  DailyShareInput,
   type DailySquare,
   DailyStartInput,
   Difficulty,
@@ -37,6 +38,8 @@ import {
   type WorldStanding,
 } from '@quizcrown/game-engine';
 import { z } from 'zod';
+import { ANALYTICS_HEADERS } from '../analytics';
+import { readChallenge, signChallenge } from '../challenge';
 import type { Json } from '../database.types';
 import { overLimit } from '../rate-limit';
 import { badInput, badReply, dbFailure, fail, ok, type CommandContext } from './context';
@@ -183,6 +186,8 @@ export interface DailyHomeView {
   catchUp: { number: number | null } | null;
   /** Until the player's own midnight. */
   resetsInMs: number;
+  /** A friend's challenge for this player's today, from a valid link: their score. */
+  challenge: { score: number } | null;
 }
 
 export interface DailyQuestionView {
@@ -241,6 +246,10 @@ export interface DailyResultView {
   /** Null for a catch-up, which never touches the streak. */
   streak: { current: number; best: number; newBest: boolean } | null;
   learned: DailyLearned[];
+  /** Today's result as a signed challenge for friends; null for a catch-up. */
+  challenge: string | null;
+  /** Both scores, when this Daily was played from a friend's challenge. */
+  versus: { yours: number; theirs: number } | null;
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -354,6 +363,16 @@ async function scoreAndReveal(
   });
 }
 
+/** A friend's challenge, if the token is one this server signed for this Daily date. */
+function challengeFor(
+  ctx: CommandContext,
+  token: string | undefined,
+  date: string,
+): { score: number } | null {
+  const challenge = readChallenge(token, ctx.hash);
+  return challenge?.date === date ? { score: challenge.score } : null;
+}
+
 // ── Commands ─────────────────────────────────────────────────────────────────
 
 /** Home: today's Daily for this player, their attempt and streak, and a catch-up if open. */
@@ -396,6 +415,7 @@ export async function loadDaily(
     attempt: attempt ? attemptView(attempt) : null,
     catchUp: catchUpOpen ? { number: numberOf(yesterday) } : null,
     resetsInMs: msUntilNextDay(Date.now(), input.data.timeZone),
+    challenge: challengeFor(ctx, input.data.challenge, date),
   });
 }
 
@@ -414,14 +434,18 @@ export async function startDaily(
   const catchUp = input.data.kind === 'catchup';
   const target = catchUp ? addDays(date, -1) : date;
 
-  const start = () =>
-    ctx.db.rpc('daily_start', {
+  // From a friend's challenge: the Daily's events carry referral `challenge` (ADR-0025).
+  const fromChallenge = !catchUp && challengeFor(ctx, input.data.challenge, target) !== null;
+  const start = () => {
+    const call = ctx.db.rpc('daily_start', {
       p_user_id: ctx.userId,
       p_date: target,
       p_kind: input.data.kind,
       p_zone: zone.timeZone,
       p_zone_date: zone.date,
     });
+    return fromChallenge ? call.setHeader(ANALYTICS_HEADERS.referral, 'challenge') : call;
+  };
   let started = await start();
   if (started.error?.message === 'daily.notScheduled') {
     if (!(await scheduleMix(ctx, target))) return fail('state.error.title');
@@ -546,11 +570,16 @@ export async function finishDaily(
     }
   }
 
-  const finished = await ctx.db.rpc('daily_finish', {
+  // Played from a friend's challenge: daily_finished carries referral `challenge` too.
+  const theirs = a.kind === 'today' ? challengeFor(ctx, input.data.challenge, a.date) : null;
+  const finish = ctx.db.rpc('daily_finish', {
     p_user_id: ctx.userId,
     p_attempt_id: a.attemptId,
     p_streak: stored as unknown as Json,
   });
+  const finished = await (theirs
+    ? finish.setHeader(ANALYTICS_HEADERS.referral, 'challenge')
+    : finish);
   if (finished.error) return dbFailure('daily_finish', finished.error);
   const result = Finished.safeParse(finished.data);
   if (!result.success) return badReply('daily_finish');
@@ -563,6 +592,7 @@ export async function finishDaily(
   if (!review.success) return badReply('daily_review');
 
   const r = result.data;
+  const correctCount = r.correctCount ?? 0;
   const rateOf = (world: z.infer<typeof World>) => {
     if (!world) return null;
     const total = world.picks.reduce((sum, n) => sum + n, 0) + world.missed;
@@ -594,12 +624,15 @@ export async function finishDaily(
     number: player.launchDate ? dailyNumber(r.date, player.launchDate) : null,
     theme: r.theme,
     kind: r.kind,
-    correctCount: r.correctCount ?? 0,
+    correctCount,
     points: r.points ?? 0,
     squares: squaresOf(r).map((s) => s ?? 'missed'),
     standing: r.standing ? worldStanding(RULES, r.standing) : null,
     streak,
     learned,
+    challenge:
+      r.kind === 'today' ? signChallenge({ date: r.date, score: correctCount }, ctx.hash) : null,
+    versus: theirs ? { yours: correctCount, theirs: theirs.score } : null,
   });
 }
 
@@ -615,5 +648,19 @@ export async function noteDaily(ctx: CommandContext, raw: unknown): Promise<Comm
     p_position: input.data.position,
   });
   if (noted.error) return dbFailure('daily_note', noted.error);
+  return ok(null);
+}
+
+/** The grid or a challenge was shared: `daily_shared` (ADR-0025). */
+export async function shareDaily(ctx: CommandContext, raw: unknown): Promise<CommandResult<null>> {
+  const input = DailyShareInput.safeParse(raw);
+  if (!input.success) return badInput('shareDaily');
+  if (await overLimit(ctx.db, 'command', ctx)) return fail('join.error.rateLimited');
+  const shared = await ctx.db.rpc('daily_shared', {
+    p_user_id: ctx.userId,
+    p_attempt_id: input.data.attemptId,
+    p_method: input.data.method,
+  });
+  if (shared.error) return dbFailure('daily_shared', shared.error);
   return ok(null);
 }

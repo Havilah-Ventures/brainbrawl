@@ -354,3 +354,42 @@
     transition: none;
   }
 }
+
+/* Sharing and challenges (D5) */
+.stack {
+  display: grid;
+  gap: var(--qc-space-3);
+}
+.challenge {
+  text-align: center;
+  border-color: color-mix(in srgb, var(--qc-semantic-accent-highlight) 40%, transparent);
+  box-shadow: var(--qc-shadow-glowGold);
+}
+.challengeTitle {
+  font: var(--qc-typography-displayM);
+  color: var(--qc-semantic-accent-highlight);
+}
+.versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--qc-space-3);
+  text-align: center;
+}
+.who {
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
+}
+.num {
+  font: var(--qc-typography-displayL);
+  font-variant-numeric: tabular-nums;
+}
+.win {
+  color: var(--qc-semantic-accent-highlight);
+}
+.mid {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}

@@ -63,3 +63,68 @@ test('a player plays the Daily, leaves halfway, carries on and sees one result',
   await page.getByRole('button', { name: 'See your result' }).click();
   await expect(page.getByRole('heading', { level: 1, name: /^[0-7]\/7$/ })).toBeVisible();
 });
+
+/** Plays a whole Daily from its first question to the result. */
+async function playThrough(page: Page) {
+  for (let i = 1; i <= 7; i++) {
+    if (i > 1) await page.getByRole('button', { name: 'Next question' }).click();
+    await answerNext(page, String(((i + 1) % 4) + 1));
+  }
+  await page.getByRole('button', { name: 'See my result' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /^[0-7]\/7$/ })).toBeVisible();
+}
+
+test('Home leads with the Daily, and a challenge reaches a friend with both scores', async ({
+  browser,
+}) => {
+  const page = await phone(browser);
+  // Catch what the share sheet would send, so the link can be followed.
+  await page.addInitScript(() => {
+    const sent: string[] = [];
+    Object.assign(window, { sharedTexts: sent });
+    Object.defineProperty(navigator, 'share', {
+      value: (data: { text: string }) => {
+        sent.push(data.text);
+        return Promise.resolve();
+      },
+    });
+  });
+  await page.goto('/');
+  await page.getByRole('link', { name: "Play today's Daily" }).click();
+  await page.getByRole('button', { name: "Play today's Daily" }).click();
+  await playThrough(page);
+  const score = (await page.getByRole('heading', { level: 1 }).textContent()) ?? '';
+
+  await page.getByRole('button', { name: 'Share my grid' }).click();
+  await page.getByRole('button', { name: 'Challenge a friend' }).click();
+  const shared = () =>
+    page.evaluate(() => (window as unknown as { sharedTexts: string[] }).sharedTexts);
+  await expect.poll(async () => (await shared()).length).toBe(2);
+  const [grid = '', challenge = ''] = await shared();
+  expect(grid).toMatch(new RegExp(`^Quiz Crown Daily.* · ${score}\\n[🟩⚡🟥⬛]{7}\\n`, 'u'));
+  expect(challenge.startsWith(`Can you beat ${score}?\n`)).toBe(true);
+  const link = new URL(challenge.split('\n')[1] ?? '');
+  expect(link.pathname).toBe('/daily');
+  // The link carries the date, the score and a signature: never a name or an id.
+  expect(link.searchParams.get('c')).toMatch(/^\d{8}-[0-7]-[\w-]{16}$/);
+
+  // The friend's phone: the challenge card, the Daily, then both scores side by side.
+  const friend = await phone(browser);
+  await friend.goto(`${link.pathname}${link.search}`);
+  await expect(friend.getByText('A friend challenged you')).toBeVisible();
+  await expect(friend.getByRole('heading', { name: `Can you beat ${score}?` })).toBeVisible();
+  await friend.getByRole('button', { name: 'Play the Daily' }).click();
+  await playThrough(friend);
+  await expect(
+    friend.getByText(/^(You beat their score!|It's a tie!|They win this one\.)/),
+  ).toBeVisible();
+  await expect(friend.getByText('Your friend')).toBeVisible();
+
+  // A tampered link opens the plain Daily.
+  const tampered = await phone(browser);
+  await tampered.goto(
+    `/daily?c=${encodeURIComponent((link.searchParams.get('c') ?? '').replace(/-\d-/, '-7-'))}`,
+  );
+  await expect(tampered.getByRole('button', { name: "Play today's Daily" })).toBeVisible();
+  await expect(tampered.getByText('A friend challenged you')).toHaveCount(0);
+});

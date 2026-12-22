@@ -16,8 +16,11 @@ const CREW: readonly { id: AvatarId; size: number; className: string | undefined
   { id: 'pip', size: 76, className: styles.m5 },
 ];
 
-/** Screen 1: start or join a game in one tap. */
-export function HomeScreen() {
+/**
+ * Screen 1: start or join a game in one tap. With the Daily on, Home leads with it and the rooms
+ * move under it (design guide §6, Phase B).
+ */
+export function HomeScreen({ daily = false }: { daily?: boolean }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-content flex-col gap-4 px-4 pt-14 pb-6">
       <ResumeBanner />
@@ -43,12 +46,34 @@ export function HomeScreen() {
       </div>
 
       <div className="mt-auto grid gap-3">
-        <Button asChild variant="primary" size="lg" block>
-          <Link href="/host">{t('home.create')}</Link>
-        </Button>
-        <Button asChild variant="secondary" size="lg" block>
-          <Link href="/join">{t('home.join')}</Link>
-        </Button>
+        {daily ? (
+          <>
+            <Button asChild variant="primary" size="lg" block>
+              <Link href="/daily">{t('home.daily.play')}</Link>
+            </Button>
+            <p className="type-caption mt-2 text-center text-text-secondary">
+              {t('home.daily.friends')}
+            </p>
+            {/* The same pair as the Daily screen: one filled, one outlined, never wrapping. */}
+            <div className="grid grid-cols-2 gap-3">
+              <Button asChild variant="secondary" block className="whitespace-nowrap">
+                <Link href="/host">{t('daily.home.create')}</Link>
+              </Button>
+              <Button asChild variant="ghost" block className="whitespace-nowrap">
+                <Link href="/join">{t('daily.home.join')}</Link>
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <Button asChild variant="primary" size="lg" block>
+              <Link href="/host">{t('home.create')}</Link>
+            </Button>
+            <Button asChild variant="secondary" size="lg" block>
+              <Link href="/join">{t('home.join')}</Link>
+            </Button>
+          </>
+        )}
         <p className="type-caption text-center text-text-muted">
           {t('home.fine')}
           {' · '}

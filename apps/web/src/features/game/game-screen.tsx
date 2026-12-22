@@ -24,6 +24,7 @@ interface GameScreenProps {
   showToast: (text: string, tone?: 'info' | 'error') => void;
   /** For the host's "Change settings" on the final results. */
   options: SettingsOptions;
+  daily: boolean;
   onLeft: () => void;
 }
 
@@ -35,7 +36,7 @@ interface Seen {
 }
 
 /** The game: one screen per beat, all driven by the snapshot and the server clock (docs/tech/05). */
-export function GameScreen({ snapshot, game, showToast, options, onLeft }: GameScreenProps) {
+export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }: GameScreenProps) {
   const { stage, now, questions, answers, submit, answeredCount } = game;
   const meId = snapshot.me?.playerId ?? '';
   const total = snapshot.game?.questionCount ?? 0;
@@ -169,7 +170,13 @@ export function GameScreen({ snapshot, game, showToast, options, onLeft }: GameS
     );
   }
   return (
-    <ResultsScreen snapshot={snapshot} options={options} showToast={showToast} onLeft={onLeft} />
+    <ResultsScreen
+      snapshot={snapshot}
+      options={options}
+      daily={daily}
+      showToast={showToast}
+      onLeft={onLeft}
+    />
   );
 }
 

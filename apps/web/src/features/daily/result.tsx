@@ -1,11 +1,21 @@
 'use client';
 
-import { ArrowLeft, Bookmark } from 'lucide-react';
+import { ArrowLeft, Bookmark, Share2, Swords } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
-import { gridLabel, readFacts, standingText, toggleFact } from '@/daily/view';
+import {
+  challengeLink,
+  challengeShareText,
+  gridLabel,
+  gridShareText,
+  readFacts,
+  standingText,
+  toggleFact,
+  versusLine,
+} from '@/daily/view';
+import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
 import type { DailyLearned, DailyResultView } from '@/server/commands/daily';
 import styles from './daily.module.css';
@@ -15,10 +25,12 @@ interface ResultProps {
   result: DailyResultView;
   onHome: () => void;
   onSaved: (learned: DailyLearned) => void;
+  /** Share this text (the share sheet, or the clipboard); fires `daily_shared` once sent. */
+  onShare: (method: 'grid' | 'challenge', text: string) => void;
 }
 
-/** D4: the score, the grid, the streak and three facts. Sharing arrives with the next PR. */
-export function DailyResult({ result, onHome, onSaved }: ResultProps) {
+/** D4: the score, the grid, the streak, sharing, a friend's score and three facts. */
+export function DailyResult({ result, onHome, onSaved, onShare }: ResultProps) {
   const theme = result.theme ?? t('daily.home.mix');
   const headingRef = useRef<HTMLHeadingElement>(null);
   // The result never renders on the server: the Daily screen starts by loading.
@@ -73,6 +85,76 @@ export function DailyResult({ result, onHome, onSaved }: ResultProps) {
             n={result.streak.current}
             best={result.streak.newBest && result.streak.current >= 2}
           />
+        </div>
+      ) : null}
+
+      {result.versus ? (
+        <section className={`${styles.card} ${styles.challenge}`} aria-labelledby="versus-line">
+          <div className={styles.versus}>
+            <div>
+              <p className={styles.who}>{t('daily.challenge.you')}</p>
+              <p
+                className={cn(
+                  styles.num,
+                  result.versus.yours >= result.versus.theirs && styles.win,
+                )}
+              >
+                {t('daily.result.score', { score: result.versus.yours })}
+              </p>
+            </div>
+            <p className={styles.mid}>{t('daily.challenge.vs')}</p>
+            <div>
+              <p className={styles.who}>{t('daily.challenge.friend')}</p>
+              <p
+                className={cn(
+                  styles.num,
+                  result.versus.theirs >= result.versus.yours && styles.win,
+                )}
+              >
+                {t('daily.result.score', { score: result.versus.theirs })}
+              </p>
+            </div>
+          </div>
+          <p id="versus-line" className={styles.worldHead}>
+            {versusLine(result.versus)}
+          </p>
+        </section>
+      ) : null}
+
+      {result.challenge ? (
+        <div className={styles.stack}>
+          <Button
+            size="lg"
+            block
+            onClick={() => {
+              const link = challengeLink(window.location.origin, result.challenge ?? '');
+              onShare(
+                'grid',
+                gridShareText({
+                  number: result.number,
+                  score: result.correctCount,
+                  squares: result.squares,
+                  streak: result.streak?.current ?? 0,
+                  link,
+                }),
+              );
+            }}
+          >
+            <Share2 aria-hidden="true" />
+            {t('daily.result.share')}
+          </Button>
+          <Button
+            variant="secondary"
+            size="lg"
+            block
+            onClick={() => {
+              const link = challengeLink(window.location.origin, result.challenge ?? '');
+              onShare('challenge', challengeShareText(result.correctCount, link));
+            }}
+          >
+            <Swords aria-hidden="true" />
+            {t('daily.result.challenge')}
+          </Button>
         </div>
       ) : null}
 

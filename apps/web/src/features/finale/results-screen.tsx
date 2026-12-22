@@ -28,12 +28,14 @@ import { drawShareCard, shareCard } from './share-card-canvas';
 interface ResultsScreenProps {
   snapshot: RoomSnapshot;
   options: SettingsOptions;
+  /** The Daily is on: a guest's next step after their own room (design guide §16). */
+  daily: boolean;
   showToast: (text: string, tone?: 'info' | 'error') => void;
   onLeft: () => void;
 }
 
 /** Screen 13: your result, the final standings, and the rematch vote (the Phase 1 metric). */
-export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsScreenProps) {
+export function ResultsScreen({ snapshot, options, daily, showToast, onLeft }: ResultsScreenProps) {
   const [busy, setBusy] = useState(false);
   const [voted, setVoted] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -239,6 +241,11 @@ export function ResultsScreen({ snapshot, options, showToast, onLeft }: ResultsS
               <Crown aria-hidden="true" />
               {t('final.hostOwn')}
             </Link>
+          </Button>
+        ) : null}
+        {!isHost && daily ? (
+          <Button asChild variant="ghost" block>
+            <Link href="/daily">{t('home.daily.play')}</Link>
           </Button>
         ) : null}
 

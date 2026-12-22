@@ -30,6 +30,11 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
   const score = attempt?.squares.filter((s) => s === 'right' || s === 'fast').length ?? 0;
   const resets = formatDuration(home.resetsInMs);
   const atRisk = streak.atRisk && hour >= AT_RISK_FROM_HOUR;
+  const playLabel = finished
+    ? t('daily.home.seeResult')
+    : started
+      ? t('daily.home.carryOn')
+      : t('daily.home.play');
 
   return (
     <div className={styles.screen}>
@@ -38,6 +43,20 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
         {streak.current >= 1 ? <StreakChip n={streak.current} /> : null}
       </div>
       <h1 className={styles.h1}>{t('daily.home.title')}</h1>
+
+      {home.challenge ? (
+        <section className={`${styles.card} ${styles.challenge}`} aria-labelledby="challenge-title">
+          <p className={styles.overline}>{t('daily.challenge.kicker')}</p>
+          <h2 id="challenge-title" className={styles.challengeTitle}>
+            {t('daily.challenge.title', { score: home.challenge.score })}
+          </h2>
+          <p className={styles.muted}>{home.theme ?? t('daily.home.mix')}</p>
+          <Button size="lg" block disabled={busy} aria-busy={busy} onClick={onPlay}>
+            {finished || started ? playLabel : t('daily.challenge.play')}
+          </Button>
+          <p className={styles.muted}>{t('daily.challenge.note')}</p>
+        </section>
+      ) : null}
 
       <section className={`${styles.card} ${styles.feature}`} aria-labelledby="daily-theme">
         <div className={styles.rowBetween}>
@@ -76,14 +95,13 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
         {atRisk && !finished ? (
           <p className={styles.warn}>{t('daily.home.atRisk', { n: streak.current })}</p>
         ) : null}
-        <Button size="lg" block disabled={busy} aria-busy={busy} onClick={onPlay}>
-          {finished
-            ? t('daily.home.seeResult')
-            : started
-              ? t('daily.home.carryOn')
-              : t('daily.home.play')}
-          {finished ? null : <Play aria-hidden="true" />}
-        </Button>
+        {/* From a challenge, the challenge card holds the one gold action. */}
+        {home.challenge ? null : (
+          <Button size="lg" block disabled={busy} aria-busy={busy} onClick={onPlay}>
+            {playLabel}
+            {finished ? null : <Play aria-hidden="true" />}
+          </Button>
+        )}
       </section>
 
       {home.catchUp ? (

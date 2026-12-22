@@ -5,7 +5,9 @@ import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import { afterAll, describe, expect, it } from 'vitest';
+import { signChallenge } from '../challenge';
 import type { Database } from '../database.types';
+import { hashIp } from '../rate-limit';
 import type { CommandContext } from './context';
 import {
   answerDaily,
@@ -14,6 +16,7 @@ import {
   loadDaily,
   noteDaily,
   openDailyQuestion,
+  shareDaily,
   startDaily,
 } from './daily';
 
@@ -44,8 +47,11 @@ async function player(): Promise<CommandContext> {
   });
   if (error) throw error;
   users.push(data.user.id);
-  return { db, userId: data.user.id, ipHash: randomUUID(), hash: (value) => `test:${value}` };
+  return { db, userId: data.user.id, ipHash: randomUUID(), hash };
 }
+
+/** The server's keyed hash, with a test secret: challenges are signed with it. */
+const hash = (value: string) => hashIp(value, 'a-test-secret-for-the-daily-commands');
 
 const zone = { timeZone: 'UTC' };
 
@@ -186,5 +192,50 @@ describe('the Daily', () => {
       ok: false,
       error: 'state.error.title',
     });
+  });
+
+  it("carries a friend's challenge: the card, the referral, both scores and the share", async () => {
+    const me = await player();
+    const today = value(await loadDaily(me, zone)).date;
+    const challenge = signChallenge({ date: today, score: 4 }, hash);
+
+    // A token signed for another day, or tampered with, is dropped quietly.
+    const forged = challenge.replace('-4-', '-7-');
+    expect(value(await loadDaily(me, { ...zone, challenge: forged })).challenge).toBeNull();
+    const home = value(await loadDaily(me, { ...zone, challenge }));
+    expect(home.challenge).toEqual({ score: 4 });
+
+    const attempt = value(await startDaily(me, { ...zone, kind: 'today', challenge }));
+    await playAll(me, attempt.attemptId);
+    const result = value(await finishDaily(me, { attemptId: attempt.attemptId, challenge }));
+    expect(result.versus).toEqual({ yours: result.correctCount, theirs: 4 });
+    // Their own result becomes a challenge for the next friend, signed for today.
+    expect(result.challenge).toMatch(
+      new RegExp(`^${today.replaceAll('-', '')}-${String(result.correctCount)}-`),
+    );
+
+    // Without the link, the same result has no comparison.
+    const plain = value(await finishDaily(me, { attemptId: attempt.attemptId }));
+    expect(plain.versus).toBeNull();
+
+    value(await shareDaily(me, { attemptId: attempt.attemptId, method: 'grid' }));
+    const { data } = await db
+      .from('game_events')
+      .select('type, mode, referral, payload')
+      .eq('user_id', me.userId)
+      .in('type', ['daily_started', 'daily_finished', 'daily_shared'])
+      .order('id');
+    expect(data?.map((e) => [e.type, e.mode, e.referral])).toEqual([
+      ['daily_started', 'challenge', 'challenge'],
+      ['daily_finished', 'challenge', 'challenge'],
+      ['daily_shared', 'daily', null],
+    ]);
+    expect(data?.[2]?.payload).toMatchObject({ method: 'grid', date: today });
+
+    // Nobody shares someone else's Daily.
+    const other = await player();
+    expect((await shareDaily(other, { attemptId: attempt.attemptId, method: 'grid' })).ok).toBe(
+      false,
+    );
   });
 });

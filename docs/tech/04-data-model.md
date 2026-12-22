@@ -494,9 +494,17 @@ create table daily_answers (
 - Every Daily server action is off unless `DAILY_ENABLED=on` ([environments](03-environments-and-secrets.md)); `/daily` is then a 404.
 - A question left to run out is closed by the phone asking after its end plus the grace; the server scores it as missed. The phone's countdown uses the server's clock, for display only.
 
+**Sharing and challenges** (migration `20261223120000_daily_share.sql`; `apps/web/src/server/challenge.ts`):
+- A challenge is today's date and the sharer's score, signed by the server: `20261222-6-<signature>`, where the signature is the first 16 characters of the server's keyed hash (`RATE_LIMIT_SECRET`) of `qc.challenge.v1|20261222-6`. It's never stored and carries no name or id. The link is `/daily?c=<token>`.
+- A token that's malformed, tampered with or for another date is dropped quietly, and the plain Daily opens.
+- With a valid token, Home shows the challenge card, `daily_start` and `daily_finish` run with referral `challenge` (so their events have mode `challenge`), and the result shows both scores. Only today's Daily can be challenged; a catch-up result has no link.
+- `daily_shared(user, attempt, method)` records `daily_shared` with method `grid` or `challenge`, only for the player's own finished attempt.
+- `/og/challenge/<token>` draws the preview image: the score, only for a token the server signed.
+- **The classic mix leaves out faith.** A Daily the whole world plays never quizzes one religion; faith questions stay an opt-in category in rooms. The region caps alone let the first live mix (22 December 2026) draw two.
+
 **Held out of rooms.** `load_game_start` leaves out every question of a Daily whose date hasn't ended everywhere (`internal.daily_over`: past at UTC−12). Afterwards they join the room pool.
 
-**Analytics.** `daily_started` and `daily_finished` go into `game_events` with no room, mode `daily` (or `challenge` from a challenge link) and the server's language, country and referral headers. A first Daily is a first game in `player_firsts`, so return rates include Daily-only players.
+**Analytics.** `daily_started`, `daily_finished` and `daily_shared` go into `game_events` with no room, mode `daily` (or `challenge` from a challenge link) and the server's language, country and referral headers. A first Daily is a first game in `player_firsts`, so return rates include Daily-only players.
 
 **Retention.** Attempts with their answers, and Daily events, are deleted after 30 days. A streak lives in `daily_players` and goes with the anonymous user, who is never deleted while they keep playing.
 

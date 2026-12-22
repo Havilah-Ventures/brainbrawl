@@ -138,6 +138,9 @@ jobs:
 
       - name: Build the app
         run: pnpm --filter @quizcrown/web build
+        env:
+          # The end-to-end tests play the Daily; Home is static, so it reads the switch at build time.
+          DAILY_ENABLED: 'on'
 
       - name: Install Chromium for Playwright
         run: pnpm --filter @quizcrown/web exec playwright install --with-deps chromium
