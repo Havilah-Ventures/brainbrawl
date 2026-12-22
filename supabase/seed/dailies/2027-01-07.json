@@ -1,0 +1,135 @@
+{
+  "date": "2027-01-07",
+  "theme": "The deep ocean",
+  "questions": [
+    {
+      "ref": "sc-5001",
+      "category": "science",
+      "text": "Deep-sea anglerfish glow to lure their prey. What do we call light made by a living thing?",
+      "options": ["Photosynthesis", "Bioluminescence", "Reflection", "Radiation"],
+      "correct": 1,
+      "explanation": "Bioluminescence is light made by living things, like anglerfish and dragonfish.",
+      "deeper": "Animals use their own light to hide by matching the glow from above, to mimic other animals, to lure prey and to signal to their own kind. Many deep-sea fish, such as the anglerfish and dragonfish, use it to draw prey close.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "quote": "The uses of bioluminescence by animals include counterillumination camouflage, mimicry of other animals, for example to lure prey, and signaling to other individuals of the same species, such as to attract mates."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["ocean", "animals"]
+    },
+    {
+      "ref": "geo-5002",
+      "category": "geography",
+      "text": "If Mount Everest stood at the bottom of the Mariana Trench, where would its peak be?",
+      "options": [
+        "About 1 km above the waves",
+        "Right at sea level",
+        "More than 2 km underwater",
+        "About 6 km underwater"
+      ],
+      "correct": 2,
+      "explanation": "The trench's deepest point is more than 2 km farther from sea level than Everest's peak.",
+      "deeper": "The trench's deepest point, the Challenger Deep, lies about 10,935 metres down in the western Pacific. That's more than 2 km farther below sea level than the peak of Mount Everest rises above it.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+        "quote": "This makes the deepest point of the trench more than 2 km (1.2 mi) farther from sea level than the peak of Mount Everest."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["ocean", "depths"]
+    },
+    {
+      "ref": "sc-5002",
+      "category": "science",
+      "text": "Around deep-sea hot vents, where sunlight never reaches, what powers the food chain?",
+      "options": [
+        "Bacteria living on chemicals from the vents",
+        "Seaweed growing on the vents",
+        "Glowing plankton",
+        "Fish that eat the hot rocks"
+      ],
+      "correct": 0,
+      "explanation": "Bacteria use chemicals from the vents, not light, to make food for tube worms, clams and shrimp.",
+      "deeper": "Around hydrothermal vents, bacteria and archaea make food from chemical compounds instead of light. They form the base of the food chain, supporting giant tube worms, clams, limpets and shrimp in the dark.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Hydrothermal_vent",
+        "quote": "Chemosynthetic bacteria and archaea found around hydrothermal vents form the base of the food chain, supporting diverse organisms including giant tube worms, clams, limpets, and shrimp."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["ocean", "life"]
+    },
+    {
+      "ref": "sc-5003",
+      "category": "science",
+      "text": "Which is the loudest animal on Earth?",
+      "options": ["Blue whale", "Howler monkey", "Sperm whale", "Lion"],
+      "correct": 2,
+      "explanation": "Sperm whale clicks reach 236 decibels underwater, louder than any other animal.",
+      "deeper": "Sperm whales hunt by echolocation, sending out a focused beam of clicks. Measured underwater, those clicks reach a source level of 236 decibels, making the sperm whale the loudest animal in the world.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Sperm_whale",
+        "quote": "The sperm whale uses echolocation and vocalization with source level as loud as 236 decibels (re 1 μPa m) underwater, the loudest of any animal."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["ocean", "animals", "sound"]
+    },
+    {
+      "ref": "sc-5004",
+      "category": "science",
+      "text": "Which animal has the largest eyes ever measured?",
+      "options": ["Blue whale", "Giant octopus", "Swordfish", "Colossal squid"],
+      "correct": 3,
+      "explanation": "A colossal squid's eyes are 27–30 cm across, the largest documented in the animal kingdom.",
+      "deeper": "The colossal squid has the largest eyes of any documented animal: about 27–30 cm across, and an estimated 40 cm in the largest specimen ever collected.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Colossal_squid",
+        "quote": "The colossal squid has the largest eyes of any documented animal, with an estimated diameter of 27–30 cm (11–12 in) to 40 cm (16 in) for the largest collected specimen."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["ocean", "animals", "eyes"]
+    },
+    {
+      "ref": "sc-5005",
+      "category": "science",
+      "text": "The deep ocean, below 200 metres, covers about how much of Earth's whole surface?",
+      "options": ["About a tenth", "About two-thirds", "About a quarter", "About a half"],
+      "correct": 1,
+      "explanation": "The deep ocean covers about 66% of Earth's surface; the whole ocean covers 70.8%.",
+      "deeper": "The ocean holds 97% of Earth's water and spans 70.8% of its surface. Most of it is deep: anything below 200 metres counts as deep ocean, and that alone covers about two-thirds of the planet.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Ocean",
+        "quote": "\"Deep ocean,\" which is anything below 200 meters (660 ft), covers about 66% of Earth's surface."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["ocean", "depths"]
+    },
+    {
+      "ref": "sc-5006",
+      "category": "science",
+      "text": "Which deep-sea fish is believed to be the most common vertebrate on Earth?",
+      "options": ["The bristlemouth", "The Atlantic herring", "The anchovy", "The cod"],
+      "correct": 0,
+      "explanation": "Bristlemouths may number up to a quadrillion, more than any other vertebrate.",
+      "deeper": "Bristlemouths (the genus Cyclothone) are small, glowing fish that live mostly below 300 metres. With up to a quadrillion, a million billion, of them, they're believed to be the most abundant fish, and the most abundant vertebrate, on Earth.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Cyclothone",
+        "quote": "Cyclothone is believed to be the most abundant fish genus on Earth, with estimates that there are up to a quadrillion individuals ... within the current global population."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["ocean", "animals"]
+    }
+  ]
+}

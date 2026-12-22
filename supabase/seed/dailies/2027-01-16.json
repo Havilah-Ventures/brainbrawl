@@ -1,0 +1,130 @@
+{
+  "date": "2027-01-16",
+  "theme": "Weather and the sky",
+  "questions": [
+    {
+      "ref": "sc-5033",
+      "category": "science",
+      "text": "What does a barometer measure?",
+      "options": ["Wind speed", "Air pressure", "Rainfall", "Humidity"],
+      "correct": 1,
+      "explanation": "A barometer measures air pressure.",
+      "deeper": "A barometer measures air pressure. Watching how the pressure rises or falls helps forecasters predict short-term changes in the weather.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Barometer",
+        "quote": "A barometer is a scientific instrument that is used to measure air pressure."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["weather"]
+    },
+    {
+      "ref": "sc-5034",
+      "category": "science",
+      "text": "How many arms does a typical snowflake have?",
+      "options": ["Four", "Five", "Six", "Eight"],
+      "correct": 2,
+      "explanation": "Ice crystals are hexagonal, so snowflakes usually grow six arms.",
+      "deeper": "Snowflakes start as tiny hexagonal ice crystals. Six arms then grow from the corners of the hexagon, each fairly independently, so no snowflake is ever perfectly symmetrical.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Snowflake",
+        "quote": "Although snowflakes are never perfectly symmetrical, the growth of a non-aggregated snowflake often approximates six-fold radial symmetry, arising from the hexagonal crystalline structure of ice."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["weather", "snow"]
+    },
+    {
+      "ref": "sc-5035",
+      "category": "science",
+      "text": "Why is the sky blue on a clear day?",
+      "options": [
+        "Air scatters blue light more than red",
+        "It reflects the oceans",
+        "Blue light is the hottest",
+        "Clouds soak up the other colours"
+      ],
+      "correct": 0,
+      "explanation": "Blue light's shorter waves are scattered more by the air, so blue reaches us from all over the sky.",
+      "deeper": "Sunlight is scattered by molecules in the air, and blue light, with its shorter wavelength, is scattered more strongly than red or green. So when you look away from the Sun, the sky looks blue. Lord Rayleigh explained it in 1871.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Diffuse_sky_radiation",
+        "quote": "Because its wavelengths are shorter, blue light is more strongly scattered than the longer-wavelength lights, red or green."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["weather", "light"]
+    },
+    {
+      "ref": "sc-5036",
+      "category": "science",
+      "text": "Which towering cloud brings thunderstorms, lightning and hail?",
+      "options": ["Cirrus", "Stratus", "Altostratus", "Cumulonimbus"],
+      "correct": 3,
+      "explanation": "Cumulonimbus clouds, also called thunderheads, bring thunderstorms.",
+      "deeper": "Cumulonimbus clouds can produce lightning, tornadoes, dangerous winds and large hailstones. High up inside them, water vapour turns to ice crystals, snow and graupel, which leads to hail and lightning.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Cumulonimbus_cloud",
+        "quote": "These clouds are capable of producing lightning and other dangerous severe weather, such as tornadoes, hazardous winds, and large hailstones."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["weather", "clouds"]
+    },
+    {
+      "ref": "sc-5037",
+      "category": "science",
+      "text": "What is the weather like in the eye of a hurricane?",
+      "options": ["The strongest winds", "Mostly calm", "Heavy hail", "Non-stop lightning"],
+      "correct": 1,
+      "explanation": "The eye at the centre of a tropical cyclone is mostly calm, often with clear skies.",
+      "deeper": "The eye is a region of mostly calm weather at the centre of a tropical cyclone. On land it's the calmest, quietest part of the storm, with no wind at the very centre, but at sea it can be the most dangerous area.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Eye_(cyclone)",
+        "quote": "The eye is a region of mostly calm weather at the center of a tropical cyclone."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["weather", "storms"]
+    },
+    {
+      "ref": "geo-5012",
+      "category": "geography",
+      "text": "Which place is reportedly the wettest on Earth?",
+      "options": ["Mawsynram, India", "Manaus, Brazil", "Singapore", "Bergen, Norway"],
+      "correct": 0,
+      "explanation": "Mawsynram, in India, averages about 11,872 mm of rain a year.",
+      "deeper": "Mawsynram, in India, is reportedly the wettest place on Earth, with an average of 11,872 mm (about 467 inches) of rain a year: the highest average annual rainfall anywhere.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Mawsynram",
+        "quote": "It is reportedly the wettest place on Earth, with an average annual rainfall of 11,872 millimetres (467.4 in)."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["IN"],
+      "tags": ["weather", "rain"]
+    },
+    {
+      "ref": "geo-5013",
+      "category": "geography",
+      "text": "Which is the largest cold desert on Earth?",
+      "options": ["The Gobi", "Antarctica", "The Atacama", "Greenland"],
+      "correct": 1,
+      "explanation": "Antarctica gets so little snowfall that it's the world's largest cold desert.",
+      "deeper": "A desert is defined by how little rain or snow it gets, not by heat. Antarctica, about 98% thick ice sheet and 2% bare rock, is the world's largest cold desert, and its Dry Valleys almost never get snow.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Desert",
+        "quote": "Antarctica is the world's largest cold desert (composed of about 98% thick continental ice sheet and 2% barren rock)."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["weather", "deserts"]
+    }
+  ]
+}

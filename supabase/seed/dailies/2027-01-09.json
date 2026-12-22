@@ -1,0 +1,125 @@
+{
+  "date": "2027-01-09",
+  "theme": "Your amazing body",
+  "questions": [
+    {
+      "ref": "sc-5014",
+      "category": "science",
+      "text": "About how many bones does an adult human have?",
+      "options": ["About 106", "About 206", "About 306", "About 406"],
+      "correct": 1,
+      "explanation": "An adult skeleton has about 206 bones.",
+      "deeper": "Around 206 is the usual count for an adult, not counting the small extra bones some people have. A baby starts with more, and the number drops as some bones fuse together.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Human_skeleton",
+        "quote": "It is composed of around 270 bones at birth – this total decreases to around 206 bones by adulthood after some bones fuse together, not counting accessory bones."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["body", "bones"]
+    },
+    {
+      "ref": "sc-5015",
+      "category": "science",
+      "text": "What is the hardest substance in the human body?",
+      "options": ["Bone", "Fingernail", "Tooth enamel", "Cartilage"],
+      "correct": 2,
+      "explanation": "Tooth enamel is the hardest substance in your body, about 96% minerals.",
+      "deeper": "Enamel covers the crowns of your teeth. Its very high mineral content makes it the hardest tissue in the body, but it also lets acid wear it away, which is how cavities start.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Tooth_enamel",
+        "quote": "Enamel is the hardest substance in the human body and contains the highest percentage of minerals (at 96%), with water and organic material composing the rest."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["body", "teeth"]
+    },
+    {
+      "ref": "sc-5016",
+      "category": "science",
+      "text": "A newborn baby has more bones than an adult. About how many?",
+      "options": ["About 270", "About 120", "About 180", "About 500"],
+      "correct": 0,
+      "explanation": "Babies have around 270 bones; some fuse together as they grow.",
+      "deeper": "A newborn's skeleton has around 270 bones. During childhood some of them fuse together, so an adult ends up with around 206.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Human_skeleton",
+        "quote": "It is composed of around 270 bones at birth – this total decreases to around 206 bones by adulthood after some bones fuse together, not counting accessory bones."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["body", "bones"]
+    },
+    {
+      "ref": "sc-5017",
+      "category": "science",
+      "text": "About how much of an adult's body is water, by weight?",
+      "options": ["About 85%", "About 45%", "About 25%", "About 65%"],
+      "correct": 3,
+      "explanation": "An adult is about 65% water by weight; a child about 75%.",
+      "deeper": "In a large study of adults of all ages, the body averaged about 65% water. Children are wetter still, at about 75%, and the share varies with age, health and how much you drink.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Body_water",
+        "quote": "By weight, the average adult human is proximately 65% water, and the average child is approximately 75% water."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["body", "water"]
+    },
+    {
+      "ref": "sc-5018",
+      "category": "science",
+      "text": "Red blood cells don't last for ever. About how long does one live?",
+      "options": ["About 4 days", "About 4 weeks", "About 4 months", "About 4 years"],
+      "correct": 2,
+      "explanation": "Red blood cells circulate for about 100–120 days before they're recycled.",
+      "deeper": "Red blood cells are made in the bone marrow, then travel around the body for about 100 to 120 days. After that, their parts are broken down and recycled.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Red_blood_cell",
+        "quote": "The cells develop in the bone marrow and circulate for about 100–120 days in the body before their components are recycled by macrophages."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["body", "blood"]
+    },
+    {
+      "ref": "sc-5019",
+      "category": "science",
+      "text": "Which bone is the only one in the body not connected to any other bone?",
+      "options": ["The kneecap", "The hyoid bone", "The collarbone", "The tailbone"],
+      "correct": 1,
+      "explanation": "The hyoid, in the neck, is held in place only by muscles and ligaments.",
+      "deeper": "The hyoid is a horseshoe-shaped bone in the front of the neck, between the chin and the thyroid cartilage, and is also called the tongue-bone. Unlike every other bone, it's linked to the rest of the skeleton only by muscles and ligaments.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Hyoid_bone",
+        "quote": "It is the only bone in the human body that is not connected to any other bones."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["body", "bones"]
+    },
+    {
+      "ref": "sc-5020",
+      "category": "science",
+      "text": "Which part of the body has no blood vessels and gets its oxygen from tears?",
+      "options": ["The cornea of the eye", "The tongue", "The eardrum", "The fingertips"],
+      "correct": 0,
+      "explanation": "The cornea has no blood vessels; oxygen dissolves in tears and spreads through it.",
+      "deeper": "The cornea, the clear front of the eye, must stay transparent, so a healthy one has no blood vessels inside it. Instead, oxygen dissolves in your tears and diffuses through the cornea to keep it healthy.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Cornea",
+        "quote": "Because transparency is of prime importance, the healthy cornea does not have or need blood vessels within it. ... Instead, oxygen dissolves in tears and then diffuses throughout the cornea to keep it healthy."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["body", "eyes"]
+    }
+  ]
+}

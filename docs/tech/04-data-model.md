@@ -499,7 +499,15 @@ create table daily_answers (
 - A token that's malformed, tampered with or for another date is dropped quietly, and the plain Daily opens.
 - With a valid token, Home shows the challenge card, `daily_start` and `daily_finish` run with referral `challenge` (so their events have mode `challenge`), and the result shows both scores. Only today's Daily can be challenged; a catch-up result has no link.
 - `daily_shared(user, attempt, method)` records `daily_shared` with method `grid` or `challenge`, only for the player's own finished attempt.
-- `/og/challenge/<token>` draws the preview image: the score, only for a token the server signed.
+- `/og/challenge/<token>` draws the preview image: the day's theme (`daily_theme(date)`, server only) and the score, only for a token the server signed.
+
+**Written Dailies** (`supabase/seed/dailies/<date>.json`, loaded by `pnpm seed:build`):
+- One file per date: the theme and seven questions in play order. Each question is a bank question with its `category` and a `deeper` fact (40–600 characters); refs use the category's prefix, numbered from 5001.
+- `seed:build` checks ADR-0024 and ADR-0026: the 2 easy, 3 medium, 2 hard curve, family-safe, never a faith question, at most one question leaning on any one country or region, refs unique across the bank and the Dailies. The Dailies' questions count in their categories' region and answer-position balance, since they join the room pool after their day.
+- `seed.sql` schedules a written Daily only while its date hasn't begun anywhere on Earth (later than today at UTC+14). Reloading replaces a future written Daily; a date that has begun keeps what it has, so nobody's Daily changes under them.
+- Options are shown in the order written (`option_order` `{0,1,2,3}`); authors spread the right answer across A–D.
+- Every Daily is approved by the owner in the PR that adds it (ADR-0007), at least 14 days ahead (ADR-0024).
+- pgTAP `016_written_dailies.test.sql` checks every scheduled written Daily is whole.
 - **The classic mix leaves out faith.** A Daily the whole world plays never quizzes one religion; faith questions stay an opt-in category in rooms. The region caps alone let the first live mix (22 December 2026) draw two.
 
 **Held out of rooms.** `load_game_start` leaves out every question of a Daily whose date hasn't ended everywhere (`internal.daily_over`: past at UTC−12). Afterwards they join the room pool.

@@ -1,0 +1,130 @@
+{
+  "date": "2027-01-13",
+  "theme": "Rivers of the world",
+  "questions": [
+    {
+      "ref": "geo-5005",
+      "category": "geography",
+      "text": "What do we call the place where a river begins?",
+      "options": ["Its mouth", "Its source", "Its delta", "Its bank"],
+      "correct": 1,
+      "explanation": "A river's source, or headwater, is where it begins.",
+      "deeper": "A river's source, also called its headwater, is where water from rain, melting snow or springs starts to gather into a flowing channel. Big rivers have many sources, each feeding a small stream at first.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/River_source",
+        "quote": "The source or headwater of a river or stream is the geographical point of its beginning, specifically where surface runoff water begins to accumulate into a flowing channel of water."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["rivers"]
+    },
+    {
+      "ref": "geo-5006",
+      "category": "geography",
+      "text": "Why is a river delta called a \"delta\"?",
+      "options": [
+        "It's often shaped like the Greek letter Δ",
+        "It was named after a Greek explorer",
+        "It means \"mud\" in Latin",
+        "It's where a river is deepest"
+      ],
+      "correct": 0,
+      "explanation": "Deltas are often triangular, like Δ, the capital Greek letter delta.",
+      "deeper": "A delta forms where a river reaches slow or still water at its mouth and drops the mud and sand it carries. The name comes from the Nile Delta, whose triangular shape looks like the Greek capital letter Δ.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/River_delta",
+        "quote": "A river delta is so named because the shape of the Nile Delta approximates the triangular uppercase Greek letter delta."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["rivers", "words"]
+    },
+    {
+      "ref": "geo-5007",
+      "category": "geography",
+      "text": "Which river flows through four capital cities, more than any other river in the world?",
+      "options": ["The Rhine", "The Danube", "The Seine", "The Thames"],
+      "correct": 1,
+      "explanation": "The Danube flows through Vienna, Bratislava, Budapest and Belgrade.",
+      "deeper": "The Danube flows to the Black Sea and links ten European countries, running through them or along their borders. It passes four national capitals, Vienna, Bratislava, Budapest and Belgrade, more than any other river in the world.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Danube",
+        "quote": "The Danube flows through many cities, including four national capitals (shown below in bold), more than any other river in the world."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["europe"],
+      "tags": ["rivers", "cities"]
+    },
+    {
+      "ref": "geo-5008",
+      "category": "geography",
+      "text": "Which is the longest river in Asia?",
+      "options": ["The Mekong", "The Ganges", "The Yangtze", "The Indus"],
+      "correct": 2,
+      "explanation": "The Yangtze, China's longest river, is also the longest in Asia.",
+      "deeper": "The Yangtze is China's longest river and the third-longest in the world. It rises on the Tibetan Plateau and flows east for about 6,200 km to the East China Sea.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Yangtze",
+        "quote": "The Yangtze River is the longest and most economically important river in Asia and the fifth largest in the world in terms of flow."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["CN"],
+      "tags": ["rivers"]
+    },
+    {
+      "ref": "geo-5009",
+      "category": "geography",
+      "text": "Which great African river crosses the equator twice?",
+      "options": ["The Nile", "The Niger", "The Zambezi", "The Congo"],
+      "correct": 3,
+      "explanation": "The Congo is the only major river to cross the equator twice.",
+      "deeper": "The Congo River's great curve through central Africa carries it across the equator twice. No other major river in the world does that.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Congo_River",
+        "quote": "It is the only major river to cross the equator twice."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["CD"],
+      "tags": ["rivers"]
+    },
+    {
+      "ref": "geo-5010",
+      "category": "geography",
+      "text": "The Mississippi's farthest source is the source of which river that flows into it?",
+      "options": ["The Ohio", "The Missouri", "The Colorado", "The Rio Grande"],
+      "correct": 1,
+      "explanation": "Its farthest source, Brower's Spring in Montana, feeds the Missouri.",
+      "deeper": "Measured from Brower's Spring in Montana, the source of the Missouri River, the Mississippi river system is 5,971 km long, making it the fourth-longest river in the world.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Mississippi_River",
+        "quote": "When measured from its longest stream source (most distant source from the sea), Brower's Spring in Montana, the source of the Missouri River, it has a length of 3,710 miles (5,971 km), making it the fourth longest river in the world."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["US"],
+      "tags": ["rivers"]
+    },
+    {
+      "ref": "geo-5011",
+      "category": "geography",
+      "text": "How many bridges cross the full width of the Amazon River?",
+      "options": ["None", "1", "12", "Over 100"],
+      "correct": 0,
+      "explanation": "No bridge crosses the Amazon's full width, though engineers could build one over most of it.",
+      "deeper": "There are no bridges across the entire width of the Amazon. That isn't because it's too wide: for most of its length, engineers could bridge it easily. The nearest is a bridge over the Rio Negro, its second-largest tributary, just before the two rivers meet.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Amazon_River",
+        "quote": "There are no bridges across the entire width of the river. This is not because the river would be too wide to bridge; for most of its length, engineers could build a bridge across the river easily."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["BR"],
+      "tags": ["rivers"]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "date": "2027-01-17",
+  "theme": "Sleep and dreams",
+  "questions": [
+    {
+      "ref": "sc-5038",
+      "category": "science",
+      "text": "What do we call the deep, long sleep some animals use to get through winter?",
+      "options": ["Migration", "Hibernation", "Camouflage", "Moulting"],
+      "correct": 1,
+      "explanation": "Hibernation is how many animals sleep through the winter months.",
+      "deeper": "Hibernating animals pass the winter months in a deep, dormant state. Before they start, they must store enough energy to last the whole time, which can be an entire winter.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Hibernation",
+        "quote": "Before entering hibernation, animals need to store enough energy to last through the duration of their dormant period, possibly as long as an entire winter."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["sleep", "animals"]
+    },
+    {
+      "ref": "sc-5039",
+      "category": "science",
+      "text": "Which stage of sleep, named after what your eyes do, is linked with vivid dreams?",
+      "options": ["Deep sleep", "Light sleep", "REM sleep", "Microsleep"],
+      "correct": 2,
+      "explanation": "REM stands for rapid eye movement; it's sometimes called dreamy sleep.",
+      "deeper": "In REM, or rapid eye movement, sleep the eyes dart about while most muscles go slack. It's also called paradoxical sleep, because the brain's waves look much like being awake.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep",
+        "quote": "The REM phase is also known as paradoxical sleep (PS) and sometimes desynchronized sleep or dreamy sleep, because of physiological similarities to waking states including rapid, low-voltage desynchronized brain waves."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["sleep", "dreams"]
+    },
+    {
+      "ref": "sc-5040",
+      "category": "science",
+      "text": "Your body releases the sleep hormone melatonin in response to what?",
+      "options": ["Darkness", "Eating", "Exercise", "Cold"],
+      "correct": 0,
+      "explanation": "Melatonin is made in darkness, usually at night.",
+      "deeper": "Melatonin is made in darkness, usually at night, by the pineal gland, a small gland in the centre of the brain. It helps set the timing of your sleep–wake cycle.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Melatonin",
+        "quote": "In vertebrates, melatonin is produced in darkness, thus usually at night, by the pineal gland, a small endocrine gland located in the center of the brain but outside the blood–brain barrier."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["sleep", "body"]
+    },
+    {
+      "ref": "sc-5041",
+      "category": "science",
+      "text": "How can horses doze while standing up?",
+      "options": [
+        "They lean on each other",
+        "They only sleep for seconds",
+        "They sleep with one leg raised",
+        "A \"stay apparatus\" in their legs holds them up"
+      ],
+      "correct": 3,
+      "explanation": "A \"stay apparatus\" in their legs lets horses doze without collapsing.",
+      "deeper": "Horses can sleep standing up or lying down. A \"stay apparatus\" in their legs lets them doze lightly without collapsing, a skill from life in the wild, where they had to be ready to flee.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Horse",
+        "quote": "In an adaptation from life in the wild, horses are able to enter light sleep by using a \"stay apparatus\" in their legs, allowing them to doze without collapsing."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["sleep", "animals"]
+    },
+    {
+      "ref": "sc-5042",
+      "category": "science",
+      "text": "In which kind of sleep does sleepwalking usually happen?",
+      "options": ["Dreaming REM sleep", "Deep, slow-wave sleep", "Light dozing", "While waking up"],
+      "correct": 1,
+      "explanation": "Sleepwalking happens in deep slow-wave sleep, not while dreaming.",
+      "deeper": "Sleepwalking happens during slow-wave sleep, the deepest stage of non-REM sleep, usually in the first third of the night. Parts of the brain are awake while others stay deeply asleep.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Sleepwalking",
+        "quote": "Sleepwalking occurs during slow-wave sleep (N3) of non-rapid eye movement sleep (NREM sleep) cycles."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["sleep"]
+    },
+    {
+      "ref": "sc-5043",
+      "category": "science",
+      "text": "Besides mammals, which animals clearly have REM sleep?",
+      "options": ["Insects", "Fish", "Birds", "Jellyfish"],
+      "correct": 2,
+      "explanation": "REM sleep is found in all mammals and birds, and in some reptiles.",
+      "deeper": "Rapid eye movement sleep is a distinct phase of sleep in all mammals, including humans, and in birds, as well as in some reptiles. It comes with quick random eye movements and low muscle tone.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep",
+        "quote": "Rapid eye movement sleep (REM sleep or REMS) is a unique phase of sleep in all mammals (including humans) and birds as well as in some reptiles, characterized by random rapid movement of the eyes, accompanied by low muscle tone throughout the body."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["sleep", "animals"]
+    },
+    {
+      "ref": "sc-5044",
+      "category": "science",
+      "text": "The common swift can stay in the air without landing for up to how long?",
+      "options": ["10 hours", "10 days", "10 weeks", "10 months"],
+      "correct": 3,
+      "explanation": "Some swifts fly 10 months without landing, eating, drinking and sleeping on the wing.",
+      "deeper": "Apart from nesting, swifts live in the air, catching insects in flight; they drink, feed, mate and often sleep on the wing. Young birds that aren't breeding may spend up to ten months in continuous flight.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Common_swift",
+        "quote": "Some individuals go 10 months without landing."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["sleep", "birds"]
+    }
+  ]
+}

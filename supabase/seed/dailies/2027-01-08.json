@@ -1,0 +1,130 @@
+{
+  "date": "2027-01-08",
+  "theme": "Animal super-senses",
+  "questions": [
+    {
+      "ref": "sc-5007",
+      "category": "science",
+      "text": "Bats find insects in the dark by listening to echoes of their own calls. What is this called?",
+      "options": ["Echolocation", "Hibernation", "Migration", "Camouflage"],
+      "correct": 0,
+      "explanation": "Echolocating bats hear their calls bounce back off their prey.",
+      "deeper": "The American zoologist Donald Griffin coined the word echolocation by 1944 and, with Robert Galambos, first showed that bats use it. Some insects hunted by bats have evolved ways to dodge them.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+        "quote": "The term echolocation had been coined by 1944 by the American zoologist Donald Griffin, who, with Robert Galambos, first demonstrated the phenomenon in bats."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["animals", "senses"]
+    },
+    {
+      "ref": "sc-5008",
+      "category": "science",
+      "text": "Why does a snake keep flicking out its tongue?",
+      "options": ["To cool down", "To scare off enemies", "To pick up scents", "To hear better"],
+      "correct": 2,
+      "explanation": "The tongue gathers scents and carries them to a special smell organ in the mouth.",
+      "deeper": "Snakes collect scents on the tongue, then touch it to the opening of the Jacobson's organ when the tongue goes back in. That's how they track prey. The same organ works in all snakes and lizards, and in many mammals, including cats and dogs.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Jacobson%27s_organ",
+        "quote": "Snakes use this organ to sense prey, sticking their tongue out to gather scents and touching it to the opening of the organ when the tongue is retracted."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["animals", "senses"]
+    },
+    {
+      "ref": "sc-5009",
+      "category": "science",
+      "text": "Sharks sense the faint electric fields of their prey. Where are most of these sensors?",
+      "options": [
+        "Along the tail",
+        "Around the snout and mouth",
+        "Inside the teeth",
+        "Under the fins"
+      ],
+      "correct": 1,
+      "explanation": "Pores called ampullae of Lorenzini cluster around a shark's snout and mouth.",
+      "deeper": "Ampullae of Lorenzini are sense organs that detect electric fields. Their pores are concentrated in the skin around the snout and mouth of sharks and rays. Scientists worked out what they do only in 1960.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Ampullae_of_Lorenzini",
+        "quote": "Pores are concentrated in the skin around the snout and mouth of sharks and rays, as well as the anterior nasal flap, barbel, circumnarial fold and lower labial furrow."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["animals", "senses"]
+    },
+    {
+      "ref": "sc-5010",
+      "category": "science",
+      "text": "Pit vipers have a pit between each eye and nostril. What does it sense?",
+      "options": ["Sound", "Smell", "Taste", "Heat"],
+      "correct": 3,
+      "explanation": "The pits detect infrared: the heat given off by warm-blooded prey.",
+      "deeper": "The pits open onto extremely sensitive infrared-detecting organs. This \"sixth sense\" helps rattlesnakes and other pit vipers find small warm-blooded prey, and perhaps judge its size.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Pit_viper",
+        "quote": "These loreal pits are the external openings to a pair of extremely sensitive infrared-detecting organs, which in effect give the snakes a \"sixth sense\" to help them find and perhaps even judge the size of the small, warm-blooded prey on which they feed."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["animals", "senses"]
+    },
+    {
+      "ref": "sc-5011",
+      "category": "science",
+      "text": "Humans have four types of light-sensing cell in their eyes. How many can a mantis shrimp have?",
+      "options": ["Up to 6", "Up to 8", "Up to 16", "Up to 100"],
+      "correct": 2,
+      "explanation": "Mantis shrimp eyes have between 12 and 16 types of light-sensing cell.",
+      "deeper": "Each mantis shrimp eye is built from tens of thousands of clusters of light-sensing cells. Compared with our four types, they have between 12 and 16, though some species have lost a few over time.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Mantis_shrimp",
+        "quote": "Compared with the four types of photoreceptor cell that humans possess in their eyes, the eyes of a mantis shrimp have between 12 and 16 types of photoreceptor cells."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["animals", "senses", "eyes"]
+    },
+    {
+      "ref": "sc-5012",
+      "category": "science",
+      "text": "The star-nosed mole's nose has 22 fleshy rays. What are they mainly for?",
+      "options": ["Smelling", "Touching", "Hearing", "Seeing"],
+      "correct": 1,
+      "explanation": "The star carries more than 25,000 touch receptors, so the mole feels its way around.",
+      "deeper": "With more than 25,000 tiny touch receptors on its 22 rays, the star-nosed mole can tell whether something is edible in eight milliseconds. It has been called the fastest-eating mammal, taking as little as 120 milliseconds to find and eat each item.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Star-nosed_mole",
+        "quote": "It has more than 25,000 minute sensory receptors in touch organs, known as Eimer's organs, with which this hamster-sized mole feels its way around."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["animals", "senses"]
+    },
+    {
+      "ref": "sc-5013",
+      "category": "science",
+      "text": "Where are a cricket's ears?",
+      "options": ["On its head", "Under its wings", "On its back", "On its front legs"],
+      "correct": 3,
+      "explanation": "Crickets hear through eardrums on their front legs.",
+      "deeper": "Singing crickets have good hearing through eardrums, called tympana, on the lower part of their front legs. It lets them hear each other's songs.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Cricket_(insect)",
+        "quote": "The singing species have good hearing, via the tympana on the tibiae of the front legs."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["animals", "senses", "insects"]
+    }
+  ]
+}

@@ -94,10 +94,10 @@ export async function inviteCard(code: string) {
 }
 
 /**
- * A friend's challenge (design guide §16, D5): only the score, which the route has checked is
- * one this server signed. Never a question, a name or anything about the sharer.
+ * A friend's challenge (design guide §16, D5): the day's theme and the score, which the route has
+ * checked is one this server signed. Never a question, a name or anything about the sharer.
  */
-export async function challengeCard(score: number) {
+export async function challengeCard(score: number, theme: string | null) {
   const { font, mark } = await assets();
   return respond(
     <div style={stage}>
@@ -112,7 +112,8 @@ export async function challengeCard(score: number) {
       <div style={{ fontSize: 34, marginTop: 48, color: SOFT, letterSpacing: 6 }}>
         {t('og.challenge.kicker')}
       </div>
-      <div style={{ fontSize: 96, marginTop: 18, color: GOLD }}>
+      {theme ? <div style={{ fontSize: 56, marginTop: 14 }}>{theme}</div> : null}
+      <div style={{ fontSize: theme ? 84 : 96, marginTop: 18, color: GOLD }}>
         {t('og.challenge.title', { score })}
       </div>
       <div style={{ fontSize: 32, marginTop: 34, color: SOFT }}>{t('og.challenge.sub')}</div>

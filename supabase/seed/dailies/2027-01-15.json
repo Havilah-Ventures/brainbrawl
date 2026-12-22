@@ -1,0 +1,135 @@
+{
+  "date": "2027-01-15",
+  "theme": "Food and where it came from",
+  "questions": [
+    {
+      "ref": "gk-5009",
+      "category": "general",
+      "text": "Which grain is the staple food of over half the world's people?",
+      "options": ["Wheat", "Rice", "Maize", "Barley"],
+      "correct": 1,
+      "explanation": "Rice is the staple food of over half the world's population.",
+      "deeper": "Rice feeds over half of the world's population, especially in Asia and Africa, and it's a major staple in Latin America too.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Rice",
+        "quote": "Rice is a cereal grain and, in its domesticated form, is the staple food of over half of the world's population, particularly in Africa and Asia."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["food"]
+    },
+    {
+      "ref": "gk-5010",
+      "category": "general",
+      "text": "Where were potatoes first grown, thousands of years ago?",
+      "options": ["In the Andes of South America", "In Ireland", "In northern India", "In Egypt"],
+      "correct": 0,
+      "explanation": "Potatoes were first farmed around Lake Titicaca, in today's Peru and Bolivia.",
+      "deeper": "Genetic studies show the cultivated potato has a single origin: around Lake Titicaca, in today's southern Peru and northwestern Bolivia, where farmers domesticated it about 7,000 to 10,000 years ago.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Potato",
+        "quote": "The potato was first domesticated in southern Peru and northwestern Bolivia by pre-Columbian farmers, around Lake Titicaca."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["latin-america"],
+      "tags": ["food", "plants"]
+    },
+    {
+      "ref": "gk-5013",
+      "category": "general",
+      "text": "The oldest noodles ever found, about 4,000 years old, were discovered in which country?",
+      "options": ["Italy", "Iran", "China", "Japan"],
+      "correct": 2,
+      "explanation": "A bowl of 4,000-year-old noodles was found at Lajia, in China.",
+      "deeper": "In 2005 archaeologists found an earthenware bowl holding 4,000-year-old noodles at the Lajia site in China, the oldest physical evidence of noodles. Researchers still debate exactly what they were made from.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Noodle",
+        "quote": "The oldest physical evidence of noodles was from 4,000 years ago in China."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["CN"],
+      "tags": ["food", "ancient"]
+    },
+    {
+      "ref": "sc-5030",
+      "category": "science",
+      "text": "What makes a popcorn kernel pop?",
+      "options": [
+        "Air trapped inside heats up",
+        "Oil soaks in and boils",
+        "The seed sprouts",
+        "Water inside turns to steam"
+      ],
+      "correct": 3,
+      "explanation": "Moisture in the kernel turns to steam, building pressure until the hull bursts.",
+      "deeper": "Each kernel holds 14–20% moisture inside a strong hull. When it's heated, that water turns to steam and the pressure builds until the hull bursts, puffing the kernel up to 20 to 50 times its size.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Popcorn",
+        "quote": "A popcorn kernel's strong hull contains the seed's hard, starchy shell endosperm with 14–20% moisture, which turns to steam as the kernel is heated."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["food", "science"]
+    },
+    {
+      "ref": "sc-5031",
+      "category": "science",
+      "text": "Vanilla comes from the seed pods of which kind of plant?",
+      "options": ["A palm tree", "An orchid", "A bean bush", "A cactus"],
+      "correct": 1,
+      "explanation": "Vanilla is a spice from orchids of the genus Vanilla.",
+      "deeper": "Vanilla comes from orchids of the genus Vanilla, mainly the flat-leaved vanilla of Mexico and Central America. The orchids were later taken to Réunion, Madagascar and other islands, along with instructions for pollinating them.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Vanilla",
+        "quote": "Vanilla is a spice derived from orchids of the genus Vanilla, primarily obtained from the seed pods of the flat-leaved Mexican and Central American vanilla."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["food", "plants"]
+    },
+    {
+      "ref": "sc-5032",
+      "category": "science",
+      "text": "Stored properly, honey doesn't spoil. Why?",
+      "options": [
+        "Its sugar and acidity stop microbes growing",
+        "Bees add a preservative",
+        "It contains alcohol",
+        "It's too thick for air to get in"
+      ],
+      "correct": 0,
+      "explanation": "Honey's high sugar and acidic pH stop most microorganisms from growing.",
+      "deeper": "Thanks to its high sugar concentration and acidic pH, many microorganisms can't grow in honey, so it keeps as long as moisture stays out. But edible honey found in ancient Egyptian tombs is a myth: every case turned out to be something else.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Honey",
+        "quote": "Due to honey's high sugar concentration and acidic pH level many microorganisms cannot grow in it and, when properly stored, honey therefore does not spoil."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["food", "science"]
+    },
+    {
+      "ref": "gk-5011",
+      "category": "general",
+      "text": "Saffron threads come from which part of the crocus flower?",
+      "options": ["The petals", "The stigmas", "The roots", "The leaves"],
+      "correct": 1,
+      "explanation": "Saffron is the dried crimson stigmas and styles of the saffron crocus.",
+      "deeper": "Saffron comes from Crocus sativus, the autumn-blooming saffron crocus. Its crimson stigmas, called threads, are picked and dried for colour and flavour; the more red stigma and the less yellow style, the better the grade.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Saffron",
+        "quote": "The vivid crimson stigma and styles (in industry jargon: 'threads') are collected and dried for use mainly as a food seasoning and colourant."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["food", "plants"]
+    }
+  ]
+}

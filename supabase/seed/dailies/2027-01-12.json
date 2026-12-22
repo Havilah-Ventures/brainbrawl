@@ -1,0 +1,140 @@
+{
+  "date": "2027-01-12",
+  "theme": "Inventions that changed everyday life",
+  "questions": [
+    {
+      "ref": "te-5001",
+      "category": "tech",
+      "text": "Velcro was inspired by something that kept sticking to its inventor's dog. What?",
+      "options": ["Burrs from a burdock plant", "Chewing gum", "Pine resin", "Tree sap"],
+      "correct": 0,
+      "explanation": "George de Mestral studied burdock burrs that stuck to his clothes and his dog's fur.",
+      "deeper": "Swiss engineer George de Mestral came up with the hook-and-loop fastener in 1941. He looked closely at the burrs of burdock that clung to his clothes and his dog's fur, and copied the idea on a tiny scale.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Velcro",
+        "quote": "He took a close look at the burs of burdock that kept sticking to his clothes and his dog's fur."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["inventions"]
+    },
+    {
+      "ref": "te-5002",
+      "category": "tech",
+      "text": "Percy Spencer discovered microwave cooking when microwaves melted what in his pocket?",
+      "options": ["A crayon", "A candy bar", "An ice cube", "A sandwich"],
+      "correct": 1,
+      "explanation": "In 1945 microwaves from a radar set melted a candy bar in Percy Spencer's pocket.",
+      "deeper": "Percy Spencer, a self-taught American engineer, noticed in 1945 that microwaves from a radar set he was working on had melted the candy bar in his pocket. His company, Raytheon, sold the first commercial microwave oven, the Radarange, in 1947.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+        "quote": "While employed at Raytheon, he noticed that microwaves from an active radar set he was working on started to melt a candy bar he had in his pocket."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["inventions", "kitchen"]
+    },
+    {
+      "ref": "te-5003",
+      "category": "tech",
+      "text": "Bakelite was the first of what kind of material?",
+      "options": [
+        "Electric light bulb",
+        "Waterproof fabric",
+        "Plastic made from synthetic parts",
+        "Stainless steel"
+      ],
+      "correct": 2,
+      "explanation": "Bakelite was the first plastic made from synthetic components.",
+      "deeper": "Bakelite was the first plastic made entirely from synthetic ingredients. A synthetic plastic was a revolution for the chemical industry, which until then had mostly made cloth dyes and explosives.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Bakelite",
+        "quote": "Bakelite ... is the first plastic made from synthetic components."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["inventions", "materials"]
+    },
+    {
+      "ref": "hi-5006",
+      "category": "history",
+      "text": "Instant noodles were invented in 1958 in which country?",
+      "options": ["China", "Japan", "South Korea", "Thailand"],
+      "correct": 1,
+      "explanation": "Momofuku Ando of Nissin invented instant noodles in Japan.",
+      "deeper": "Momofuku Ando's company, Nissin, launched the first instant noodles in Japan on 25 August 1958, under the brand name Chikin Ramen.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Instant_noodle",
+        "quote": "Instant noodles were invented by Momofuku Ando of Nissin Foods in Japan."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["JP"],
+      "tags": ["inventions", "food"]
+    },
+    {
+      "ref": "te-5004",
+      "category": "tech",
+      "text": "Post-it Notes came from a glue meant to be super-strong. What went wrong?",
+      "options": [
+        "It dried too fast",
+        "It was poisonous",
+        "It only worked underwater",
+        "It was too weak to stick for good"
+      ],
+      "correct": 3,
+      "explanation": "Spencer Silver accidentally made a low-tack glue that could be stuck, peeled off and stuck again.",
+      "deeper": "In 1968 Spencer Silver, a scientist at 3M, tried to make a super-strong adhesive and accidentally made a low-tack, reusable one instead. For five years he promoted his \"solution without a problem\" inside 3M before it found a use.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Post-it_note",
+        "quote": "Instead, he accidentally created a \"low-tack\", reusable, pressure-sensitive adhesive for the aerospace industry."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["inventions"]
+    },
+    {
+      "ref": "te-5005",
+      "category": "tech",
+      "text": "Walter Hunt invented the modern safety pin in 1849. Why did he make it?",
+      "options": [
+        "To pay off a $15 debt",
+        "To win a bet",
+        "To fix his coat",
+        "For a sewing contest"
+      ],
+      "correct": 0,
+      "explanation": "Hunt made it to pay off a $15 debt, then sold the patent for $400.",
+      "deeper": "American mechanic Walter Hunt patented the modern safety pin on 10 April 1849, made to pay off a $15 debt to a friend. He sold the patent for $400, paid back the $15 and kept $385.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Safety_pin",
+        "quote": "Hunt made the invention in order to pay off a $15 debt to a friend."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["inventions"]
+    },
+    {
+      "ref": "te-5006",
+      "category": "tech",
+      "text": "In 1974, what became the first product sold by scanning its barcode?",
+      "options": ["A can of soup", "A loaf of bread", "A pack of chewing gum", "A bottle of milk"],
+      "correct": 2,
+      "explanation": "A 10-pack of Juicy Fruit gum was the first item sold with a barcode scan.",
+      "deeper": "On 26 June 1974, a shop in the United States scanned a 10-pack of Wrigley's Juicy Fruit gum: the first commercial use of the UPC barcode. Its inventor had drawn his first barcode in sand on a beach, inspired by Morse code.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Barcode",
+        "quote": "On 26 June 1974, a 10-pack of Wrigley's Juicy Fruit gum was scanned, registering the first commercial use of the UPC."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["US"],
+      "tags": ["inventions", "shops"]
+    }
+  ]
+}

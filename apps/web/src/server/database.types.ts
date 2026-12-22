@@ -596,6 +596,9 @@ isOneToOne: false
 "daily_submit_answer":
 { Args: { "p_attempt_id": string,"p_choice": number,"p_position": number,"p_user_id": string }; Returns: Json
                            },
+"daily_theme":
+{ Args: { "p_date": string }; Returns: string
+                           },
 "get_room_snapshot":
 { Args: { "p_code": string }; Returns: Json
                            },

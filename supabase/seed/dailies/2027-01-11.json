@@ -1,0 +1,135 @@
+{
+  "date": "2027-01-11",
+  "theme": "The Moon",
+  "questions": [
+    {
+      "ref": "sc-5024",
+      "category": "science",
+      "text": "What causes most of the rise and fall of the tides?",
+      "options": ["The wind", "The Moon's gravity", "Earth's spin alone", "Ocean currents"],
+      "correct": 1,
+      "explanation": "Tides come mainly from the pull of the Moon, with help from the Sun.",
+      "deeper": "Tides are the rise and fall of sea level caused mainly by the gravity of the Moon and the Sun. About twice a month, at new moon and full moon, the Sun, Moon and Earth line up and the Sun's pull adds to the Moon's.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Tide",
+        "quote": "Tides are the periodic rise and fall of sea level resulting from the differential gravitational forces exerted primarily by the Moon and the Sun, combined with inertial effects associated with the Earth–Moon system's orbital motion."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["moon", "oceans"]
+    },
+    {
+      "ref": "sc-5025",
+      "category": "science",
+      "text": "About how long does the Moon take to go from one new moon to the next?",
+      "options": ["About a week", "About two weeks", "About a month", "About a year"],
+      "correct": 2,
+      "explanation": "One cycle of the Moon's phases averages about 29.5 days.",
+      "deeper": "The cycle of the Moon's visible phases, called the synodic or lunar month, averages 29.53 days: 29 days, 12 hours and 44 minutes, give or take a few hours in any year.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Lunar_month",
+        "quote": "The average duration in modern times (mean synodic month) is 29.53059 days or 29 d 12 h 44 min 3 s, with up to seven hours variation about the mean in any given year."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["moon", "calendars"]
+    },
+    {
+      "ref": "sc-5026",
+      "category": "science",
+      "text": "Why do we always see the same side of the Moon?",
+      "options": [
+        "It spins once for every trip around Earth",
+        "It doesn't spin at all",
+        "Earth's shadow hides the other side",
+        "The far side is always dark"
+      ],
+      "correct": 0,
+      "explanation": "The Moon is tidally locked: it turns once on its axis for each orbit of Earth.",
+      "deeper": "The Moon's rotation and orbit are tidally locked, so the same half always faces Earth. Even so, slight wobbles called libration let us see about 59% of its surface over time.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Tidal_locking",
+        "quote": "Earth's Moon's rotation and orbital periods are tidally locked with each other, so no matter when the Moon is observed from Earth, the same hemisphere of the Moon is always seen."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["moon"]
+    },
+    {
+      "ref": "sc-5027",
+      "category": "science",
+      "text": "Early astronomers called the Moon's dark patches \"maria\". What does this Latin word mean?",
+      "options": ["Mountains", "Seas", "Craters", "Shadows"],
+      "correct": 1,
+      "explanation": "Maria means \"seas\": astronomers once thought the patches were water.",
+      "deeper": "In the early 1600s astronomers began calling the dark patches \"mare\", meaning sea, thinking they were covered in water. Their names still recall the sea, such as Mare Imbrium and Oceanus Procellarum, the Ocean of Storms.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Lunar_mare",
+        "quote": "The term \"mare\" (sea) was used in astronomy in the beginnings of the 17th century, initially with the idea that the lunar spots were covered with water."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["moon", "words"]
+    },
+    {
+      "ref": "hi-5005",
+      "category": "history",
+      "text": "How many people have walked on the Moon?",
+      "options": ["6", "2", "24", "12"],
+      "correct": 3,
+      "explanation": "Twelve astronauts walked on the Moon over six Apollo landings.",
+      "deeper": "NASA's Apollo program landed on the Moon six times, and twelve people walked on its surface. Neil Armstrong and Buzz Aldrin were first, on 20 July 1969, while Michael Collins stayed in orbit.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Apollo_program",
+        "quote": "In these six spaceflights, twelve people walked on the Moon."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["moon", "space"]
+    },
+    {
+      "ref": "sc-5028",
+      "category": "science",
+      "text": "The Moon is slowly drifting away from Earth. By about how much each year?",
+      "options": ["About 4 mm", "About 4 cm", "About 4 m", "About 4 km"],
+      "correct": 1,
+      "explanation": "Laser measurements show the Moon moves about 38 mm farther away each year.",
+      "deeper": "Astronauts left laser reflectors on the Moon during the Apollo missions. Bouncing lasers off them shows the Moon's distance grows by about 38 mm a year, roughly as fast as your fingernails grow.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Moon",
+        "quote": "Measurements from laser reflectors left during the Apollo missions (lunar ranging experiments) have found that the Moon's distance increases by 38 mm (1.5 in) per year (roughly the rate at which human fingernails grow)."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["moon"]
+    },
+    {
+      "ref": "sc-5029",
+      "category": "science",
+      "text": "How does Pluto compare in size with our Moon?",
+      "options": [
+        "Pluto is smaller",
+        "They're the same size",
+        "Pluto is twice as big",
+        "Pluto is ten times as big"
+      ],
+      "correct": 0,
+      "explanation": "Pluto has about a sixth of the Moon's mass and a third of its volume.",
+      "deeper": "Pluto, a dwarf planet in the Kuiper belt, is made mostly of ice and rock. It has roughly one-sixth the mass of our Moon and one-third of its volume. Its largest moon, Charon, is just over half Pluto's diameter.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Pluto",
+        "quote": "Pluto has roughly one-sixth the mass of the Moon and one-third of its volume."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["moon", "space"]
+    }
+  ]
+}

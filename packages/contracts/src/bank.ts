@@ -1,12 +1,7 @@
 import { z } from 'zod';
-import {
-  AgeRating,
-  type CategoryId,
-  Difficulty,
-  QUESTION_REF_PREFIX,
-  QuestionRef,
-} from './question.ts';
-import { Regions } from './regions.ts';
+import { LocalDate } from './daily.ts';
+import { AgeRating, CategoryId, Difficulty, QUESTION_REF_PREFIX, QuestionRef } from './question.ts';
+import { Regions, capKeys } from './regions.ts';
 
 // The question bank's file format, for `pnpm seed:build` (docs/tech/04#question-bank-files). Its
 // own entry point (`@quizcrown/contracts/bank`), so the region table stays out of phone bundles.
@@ -88,3 +83,58 @@ export function answerPositionBalance(
   });
   return { counts, problems };
 }
+
+/** A written Daily's play order of difficulty (ADR-0024): 2 easy, 3 medium, 2 hard. */
+export const DAILY_CURVE = ['easy', 'easy', 'medium', 'medium', 'medium', 'hard', 'hard'] as const;
+
+/**
+ * One question of a written Daily: a bank question with its category and the Go deeper fact,
+ * which every Daily question has (ADR-0024). After its day it joins the room pool.
+ */
+export const SeedDailyQuestion = SeedQuestion.omit({ status: true }).extend({
+  category: CategoryId,
+  deeper: z.string().trim().min(40).max(600),
+});
+export type SeedDailyQuestion = z.infer<typeof SeedDailyQuestion>;
+
+/**
+ * A written Daily, as in `supabase/seed/dailies/{date}.json`: a theme and seven questions in play
+ * order. It holds to ADR-0024 and ADR-0026: the 2/3/2 curve, family-safe, at most one question
+ * leaning on any one country or region, and never a faith question.
+ */
+export const SeedDaily = z
+  .strictObject({
+    date: LocalDate,
+    theme: z.string().trim().min(3).max(60),
+    questions: z.array(SeedDailyQuestion).length(7),
+  })
+  .superRefine((daily, ctx) => {
+    const leanings = new Map<string, number>();
+    daily.questions.forEach((q, i) => {
+      const issue = (field: string, message: string) => {
+        ctx.addIssue({ code: 'custom', path: ['questions', i, field], message });
+      };
+      if (q.difficulty !== DAILY_CURVE[i]) {
+        issue(
+          'difficulty',
+          `Question ${String(i + 1)} is ${String(DAILY_CURVE[i])} (2 easy, 3 medium, 2 hard)`,
+        );
+      }
+      if (!q.ref.startsWith(`${QUESTION_REF_PREFIX[q.category]}-`)) {
+        issue('ref', `Refs in ${q.category} start with "${QUESTION_REF_PREFIX[q.category]}-"`);
+      }
+      if (q.ageRating !== 'all') issue('ageRating', 'Every Daily question is family-safe');
+      if (q.category === 'faith') issue('category', 'A Daily never quizzes one faith');
+      for (const key of capKeys(q.regions)) {
+        const before = leanings.get(key);
+        if (before !== undefined) {
+          issue(
+            'regions',
+            `Questions ${String(before + 1)} and ${String(i + 1)} both lean on ${key} (1 at most)`,
+          );
+        }
+        leanings.set(key, i);
+      }
+    });
+  });
+export type SeedDaily = z.infer<typeof SeedDaily>;
