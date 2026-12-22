@@ -75,6 +75,7 @@ What's already built (Phase 1) is the foundation every phase stands on: rooms of
 - Analytics events and world answer stats ([ADR-0025](adr/0025-answer-stats-and-analytics.md)).
 - The content standard and an audit of the bank ([ADR-0026](adr/0026-content-standard.md)).
 - The Daily challenge ([ADR-0024](adr/0024-daily-challenge.md)).
+- Solo play beside the Daily, a room of one ([ADR-0031](adr/0031-solo-play.md)).
 - The translation layer, English only ([ADR-0027](adr/0027-translation-layer.md)).
 
 **Out of scope until their phase, each with its own ADR first:** optional player accounts, payments and Pro, ads, TV mode, uploads, creator and AI packs, power-ups, chat, matchmaking with strangers, native apps, 3D.
