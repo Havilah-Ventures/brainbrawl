@@ -1,8 +1,9 @@
--- Question reports (ADR-0025): only after the reveal, once per player, flagged at 3, held when
--- offensive, out of play while held, and raw reports gone after 30 days.
+-- Question reports (ADR-0025, ADR-0030): only after the reveal, once per player, flagged at 3, held
+-- when offensive, out of play while held, raw reports gone after 30 days, and the finished game's
+-- snapshot listing the questions each player saw.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(22);
 
 \ir fixtures/game.psql
 
@@ -51,6 +52,17 @@ select public.report_question((select bo from u), 'wrong', (select id from r1));
 select public.report_question((select host from u), 'outdated', (select id from r1));
 select is((select held from public.question_reviews where question_id = (select id from q1) and resolved_at is null),
   false, 'Three reports put it in the review queue, still in play');
+
+-- The finished game lists the rounds each player saw, to report after the game (ADR-0030).
+update public.games set status = 'finished', finished_at = now(), awards = '[]' where id = (select id from g);
+select pg_temp.act_as((select amy from u));
+select is(jsonb_array_length(public.get_room_snapshot('RPT234') -> 'game' -> 'final' -> 'questions'), 1,
+  'After the game, a player gets the questions of the rounds they played');
+reset role;
+select pg_temp.act_as((select late from u));
+select is(jsonb_array_length(public.get_room_snapshot('RPT234') -> 'game' -> 'final' -> 'questions'), 0,
+  'A late joiner gets none of the rounds before they came in');
+reset role;
 
 -- ── The Daily ────────────────────────────────────────────────────────────────
 create temp table d as select (now() at time zone 'UTC')::date as today;

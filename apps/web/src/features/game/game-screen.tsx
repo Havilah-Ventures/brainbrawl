@@ -10,7 +10,6 @@ import { PodiumScreen } from '@/features/finale/podium-screen';
 import { ResultsScreen } from '@/features/finale/results-screen';
 import type { useGame } from '@/room/use-game';
 import type { SettingsOptions } from '@/server/ruleset';
-import { ReportDialog } from '@/features/report/report-dialog';
 import { BoardScreen } from './board-screen';
 import { myScore, playerMap } from './parts';
 import { QuestionScreen } from './question-screen';
@@ -36,38 +35,8 @@ interface Seen {
   myChoice: number | null;
 }
 
-/**
- * The game, and "Report this question" (ADR-0025): a reveal lasts five seconds, so the report
- * dialog belongs to the game and stays open through the standings, until the next question opens.
- */
-export function GameScreen(props: GameScreenProps) {
-  const [reporting, setReporting] = useState<string | null>(null);
-  const { stage } = props.game;
-  const asking = stage?.kind === 'round' && stage.beat !== 'waiting' && stage.beat !== 'intro';
-  if (reporting !== null && asking) setReporting(null);
-  return (
-    <>
-      <GameBeats {...props} onReport={setReporting} />
-      <ReportDialog
-        target={reporting === null ? null : { kind: 'round', roundId: reporting }}
-        onClose={() => {
-          setReporting(null);
-        }}
-      />
-    </>
-  );
-}
-
-/** One screen per beat, all driven by the snapshot and the server clock (docs/tech/05). */
-function GameBeats({
-  snapshot,
-  game,
-  showToast,
-  options,
-  daily,
-  onLeft,
-  onReport,
-}: GameScreenProps & { onReport: (roundId: string) => void }) {
+/** The game: one screen per beat, all driven by the snapshot and the server clock (docs/tech/05). */
+export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }: GameScreenProps) {
   const { stage, now, questions, answers, submit, answeredCount } = game;
   const meId = snapshot.me?.playerId ?? '';
   const total = snapshot.game?.questionCount ?? 0;
@@ -152,9 +121,6 @@ function GameBeats({
           streakBefore={known?.streak ?? 0}
           endsAt={stage.endsAt}
           now={now}
-          onReport={() => {
-            onReport(result.roundId);
-          }}
         />
       );
     }

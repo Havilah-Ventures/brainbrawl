@@ -11,13 +11,11 @@ import gameStyles from '@/features/game/game.module.css';
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
 import { play } from '@/lib/sound';
-import { ReportButton, ReportDialog, type ReportTarget } from '@/features/report/report-dialog';
 import type { DailyQuestionView, DailyRevealView } from '@/server/commands/daily';
 import styles from './daily.module.css';
 import { WorldCard } from './parts';
 
 interface RevealProps {
-  attemptId: string;
   question: DailyQuestionView;
   reveal: DailyRevealView;
   busy: boolean;
@@ -26,7 +24,7 @@ interface RevealProps {
 }
 
 /** D3: how you did and why, how the world did, Go deeper; the reveal waits for Next. */
-export function DailyReveal({ attemptId, question, reveal, busy, onNext, onDeeper }: RevealProps) {
+export function DailyReveal({ question, reveal, busy, onNext, onDeeper }: RevealProps) {
   const correct = reveal.outcome === 'correct';
   const missed = reveal.outcome === 'missed';
   const title = correct ? t('reveal.correct') : missed ? t('reveal.missed') : t('reveal.wrong');
@@ -35,8 +33,6 @@ export function DailyReveal({ attemptId, question, reveal, busy, onNext, onDeepe
   const [deeper, setDeeper] = useState(false);
   const deeperId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const [reporting, setReporting] = useState(false);
-  const target: ReportTarget = { kind: 'daily', attemptId, position: reveal.position };
 
   // Focus moves to the result's title; a chime or a soft fall, once per reveal (the screen is
   // keyed by question, so Go deeper starts closed each time).
@@ -48,7 +44,7 @@ export function DailyReveal({ attemptId, question, reveal, busy, onNext, onDeepe
   // Enter or Space opens the next question.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (busy || reporting || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (busy || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest('button, a, input, textarea')) return;
       if (event.key === 'Enter' || event.key === ' ') {
@@ -60,7 +56,7 @@ export function DailyReveal({ attemptId, question, reveal, busy, onNext, onDeepe
     return () => {
       window.removeEventListener('keydown', onKey);
     };
-  }, [busy, reporting, onNext]);
+  }, [busy, onNext]);
 
   return (
     <div className={styles.screen}>
@@ -181,26 +177,11 @@ export function DailyReveal({ attemptId, question, reveal, busy, onNext, onDeepe
         </section>
       ) : null}
 
-      <ReportDialog
-        target={reporting ? target : null}
-        onClose={() => {
-          setReporting(false);
-        }}
-      />
-
       <div className={styles.pinned}>
         <Button size="lg" block disabled={busy} aria-busy={busy} onClick={onNext}>
           {last ? t('daily.seeResult') : t('daily.next')}
         </Button>
         <p className={cn(styles.muted, styles.hint)}>{t('daily.waits')}</p>
-        <div className="flex justify-center">
-          <ReportButton
-            target={target}
-            onOpen={() => {
-              setReporting(true);
-            }}
-          />
-        </div>
       </div>
     </div>
   );

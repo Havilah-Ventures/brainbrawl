@@ -4,8 +4,9 @@ import { overLimit } from '../rate-limit';
 import { badInput, dbFailure, fail, ok, type CommandContext } from './context';
 
 /**
- * "Report this question" (ADR-0025). The database checks that the caller was shown the question
- * and that its answer is out, counts one report per player per question, and flags or holds it.
+ * A question report, sent after the game (ADR-0025, ADR-0030). The database checks that the caller
+ * was shown the question and that its answer is out, counts one report per player per question,
+ * and flags or holds it.
  */
 export async function reportQuestion(
   ctx: CommandContext,

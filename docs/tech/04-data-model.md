@@ -552,7 +552,7 @@ The pgTAP file `013_world_stats.test.sql` covers these rules.
 
 ## Question reports
 
-"Report this question" and the review queue ([ADR-0025](../adr/0025-answer-stats-and-analytics.md), migration `20261223180000_question_reports.sql`).
+"Was any question wrong or unclear?" after a game or a Daily, and the review queue ([ADR-0025](../adr/0025-answer-stats-and-analytics.md), [ADR-0030](../adr/0030-reports-after-the-game.md), migration `20261223180000_question_reports.sql`).
 
 ```sql
 create table question_reports (        -- raw, tied to the anonymous id, 30 days at most
@@ -572,6 +572,7 @@ create table question_reviews (        -- the review queue
 );
 ```
 
+- **After the game.** No reveal shows a report link (ADR-0030). A finished game's snapshot lists, in `final.questions`, the rounds this player was shown (`roundId`, `no`, `text`), so a late joiner sees only the rounds they played; the Daily result lists its seven questions. The rating card and the Daily result offer them.
 - **Only after the reveal.** `report_question(user, reason, round | attempt + position)` accepts a closed round of a game the player was in from that round, or a scored question of their own Daily. It names what was shown, never the question, so it can't probe an answer key. Anything else raises `report.notRevealed`, which the phone gets as `stale`. The server rate-limits it (10 an hour per player, 100 per address).
 - **Flagged at 3, held when offensive.** Three reports since the last review put a question in `question_reviews`; it stays in play. One offensive report also sets `held`: the question leaves room setup and new classic mixes at once. A written Daily already scheduled keeps its seven questions; the queue shows its date in `in_daily` so the team can act first.
 - **Reviewing.** `metrics.question_review` lists open reviews, held first, with their reports by reason, and any question that after 200 first sightings is under 5% or over 97% right, or has an option picked under 2% (a giveaway). The team fixes the question in the seed, or retires it, then runs `select internal.resolve_question_review('<ref>', '<note>')`, which puts it back in play. New reports reopen it.

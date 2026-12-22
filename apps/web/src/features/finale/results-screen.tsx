@@ -324,7 +324,18 @@ export function ResultsScreen({ snapshot, options, daily, showToast, onLeft }: R
         </button>
       ) : null}
 
-      {mine && game ? <FeedbackCard key={game.id} gameId={game.id} showToast={showToast} /> : null}
+      {mine && game ? (
+        <FeedbackCard
+          key={game.id}
+          gameId={game.id}
+          questions={(game.final?.questions ?? []).map((q) => ({
+            no: q.no,
+            text: q.text,
+            target: { kind: 'round', roundId: q.roundId },
+          }))}
+          showToast={showToast}
+        />
+      ) : null}
 
       <ConfirmDialog
         open={leaving}

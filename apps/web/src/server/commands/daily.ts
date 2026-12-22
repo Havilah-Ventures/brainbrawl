@@ -246,6 +246,8 @@ export interface DailyResultView {
   /** Null for a catch-up, which never touches the streak. */
   streak: { current: number; best: number; newBest: boolean } | null;
   learned: DailyLearned[];
+  /** The day's questions, for "Was any question wrong or unclear?" (ADR-0030). */
+  questions: { position: number; text: string }[];
   /** Today's result as a signed challenge for friends; null for a catch-up. */
   challenge: string | null;
   /** Both scores, when this Daily was played from a friend's challenge. */
@@ -630,6 +632,9 @@ export async function finishDaily(
     standing: r.standing ? worldStanding(RULES, r.standing) : null,
     streak,
     learned,
+    questions: review.data
+      .map((q) => ({ position: q.position, text: q.text }))
+      .sort((a, b) => a.position - b.position),
     challenge:
       r.kind === 'today' ? signChallenge({ date: r.date, score: correctCount }, ctx.hash) : null,
     versus: theirs ? { yours: correctCount, theirs: theirs.score } : null,

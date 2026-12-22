@@ -18,6 +18,7 @@ import {
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
 import type { DailyLearned, DailyResultView } from '@/server/commands/daily';
+import { ReportQuestions } from '@/features/report/report-dialog';
 import styles from './daily.module.css';
 import { Squares, StreakChip } from './parts';
 
@@ -200,6 +201,14 @@ export function DailyResult({ result, onHome, onSaved, onShare }: ResultProps) {
           </ul>
         </section>
       ) : null}
+
+      <ReportQuestions
+        items={result.questions.map((q) => ({
+          no: q.position,
+          text: q.text,
+          target: { kind: 'daily', attemptId: result.attemptId, position: q.position },
+        }))}
+      />
 
       <div className={styles.pair}>
         <Button asChild variant="ghost">

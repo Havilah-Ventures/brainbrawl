@@ -156,6 +156,22 @@ test('a host and two players play a whole game', async ({ browser }) => {
     where m.code = ${code}`;
   expect(rating).toEqual({ fun: 5, play_again: true, moment: 'The photo finish' });
 
+  // After the game, not on the reveal: "Was any question wrong or unclear?" (ADR-0030).
+  await kim.getByRole('button', { name: 'Was any question wrong or unclear?' }).click();
+  const report = kim.getByRole('dialog', { name: 'Tell us about a question' });
+  await expect(report.getByRole('button', { name: /^Question \d/ })).toHaveCount(QUESTIONS);
+  await report.getByRole('button', { name: /^Question 2/ }).click();
+  await report.getByRole('button', { name: "It's out of date" }).click();
+  await expect(report.getByText("Thanks. We'll take a look.")).toBeVisible();
+  await report.getByRole('button', { name: 'Done' }).click();
+  const [reported] = await sql<{ reason: string; mode: string }[]>`
+    select qr.reason, qr.mode from public.question_reports qr
+    join public.rounds r on r.question_id = qr.question_id
+    join public.games g on g.id = r.game_id
+    join public.rooms m on m.id = g.room_id
+    where m.code = ${code} and r.round_no = 2`;
+  expect(reported).toEqual({ reason: 'outdated', mode: 'room' });
+
   // Both players ask for a rematch; the host sees them and starts it.
   for (const page of [sam, kim]) {
     await page.getByRole('button', { name: 'I want a rematch!' }).click();

@@ -30,11 +30,12 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0022](0022-rename-to-quiz-crown.md) | Rename to Quiz Crown | Accepted; its kept-names list superseded by 0029 |
 | [0023](0023-daily-first-strategy.md) | Daily-first strategy: a habit, a party, and curiosity | Accepted |
 | [0024](0024-daily-challenge.md) | The Daily challenge | Accepted |
-| [0025](0025-answer-stats-and-analytics.md) | World answer stats, calibrated difficulty and analytics | Accepted |
+| [0025](0025-answer-stats-and-analytics.md) | World answer stats, calibrated difficulty and analytics | Accepted; where reports are shown superseded by 0030 |
 | [0026](0026-content-standard.md) | The content standard | Accepted |
 | [0027](0027-translation-layer.md) | A translation layer from now on | Accepted |
 | [0028](0028-game-show-polish-and-sharing.md) | Game-show polish, share images, and every room recruits | Accepted |
 | [0029](0029-quiz-crown-everywhere.md) | Quiz Crown everywhere: repo, address, packages, tokens | Accepted |
+| [0030](0030-reports-after-the-game.md) | Question reports after the game, not on the reveal | Accepted |
 
 ## Template
 

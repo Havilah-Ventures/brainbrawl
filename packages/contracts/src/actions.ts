@@ -95,7 +95,7 @@ export const ReportReason = z.enum(REPORT_REASONS);
 export type ReportReason = z.infer<typeof ReportReason>;
 
 /**
- * "Report this question" from a reveal (ADR-0025): a round of a room's game, or one question of
+ * A question report after the game (ADR-0025, ADR-0030): a round of a room's game, or one question of
  * the player's own Daily. It names what was shown, never the question, and works only once the
  * answer is out. Anonymous: nothing but the reason is sent.
  */

@@ -169,6 +169,7 @@ describe('stageAt', () => {
             { kind: 'brainiac' as const, playerId: ADA, score: 1300 },
             { kind: 'speed' as const, playerId: ADA, avgTMs: 2000 },
           ],
+          questions: [],
         },
       },
     };

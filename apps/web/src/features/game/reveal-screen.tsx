@@ -6,7 +6,6 @@ import { t } from '@/copy';
 import { formatPoints } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { play } from '@/lib/sound';
-import { ReportButton } from '@/features/report/report-dialog';
 import styles from './game.module.css';
 import { SLOTS, answerLabel, secondsUntil } from './parts';
 
@@ -22,13 +21,11 @@ interface RevealScreenProps {
   streakBefore: number;
   endsAt: number;
   now: number;
-  /** Opens "Report this question", which the game keeps open past the reveal. */
-  onReport: () => void;
 }
 
 /** Screen 9: how you did, the right answer and why, and how the room did. */
 export function RevealScreen(props: RevealScreenProps) {
-  const { result, question, meId, myChoice, missed, streakBefore, endsAt, now, onReport } = props;
+  const { result, question, meId, myChoice, missed, streakBefore, endsAt, now } = props;
   const mine = result.players.find((p) => p.playerId === meId);
   const correct = mine?.correct ?? false;
   const title = correct ? t('reveal.correct') : missed ? t('reveal.missed') : t('reveal.wrong');
@@ -128,10 +125,6 @@ export function RevealScreen(props: RevealScreenProps) {
           </ul>
         </>
       ) : null}
-
-      <div className="flex justify-center">
-        <ReportButton target={{ kind: 'round', roundId: result.roundId }} onOpen={onReport} />
-      </div>
 
       <div className={`${styles.footer} mt-auto`}>
         <span>{t('reveal.gotIt', { count: result.gotIt, total: answeredTotal })}</span>

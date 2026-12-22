@@ -25,13 +25,8 @@ test('a player plays the Daily, leaves halfway, carries on and sees one result',
   await expect(page.getByText('The world so far today')).toBeVisible();
   await expect(page.getByText('The timer waits while you read')).toBeVisible();
 
-  // Report this question: one tap on a reason, thanks in the same dialog (ADR-0025).
-  await page.getByRole('button', { name: 'Report this question' }).click();
-  const report = page.getByRole('dialog', { name: 'Report this question' });
-  await report.getByRole('button', { name: "It's unclear" }).click();
-  await expect(report.getByText("Thanks. We'll check this question.")).toBeVisible();
-  await report.getByRole('button', { name: 'Done' }).click();
-  await expect(page.getByRole('button', { name: 'Reported. Thanks' })).toBeDisabled();
+  // The reveal stays clean: reports come after the game (ADR-0030).
+  await expect(page.getByRole('button', { name: /wrong or unclear|Report/ })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Next question' }).click();
   await answerNext(page, '2');
@@ -63,6 +58,17 @@ test('a player plays the Daily, leaves halfway, carries on and sees one result',
   const save = page.getByRole('button', { name: 'Save to your facts' }).first();
   await save.click();
   await expect(page.getByRole('button', { name: 'Saved to your facts' })).toHaveCount(1);
+
+  // "Was any question wrong or unclear?" lists the day's seven questions (ADR-0030).
+  await page.getByRole('button', { name: 'Was any question wrong or unclear?' }).click();
+  const report = page.getByRole('dialog', { name: 'Tell us about a question' });
+  await expect(report.getByRole('button', { name: /^Question \d/ })).toHaveCount(7);
+  await report.getByRole('button', { name: /^Question 1/ }).click();
+  await report.getByRole('button', { name: "It's unclear" }).click();
+  await expect(report.getByText("Thanks. We'll take a look.")).toBeVisible();
+  await report.getByRole('button', { name: 'Tell us about another' }).click();
+  await expect(report.getByRole('button', { name: /^Question 1/ })).toBeDisabled();
+  await report.getByRole('button', { name: 'Cancel' }).click();
 
   // Home shows the played grid; opening it again shows the same result, not a new attempt.
   await page.getByRole('button', { name: 'Back to the Daily' }).click();
