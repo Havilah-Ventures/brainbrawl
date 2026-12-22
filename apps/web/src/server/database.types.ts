@@ -560,6 +560,12 @@ isOneToOne: false
 "daily_finish":
 { Args: { "p_attempt_id": string,"p_streak": Json,"p_user_id": string }; Returns: Json
                            },
+"daily_load_attempt":
+{ Args: { "p_attempt_id": string,"p_user_id": string }; Returns: Json
+                           },
+"daily_load_day":
+{ Args: { "p_date": string,"p_user_id": string }; Returns: Json
+                           },
 "daily_load_player":
 { Args: { "p_user_id": string }; Returns: Json
                            },
@@ -569,8 +575,14 @@ isOneToOne: false
 "daily_mix_candidates":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"daily_note":
+{ Args: { "p_attempt_id": string,"p_position": number,"p_type": string,"p_user_id": string }; Returns: undefined
+                           },
 "daily_open_question":
 { Args: { "p_attempt_id": string,"p_position": number,"p_user_id": string }; Returns: Json
+                           },
+"daily_review":
+{ Args: { "p_attempt_id": string,"p_user_id": string }; Returns: Json
                            },
 "daily_schedule_mix":
 { Args: { "p_date": string,"p_rounds": Json }; Returns: boolean

@@ -15,6 +15,16 @@ const STATE_MISMATCH = new Set([
   'settings_locked',
   'invalid_choice',
   'plan_mismatch',
+  // The Daily: a phone a step behind its attempt reloads it.
+  'not_your_attempt',
+  'too_early',
+  'daily.notToday',
+  'daily.notCatchUp',
+  'daily.notScheduled',
+  'daily.finished',
+  'daily.notFinished',
+  'daily.outOfOrder',
+  'daily.notOpen',
 ]);
 
 /** Maps a raised message to what the phone receives; null for anything unexpected. */

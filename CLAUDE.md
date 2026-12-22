@@ -33,6 +33,7 @@ Routes:
 - `/host`: host name and avatar, then settings;
 - `/join`, `/join/[code]`: a player enters a 6-character code, name and avatar;
 - `/r/[code]`: lobby, questions, reveal, standings, podium, awards, results;
+- `/daily`: today's Daily (Phase B), off unless `DAILY_ENABLED=on`; production keeps it off until launch;
 - `/how-to-play`, `/privacy`.
 
 Rules today:

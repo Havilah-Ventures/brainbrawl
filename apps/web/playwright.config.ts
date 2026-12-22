@@ -30,6 +30,7 @@ export default defineConfig({
     url: `http://localhost:${String(PORT)}`,
     reuseExistingServer: !CI,
     timeout: 120_000,
-    env: { NEXT_TELEMETRY_DISABLED: '1' },
+    // The Daily's switch is on for its tests (production keeps it off until launch).
+    env: { NEXT_TELEMETRY_DISABLED: '1', DAILY_ENABLED: 'on' },
   },
 });

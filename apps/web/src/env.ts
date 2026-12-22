@@ -93,3 +93,12 @@ export function canonicalOrigin(): string | null {
   );
   return site.success && site.data ? site.data : null;
 }
+
+/**
+ * The Daily's switch (CLAUDE.md: feature flags for the Daily). Off unless DAILY_ENABLED is `on`:
+ * set it on Vercel previews to try the Daily; production stays off until launch. Read per request,
+ * so a change needs no new build.
+ */
+export function dailyEnabled(): boolean {
+  return process.env.DAILY_ENABLED === 'on';
+}

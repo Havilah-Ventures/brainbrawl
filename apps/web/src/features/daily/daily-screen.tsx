@@ -1,0 +1,397 @@
+'use client';
+
+import type { CommandError, CommandResult } from '@quizcrown/contracts';
+import { LoaderCircle, RefreshCw, TriangleAlert } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { t } from '@/copy';
+import { installSoundUnlock } from '@/lib/sound';
+import { ServerClock } from '@/room/clock';
+import type {
+  DailyHomeView,
+  DailyQuestionView,
+  DailyResultView,
+  DailyRevealView,
+  DailySquares,
+} from '@/server/commands/daily';
+import { StateScreen } from '@/components/ui/state-screen';
+import {
+  answerDailyAction,
+  closeDailyQuestionAction,
+  finishDailyAction,
+  loadDailyAction,
+  noteDailyAction,
+  openDailyQuestionAction,
+  startDailyAction,
+} from './actions';
+import { DailyHome } from './home-card';
+import { DailyQuestion } from './question';
+import { DailyResult } from './result';
+import { DailyReveal } from './reveal';
+import styles from './daily.module.css';
+
+/** Ask again for a run-out question this long after its end: the server's grace has passed. */
+const CLOSE_AFTER_MS = 700;
+/** And again after this, if the server's clock says it isn't over yet. */
+const CLOSE_RETRY_MS = 1000;
+
+interface Play {
+  attemptId: string;
+  theme: string;
+  squares: DailySquares;
+  points: number;
+}
+
+type Phase =
+  | { kind: 'loading' }
+  | { kind: 'error' }
+  | { kind: 'home'; home: DailyHomeView; hour: number }
+  | { kind: 'question'; play: Play; question: DailyQuestionView; locking: number | null }
+  | { kind: 'reveal'; play: Play; question: DailyQuestionView; reveal: DailyRevealView }
+  | { kind: 'result'; result: DailyResultView };
+
+/** A phone that has played before has a session cookie, so it can skip loading the sign-in code. */
+function hasSession(): boolean {
+  return /(?:^|;\s*)sb-[^=]*-auth-token/.test(document.cookie);
+}
+
+/** Signs in anonymously (ADR-0006), loading the Supabase client only when it's needed. */
+async function signIn(): Promise<void> {
+  const { ensureSignedIn } = await import('@/lib/supabase-browser');
+  await ensureSignedIn();
+}
+
+function timeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
+/** The Daily, from Home to Result, on one route (design guide §16). */
+export function DailyScreen() {
+  const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
+  const [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const clockRef = useRef(new ServerClock());
+  const phaseRef = useRef(phase);
+  const closeRef = useRef<((play: Play, question: DailyQuestionView) => Promise<void>) | null>(
+    null,
+  );
+  const [now, setNow] = useState(() => Date.now());
+
+  /** Runs a server action, keeping the phone's estimate of the server clock fresh. */
+  const call = useCallback(
+    async <T,>(action: () => Promise<CommandResult<T>>): Promise<CommandResult<T>> => {
+      const sentAt = Date.now();
+      try {
+        const result = await action();
+        const value = result.ok ? (result.value as { serverNow?: unknown }) : null;
+        if (value && typeof value === 'object' && typeof value.serverNow === 'number') {
+          clockRef.current.record({ sentAt, receivedAt: Date.now(), serverNow: value.serverNow });
+        }
+        return result;
+      } catch {
+        return { ok: false, error: 'state.error.title' as CommandError };
+      }
+    },
+    [],
+  );
+
+  const loadHome = useCallback(async () => {
+    setBusy(true);
+    let loaded = await call(() => loadDailyAction({ timeZone: timeZone() }));
+    if (!loaded.ok) {
+      // The session may have expired: sign in again, then try once more.
+      try {
+        await signIn();
+        loaded = await call(() => loadDailyAction({ timeZone: timeZone() }));
+      } catch {
+        // Shown below.
+      }
+    }
+    setBusy(false);
+    if (!loaded.ok) {
+      setPhase({ kind: 'error' });
+      return;
+    }
+    setPhase({ kind: 'home', home: loaded.value, hour: new Date().getHours() });
+  }, [call]);
+
+  const finish = useCallback(
+    async (attemptId: string) => {
+      setBusy(true);
+      const finished = await call(() => finishDailyAction({ attemptId }));
+      setBusy(false);
+      if (!finished.ok) {
+        await loadHome();
+        return;
+      }
+      setPhase({ kind: 'result', result: finished.value });
+    },
+    [call, loadHome],
+  );
+
+  const showReveal = useCallback(
+    (play: Play, question: DailyQuestionView, reveal: DailyRevealView) => {
+      const squares = [...play.squares];
+      squares[reveal.position - 1] = reveal.square;
+      setPhase({
+        kind: 'reveal',
+        play: { ...play, squares, points: play.points + reveal.points },
+        question,
+        reveal,
+      });
+    },
+    [],
+  );
+
+  /** The reveal of a question that ran out, or was answered before a reload. */
+  const close = useCallback(
+    async (play: Play, question: DailyQuestionView) => {
+      const closed = await call(() =>
+        closeDailyQuestionAction({ attemptId: play.attemptId, position: question.position }),
+      );
+      if (!closed.ok) {
+        await loadHome();
+        return;
+      }
+      if (closed.value.done) {
+        showReveal(play, question, closed.value.reveal);
+        return;
+      }
+      // Not over on the server's clock yet: keep the question up and ask again shortly.
+      const { endsAt } = closed.value;
+      setPhase({ kind: 'question', play, question: { ...question, endsAt }, locking: null });
+      window.setTimeout(() => {
+        void closeRef.current?.(play, { ...question, endsAt });
+      }, CLOSE_RETRY_MS);
+    },
+    [call, loadHome, showReveal],
+  );
+
+  const open = useCallback(
+    async (play: Play, position: number) => {
+      setBusy(true);
+      const opened = await call(() =>
+        openDailyQuestionAction({ attemptId: play.attemptId, position }),
+      );
+      setBusy(false);
+      if (!opened.ok) {
+        await loadHome();
+        return;
+      }
+      if (opened.value.answered) {
+        await close(play, opened.value);
+        return;
+      }
+      setPhase({ kind: 'question', play, question: opened.value, locking: null });
+    },
+    [call, close, loadHome],
+  );
+
+  const start = useCallback(
+    async (kind: 'today' | 'catchup') => {
+      setBusy(true);
+      const started = await call(() => startDailyAction({ timeZone: timeZone(), kind }));
+      setBusy(false);
+      if (!started.ok) {
+        await loadHome();
+        return;
+      }
+      const attempt = started.value;
+      if (attempt.finished || attempt.next === null) {
+        await finish(attempt.attemptId);
+        return;
+      }
+      await open(
+        {
+          attemptId: attempt.attemptId,
+          theme: attempt.theme ?? t('daily.home.mix'),
+          squares: attempt.squares,
+          points: attempt.points,
+        },
+        attempt.next,
+      );
+    },
+    [call, finish, loadHome, open],
+  );
+
+  useEffect(() => {
+    const uninstall = installSoundUnlock();
+    void (async () => {
+      try {
+        if (!hasSession()) await signIn();
+      } catch {
+        setPhase({ kind: 'error' });
+        return;
+      }
+      await loadHome();
+    })();
+    return uninstall;
+  }, [loadHome]);
+
+  // The countdown, from the server's clock.
+  const ticking = phase.kind === 'question';
+  useEffect(() => {
+    if (!ticking) return;
+    const id = window.setInterval(() => {
+      setNow(clockRef.current.now());
+    }, 200);
+    return () => {
+      window.clearInterval(id);
+    };
+  }, [ticking]);
+
+  // A question left to run out is scored as missed, once the server's grace has passed.
+  const runOut =
+    phase.kind === 'question' &&
+    phase.locking === null &&
+    now >= phase.question.endsAt + CLOSE_AFTER_MS;
+  useEffect(() => {
+    phaseRef.current = phase;
+    closeRef.current = close;
+  });
+  useEffect(() => {
+    if (!runOut) return;
+    const current = phaseRef.current;
+    if (current.kind === 'question') void closeRef.current?.(current.play, current.question);
+  }, [runOut]);
+
+  const answer = useCallback(
+    async (choice: number) => {
+      if (phase.kind !== 'question' || phase.locking !== null) return;
+      const { play, question } = phase;
+      setPhase({ ...phase, locking: choice });
+      const answered = await call(() =>
+        answerDailyAction({ attemptId: play.attemptId, position: question.position, choice }),
+      );
+      if (answered.ok) {
+        showReveal(play, question, answered.value);
+        return;
+      }
+      // Too late, or already answered from another tab: the server's reveal stands.
+      await close(play, question);
+    },
+    [call, close, phase, showReveal],
+  );
+
+  const next = useCallback(async () => {
+    if (phase.kind !== 'reveal') return;
+    if (phase.reveal.position >= 7) await finish(phase.play.attemptId);
+    else await open(phase.play, phase.reveal.position + 1);
+  }, [finish, open, phase]);
+
+  switch (phase.kind) {
+    case 'loading':
+      return (
+        <div className={styles.screen} role="status" aria-label={t('common.loading')}>
+          <LoaderCircle
+            aria-hidden="true"
+            className="m-auto size-8 animate-spin motion-reduce:animate-none"
+          />
+        </div>
+      );
+    case 'error':
+      return (
+        <StateScreen
+          icon={TriangleAlert}
+          tone="bad"
+          title={t('state.error.title')}
+          body={t('state.error.body')}
+        >
+          <Button
+            block
+            onClick={() => {
+              setPhase({ kind: 'loading' });
+              void loadHome();
+            }}
+          >
+            <RefreshCw aria-hidden="true" />
+            {t('common.tryAgain')}
+          </Button>
+        </StateScreen>
+      );
+    case 'home':
+      return (
+        <DailyHome
+          home={phase.home}
+          hour={phase.hour}
+          busy={busy}
+          onPlay={() => {
+            if (phase.home.attempt?.finished) void finish(phase.home.attempt.attemptId);
+            else void start('today');
+          }}
+          onCatchUp={() => {
+            void start('catchup');
+          }}
+        />
+      );
+    case 'question':
+      return (
+        <>
+          <DailyQuestion
+            question={phase.question}
+            theme={phase.play.theme}
+            squares={phase.play.squares}
+            points={phase.play.points}
+            now={now}
+            locking={phase.locking}
+            onAnswer={(choice) => {
+              void answer(choice);
+            }}
+            onLeave={() => {
+              setLeaving(true);
+            }}
+          />
+          <ConfirmDialog
+            open={leaving}
+            title={t('daily.leave.title')}
+            body={t('daily.leave.body')}
+            cancelLabel={t('daily.leave.stay')}
+            confirmLabel={t('daily.leave.go')}
+            onCancel={() => {
+              setLeaving(false);
+            }}
+            onConfirm={() => {
+              setLeaving(false);
+              void loadHome();
+            }}
+          />
+        </>
+      );
+    case 'reveal':
+      return (
+        <DailyReveal
+          key={phase.reveal.position}
+          question={phase.question}
+          reveal={phase.reveal}
+          busy={busy}
+          onNext={() => {
+            void next();
+          }}
+          onDeeper={() => {
+            void noteDailyAction({
+              attemptId: phase.play.attemptId,
+              position: phase.reveal.position,
+              type: 'go_deeper_opened',
+            });
+          }}
+        />
+      );
+    case 'result':
+      return (
+        <DailyResult
+          result={phase.result}
+          onHome={() => {
+            void loadHome();
+          }}
+          onSaved={(item) => {
+            void noteDailyAction({
+              attemptId: phase.result.attemptId,
+              position: item.position,
+              type: 'fact_saved',
+            });
+          }}
+        />
+      );
+  }
+}
