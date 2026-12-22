@@ -1,0 +1,130 @@
+{
+  "date": "2027-01-14",
+  "theme": "Writing and alphabets",
+  "questions": [
+    {
+      "ref": "gk-5004",
+      "category": "general",
+      "text": "The word \"alphabet\" comes from the first two letters of which alphabet?",
+      "options": ["Latin", "Greek", "Hebrew", "Arabic"],
+      "correct": 1,
+      "explanation": "Alpha and beta, the first two Greek letters, give us \"alphabet\".",
+      "deeper": "English took \"alphabet\" from the Late Latin alphabetum, which came from the Greek alphabētos: alpha (α) plus beta (β). The idea of an alphabet itself goes back further, to scripts that grew from Egyptian hieroglyphs.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Alphabet",
+        "quote": "The English word alphabet came into Middle English from the Late Latin word alphabetum, which in turn originated in the Greek ἀλφάβητος alphábētos; it was made from the first two letters of the Greek alphabet, alpha (α) and beta (β)."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["writing", "words"]
+    },
+    {
+      "ref": "gk-5005",
+      "category": "general",
+      "text": "In which direction is Arabic written?",
+      "options": ["Left to right", "Top to bottom", "Right to left", "Bottom to top"],
+      "correct": 2,
+      "explanation": "Arabic script runs from right to left, with most letters joined.",
+      "deeper": "The Arabic script is written from right to left in a flowing, joined-up style. Most letters change shape depending on whether they stand alone or join the letter before or after them.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Arabic_script",
+        "quote": "The script is written from right to left in a cursive style, in which most letters are written in slightly different forms according to whether they stand alone or are joined to a following or preceding letter."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["middle-east"],
+      "tags": ["writing"]
+    },
+    {
+      "ref": "gk-5006",
+      "category": "general",
+      "text": "Which writing system is the most widely used in the world?",
+      "options": ["Chinese characters", "Arabic script", "Cyrillic script", "Latin script"],
+      "correct": 3,
+      "explanation": "The Latin script is the world's most widely adopted writing system.",
+      "deeper": "The Latin script, the one you're reading now, is the most widely adopted writing system in the world. More alphabets are based on it than on any other script.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Latin_script",
+        "quote": "The Latin script is the basis for the largest number of alphabets of any writing system and is the most widely adopted writing system in the world."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["writing"]
+    },
+    {
+      "ref": "gk-5007",
+      "category": "general",
+      "text": "Over 120 languages are written in the Devanagari script. Which is the most widespread?",
+      "options": ["Bengali", "Hindi", "Urdu", "Tamil"],
+      "correct": 1,
+      "explanation": "Devanagari is used for over 120 languages; Hindi is the most widespread.",
+      "deeper": "Devanagari has 48 main characters: 14 vowels and 34 consonants. It's the fourth most widely adopted writing system in the world, used for over 120 languages, including Hindi, Marathi, Nepali and Sanskrit.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Devanagari",
+        "quote": "The Devanāgarī script, composed of 48 primary characters, including 14 vowels and 34 consonants, is the fourth most widely adopted writing system in the world, being used for over 120 languages, the most widespread of which is Hindi."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["IN"],
+      "tags": ["writing"]
+    },
+    {
+      "ref": "hi-5007",
+      "category": "history",
+      "text": "The Phoenician alphabet grew from a script that descended from which older writing?",
+      "options": ["Egyptian hieroglyphs", "Chinese characters", "Maya glyphs", "Norse runes"],
+      "correct": 0,
+      "explanation": "The Proto-Sinaitic script, which descended from Egyptian hieroglyphs, became the Phoenician alphabet.",
+      "deeper": "The first fully phonemic script, Proto-Sinaitic, where each sign stands for a sound, descended from Egyptian hieroglyphs. It was later changed to create the Phoenician alphabet.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Alphabet",
+        "quote": "The first fully phonemic script was the Proto-Sinaitic script, also descending from Egyptian hieroglyphs, which was later modified to create the Phoenician alphabet."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["EG"],
+      "tags": ["writing", "ancient"]
+    },
+    {
+      "ref": "gk-5012",
+      "category": "general",
+      "text": "In the early 1800s, Sequoyah created a writing system for which language?",
+      "options": ["Navajo", "Quechua", "Hawaiian", "Cherokee"],
+      "correct": 3,
+      "explanation": "Sequoyah invented the Cherokee syllabary in the 1810s and early 1820s.",
+      "deeper": "Around 1809, impressed by the \"talking leaves\" of European writing, Sequoyah began creating a way to write the Cherokee language. His syllabary, finished in the early 1820s, gives a symbol to each syllable.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Cherokee_syllabary",
+        "quote": "The Cherokee syllabary ... is a syllabary invented by Sequoyah in the late 1810s and early 1820s to write the Cherokee language."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["US"],
+      "tags": ["writing"]
+    },
+    {
+      "ref": "gk-5008",
+      "category": "general",
+      "text": "Where does the word \"emoji\" come from?",
+      "options": [
+        "The English word \"emotion\"",
+        "Japanese words for \"picture\" and \"character\"",
+        "The word \"emoticon\"",
+        "A phone company's name"
+      ],
+      "correct": 1,
+      "explanation": "Emoji is Japanese: e (\"picture\") + moji (\"character\"). The link to \"emotion\" is a coincidence.",
+      "deeper": "The word emoji comes from Japanese e, picture, and moji, character, and first meant \"pictograph\". Its likeness to \"emotion\" and \"emoticon\" is pure coincidence. Shigetaka Kurita's famous early set, from 1999, is now in New York's Museum of Modern Art.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Emoji",
+        "quote": "The word emoji comes from Japanese e (絵; 'picture') + moji (文字; 'character') and originally meant 'pictograph'; the resemblance to the English words emotion and emoticon is purely coincidental."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["JP"],
+      "tags": ["writing", "words"]
+    }
+  ]
+}

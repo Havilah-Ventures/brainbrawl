@@ -1,0 +1,130 @@
+{
+  "date": "2027-01-06",
+  "theme": "New Year around the world",
+  "questions": [
+    {
+      "ref": "mu-5001",
+      "category": "music",
+      "text": "Which song by Scottish poet Robert Burns is sung at midnight on New Year's Eve in many countries?",
+      "options": ["Jingle Bells", "Auld Lang Syne", "Happy Birthday", "Silent Night"],
+      "correct": 1,
+      "explanation": "Burns wrote \"Auld Lang Syne\" in 1788, building on an older Scottish folk song.",
+      "deeper": "Burns based his 1788 poem on an older Scottish folk song. Singing it at the stroke of midnight began as a custom of Hogmanay, the Scottish New Year's Eve, then spread to the rest of the British Isles and across the English-speaking world.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+        "quote": "The text is a Scots-language poem written by Robert Burns in 1788, but it is based on an older Scottish folk song."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["new-year", "songs"]
+    },
+    {
+      "ref": "hi-5001",
+      "category": "history",
+      "text": "Fireworks light up New Year's Eve all over the world. In which country were they invented?",
+      "options": ["Italy", "India", "China", "Egypt"],
+      "correct": 2,
+      "explanation": "Fireworks were first made in ancient China.",
+      "deeper": "Fireworks were invented in ancient China, and China is still the largest maker and exporter of fireworks in the world.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Fireworks",
+        "quote": "Fireworks were originally invented in China."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["CN"],
+      "tags": ["new-year", "inventions"]
+    },
+    {
+      "ref": "hi-5002",
+      "category": "history",
+      "text": "January is named after Janus, the Roman god of beginnings. How is Janus usually shown?",
+      "options": ["With two faces", "With wings", "Riding a chariot", "Holding the sun"],
+      "correct": 0,
+      "explanation": "Janus, god of beginnings, doorways and endings, is shown with two faces.",
+      "deeper": "In Roman religion Janus was the god of beginnings, gates, transitions, time, doorways and endings. Having two faces or heads is his most typical feature, and the month of January, Ianuarius in Latin, is named for him.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Janus",
+        "quote": "Although the etymology of the word is unclear, it is certainly related to his most typical character, that of having two faces or heads."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["new-year", "rome"]
+    },
+    {
+      "ref": "gk-5001",
+      "category": "general",
+      "text": "Nowruz, the New Year celebrated from Iran to Central Asia, begins on which day?",
+      "options": [
+        "1 January",
+        "The longest night of the year",
+        "The first full moon of spring",
+        "The March equinox"
+      ],
+      "correct": 3,
+      "explanation": "Nowruz falls on the spring equinox, usually between 19 and 22 March.",
+      "deeper": "Nowruz is a festival based on the Northern Hemisphere's spring equinox, so it usually falls between 19 and 22 March. The Iranian calendar starts its year on that day, the first day of spring.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Nowruz",
+        "quote": "The first day of the Iranian calendar falls on the March equinox, the first day of spring, around 21 March."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["middle-east", "central-asia"],
+      "tags": ["new-year", "calendars"]
+    },
+    {
+      "ref": "hi-5003",
+      "category": "history",
+      "text": "The calendar most of the world uses grew from one that began on 1 January 45 BC. Whose name did it carry?",
+      "options": ["Augustus", "Julius Caesar", "Nero", "Cleopatra"],
+      "correct": 1,
+      "explanation": "Julius Caesar's Julian calendar took effect on 1 January 45 BC.",
+      "deeper": "Caesar proposed it in 46 BC to replace the old Roman calendar, which largely followed the Moon as well as the Sun. It ruled most of the Western world for more than 1,600 years, until Pope Gregory XIII revised it in 1582 into the Gregorian calendar.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Julian_calendar",
+        "quote": "The Julian calendar was proposed in 46 BC by (and takes its name from) Julius Caesar, as a reform of the earlier Roman calendar, which was largely a lunisolar one. ... It took effect on 1 January 45 BC, by his edict."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["new-year", "calendars", "rome"]
+    },
+    {
+      "ref": "geo-5001",
+      "category": "geography",
+      "text": "Which country's islands are among the first places on Earth to welcome each new year?",
+      "options": ["New Zealand", "Japan", "Kiribati", "Fiji"],
+      "correct": 2,
+      "explanation": "Kiribati's Line Islands sit in UTC+14, the most advanced time zone on Earth.",
+      "deeper": "Kiribati's islands straddle the date line. The country placed its easternmost islands, the Line Islands south of Hawaii, in the same day as the rest of the country, which put them in UTC+14: the most advanced time zone on Earth. They see each new day, and each new year, first.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Kiribati",
+        "quote": "This brings Kiribati's easternmost islands, the southern Line Islands south of Hawaii, into the same day as the Gilbert Islands and places them in the most advanced time zone on Earth: UTC+14."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["KI"],
+      "tags": ["new-year", "time-zones"]
+    },
+    {
+      "ref": "gk-5002",
+      "category": "general",
+      "text": "In January 2027, what year is it in Ethiopia's calendar?",
+      "options": ["2019", "2027", "2020", "2035"],
+      "correct": 0,
+      "explanation": "From 1 January to 10 September, Ethiopia's year number is eight lower than the Gregorian one.",
+      "deeper": "Ethiopia keeps its own calendar with its own count of years. Its New Year, Enkutatash (\"gift of jewels\" in Amharic), usually falls on 11 September. So its year is eight behind the Gregorian one from 1 January until 10 or 11 September, then seven behind for the rest of the year.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_calendar",
+        "quote": "This causes the Ethiopian year number to be eight years less than the Gregorian year number from January 1 until 10 or 11 September, then seven years less for the remainder of the Gregorian year."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["ET"],
+      "tags": ["new-year", "calendars"]
+    }
+  ]
+}

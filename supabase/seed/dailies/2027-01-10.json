@@ -1,0 +1,125 @@
+{
+  "date": "2027-01-10",
+  "theme": "Volcanoes and earthquakes",
+  "questions": [
+    {
+      "ref": "geo-5003",
+      "category": "geography",
+      "text": "The Ring of Fire, a belt of volcanoes and earthquakes, surrounds most of which ocean?",
+      "options": ["Atlantic", "Indian", "Pacific", "Arctic"],
+      "correct": 2,
+      "explanation": "The Ring of Fire runs about 40,000 km around most of the Pacific Ocean.",
+      "deeper": "This 40,000 km belt surrounds most of the Pacific. It holds between 750 and 915 active or dormant volcanoes, around two-thirds of the world's total, and about 90% of the world's earthquakes happen along it.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Ring_of_Fire",
+        "quote": "It is about 40,000 km (25,000 mi) long and up to about 500 km (310 mi) wide, and surrounds most of the Pacific Ocean."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["volcanoes", "earthquakes"]
+    },
+    {
+      "ref": "sc-5021",
+      "category": "science",
+      "text": "What do we call magma once it erupts onto the surface?",
+      "options": ["Lava", "Ash", "Basalt", "Obsidian"],
+      "correct": 0,
+      "explanation": "Magma becomes lava once it's expelled onto a planet's or moon's surface.",
+      "deeper": "Lava can pour out of a volcano or through a crack in the crust, on land or under the sea, usually at 800 °C or more. Most molten lava is about as thick as ketchup: 10,000 to 100,000 times thicker than water.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Lava",
+        "quote": "Lava is magma that has been expelled from the interior of a terrestrial planet (such as Earth) or a moon onto its surface."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["volcanoes"]
+    },
+    {
+      "ref": "gk-5003",
+      "category": "general",
+      "text": "The word \"tsunami\" comes from Japanese. What does it mean?",
+      "options": ["Big storm", "Sea monster", "Angry water", "Harbour wave"],
+      "correct": 3,
+      "explanation": "Tsunami is Japanese for \"harbour wave\".",
+      "deeper": "A tsunami is a series of waves made when a large volume of water is suddenly pushed aside. Ordinary waves come from wind, and tides from the Moon and Sun; a tsunami comes from one huge event.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Tsunami",
+        "quote": "The term \"tsunami\" is a borrowing from the Japanese tsunami (津波), meaning 'harbour wave'."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["JP"],
+      "tags": ["earthquakes", "words"]
+    },
+    {
+      "ref": "sc-5022",
+      "category": "science",
+      "text": "On the earthquake magnitude scale, one step up (say 6 to 7) means about how much more energy?",
+      "options": ["2 times", "10 times", "32 times", "100 times"],
+      "correct": 2,
+      "explanation": "Each whole step releases about 32 times more energy; two steps, about 1,000 times.",
+      "deeper": "The moment magnitude scale is logarithmic. One step up means about 32 times more energy released, and two steps about 1,000 times, so a magnitude 8 quake releases about 1,000 times the energy of a 6.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Moment_magnitude_scale",
+        "quote": "As with the Richter scale, an increase of one step on the logarithmic scale of moment magnitude corresponds to a 10^1.5 ≈ 32 times increase in the amount of energy released, and an increase of two steps corresponds to a 10^3 = 1,000 times increase in energy."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["earthquakes"]
+    },
+    {
+      "ref": "geo-5004",
+      "category": "geography",
+      "text": "Which is Earth's largest active volcano by mass and volume?",
+      "options": ["Mount Fuji", "Mauna Loa", "Mount Etna", "Kilimanjaro"],
+      "correct": 1,
+      "explanation": "Mauna Loa, in Hawaii, is Earth's largest active volcano.",
+      "deeper": "Mauna Loa is Earth's largest active volcano by both mass and volume. It was long thought to be the largest volcano of all, until the undersea Tamu Massif was found to be bigger.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Mauna_Loa",
+        "quote": "Mauna Loa is Earth's largest active volcano by both mass and volume."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["US"],
+      "tags": ["volcanoes"]
+    },
+    {
+      "ref": "sc-5023",
+      "category": "science",
+      "text": "Olympus Mons, about tied for the tallest mountain known in the Solar System, is a volcano on which planet?",
+      "options": ["Mars", "Venus", "Mercury", "Saturn"],
+      "correct": 0,
+      "explanation": "Olympus Mons is Mars's tallest volcano.",
+      "deeper": "Olympus Mons is the tallest volcano and the tallest mountain on Mars. It's roughly tied with Rheasilvia, a peak on the asteroid Vesta, as the tallest mountain yet found in the Solar System.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+        "quote": "It is Mars's tallest volcano, its tallest planetary mountain, and is approximately tied with Rheasilvia on Vesta as the tallest mountain currently discovered in the Solar System."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["volcanoes", "space"]
+    },
+    {
+      "ref": "hi-5004",
+      "category": "history",
+      "text": "Which volcanic eruption made the loudest sound ever measured?",
+      "options": ["Mount Vesuvius", "Mount St. Helens", "Mount Pinatubo", "Krakatoa"],
+      "correct": 3,
+      "explanation": "Krakatoa's third explosion on 27 August 1883 was the loudest sound ever measured.",
+      "deeper": "Krakatoa erupted on 27 August 1883. Its third explosion that day, at 10:02 a.m., was the loudest sound ever measured, and its blasts rattled windows 160 km away in Batavia, today's Jakarta.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+        "quote": "The third explosion was the loudest sound that has ever been measured."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["ID"],
+      "tags": ["volcanoes", "sound"]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "date": "2027-01-19",
+  "theme": "The Olympic Games",
+  "questions": [
+    {
+      "ref": "sp-5001",
+      "category": "sports",
+      "text": "How often are the Summer Olympics held?",
+      "options": ["Every 2 years", "Every 4 years", "Every 5 years", "Every 8 years"],
+      "correct": 1,
+      "explanation": "The Summer and Winter Games each come every four years, two years apart.",
+      "deeper": "The Summer and Winter Olympics are each held every four years, two years apart. The ancient Games at Olympia, Greece, also came every four years, at the sanctuary of Zeus.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Olympic_Games",
+        "quote": "The Summer and Winter Olympics are each held every four years, and themselves occur two years apart within the four-year Olympiad."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["olympics"]
+    },
+    {
+      "ref": "sp-5002",
+      "category": "sports",
+      "text": "In which Winter Olympic sport do teams slide heavy granite stones across ice?",
+      "options": ["Curling", "Bobsleigh", "Biathlon", "Luge"],
+      "correct": 0,
+      "explanation": "Curling teams slide granite stones towards a target called the house.",
+      "deeper": "In curling, two teams of four slide polished granite stones across the ice towards a round target called the house. It has been a Winter Olympic medal sport since 1998.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Curling",
+        "quote": "Two teams, each with four players, take turns sliding heavy, polished granite stones, also called rocks, across the ice curling sheet towards the house, a circular target marked on the ice."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["olympics", "winter"]
+    },
+    {
+      "ref": "sp-5003",
+      "category": "sports",
+      "text": "In 2021 the Olympic motto \"Faster, Higher, Stronger\" gained a fourth word. Which?",
+      "options": ["Fairer", "Further", "Together", "Forever"],
+      "correct": 2,
+      "explanation": "Since 2021 the motto has been \"Faster, Higher, Stronger – Together\".",
+      "deeper": "Pierre de Coubertin proposed the Latin motto \"Citius, Altius, Fortius\", meaning \"Faster, Higher, Stronger\". In 2021 the IOC added \"Communiter\", meaning \"Together\", after a dash.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Olympic_motto",
+        "quote": "It now reads \"Citius, Altius, Fortius – Communiter\", Latin for \"Faster, Higher, Stronger – Together\"."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["olympics"]
+    },
+    {
+      "ref": "sp-5004",
+      "category": "sports",
+      "text": "How is the Olympic flame lit at Olympia, in Greece?",
+      "options": [
+        "With a match from the last host city",
+        "From a gas pipe",
+        "With a flint",
+        "By the Sun's rays and a curved mirror"
+      ],
+      "correct": 3,
+      "explanation": "A parabolic mirror focuses the Sun's rays to light the flame.",
+      "deeper": "At the Temple of Hera in Olympia, women representing the Vestal Virgins light the flame with the Sun's rays, focused by a parabolic mirror. If clouds hide the Sun, as in 2024, a backup flame lit at a rehearsal is used.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Olympic_flame",
+        "quote": "A group of women representing the Vestal Virgins (usually 11 in number) perform a celebration at the Temple of Hera, during which a fire is kindled by the light of the Sun, its rays concentrated by a parabolic mirror."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["GR"],
+      "tags": ["olympics"]
+    },
+    {
+      "ref": "sp-5005",
+      "category": "sports",
+      "text": "In which year did the Tokyo 2020 Olympics actually take place?",
+      "options": ["2019", "2020", "2021", "2022"],
+      "correct": 2,
+      "explanation": "COVID-19 pushed them to 2021, the only postponement in Olympic history.",
+      "deeper": "Tokyo 2020 was due to start in July 2020, but on 24 March 2020 it was postponed because of the COVID-19 pandemic, the only such postponement in Olympic history. It ran from 23 July to 8 August 2021, still called Tokyo 2020.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/2020_Summer_Olympics",
+        "quote": "Originally scheduled to take place from 24 July to 9 August 2020, the Tokyo Games were postponed until 2021 on 24 March 2020 as a result of the global COVID-19 pandemic."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["JP"],
+      "tags": ["olympics"]
+    },
+    {
+      "ref": "sp-5006",
+      "category": "sports",
+      "text": "The 2016 Games in Rio de Janeiro were the first Olympics on which continent?",
+      "options": ["Africa", "South America", "Asia", "Oceania"],
+      "correct": 1,
+      "explanation": "Rio 2016 was the first Olympics held in South America.",
+      "deeper": "Rio 2016 was the first Olympics in South America and the first in a Portuguese-speaking country. 11,238 athletes from 207 nations took part, including first-timers Kosovo, South Sudan and the Refugee Olympic Team.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/2016_Summer_Olympics",
+        "quote": "These were the first Olympic Games to be held in South America, as well as the first to be held in a Portuguese-speaking country."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["BR"],
+      "tags": ["olympics"]
+    },
+    {
+      "ref": "sp-5007",
+      "category": "sports",
+      "text": "What is an Olympic gold medal mostly made of?",
+      "options": ["Gold", "Bronze", "Copper", "Silver"],
+      "correct": 3,
+      "explanation": "A gold medal is at least 92.5% silver, plated with 6 grams of gold.",
+      "deeper": "Today's gold medals must be at least 92.5% silver, plated with 6 grams of gold. The last solid gold medals were given out at the 1912 Games.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Olympic_medal",
+        "quote": "First place (the gold medal): It is composed at least 92.5% of silver, plated with 6 grams of gold."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["olympics", "medals"]
+    }
+  ]
+}

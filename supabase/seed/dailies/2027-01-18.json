@@ -1,0 +1,145 @@
+{
+  "date": "2027-01-18",
+  "theme": "Trees and plants",
+  "questions": [
+    {
+      "ref": "sc-5045",
+      "category": "science",
+      "text": "How can you tell the age of a tree that has been cut down?",
+      "options": [
+        "Count the rings in its trunk",
+        "Measure its height",
+        "Count its branches",
+        "Weigh its leaves"
+      ],
+      "correct": 0,
+      "explanation": "Trees add a growth ring each year, so counting rings gives the age.",
+      "deeper": "A cut across a trunk shows growth rings, also called annual rings. Leonardo da Vinci was the first to note that trees form a ring each year, its thickness set by the growing conditions. Dating rings exactly is called dendrochronology.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Dendrochronology",
+        "quote": "Horizontal cross sections cut through the trunk of a tree can reveal growth rings, also referred to as tree rings or annual rings."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["trees"]
+    },
+    {
+      "ref": "sc-5046",
+      "category": "science",
+      "text": "How do cacti survive in dry places?",
+      "options": [
+        "They need no water at all",
+        "They store water in thick stems",
+        "Their roots reach the sea",
+        "They grow only at night"
+      ],
+      "correct": 1,
+      "explanation": "Almost all cacti are succulents, with fleshy stems built to store water.",
+      "deeper": "Almost all cacti are succulents: their thick, fleshy stems are adapted to store water. They have many other ways to save water too, which lets them live where rain is rare.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Cactus",
+        "quote": "For example, almost all cacti are succulents, meaning they have thickened, fleshy organs adapted to store water."
+      },
+      "difficulty": "easy",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["plants", "deserts"]
+    },
+    {
+      "ref": "sc-5047",
+      "category": "science",
+      "text": "Bamboo, one of the fastest-growing plants, is actually a kind of what?",
+      "options": ["Tree", "Fern", "Grass", "Vine"],
+      "correct": 2,
+      "explanation": "Bamboos belong to the grass family; giant bamboos are its biggest members.",
+      "deeper": "Bamboos belong to the grass family. Some grow up to 910 mm in 24 hours, among the fastest of any plant, and giant bamboo stalks can reach 46 m tall.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Bamboo",
+        "quote": "Bamboos are a diverse group of mostly evergreen perennial flowering plants making up the subfamily Bambusoideae of the grass family Poaceae."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["plants"]
+    },
+    {
+      "ref": "sc-5048",
+      "category": "science",
+      "text": "What do baobab trees store in their huge trunks to survive drought?",
+      "options": ["Water", "Seeds", "Air", "Honey"],
+      "correct": 0,
+      "explanation": "Baobabs store up to 120,000 litres of water in their trunks.",
+      "deeper": "Baobabs are long-lived trees up to 30 m tall with broad trunks. To survive harsh droughts they store water in the trunk, up to 120,000 litres, and some people use the trunks as water tanks.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Adansonia",
+        "quote": "Baobabs store water in the trunk (up to 120,000 litres or 32,000 US gallons) to endure harsh drought conditions."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["trees"]
+    },
+    {
+      "ref": "sc-5049",
+      "category": "science",
+      "text": "In forests, the roots of neighbouring trees are often linked underground by what?",
+      "options": [
+        "Tunnels dug by ants",
+        "Underground streams",
+        "Earthworm burrows",
+        "Networks of fungi"
+      ],
+      "correct": 3,
+      "explanation": "Threads of mycorrhizal fungi join plant roots into underground networks.",
+      "deeper": "Mycorrhizal networks form when the thread-like hyphae of fungi join with plant roots, linking trees to their neighbours. How much trees actually share through these networks is still debated by scientists.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Mycorrhizal_network",
+        "quote": "A mycorrhizal network ... is an underground network found in forests and other plant communities, created by the hyphae of mycorrhizal fungi joining with plant roots."
+      },
+      "difficulty": "medium",
+      "ageRating": "all",
+      "regions": ["global"],
+      "tags": ["trees", "fungi"]
+    },
+    {
+      "ref": "sc-5050",
+      "category": "science",
+      "text": "Which plant produces the largest single flower on Earth?",
+      "options": ["Titan arum", "Rafflesia arnoldii", "Giant water lily", "Sunflower"],
+      "correct": 1,
+      "explanation": "Rafflesia arnoldii's flower grows to about 1 m across.",
+      "deeper": "Rafflesia arnoldii, from the rainforests of Sumatra and Borneo, has flowers around 1 m across that weigh up to 11 kg. It lives as a parasite on vines and smells of rotting meat, which draws in the flies and beetles that pollinate it.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Rafflesia_arnoldii",
+        "quote": "It is noted for producing the largest individual flower on Earth."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["southeast-asia"],
+      "tags": ["plants", "flowers"]
+    },
+    {
+      "ref": "sc-5051",
+      "category": "science",
+      "text": "Methuselah, one of the oldest known living trees, is a bristlecone pine about how old?",
+      "options": [
+        "About 480 years",
+        "About 1,800 years",
+        "About 4,800 years",
+        "About 12,000 years"
+      ],
+      "correct": 2,
+      "explanation": "Methuselah is about 4,858 years old, by ring count.",
+      "deeper": "Methuselah, a Great Basin bristlecone pine in the White Mountains, is 4,858 years old by a ring count from a small core sample. It's credited as the oldest known living non-clonal organism on Earth.",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Pinus_longaeva",
+        "quote": "Methuselah is a Great Basin bristlecone pine that is 4,858 years old and has been credited as the oldest known living non-clonal organism on Earth."
+      },
+      "difficulty": "hard",
+      "ageRating": "all",
+      "regions": ["US"],
+      "tags": ["trees"]
+    }
+  ]
+}
