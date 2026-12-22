@@ -12,6 +12,7 @@ import {
 import { Regions } from '@quizcrown/contracts/regions';
 import {
   NotEnoughQuestionsError,
+  calibratedDifficulty,
   closeRound as scoreRound,
   getRuleset,
   planGame,
@@ -45,6 +46,9 @@ const GameStart = z.object({
       ageRating: AgeRating,
       regions: Regions,
       lastSeenAt: z.number().nullable(),
+      /** First answers and right ones so far, all modes (ADR-0025). */
+      answered: z.number().int().nonnegative(),
+      correct: z.number().int().nonnegative(),
     }),
   ),
 });
@@ -75,7 +79,15 @@ export async function startGame(
       ruleset,
       settings: start.data.settings,
       seed,
-      candidates: start.data.candidates,
+      // Measured difficulty replaces the author's label once a question has enough answers.
+      candidates: start.data.candidates.map((c) => ({
+        ...c,
+        difficulty: calibratedDifficulty({
+          authored: c.difficulty,
+          answered: c.answered,
+          correct: c.correct,
+        }),
+      })),
       players: start.data.players,
     });
   } catch (error) {
