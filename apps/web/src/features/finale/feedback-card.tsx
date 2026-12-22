@@ -6,6 +6,7 @@ import formStyles from '@/components/ui/form.module.css';
 import { Segmented } from '@/components/ui/segmented';
 import { t } from '@/copy';
 import { errorText } from '@/features/entry/error-text';
+import { type ReportItem, ReportQuestions } from '@/features/report/report-dialog';
 import { submitFeedbackAction } from './actions';
 import styles from './finale.module.css';
 
@@ -17,6 +18,8 @@ const AGAIN = [
 
 interface FeedbackCardProps {
   gameId: string;
+  /** The game's questions this player saw, for "Was any question wrong or unclear?" (ADR-0030). */
+  questions: readonly ReportItem[];
   showToast: (text: string, tone?: 'info' | 'error') => void;
 }
 
@@ -25,7 +28,7 @@ interface FeedbackCardProps {
  * whether you'd play again with this group. The comment is optional, behind "Add a comment";
  * once opened, Send waits for it.
  */
-export function FeedbackCard({ gameId, showToast }: FeedbackCardProps) {
+export function FeedbackCard({ gameId, questions, showToast }: FeedbackCardProps) {
   const [fun, setFun] = useState<number | null>(null);
   const [again, setAgain] = useState<'yes' | 'no' | null>(null);
   const [moment, setMoment] = useState('');
@@ -57,10 +60,13 @@ export function FeedbackCard({ gameId, showToast }: FeedbackCardProps) {
 
   if (sent) {
     return (
-      <p className={styles.thanks} role="status">
-        <Check aria-hidden="true" />
-        {t('feedback.thanks')}
-      </p>
+      <div className="grid gap-1">
+        <p className={styles.thanks} role="status">
+          <Check aria-hidden="true" />
+          {t('feedback.thanks')}
+        </p>
+        <ReportQuestions items={questions} />
+      </div>
     );
   }
 
@@ -141,6 +147,7 @@ export function FeedbackCard({ gameId, showToast }: FeedbackCardProps) {
           {t('feedback.addComment')}
         </button>
       )}
+      <ReportQuestions items={questions} />
       <p className={styles.private}>
         {t('feedback.private')}{' '}
         <a href="/privacy" target="_blank" rel="noopener">

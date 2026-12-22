@@ -118,7 +118,15 @@ export const RoomSnapshot = z.strictObject({
       round: RoundView.nullable(),
       result: RoundResult.nullable(),
       standings: z.array(StandingEntry),
-      final: z.strictObject({ awards: z.array(Award) }).nullable(),
+      final: z
+        .strictObject({
+          awards: z.array(Award),
+          /** The rounds this player was shown, for reporting a question after the game (ADR-0030). */
+          questions: z
+            .array(z.strictObject({ roundId: id, no: z.int().positive(), text: z.string() }))
+            .default([]),
+        })
+        .nullable(),
       rematchVotes: z.array(id),
     })
     .nullable(),

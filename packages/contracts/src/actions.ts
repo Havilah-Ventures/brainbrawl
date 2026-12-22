@@ -89,6 +89,27 @@ export const SubmitFeedbackInput = z.strictObject({
 });
 export type SubmitFeedbackInput = z.infer<typeof SubmitFeedbackInput>;
 
+/** Why a player reports a question (ADR-0025). Copy keys: `report.reason.{reason}`. */
+export const REPORT_REASONS = ['wrong', 'unclear', 'outdated', 'offensive'] as const;
+export const ReportReason = z.enum(REPORT_REASONS);
+export type ReportReason = z.infer<typeof ReportReason>;
+
+/**
+ * A question report after the game (ADR-0025, ADR-0030): a round of a room's game, or one question of
+ * the player's own Daily. It names what was shown, never the question, and works only once the
+ * answer is out. Anonymous: nothing but the reason is sent.
+ */
+export const ReportQuestionInput = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('round'), roundId: z.uuid(), reason: ReportReason }),
+  z.strictObject({
+    kind: z.literal('daily'),
+    attemptId: z.uuid(),
+    position: z.int().min(1).max(7),
+    reason: ReportReason,
+  }),
+]);
+export type ReportQuestionInput = z.infer<typeof ReportQuestionInput>;
+
 /** Where a mailing-list sign-up started (ADR-0019): the links to /news carry it. */
 export const NEWS_SOURCES = ['home', 'privacy', 'results'] as const;
 export const NewsSource = z.enum(NEWS_SOURCES);

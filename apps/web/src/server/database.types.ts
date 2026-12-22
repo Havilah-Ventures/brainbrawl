@@ -387,6 +387,66 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"question_report_totals": {
+                  Row: {
+                    "question_id": string,"reason": string,"reports": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "question_id": string,"reason": string,"reports"?: number
+                  }
+                  Update: {
+                    "question_id"?: string,"reason"?: string,"reports"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_report_totals_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"question_reports": {
+                  Row: {
+                    "mode": string,"question_id": string,"reason": string,"reported_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "mode": string,"question_id": string,"reason": string,"reported_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "mode"?: string,"question_id"?: string,"reason"?: string,"reported_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_reports_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"question_reviews": {
+                  Row: {
+                    "flagged_at": string,"held": boolean,"note": string | null,"question_id": string,"resolved_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "flagged_at"?: string,"held"?: boolean,"note"?: string | null,"question_id": string,"resolved_at"?: string | null
+                  }
+                  Update: {
+                    "flagged_at"?: string,"held"?: boolean,"note"?: string | null,"question_id"?: string,"resolved_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_reviews_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: true
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"question_stats": {
                   Row: {
                     "answered": number,"correct": number,"mode": string,"picks": (number)[],"question_id": string,"shown": number,"time_buckets": (number)[],"updated_at": string
@@ -631,6 +691,9 @@ isOneToOne: false
                            },
 "remove_player":
 { Args: { "p_player_id": string,"p_room_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"report_question":
+{ Args: { "p_attempt_id"?: string,"p_position"?: number,"p_reason": string,"p_round_id"?: string,"p_user_id": string }; Returns: undefined
                            },
 "start_game":
 { Args: { "p_plan": Json,"p_room_id": string,"p_user_id": string }; Returns: Json

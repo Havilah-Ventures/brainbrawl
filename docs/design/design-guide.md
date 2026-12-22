@@ -527,6 +527,7 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 - **Standings:** top 4, plus "See all {n}".
 - **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The host's primary button reads *Start rematch ({n} ready)*, with *Change settings* beside it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
 - **Feedback (Playtest 1):** under the standings, for everyone who played, a quiet card: *How fun was that?* (1–5, "Meh" to "Loved it") and *Would you play again with this group?* (Yes / No). The two taps send it. *Add a comment* opens an optional *What was the best or worst moment?* (280 characters, with a hint to leave out real names); once it's open, *Send* waits for the first two answers. The card then becomes a one-line thank-you.
+- **Was any question wrong or unclear? ([ADR-0030](../adr/0030-reports-after-the-game.md)):** a quiet underlined line at the end of the rating card, there before and after the rating is sent. It opens *Tell us about a question*: the game's questions the player saw ("Question {n}" and the text, two lines at most), then *What's wrong with it? This is anonymous.* with four reasons (The answer is wrong · It's unclear · It's out of date · It's offensive). One tap sends it; "Thanks. We'll take a look." shows in the same dialog, with *Done* and *Tell us about another*. A question already sent reads "Sent". No flag icon and no red: it asks, it doesn't apologise.
 - **Share:** a 1080 × 1350 PNG drawn in the browser from the same tokens: the champion, the top 4 with avatars and scores, the sharer's row ringed, and the game's length and categories. Nicknames, avatars and scores only (ADR-0009). Shared through the Web Share API, with download as the fallback.
 - **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.hostOwn` "Host your own game" · `final.share` "Share" · `final.leave` "Leave" · `final.news` "Get Quiz Crown news by email" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make Quiz Crown better." · `feedback.private` "Only the Quiz Crown team reads this."
 
@@ -651,24 +652,25 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
 
 ### D3 · Reveal and Go deeper
 
-- **Layout:** the result card (as §10: "Correct" / "Not this time" / "Missed it", the total, the Correct · Speed · Streak breakdown, then the answer and "Answered in {s} s") → the world card → *Go deeper* → *Next question* in gold, pinned low → "The timer waits while you read" and a quiet *Report*.
+- **Layout:** the result card (as §10: "Correct" / "Not this time" / "Missed it", the total, the Correct · Speed · Streak breakdown, then the answer and "Answered in {s} s") → the world card → *Go deeper* → *Next question* in gold, pinned low → "The timer waits while you read".
 - **Rules:**
   - The reveal waits. *Next* (or Enter or Space) opens the next question. On question 7 it reads *See my result*.
   - The answer key arrives only with this reveal, after the server has locked the answer (ADR-0004).
   - *Go deeper* is a disclosure button (`aria-expanded`), closed when the reveal opens; it shows the question's longer fact (2–4 sentences). Opening it fires `go_deeper_opened`. A question with no longer fact shows no button.
-  - *Report* opens the report sheet from ADR-0025 (wrong answer, unclear, out of date, offensive). It ships with the reports work; until then it isn't shown.
+  - No report link on the reveal: reports come after the game, from the result (D4; [ADR-0030](../adr/0030-reports-after-the-game.md)).
   - Focus moves to the result card's title. The polite live region says "Correct, plus 1,528 points. 18% of the world got this." (or "…The world's split shows from 50 answers.").
   - Wrong and missed follow §13.8–9: your tile marked "Your answer", the correct one with its check, the streak line when a streak of 2 or more ended.
 
 ### D4 · Result, share and tomorrow
 
-- **Layout:** back to Home · "Daily #{n} · {theme}" → the score ("6/7", `displayXl` at 56 px) → "{points} points · {standing}" → the result grid → the streak chip → *Share my grid* (gold, full width) → *Challenge a friend* (purple, full width) → *3 things you learned today* → *Tomorrow's theme* with *Remind me* → *Create a room* and *Join a room* (outline).
+- **Layout:** back to Home · "Daily #{n} · {theme}" → the score ("6/7", `displayXl` at 56 px) → "{points} points · {standing}" → the result grid → the streak chip → *Share my grid* (gold, full width) → *Challenge a friend* (purple, full width) → *3 things you learned today* → *Was any question wrong or unclear?* → *Tomorrow's theme* with *Remind me* → *Create a room* and *Join a room* (outline).
 - **Standing:** from 50 players of that Daily, by points among first attempts:
   - in the top half: "Top {n}% worldwide today" (rounded up to a whole percent, at least 1%);
   - otherwise: "Better than {n}% of players today", or nothing when that would be 0%. Never "bottom".
   - Under 50 players: "You're one of the first 50 to play today".
 - **3 things you learned:** picked by the engine (`daily@v1`): the facts of your wrong and missed answers first, then the right answers with the lowest world rate, then the latest questions. Always three. Each has a *Save* toggle (`aria-pressed`, bookmark icon) that keeps the fact on this phone and fires `fact_saved`.
 - **Remind me:** where web push is supported, it asks the browser for permission and fires `reminder_opted_in`; elsewhere it opens a short "Add Quiz Crown to your home screen" how-to. Built in the reminders PR; until then the card shows the theme only.
+- **Was any question wrong or unclear?** a quiet line under *3 things you learned*, as in §13 ([ADR-0030](../adr/0030-reports-after-the-game.md)), listing the day's seven questions.
 - **Catch-up result:** the same screen with "Catch-up · Daily #{n}" in the overline, no streak change and no standing.
 - **Already played:** opening today's Daily again shows this screen, never a second scored attempt.
 

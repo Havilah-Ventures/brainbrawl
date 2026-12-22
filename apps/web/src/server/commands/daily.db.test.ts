@@ -19,6 +19,7 @@ import {
   shareDaily,
   startDaily,
 } from './daily';
+import { reportQuestion } from './report';
 
 const status = Object.fromEntries(
   execSync('pnpm exec supabase status -o env', {
@@ -180,6 +181,23 @@ describe('the Daily', () => {
     value(await answerDaily(me, { attemptId, position: 1, choice: 2 }));
     expect(await noteDaily(me, note)).toEqual({ ok: true, value: null });
     expect(await noteDaily(other, note)).toEqual({ ok: false, error: 'stale' });
+  });
+
+  it('takes a report of a question only once its answer is out, and only from its player', async () => {
+    const me = await player();
+    const other = await player();
+    const { attemptId } = value(await startDaily(me, { ...zone, kind: 'today' }));
+    value(await openDailyQuestion(me, { attemptId, position: 1 }));
+    const report = { kind: 'daily', attemptId, position: 1, reason: 'unclear' } as const;
+    expect(await reportQuestion(me, report)).toEqual({ ok: false, error: 'stale' });
+    value(await answerDaily(me, { attemptId, position: 1, choice: 1 }));
+    expect(await reportQuestion(me, report)).toEqual({ ok: true, value: null });
+    expect(await reportQuestion(me, report)).toEqual({ ok: true, value: null }); // counted once
+    expect(await reportQuestion(other, report)).toEqual({ ok: false, error: 'stale' });
+    expect(await reportQuestion(me, { ...report, reason: 'boring' })).toEqual({
+      ok: false,
+      error: 'state.error.title',
+    });
   });
 
   it('refuses input the phone would never send', async () => {
