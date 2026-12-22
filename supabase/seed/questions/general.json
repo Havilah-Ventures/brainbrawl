@@ -988,7 +988,8 @@
     "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0066",
@@ -1003,7 +1004,8 @@
     "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0067",
@@ -1151,7 +1153,8 @@
     "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0076",
@@ -1166,7 +1169,8 @@
     "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0077",
@@ -1196,7 +1200,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0079",
@@ -1211,7 +1216,8 @@
     "difficulty": "easy",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0080",
@@ -1226,7 +1232,8 @@
     "difficulty": "medium",
     "ageRating": "all",
     "regions": ["global"],
-    "tags": []
+    "tags": [],
+    "status": "retired"
   },
   {
     "ref": "gk-0081",
