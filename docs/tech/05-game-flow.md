@@ -198,6 +198,53 @@ ADR-0005 fixes the scoring. The design guide (§13 and §14) adds pacing and awa
 | Unlucky Genius | Most correct answers outside the top 3; at least 4 players; tie-break lower total `t` on correct answers |
 | Moment | Everyone correct → biggest climb (≥ 2 places) → longest active streak (≥ 3) → none. Ties go to the better-ranked player |
 
+### `daily@v1`: the Daily's rules
+
+The Daily ([ADR-0024](../adr/0024-daily-challenge.md)) has its own frozen ruleset, `daily@v1`, in `packages/game-engine/src/rulesets/daily-v1.ts`, checked by the `DailyRuleset` contract. Each answer is scored by `classic@v1`'s `scoreAnswer`, so a Daily answer earns exactly what a room answer does. The screens it serves are in the design guide, §16.
+
+| Group | Values |
+|---|---|
+| Round | 7 questions on a 2 easy / 3 medium / 2 hard curve, easiest first; question 7 is the world stumper; 20 s each |
+| Result squares | Right, right and fast (locked within 5 s, after the grace `g`), not this time, missed (late answers too) |
+| Streak | One free freeze per ISO week (Monday to Sunday), used automatically: each missed day needs a freeze from its own week, or the streak starts again at 1. Catch-up: yesterday's Daily, once, never extending the streak |
+| World stats | Hidden under 50 first answers (or 50 players for the standing). "Only {n}% got this" at 35% or fewer. Player count shown from 500, rounded down to a hundred past 10,000 |
+| Standing | "Top {n}%" in the top half (at least 1%); "Better than {n}%" below it; nothing rather than "better than 0%" |
+| 3 things you learned | Wrong and missed answers first, then right ones; lowest world rate first (unrated last), then the later question |
+| Classic mix | When no Daily is written for a date: family-safe, the curve, calibrated questions first, at most 1 from a country or region and 2 from a category, the lowest-rate hard question last, a short level borrowed from the nearest; seeded with the date |
+| Schedule guard | Alerts when fewer than 14 consecutive days from today have a written Daily |
+
+**Dates and time zones.** Every function takes the instant from the database clock and an IANA zone, and uses the runtime's own time-zone data through `Intl` (allowed in the engine: it reads no clock). `resolveDay` decides a player's Daily date:
+- The first zone a player uses on a day is kept for that whole day, so changing the phone's zone can't unlock tomorrow early.
+- Once that day ends there, the reported zone takes over, so travel works day to day.
+- A player's date never goes back: no Daily is offered twice.
+- `isLiveSomewhere` checks that a date is today somewhere from UTC−12 to UTC+14.
+- `msUntilNextDay` finds the next local midnight, handling 23- and 25-hour days.
+
+Property tests cover the date line, half- and quarter-hour zones, and daylight saving in both hemispheres.
+
+**Calibrated difficulty ([ADR-0025](../adr/0025-answer-stats-and-analytics.md)).** `calibratedDifficulty` is the author's label until 200 first answers, then Easy at 70% right or more, Hard under 35%, Medium between (`calibrationV1`). Rooms switch to it with the answer-stats work.
+
+```ts
+export const dailyV1: DailyRuleset;
+export function getDailyRuleset(version: number): DailyRuleset;
+export function resolveDay(i: { atMs; timeZone; recorded: { timeZone; date } | null }): { date; zone };
+export function isLiveSomewhere(date: LocalDate, atMs: number): boolean;
+export function dailyNumber(date: LocalDate, launch: LocalDate): number | null;
+export function msUntilNextDay(atMs: number, timeZone: string): number;
+export function playStreak(rules, state: StreakState, date): { state; frozen; restarted; newBest };
+export function viewStreak(rules, state: StreakState, today): { current; best; playedToday; atRisk; freezing };
+export function canCatchUp(rules, i: { today; date; attempted }): boolean;
+export function resultGrid(rules, answers: DailyAnswer[]): DailySquare[];
+export function pickLearned(rules, answers: DailyAnswer[]): string[];      // question ids
+export function worldStanding(rules, i: { above; below; players }): WorldStanding;
+export function worldSplit(rules, i: { picks: number[]; missed; correct }): WorldSplit;
+export function playerCount(rules, players: number): number | null;
+export function planDailyMix(i: { rules; candidates: MixCandidate[]; seed }): DailyRound[];
+export function dailyOptionOrders(seed: number, count: number): OptionOrder[];
+export function scheduleCover(rules, today, scheduled: LocalDate[]): { daysAhead; alert };
+export function calibratedDifficulty(i: { authored; answered; correct }): Difficulty;
+```
+
 ## Contracts
 
 The main shapes in `@quizcrown/contracts`. Each is a Zod schema; the types are inferred.
