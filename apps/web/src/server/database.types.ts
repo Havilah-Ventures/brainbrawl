@@ -45,16 +45,124 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"game_events": {
+                },"daily_answers": {
                   Row: {
-                    "country": string | null,"created_at": string,"game_id": string | null,"id": number,"lang": string | null,"mode": string | null,"payload": NonNullable<Json>,"player_id": string | null,"referral": string | null,"room_id": string,"round_id": string | null,"state_version": number,"type": string,"user_id": string | null
+                    "attempt_id": string,"choice": number | null,"ends_at": string,"opened_at": string,"outcome": string | null,"points": number | null,"position": number,"received_at": string | null,"speed_points": number | null,"streak": number | null,"streak_points": number | null,"t_ms": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "country"?: string | null,"created_at"?: string,"game_id"?: string | null,"id"?: never,"lang"?: string | null,"mode"?: string | null,"payload"?: NonNullable<Json>,"player_id"?: string | null,"referral"?: string | null,"room_id": string,"round_id"?: string | null,"state_version": number,"type": string,"user_id"?: string | null
+                    "attempt_id": string,"choice"?: number | null,"ends_at": string,"opened_at"?: string,"outcome"?: string | null,"points"?: number | null,"position": number,"received_at"?: string | null,"speed_points"?: number | null,"streak"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null
                   }
                   Update: {
-                    "country"?: string | null,"created_at"?: string,"game_id"?: string | null,"id"?: never,"lang"?: string | null,"mode"?: string | null,"payload"?: NonNullable<Json>,"player_id"?: string | null,"referral"?: string | null,"room_id"?: string,"round_id"?: string | null,"state_version"?: number,"type"?: string,"user_id"?: string | null
+                    "attempt_id"?: string,"choice"?: number | null,"ends_at"?: string,"opened_at"?: string,"outcome"?: string | null,"points"?: number | null,"position"?: number,"received_at"?: string | null,"speed_points"?: number | null,"streak"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "daily_answers_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: false
+      referencedRelation: "daily_attempts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"daily_attempts": {
+                  Row: {
+                    "correct_count": number | null,"date": string,"finished_at": string | null,"id": string,"kind": string,"points": number | null,"started_at": string,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "correct_count"?: number | null,"date": string,"finished_at"?: string | null,"id"?: string,"kind": string,"points"?: number | null,"started_at"?: string,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "correct_count"?: number | null,"date"?: string,"finished_at"?: string | null,"id"?: string,"kind"?: string,"points"?: number | null,"started_at"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "daily_attempts_date_fkey"
+      columns: ["date"]
+isOneToOne: false
+      referencedRelation: "daily_puzzles"
+      referencedColumns: ["date"]
+    }
+                  ]
+                },"daily_players": {
+                  Row: {
+                    "freeze_weeks": (string)[],"last_seen_at": string,"streak_best": number,"streak_current": number,"streak_last_date": string | null,"user_id": string,"zone": string,"zone_date": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "freeze_weeks"?: (string)[],"last_seen_at"?: string,"streak_best"?: number,"streak_current"?: number,"streak_last_date"?: string | null,"user_id": string,"zone": string,"zone_date": string
+                  }
+                  Update: {
+                    "freeze_weeks"?: (string)[],"last_seen_at"?: string,"streak_best"?: number,"streak_current"?: number,"streak_last_date"?: string | null,"user_id"?: string,"zone"?: string,"zone_date"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"daily_puzzles": {
+                  Row: {
+                    "answer_grace_ms": number,"created_at": string,"date": string,"ruleset_version": number,"source": string,"theme": string | null,"time_limit_ms": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answer_grace_ms"?: number,"created_at"?: string,"date": string,"ruleset_version"?: number,"source": string,"theme"?: string | null,"time_limit_ms"?: number
+                  }
+                  Update: {
+                    "answer_grace_ms"?: number,"created_at"?: string,"date"?: string,"ruleset_version"?: number,"source"?: string,"theme"?: string | null,"time_limit_ms"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"daily_questions": {
+                  Row: {
+                    "date": string,"option_order": (number)[],"position": number,"question_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "date": string,"option_order": (number)[],"position": number,"question_id": string
+                  }
+                  Update: {
+                    "date"?: string,"option_order"?: (number)[],"position"?: number,"question_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "daily_questions_date_fkey"
+      columns: ["date"]
+isOneToOne: false
+      referencedRelation: "daily_puzzles"
+      referencedColumns: ["date"]
+    },{
+      foreignKeyName: "daily_questions_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"daily_settings": {
+                  Row: {
+                    "id": boolean,"launch_date": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: boolean,"launch_date"?: string | null
+                  }
+                  Update: {
+                    "id"?: boolean,"launch_date"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"game_events": {
+                  Row: {
+                    "country": string | null,"created_at": string,"game_id": string | null,"id": number,"lang": string | null,"mode": string | null,"payload": NonNullable<Json>,"player_id": string | null,"referral": string | null,"room_id": string | null,"round_id": string | null,"state_version": number,"type": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "country"?: string | null,"created_at"?: string,"game_id"?: string | null,"id"?: never,"lang"?: string | null,"mode"?: string | null,"payload"?: NonNullable<Json>,"player_id"?: string | null,"referral"?: string | null,"room_id"?: string | null,"round_id"?: string | null,"state_version": number,"type": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "country"?: string | null,"created_at"?: string,"game_id"?: string | null,"id"?: never,"lang"?: string | null,"mode"?: string | null,"payload"?: NonNullable<Json>,"player_id"?: string | null,"referral"?: string | null,"room_id"?: string | null,"round_id"?: string | null,"state_version"?: number,"type"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -261,14 +369,14 @@ isOneToOne: false
                   ]
                 },"questions": {
                   Row: {
-                    "age_rating": string,"approved_at": string | null,"category_id": string,"confidence": number | null,"correct_index": number,"created_at": string,"difficulty_declared": string,"difficulty_observed": number | null,"explanation": string,"generation_model": string | null,"id": string,"locale": string,"options": (string)[],"prompt_version": string | null,"ref": string,"regions": (string)[],"reviewer_id": string | null,"reviewer_notes": string | null,"source_quote": string,"source_url": string,"status": string,"tags": (string)[],"text": string,"verification_status": string,"verifier_model": string | null
+                    "age_rating": string,"approved_at": string | null,"category_id": string,"confidence": number | null,"correct_index": number,"created_at": string,"deeper": string | null,"difficulty_declared": string,"difficulty_observed": number | null,"explanation": string,"generation_model": string | null,"id": string,"locale": string,"options": (string)[],"prompt_version": string | null,"ref": string,"regions": (string)[],"reviewer_id": string | null,"reviewer_notes": string | null,"source_quote": string,"source_url": string,"status": string,"tags": (string)[],"text": string,"verification_status": string,"verifier_model": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "age_rating": string,"approved_at"?: string | null,"category_id": string,"confidence"?: number | null,"correct_index": number,"created_at"?: string,"difficulty_declared": string,"difficulty_observed"?: number | null,"explanation": string,"generation_model"?: string | null,"id"?: string,"locale"?: string,"options": (string)[],"prompt_version"?: string | null,"ref": string,"regions"?: (string)[],"reviewer_id"?: string | null,"reviewer_notes"?: string | null,"source_quote": string,"source_url": string,"status"?: string,"tags"?: (string)[],"text": string,"verification_status"?: string,"verifier_model"?: string | null
+                    "age_rating": string,"approved_at"?: string | null,"category_id": string,"confidence"?: number | null,"correct_index": number,"created_at"?: string,"deeper"?: string | null,"difficulty_declared": string,"difficulty_observed"?: number | null,"explanation": string,"generation_model"?: string | null,"id"?: string,"locale"?: string,"options": (string)[],"prompt_version"?: string | null,"ref": string,"regions"?: (string)[],"reviewer_id"?: string | null,"reviewer_notes"?: string | null,"source_quote": string,"source_url": string,"status"?: string,"tags"?: (string)[],"text": string,"verification_status"?: string,"verifier_model"?: string | null
                   }
                   Update: {
-                    "age_rating"?: string,"approved_at"?: string | null,"category_id"?: string,"confidence"?: number | null,"correct_index"?: number,"created_at"?: string,"difficulty_declared"?: string,"difficulty_observed"?: number | null,"explanation"?: string,"generation_model"?: string | null,"id"?: string,"locale"?: string,"options"?: (string)[],"prompt_version"?: string | null,"ref"?: string,"regions"?: (string)[],"reviewer_id"?: string | null,"reviewer_notes"?: string | null,"source_quote"?: string,"source_url"?: string,"status"?: string,"tags"?: (string)[],"text"?: string,"verification_status"?: string,"verifier_model"?: string | null
+                    "age_rating"?: string,"approved_at"?: string | null,"category_id"?: string,"confidence"?: number | null,"correct_index"?: number,"created_at"?: string,"deeper"?: string | null,"difficulty_declared"?: string,"difficulty_observed"?: number | null,"explanation"?: string,"generation_model"?: string | null,"id"?: string,"locale"?: string,"options"?: (string)[],"prompt_version"?: string | null,"ref"?: string,"regions"?: (string)[],"reviewer_id"?: string | null,"reviewer_notes"?: string | null,"source_quote"?: string,"source_url"?: string,"status"?: string,"tags"?: (string)[],"text"?: string,"verification_status"?: string,"verifier_model"?: string | null
                   }
                   Relationships: [
                     {
@@ -405,6 +513,33 @@ isOneToOne: false
                            },
 "create_room":
 { Args: { "p_avatar": Json,"p_nickname": string,"p_nickname_key": string,"p_settings": Json,"p_user_id": string }; Returns: Json
+                           },
+"daily_apply_answer":
+{ Args: { "p_attempt_id": string,"p_position": number,"p_scored": Json,"p_user_id": string }; Returns: Json
+                           },
+"daily_finish":
+{ Args: { "p_attempt_id": string,"p_streak": Json,"p_user_id": string }; Returns: Json
+                           },
+"daily_load_player":
+{ Args: { "p_user_id": string }; Returns: Json
+                           },
+"daily_load_score":
+{ Args: { "p_attempt_id": string,"p_position": number,"p_user_id": string }; Returns: Json
+                           },
+"daily_mix_candidates":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"daily_open_question":
+{ Args: { "p_attempt_id": string,"p_position": number,"p_user_id": string }; Returns: Json
+                           },
+"daily_schedule_mix":
+{ Args: { "p_date": string,"p_rounds": Json }; Returns: boolean
+                           },
+"daily_start":
+{ Args: { "p_date": string,"p_kind": string,"p_user_id": string,"p_zone": string,"p_zone_date": string }; Returns: Json
+                           },
+"daily_submit_answer":
+{ Args: { "p_attempt_id": string,"p_choice": number,"p_position": number,"p_user_id": string }; Returns: Json
                            },
 "get_room_snapshot":
 { Args: { "p_code": string }; Returns: Json
