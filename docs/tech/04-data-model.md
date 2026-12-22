@@ -489,6 +489,7 @@ create table daily_answers (
 
 **The screen** (`/daily`, migration `20261223090000_daily_screen.sql`; `apps/web/src/server/commands/daily.ts`):
 - `daily_load_day(user, date)` gives Home a date's Daily (theme, source) and the player's attempt; `daily_load_attempt` loads one attempt of their own.
+- `daily_home_extras(date)` (migration `20261224090000_daily_home_extras.sql`) gives Home two counts with no ids. `players` is how many finished that date's Daily as a first attempt; the server shows it only from 500 (`playerCount` in `daily@v1`). `stumper` is question 7 of the latest Daily from the two days before that has ended everywhere (`daily_over`, so its answer can't spoil a day still being played at UTC−12) and has 50 first answers: its text, options in that day's order, explanation, longer fact and the world's counts.
 - `daily_review(user, attempt)` gives the result screen each question's text, right answer, explanation, longer fact and world counts, only once the attempt is finished.
 - `daily_note(user, attempt, type, position)` records `go_deeper_opened` and `fact_saved`, only on the player's own scored questions.
 - Every Daily server action is off unless `DAILY_ENABLED=on` ([environments](03-environments-and-secrets.md)); `/daily` is then a 404.
