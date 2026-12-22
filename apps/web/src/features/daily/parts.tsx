@@ -79,16 +79,19 @@ export function WorldCard({
   options,
   correctChoice,
   choice,
+  title = t('daily.world.title'),
 }: {
   world: WorldSplit;
   options: readonly string[];
   correctChoice: number;
   choice: number | null;
+  /** The card's overline; "The world so far today" on a live reveal. */
+  title?: string;
 }) {
   return (
     <section className={styles.card} aria-labelledby="world-title">
       <p id="world-title" className={styles.overline}>
-        {t('daily.world.title')}
+        {title}
       </p>
       <p className={styles.worldHead}>{worldHeadline(world, options)}</p>
       {world.kind === 'split' ? (

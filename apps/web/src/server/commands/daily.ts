@@ -26,6 +26,7 @@ import {
   msUntilNextDay,
   pickLearned,
   planDailyMix,
+  playerCount,
   playStreak,
   resolveDay,
   scoreAnswer,
@@ -122,6 +123,24 @@ const World = z
   .nullable()
   .optional();
 
+const HomeExtras = z.object({
+  players: z.number().int().nonnegative(),
+  stumper: z
+    .object({
+      date: z.string(),
+      text: z.string(),
+      options: z.array(z.string()).length(4),
+      explanation: z.string().nullable(),
+      deeper: z.string().nullable(),
+      world: z.object({
+        picks: z.array(z.number().int()).length(4),
+        missed: z.number().int(),
+        correct: z.number().int(),
+      }),
+    })
+    .nullable(),
+});
+
 const Reveal = z.object({
   position: z.number().int(),
   outcome: Outcome,
@@ -188,6 +207,22 @@ export interface DailyHomeView {
   resetsInMs: number;
   /** A friend's challenge for this player's today, from a valid link: their score. */
   challenge: { score: number } | null;
+  /** "{n} players have played today", or null below 500: never faked (design guide §16, D1). */
+  players: number | null;
+  /** Question 7 of the latest Daily that has ended everywhere, from 50 answers. */
+  stumper: DailyStumperView | null;
+}
+
+/** Yesterday's stumper (D1): its answer is out only once its day has ended everywhere. */
+export interface DailyStumperView {
+  /** False when it's from the day before yesterday: yesterday hasn't ended everywhere yet. */
+  yesterday: boolean;
+  text: string;
+  options: string[];
+  correctChoice: number;
+  explanation: string | null;
+  deeper: string | null;
+  world: WorldSplit;
 }
 
 export interface DailyQuestionView {
@@ -390,15 +425,20 @@ export async function loadDaily(
   if (!player) return badReply('daily_load_player');
   const { date } = dayOf(player, input.data.timeZone);
   const yesterday = addDays(date, -1);
-  const [today, before] = await Promise.all([
+  const [today, before, more] = await Promise.all([
     ctx.db.rpc('daily_load_day', { p_user_id: ctx.userId, p_date: date }),
     ctx.db.rpc('daily_load_day', { p_user_id: ctx.userId, p_date: yesterday }),
+    ctx.db.rpc('daily_home_extras', { p_date: date }),
   ]);
   if (today.error) return dbFailure('daily_load_day', today.error);
   if (before.error) return dbFailure('daily_load_day', before.error);
+  if (more.error) return dbFailure('daily_home_extras', more.error);
   const day = Day.safeParse(today.data);
   const prev = Day.safeParse(before.data);
+  const extras = HomeExtras.safeParse(more.data);
   if (!day.success || !prev.success) return badReply('daily_load_day');
+  if (!extras.success) return badReply('daily_home_extras');
+  const { stumper } = extras.data;
 
   const launch = player.launchDate;
   const numberOf = (d: string) => (launch ? dailyNumber(d, launch) : null);
@@ -418,6 +458,18 @@ export async function loadDaily(
     catchUp: catchUpOpen ? { number: numberOf(yesterday) } : null,
     resetsInMs: msUntilNextDay(Date.now(), input.data.timeZone),
     challenge: challengeFor(ctx, input.data.challenge, date),
+    players: playerCount(RULES, extras.data.players),
+    stumper: stumper
+      ? {
+          yesterday: stumper.date === yesterday,
+          text: stumper.text,
+          options: stumper.options,
+          correctChoice: stumper.world.correct,
+          explanation: stumper.explanation,
+          deeper: stumper.deeper,
+          world: worldOf(stumper.world),
+        }
+      : null,
   });
 }
 

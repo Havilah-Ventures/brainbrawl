@@ -1,13 +1,14 @@
-import { Play } from 'lucide-react';
+import { ChevronDown, CircleHelp, Play } from 'lucide-react';
 import Link from 'next/link';
+import { useId, useState } from 'react';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
-import { formatDuration } from '@/daily/view';
+import { formatDuration, worldAnnouncement } from '@/daily/view';
 import { formatPoints } from '@/lib/format';
-import type { DailyHomeView } from '@/server/commands/daily';
+import type { DailyHomeView, DailyStumperView } from '@/server/commands/daily';
 import styles from './daily.module.css';
-import { Squares, StreakChip } from './parts';
+import { Squares, StreakChip, WorldCard } from './parts';
 
 /** After 18:00 local, a live streak not yet kept today is "at risk" (design guide §16). */
 const AT_RISK_FROM_HOUR = 18;
@@ -102,6 +103,11 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
             {finished ? null : <Play aria-hidden="true" />}
           </Button>
         )}
+        {home.players === null ? null : (
+          <p className={styles.count}>
+            {t('daily.home.count', { count: formatPoints(home.players) })}
+          </p>
+        )}
       </section>
 
       {home.catchUp ? (
@@ -111,6 +117,8 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
             : t('daily.home.catchUp', { n: home.catchUp.number })}
         </button>
       ) : null}
+
+      {home.stumper ? <Stumper stumper={home.stumper} /> : null}
 
       <section className={styles.card} aria-labelledby="daily-friends">
         <h2 id="daily-friends" className={styles.muted}>
@@ -126,5 +134,52 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
         </div>
       </section>
     </div>
+  );
+}
+
+/**
+ * Yesterday's stumper (D1): the question most of the world missed, and why. The server sends it
+ * only once its day has ended everywhere and it has 50 answers, so it spoils nobody's Daily.
+ */
+function Stumper({ stumper }: { stumper: DailyStumperView }) {
+  const [open, setOpen] = useState(false);
+  const whyId = useId();
+  return (
+    <section className={`${styles.card} ${styles.stumperCard}`} aria-labelledby="stumper-title">
+      <CircleHelp aria-hidden="true" className={styles.stumperIcon} />
+      <div className={styles.stumperBody}>
+        <h2 id="stumper-title" className={styles.overline}>
+          {stumper.yesterday ? t('daily.home.stumper') : t('daily.home.stumperEarlier')}
+        </h2>
+        <p className={styles.stumperText}>{stumper.text}</p>
+        {/* Open, the world card below says it with the bars. */}
+        <p className={styles.muted} hidden={open}>
+          {worldAnnouncement(stumper.world)}
+        </p>
+        <button
+          type="button"
+          className={styles.deeperButton}
+          aria-expanded={open}
+          aria-controls={whyId}
+          onClick={() => {
+            setOpen(!open);
+          }}
+        >
+          {t('daily.home.seeWhy')}
+          <ChevronDown aria-hidden="true" />
+        </button>
+        <div id={whyId} className={styles.stumperWhy} hidden={!open}>
+          <WorldCard
+            world={stumper.world}
+            options={stumper.options}
+            correctChoice={stumper.correctChoice}
+            choice={null}
+            title={t('daily.world.titleDone')}
+          />
+          {stumper.explanation ? <p>{stumper.explanation}</p> : null}
+          {stumper.deeper ? <p className={styles.deeperText}>{stumper.deeper}</p> : null}
+        </div>
+      </div>
+    </section>
   );
 }

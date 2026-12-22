@@ -201,6 +201,10 @@
 .mini {
   width: 22px;
   height: 22px;
+  /* Outlines, like the tiles: the sprite's circle has no stroke of its own. */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
 }
 .mini[data-k='a'] {
   color: var(--qc-color-answer-a);
@@ -392,4 +396,44 @@
   color: var(--qc-semantic-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.12em;
+}
+
+/* D1: the player count under Play, and yesterday's stumper. */
+.count {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  text-align: center;
+  color: var(--qc-semantic-text-secondary);
+}
+.stumperCard {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.stumperIcon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--qc-color-purple-400);
+}
+.stumperCard .overline {
+  color: var(--qc-color-purple-400);
+}
+.stumperBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-2);
+  min-width: 0;
+  flex: 1;
+}
+.stumperText {
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-primary);
+}
+.stumperWhy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-3);
+}
+.stumperWhy[hidden] {
+  display: none;
 }

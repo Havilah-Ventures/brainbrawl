@@ -620,6 +620,9 @@ isOneToOne: false
 "daily_finish":
 { Args: { "p_attempt_id": string,"p_streak": Json,"p_user_id": string }; Returns: Json
                            },
+"daily_home_extras":
+{ Args: { "p_date": string }; Returns: Json
+                           },
 "daily_load_attempt":
 { Args: { "p_attempt_id": string,"p_user_id": string }; Returns: Json
                            },

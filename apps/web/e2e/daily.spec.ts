@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { localDb } from './db';
 import { phone } from './phones';
 
 // The Daily (ADR-0024, design guide §16): Home → seven questions → result, on one phone. The
@@ -141,4 +142,47 @@ test('Home leads with the Daily, and a challenge reaches a friend with both scor
   );
   await expect(tampered.getByRole('button', { name: "Play today's Daily" })).toBeVisible();
   await expect(tampered.getByText('A friend challenged you')).toHaveCount(0);
+});
+
+test("Home shows yesterday's stumper once its day is over everywhere, and why", async ({
+  browser,
+}) => {
+  // A Daily that has ended even at UTC−12, whose question 7 has 60 first answers.
+  const sql = localDb();
+  try {
+    await sql`insert into public.daily_puzzles (date, source) values ((now() at time zone 'Etc/GMT+12')::date - 1, 'mix')
+             on conflict do nothing`;
+    await sql`
+      insert into public.daily_questions (date, position, question_id, option_order)
+      select (now() at time zone 'Etc/GMT+12')::date - 1, n::smallint, id, '{0,1,2,3}'
+      from (select row_number() over (order by ref) as n, id from public.questions q
+            where status = 'approved' and category_id = 'science'
+              and not exists (select 1 from public.daily_questions dq where dq.question_id = q.id)
+            order by ref limit 7) x
+      on conflict do nothing`;
+    await sql`
+      insert into public.question_stats (question_id, mode, shown, answered, correct, picks)
+      select question_id, 'daily', 60, 60, 6, '{15,15,15,15}'
+      from public.daily_questions where date = (now() at time zone 'Etc/GMT+12')::date - 1 and position = 7
+      on conflict (question_id, mode) do update set shown = 60, answered = 60, correct = 6,
+        picks = '{15,15,15,15}'`;
+  } finally {
+    await sql.end();
+  }
+
+  const context = await browser.newContext({ timezoneId: 'UTC' });
+  const page = await context.newPage();
+  await page.goto('/daily');
+  const stumper = page.getByRole('region', { name: /stumper/ });
+  await expect(stumper).toBeVisible();
+  await expect(stumper.getByText(/got this\.$/).first()).toBeVisible();
+  const why = stumper.getByRole('button', { name: 'See why' });
+  await expect(why).toHaveAttribute('aria-expanded', 'false');
+  await why.click();
+  await expect(why).toHaveAttribute('aria-expanded', 'true');
+  await expect(stumper.getByText('How the world answered')).toBeVisible();
+  await expect(stumper.getByRole('listitem')).toHaveCount(4);
+  // Under 500 players today the count is left out, not faked.
+  await expect(page.getByText(/players have played today/)).toHaveCount(0);
+  await context.close();
 });
