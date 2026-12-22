@@ -755,7 +755,7 @@ Home (S1) ─► Quick game ───────────────► Q1 
 
 ### Analytics (ADR-0025, ADR-0031)
 
-`solo_started` (the game starts, with quick or chosen) · `solo_finished` (results shown, with score, right answers and length) · `game_started` and `game_finished` carry `solo: true`; a solo room fires no `room_created` or `room_joined`, so room metrics stay clean · first answers count in world stats under mode `solo`.
+`solo_started` (the game starts, with its length, time, topics and difficulty) · `solo_finished` (the game ends, with score, right answers, best streak and length) · both with mode `solo`, in place of `room_created`, `game_started` and `game_finished`, so room metrics stay clean without filtering · first answers count in world stats under mode `solo`.
 
 ### Copy keys
 

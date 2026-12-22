@@ -581,6 +581,18 @@ create table question_reviews (        -- the review queue
 
 The pgTAP file `017_question_reports.test.sql` covers these rules.
 
+## Solo
+
+A private room of one ([ADR-0031](../adr/0031-solo-play.md), migration `20261224120000_solo_rooms.sql`).
+
+- **`rooms.solo`** (boolean, default false), set by `create_room(…, p_solo => true)`. A solo room still gets a code, which is never shown.
+- **Nobody else gets in.** `join_room` and the join page's look-up answer `join.error.notFound` to anyone but the room's creator, as if there were no such room. The creator can come back to it.
+- **One player starts it.** `start_game` needs exactly one player in a solo room, and still at least two in every other room.
+- **Events:** a solo room records `solo_started` (with the request's language and country) and `solo_finished` (score, right answers, best streak, length, duration) with mode `solo`, in place of `room_created`, `game_started` and `game_finished`. Its `question_answered` events carry mode `solo`. The player's first game still goes into `player_firsts`, so return rates count solo players.
+- **World stats:** first answers count in `question_stats` under mode `solo`.
+- **Totals:** `metrics_daily` leaves solo rooms out of the room totals and counts `solo_games_started` and `solo_games_finished` on their own.
+- **Retention:** a solo room is a room: deleted with everything in it 30 days after its last activity.
+
 ## Reading the question history
 
 Rematches use questions nobody in the room has seen (design guide §13). The start command builds the candidate list in one query: approved questions matching the settings, each with the last time any current player saw it (through `rounds → game_players → room_players.user_id`, across all rooms that user played in). The engine then prefers unseen questions and falls back to the least recently seen. It never fails for lack of fresh questions; it only repeats sooner.

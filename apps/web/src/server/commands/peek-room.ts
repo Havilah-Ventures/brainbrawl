@@ -33,7 +33,10 @@ export async function peekRoom(
   const code = RoomCode.safeParse(normaliseRoomCodeInput(input.data.code));
   if (!code.success) return fail('join.error.notFound');
 
-  const rooms = await ctx.db.from('rooms').select('id, status').eq('code', code.data);
+  const rooms = await ctx.db
+    .from('rooms')
+    .select('id, status, solo, created_by')
+    .eq('code', code.data);
   if (rooms.error) return dbFailure('rooms', rooms.error);
   const room = rooms.data.find((r) => r.status !== 'closed');
   if (!room) return fail(rooms.data.length > 0 ? 'join.error.ended' : 'join.error.notFound');
@@ -46,6 +49,8 @@ export async function peekRoom(
   if (players.error) return dbFailure('room_players', players.error);
 
   const mine = players.data.find((p) => p.user_id === ctx.userId);
+  // A solo room has no way in for anyone else (ADR-0031): it answers as if there were none.
+  if (room.solo && room.created_by !== ctx.userId) return fail('join.error.notFound');
   if (mine?.status === 'removed') return fail('state.removed.title');
   const active = players.data.filter((p) => p.status === 'active' && p.user_id !== ctx.userId);
   // A player coming back keeps their place even in a full room.
