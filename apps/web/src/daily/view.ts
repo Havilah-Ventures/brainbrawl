@@ -102,3 +102,49 @@ export function toggleFact(
   storage.setItem(FACTS_KEY, JSON.stringify(next));
   return !has;
 }
+
+/**
+ * The shared grid (design guide §16, D5). Emoji appear only here, never in the interface: the
+ * share text is read in chat apps, where they are the grid.
+ */
+const SHARE_SQUARES: Record<DailySquare, string> = {
+  right: '\u{1F7E9}',
+  fast: '\u26A1',
+  wrong: '\u{1F7E5}',
+  missed: '\u2B1B',
+};
+
+export function gridShareText(input: {
+  number: number | null;
+  score: number;
+  squares: readonly DailySquare[];
+  streak: number;
+  link: string;
+}): string {
+  const title =
+    input.number === null
+      ? t('daily.share.titleNoNumber', { score: input.score })
+      : t('daily.share.title', { n: input.number, score: input.score });
+  const lines = [title, input.squares.map((s) => SHARE_SQUARES[s]).join('')];
+  // The streak line from 2 days: "1" is no streak yet.
+  if (input.streak >= 2) lines.push(`\u{1F525} ${String(input.streak)}`);
+  lines.push(input.link);
+  return lines.join('\n');
+}
+
+/** "Can you beat 6/7?" and the link. */
+export function challengeShareText(score: number, link: string): string {
+  return `${t('daily.share.challengeText', { score })}\n${link}`;
+}
+
+/** The link a challenge travels in. Nothing about the sharer is in it (design guide §16). */
+export function challengeLink(origin: string, token: string): string {
+  return `${origin}/daily?c=${encodeURIComponent(token)}`;
+}
+
+/** "You beat their score!", a tie, or "They win this one". */
+export function versusLine(versus: { yours: number; theirs: number }): string {
+  if (versus.yours > versus.theirs) return t('daily.challenge.win');
+  if (versus.yours === versus.theirs) return t('daily.challenge.tie');
+  return t('daily.challenge.lose');
+}

@@ -10,6 +10,7 @@ import {
   loadDaily,
   noteDaily,
   openDailyQuestion,
+  shareDaily,
   startDaily,
 } from '@/server/commands/daily';
 import { runCommand } from '@/server/request';
@@ -52,4 +53,8 @@ export async function finishDailyAction(input: unknown) {
 
 export async function noteDailyAction(input: unknown) {
   return gated(noteDaily, input);
+}
+
+export async function shareDailyAction(input: unknown) {
+  return gated(shareDaily, input);
 }

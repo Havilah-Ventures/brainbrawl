@@ -5,7 +5,9 @@ create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
 select plan(28);
 
+-- Start from no events: local play leaves Daily events behind, which belong to no room.
 delete from public.rooms;
+delete from public.game_events;
 delete from public.player_firsts;
 delete from public.metrics_cohorts;
 delete from public.metrics_referrals_daily;

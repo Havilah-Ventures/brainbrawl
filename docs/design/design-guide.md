@@ -680,14 +680,14 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
   Quiz Crown Daily #142 · 6/7
   ⚡⚡🟥🟩⚡🟩🟩
   🔥 13
-  quizcrown.vercel.app/d/142?c=…
+  quizcrown.vercel.app/daily?c=…
   ```
 
   The streak line is left out under 2 days. It fires `daily_shared` with method `grid`.
 - **Challenge a friend** shares the same link with "Can you beat 6/7?" as the text. It fires `daily_shared` with method `challenge`.
-- **The link** carries the Daily number and a server-signed score (`c`), never a name or an id. A tampered or expired signature drops the challenge quietly and opens the plain Daily.
+- **The link** carries the Daily's date and a server-signed score (`c`), never a name or an id. A tampered or expired signature drops the challenge quietly and opens the plain Daily.
 - **The friend** sees the challenge card above the Daily: "A friend challenged you" · *Can you beat 6/7?* · the theme · *Play the Daily* · "No sign-up. The questions stay a surprise." The result adds both scores side by side: "You beat their score!", "It's a tie!" or "They win this one. Tomorrow's yours." If they've already played today, the comparison shows at once.
-- **Preview image:** the theme and "Can you beat 6/7?" on the arena, drawn on the server like the invite image (B1). Never a question.
+- **Preview image:** "Today's Daily" and "Can you beat 6/7?" on the arena, drawn on the server like the invite image (B1). Never a question, and never the theme: a theme can hint at the answers.
 
 ### Accessibility and speed
 

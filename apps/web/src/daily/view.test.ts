@@ -1,12 +1,16 @@
 import type { WorldSplit } from '@quizcrown/game-engine';
 import { describe, expect, it } from 'vitest';
 import {
+  challengeLink,
+  challengeShareText,
   formatDuration,
+  gridShareText,
   gridLabel,
   progressLabel,
   readFacts,
   standingText,
   toggleFact,
+  versusLine,
   worldAnnouncement,
   worldHeadline,
 } from './view';
@@ -107,5 +111,36 @@ describe('saved facts', () => {
     expect(readFacts(storage)).toEqual([]);
     storage.setItem('qc.facts', JSON.stringify([fact, { text: 3 }]));
     expect(readFacts(storage)).toEqual([fact]);
+  });
+});
+
+describe('sharing', () => {
+  it('builds the grid text, with the streak from 2 days', () => {
+    expect(
+      gridShareText({
+        number: 142,
+        score: 6,
+        squares: ['fast', 'fast', 'wrong', 'right', 'fast', 'right', 'right'],
+        streak: 13,
+        link: 'https://quizcrown.vercel.app/daily?c=x',
+      }),
+    ).toBe(
+      'Quiz Crown Daily #142 · 6/7\n⚡⚡🟥🟩⚡🟩🟩\n🔥 13\nhttps://quizcrown.vercel.app/daily?c=x',
+    );
+    expect(
+      gridShareText({ number: null, score: 0, squares: ['missed'], streak: 1, link: 'L' }),
+    ).toBe('Quiz Crown Daily · 0/7\n⬛\nL');
+  });
+
+  it('builds the challenge text and link', () => {
+    const link = challengeLink('https://quizcrown.vercel.app', '20261222-6-ab+/cd');
+    expect(link).toBe('https://quizcrown.vercel.app/daily?c=20261222-6-ab%2B%2Fcd');
+    expect(challengeShareText(6, link)).toBe(`Can you beat 6/7?\n${link}`);
+  });
+
+  it('compares scores kindly', () => {
+    expect(versusLine({ yours: 6, theirs: 5 })).toBe('You beat their score!');
+    expect(versusLine({ yours: 5, theirs: 5 })).toBe("It's a tie!");
+    expect(versusLine({ yours: 2, theirs: 5 })).toBe("They win this one. Tomorrow's yours.");
   });
 });

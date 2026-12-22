@@ -72,14 +72,22 @@ export type StreakState = z.infer<typeof StreakState>;
 /** The phone's IANA time zone, from `Intl`: the server checks it is real (ADR-0024). */
 export const TimeZoneInput = z.string().min(1).max(64);
 
-/** Home: today's Daily as this player sees it. */
-export const DailyLoadInput = z.strictObject({ timeZone: TimeZoneInput });
+/** A friend's challenge from a shared link (`?c=`): the server checks its signature. */
+export const ChallengeToken = z.string().max(64);
+
+/** Home: today's Daily as this player sees it, and a friend's challenge if the link carried one. */
+export const DailyLoadInput = z.strictObject({
+  timeZone: TimeZoneInput,
+  challenge: ChallengeToken.optional(),
+});
 export type DailyLoadInput = z.infer<typeof DailyLoadInput>;
 
 /** Start (or resume) today's Daily, or yesterday's as a catch-up. */
 export const DailyStartInput = z.strictObject({
   timeZone: TimeZoneInput,
   kind: z.enum(['today', 'catchup']),
+  /** Started from a friend's challenge: recorded as referral `challenge` (ADR-0025). */
+  challenge: ChallengeToken.optional(),
 });
 export type DailyStartInput = z.infer<typeof DailyStartInput>;
 
@@ -98,8 +106,18 @@ export const DailyAnswerInput = z.strictObject({
 });
 export type DailyAnswerInput = z.infer<typeof DailyAnswerInput>;
 
-/** Finish, or reload the result of, an attempt. */
-export const DailyAttemptInput = z.strictObject({ attemptId: AttemptId });
+/** Finish, or reload the result of, an attempt; with a challenge, the result compares scores. */
+export const DailyAttemptInput = z.strictObject({
+  attemptId: AttemptId,
+  challenge: ChallengeToken.optional(),
+});
+
+/** The grid or a challenge was shared (ADR-0025 `daily_shared`). */
+export const DailyShareInput = z.strictObject({
+  attemptId: AttemptId,
+  method: z.enum(['grid', 'challenge']),
+});
+export type DailyShareInput = z.infer<typeof DailyShareInput>;
 export type DailyAttemptInput = z.infer<typeof DailyAttemptInput>;
 
 /** The two events the phone causes on its own (ADR-0025). */

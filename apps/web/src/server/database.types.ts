@@ -587,6 +587,9 @@ isOneToOne: false
 "daily_schedule_mix":
 { Args: { "p_date": string,"p_rounds": Json }; Returns: boolean
                            },
+"daily_shared":
+{ Args: { "p_attempt_id": string,"p_method": string,"p_user_id": string }; Returns: undefined
+                           },
 "daily_start":
 { Args: { "p_date": string,"p_kind": string,"p_user_id": string,"p_zone": string,"p_zone_date": string }; Returns: Json
                            },

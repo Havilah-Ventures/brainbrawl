@@ -92,3 +92,31 @@ export async function inviteCard(code: string) {
     font,
   );
 }
+
+/**
+ * A friend's challenge (design guide §16, D5): only the score, which the route has checked is
+ * one this server signed. Never a question, a name or anything about the sharer.
+ */
+export async function challengeCard(score: number) {
+  const { font, mark } = await assets();
+  return respond(
+    <div style={stage}>
+      <div style={{ display: 'flex', alignItems: 'center' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
+        <img src={mark} width={96} height={96} alt="" />
+        <div style={{ display: 'flex', fontSize: 52, marginLeft: 22 }}>
+          <span>{t('logo.quiz')}</span>
+          <span style={{ marginLeft: 16, color: GOLD }}>{t('logo.crown')}</span>
+        </div>
+      </div>
+      <div style={{ fontSize: 34, marginTop: 48, color: SOFT, letterSpacing: 6 }}>
+        {t('og.challenge.kicker')}
+      </div>
+      <div style={{ fontSize: 96, marginTop: 18, color: GOLD }}>
+        {t('og.challenge.title', { score })}
+      </div>
+      <div style={{ fontSize: 32, marginTop: 34, color: SOFT }}>{t('og.challenge.sub')}</div>
+    </div>,
+    font,
+  );
+}

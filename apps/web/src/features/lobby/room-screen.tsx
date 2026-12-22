@@ -50,7 +50,16 @@ import { SettingsSummary } from './settings-summary';
 type Player = RoomSnapshot['players'][number];
 
 /** The room: the lobby, then the game, on one route (docs/tech/01#why-one-room-route). */
-export function RoomScreen({ code, options }: { code: string; options: SettingsOptions }) {
+export function RoomScreen({
+  code,
+  options,
+  daily = false,
+}: {
+  code: string;
+  options: SettingsOptions;
+  /** The Daily is on: guests see it at the end (ADR-0028). */
+  daily?: boolean;
+}) {
   const router = useRouter();
   const { toasts, show, dismiss } = useToasts();
   const onNotice = useCallback(
@@ -103,6 +112,7 @@ export function RoomScreen({ code, options }: { code: string; options: SettingsO
             game={game}
             showToast={show}
             options={options}
+            daily={daily}
             onLeft={leave}
           />
         </div>
