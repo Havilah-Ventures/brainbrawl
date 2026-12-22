@@ -1,5 +1,6 @@
 export * from './actions.ts';
 export * from './avatar.ts';
+export * from './daily.ts';
 export * from './errors.ts';
 export * from './events.ts';
 export * from './game.ts';

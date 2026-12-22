@@ -1,7 +1,8 @@
-import type { Ruleset, RulesetRef } from '@quizcrown/contracts';
+import type { DailyRuleset, Ruleset, RulesetRef } from '@quizcrown/contracts';
 import { classicV1 } from './classic-v1';
+import { dailyV1 } from './daily-v1';
 
-export { classicV1 };
+export { classicV1, dailyV1 };
 
 const published: readonly Readonly<Ruleset>[] = [classicV1];
 
@@ -9,5 +10,14 @@ const published: readonly Readonly<Ruleset>[] = [classicV1];
 export function getRuleset(ref: RulesetRef): Readonly<Ruleset> {
   const found = published.find((r) => r.id === ref.id && r.version === ref.version);
   if (!found) throw new RangeError(`Unknown ruleset ${ref.id}@v${ref.version}`);
+  return found;
+}
+
+const publishedDaily: readonly Readonly<DailyRuleset>[] = [dailyV1];
+
+/** Looks up a published Daily ruleset by version. Throws for an unknown one. */
+export function getDailyRuleset(version: number): Readonly<DailyRuleset> {
+  const found = publishedDaily.find((r) => r.version === version);
+  if (!found) throw new RangeError(`Unknown ruleset daily@v${String(version)}`);
   return found;
 }
