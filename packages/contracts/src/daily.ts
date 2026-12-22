@@ -64,3 +64,48 @@ export const StreakState = z.object({
   freezeWeeks: z.array(z.string().regex(/^\d{4}-W\d{2}$/)),
 });
 export type StreakState = z.infer<typeof StreakState>;
+
+// ── Commands (docs/tech/05#commands) ────────────────────────────────────────
+// Inputs of the Daily's server actions. The browser is never trusted: the server parses each one,
+// takes the player from the session and checks everything else in the database.
+
+/** The phone's IANA time zone, from `Intl`: the server checks it is real (ADR-0024). */
+export const TimeZoneInput = z.string().min(1).max(64);
+
+/** Home: today's Daily as this player sees it. */
+export const DailyLoadInput = z.strictObject({ timeZone: TimeZoneInput });
+export type DailyLoadInput = z.infer<typeof DailyLoadInput>;
+
+/** Start (or resume) today's Daily, or yesterday's as a catch-up. */
+export const DailyStartInput = z.strictObject({
+  timeZone: TimeZoneInput,
+  kind: z.enum(['today', 'catchup']),
+});
+export type DailyStartInput = z.infer<typeof DailyStartInput>;
+
+const AttemptId = z.uuid();
+const Position = z.int().min(1).max(7);
+
+/** Open question n, or close it once its time has run out. */
+export const DailyQuestionInput = z.strictObject({ attemptId: AttemptId, position: Position });
+export type DailyQuestionInput = z.infer<typeof DailyQuestionInput>;
+
+/** Tap an answer: the display slot (0–3). The database stamps the time (ADR-0004). */
+export const DailyAnswerInput = z.strictObject({
+  attemptId: AttemptId,
+  position: Position,
+  choice: z.int().min(0).max(3),
+});
+export type DailyAnswerInput = z.infer<typeof DailyAnswerInput>;
+
+/** Finish, or reload the result of, an attempt. */
+export const DailyAttemptInput = z.strictObject({ attemptId: AttemptId });
+export type DailyAttemptInput = z.infer<typeof DailyAttemptInput>;
+
+/** The two events the phone causes on its own (ADR-0025). */
+export const DailyNoteInput = z.strictObject({
+  attemptId: AttemptId,
+  position: Position,
+  type: z.enum(['go_deeper_opened', 'fact_saved']),
+});
+export type DailyNoteInput = z.infer<typeof DailyNoteInput>;

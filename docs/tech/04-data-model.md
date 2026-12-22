@@ -487,6 +487,13 @@ create table daily_answers (
 5. `daily_apply_answer` stores the engine's score. It refuses an outcome that disagrees with the answer, then returns the reveal: the right slot, the explanation and the longer fact. This is the first moment the answer reaches the phone.
 6. `daily_finish` needs all 7 scored. For today's Daily it stores the engine's `playStreak` state; a catch-up never touches the streak. It returns the result with the standing counts (`above`, `below`, `players`) among finished first attempts at today's Daily.
 
+**The screen** (`/daily`, migration `20261223090000_daily_screen.sql`; `apps/web/src/server/commands/daily.ts`):
+- `daily_load_day(user, date)` gives Home a date's Daily (theme, source) and the player's attempt; `daily_load_attempt` loads one attempt of their own.
+- `daily_review(user, attempt)` gives the result screen each question's text, right answer, explanation, longer fact and world counts, only once the attempt is finished.
+- `daily_note(user, attempt, type, position)` records `go_deeper_opened` and `fact_saved`, only on the player's own scored questions.
+- Every Daily server action is off unless `DAILY_ENABLED=on` ([environments](03-environments-and-secrets.md)); `/daily` is then a 404.
+- A question left to run out is closed by the phone asking after its end plus the grace; the server scores it as missed. The phone's countdown uses the server's clock, for display only.
+
 **Held out of rooms.** `load_game_start` leaves out every question of a Daily whose date hasn't ended everywhere (`internal.daily_over`: past at UTC−12). Afterwards they join the room pool.
 
 **Analytics.** `daily_started` and `daily_finished` go into `game_events` with no room, mode `daily` (or `challenge` from a challenge link) and the server's language, country and referral headers. A first Daily is a first game in `player_firsts`, so return rates include Daily-only players.

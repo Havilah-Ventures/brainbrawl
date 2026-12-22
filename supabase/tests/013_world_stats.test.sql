@@ -6,6 +6,10 @@ select plan(25);
 
 \ir fixtures/game.psql
 
+-- Start from no Dailies: playing locally leaves today's classic mix behind (rolled back below).
+delete from public.daily_attempts;
+delete from public.daily_puzzles;
+
 -- ── Nobody but the database ──────────────────────────────────────────────────
 select ok(not has_table_privilege('authenticated', 'public.question_stats', 'select'),
   'Players cannot read the totals directly');

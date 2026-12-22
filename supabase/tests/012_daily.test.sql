@@ -7,6 +7,10 @@ select plan(56);
 
 \ir fixtures/game.psql
 
+-- Start from no Dailies: playing locally leaves today's classic mix behind (rolled back below).
+delete from public.daily_attempts;
+delete from public.daily_puzzles;
+
 -- ── Fixtures ─────────────────────────────────────────────────────────────────
 -- Today at UTC is always today somewhere. Another live date: yesterday at UTC−12 or tomorrow at
 -- UTC+14 (never both today at UTC).
