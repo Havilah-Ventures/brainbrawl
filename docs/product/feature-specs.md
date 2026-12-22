@@ -13,6 +13,7 @@ Each feature names the best game that does something similar and the moment we m
 | Analytics events, world answer stats, calibrated difficulty | A–B | [ADR-0025](../adr/0025-answer-stats-and-analytics.md) |
 | Content standard and world-fair bank | A–B | [ADR-0026](../adr/0026-content-standard.md) |
 | Daily challenge, streaks, share grid | B | [ADR-0024](../adr/0024-daily-challenge.md) |
+| Solo play beside the Daily | B | [ADR-0031](../adr/0031-solo-play.md) |
 | Game-show polish, share images, every room recruits | A–C | [ADR-0028](../adr/0028-game-show-polish-and-sharing.md) |
 | Translation layer | B–C | [ADR-0027](../adr/0027-translation-layer.md) |
 | Host accounts | C | [ADR-0015](../adr/0015-host-accounts.md) |
