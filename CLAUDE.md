@@ -52,7 +52,7 @@ Rules today:
 
 **Visual references:**
 - The design guide is the source for screens and tokens.
-- The four approved Daily mockups (Home, Question, Reveal and Go deeper, Result) are the reference for Phase B. They're kept locally in `change-of-plan/daily-loop.jpg` until they're redrawn into the design guide.
+- The Daily screens (Home, Question, Reveal and Go deeper, Result, and a friend's challenge link) are in the design guide, §16, with `docs/design/mockups/daily.html`. They're the reference for Phase B.
 - Their player counts, percentages and ranks are samples; real values come from ADR-0025.
 
 ## Current status
