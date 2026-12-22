@@ -1502,5 +1502,110 @@
     "ageRating": "all",
     "regions": ["NZ"],
     "tags": []
+  },
+  {
+    "ref": "fb-0098",
+    "text": "What is the holy book of Islam?",
+    "options": ["The Torah", "The Quran", "The Vedas", "The Tripitaka"],
+    "correct": 1,
+    "explanation": "Muslims believe the Quran was revealed by God to the Prophet Muhammad.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Quran",
+      "quote": "The Quran (Arabic: الْقُرْآن, lit. 'the recitation' or 'the lecture'), also romanized Qur'an or Koran, is the central religious text of Islam, and is believed by Muslims to be a revelation directly from God (Allāh)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0099",
+    "text": "Diwali, the festival of lights, is celebrated mainly in which religion?",
+    "options": ["Islam", "Christianity", "Hinduism", "Judaism"],
+    "correct": 2,
+    "explanation": "Diwali is one of the most important Hindu festivals; Sikhs and Jains also celebrate it.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Diwali",
+      "quote": "Dipavali (IAST: Dīpāvalī), commonly known as Diwali (, Hindi: [d̪ɪʋaːliː, d̪iːpaːʋəliː]), is the Hindu festival of lights, with variations celebrated in other Indian religions such as Jainism and Sikhism."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0100",
+    "text": "In the Bible, what were the rules Moses received on Mount Sinai called?",
+    "options": ["The Beatitudes", "The Ten Commandments", "The Psalms", "The Proverbs"],
+    "correct": 1,
+    "explanation": "They appear in the books of Exodus and Deuteronomy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ten_Commandments",
+      "quote": "The biblical narrative describes how God revealed the Ten Commandments to the Israelites at Mount Sinai amidst thunder and fire, gave Moses two stone tablets inscribed with the law, which he later broke in anger after witnessing the worship of a golden calf, and then received a second set of tablets to be placed in the Ark of the Covenant."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0101",
+    "text": "Ramadan is a month of fasting in which religion?",
+    "options": ["Hinduism", "Buddhism", "Judaism", "Islam"],
+    "correct": 3,
+    "explanation": "During Ramadan, Muslims fast from dawn to sunset.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ramadan",
+      "quote": "It is observed by Muslims worldwide as a month of fasting (sawm), communal prayer (salah), reflection, study of the Quran, charity, and strengthening community ties."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0102",
+    "text": "Who founded Buddhism?",
+    "options": ["Confucius", "Guru Nanak", "Mahavira", "Siddhartha Gautama"],
+    "correct": 3,
+    "explanation": "Siddhartha Gautama, known as the Buddha, lived and taught in ancient India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Buddha",
+      "quote": "Siddhartha Gautama, most commonly referred as the Buddha (lit. 'the awakened one'), was a wandering religious teacher who lived in the eastern Indo-Gangetic Plains during the 5th-early 4th century BCE and founded Buddhism."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0103",
+    "text": "What is the Jewish day of rest, from Friday evening to Saturday evening?",
+    "options": ["Diwali", "Shabbat", "Ramadan", "Lent"],
+    "correct": 1,
+    "explanation": "Shabbat recalls the day God rested after six days of creation.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shabbat",
+      "quote": "Shabbat (UK: , US: , or ; Hebrew: שַׁבָּת, [ʃa'bat], lit. 'rest' or 'cessation') or the Sabbath (), also called Shabbos (UK: , US: ) by Ashkenazim, is Judaism's day of rest on the seventh day of the week—i.e., Saturday."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0104",
+    "text": "The Golden Temple, the holiest shrine of Sikhism, is in which city?",
+    "options": ["Delhi", "Mumbai", "Amritsar", "Kathmandu"],
+    "correct": 2,
+    "explanation": "The Golden Temple, or Harmandir Sahib, is in Amritsar in Punjab, India.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Golden_Temple",
+      "quote": "The Golden Temple is a gurdwara located in Amritsar, Punjab, India."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
   }
 ]
