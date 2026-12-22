@@ -31,6 +31,10 @@ erDiagram
     room_players ||--o{ answers : gives
     rounds ||--o{ answers : receives
     questions ||--o{ rounds : asked_in
+    daily_puzzles ||--o{ daily_questions : has
+    questions ||--o{ daily_questions : asked_in
+    daily_puzzles ||--o{ daily_attempts : played_in
+    daily_attempts ||--o{ daily_answers : has
 ```
 
 | Table | One row per | Written by |
@@ -49,6 +53,12 @@ erDiagram
 | `metrics_daily` | Day of anonymous totals | Nightly roll-up |
 | `rate_limits` | Key and time window | `hit_rate_limit` ([security](06-security-model.md#rate-limits)) |
 | `mailing_list` | Adult who asked for news (ADR-0019), not linked to any player | `join_mailing_list` |
+| `daily_settings` | The one row: Daily #1's date | The owner, at launch |
+| `daily_puzzles` | Daily, by calendar date: theme, source, timer | Seed (written Dailies), `daily_schedule_mix` |
+| `daily_questions` | Question of a Daily, in play order, with the day's option order | Same |
+| `daily_players` | Player's recorded zone and streak (ADR-0024) | `daily_start`, `daily_finish` (engine output) |
+| `daily_attempts` | Player's one attempt at a Daily | `daily_start`, `daily_finish` |
+| `daily_answers` | Question of an attempt: opened, answered, scored | `daily_open_question`, `daily_submit_answer`, `daily_apply_answer` |
 
 ## Content
 
@@ -417,6 +427,71 @@ create table rate_limits (
 ```
 
 An unlogged table would be faster, but it empties after a crash, which is acceptable for limits; that choice is made at implementation.
+
+## The Daily
+
+The Daily ([ADR-0024](../adr/0024-daily-challenge.md), migration `20261222180000_daily.sql`). Its rules are `daily@v1` in the engine ([game flow](05-game-flow.md#dailyv1-the-dailys-rules)); as for rooms, the database stores state, takes answers on its own clock and enforces order and uniqueness, and the server scores with the engine. Players can't read any Daily table: everything goes through server-only functions (granted to `service_role`, taking the user id from the verified session).
+
+```sql
+create table daily_puzzles (
+  date             date primary key,         -- the calendar date it is played on, everywhere
+  ruleset_version  smallint not null default 1,
+  source           text not null check (source in ('written', 'mix')),
+  theme            text,                     -- required when written; a mix has none
+  time_limit_ms    integer not null default 20000,   -- copied from daily@v1
+  answer_grace_ms  integer not null default 500      -- copied from classic@v1
+);
+create table daily_questions (
+  date date, position smallint check (position between 1 and 7),
+  question_id uuid references questions,
+  option_order smallint[],                   -- the same for everyone that day
+  primary key (date, position), unique (date, question_id)
+);
+create table daily_players (
+  user_id uuid primary key references auth.users on delete cascade,
+  zone text, zone_date date,                 -- the first zone used on zone_date (resolveDay)
+  streak_current int, streak_best int, streak_last_date date,
+  freeze_weeks text[],                       -- one ISO week per freeze spent
+  last_seen_at timestamptz                   -- playing the Daily counts as being seen
+);
+create table daily_attempts (
+  id uuid primary key, date date references daily_puzzles, user_id uuid,
+  kind text check (kind in ('today', 'catchup')),
+  status text check (status in ('playing', 'finished')),
+  correct_count smallint, points integer,
+  unique (user_id, date)                     -- one attempt per Daily per player
+);
+create table daily_answers (
+  attempt_id uuid, position smallint,
+  opened_at timestamptz, ends_at timestamptz,          -- database clock
+  choice smallint, received_at timestamptz,            -- display slot; null until answered
+  outcome text check (outcome in ('correct', 'wrong', 'missed')),
+  t_ms int, speed_points smallint, streak_points smallint, points smallint, streak smallint,
+  primary key (attempt_id, position)
+);
+```
+
+`questions` gains `deeper`, the longer fact behind Go deeper (40–600 characters, optional).
+
+**Playing a Daily** (each step is one function, server only):
+1. `daily_load_player`: the recorded zone, the streak and the launch date. The engine's `resolveDay` picks the player's date.
+2. `daily_start(user, date, kind, zone, zoneDate)`:
+   - `today` must be today somewhere on Earth (UTC−12 to UTC+14), checked by the database too;
+   - `catchup` must be a Daily whose next day is today somewhere.
+
+   A date with no Daily raises `daily.notScheduled`. The server then builds a classic mix (`daily_mix_candidates` → `planDailyMix` → `daily_schedule_mix`, which never replaces an existing Daily) and starts again. A second start returns the first attempt.
+3. `daily_open_question(attempt, n)` opens questions strictly in order, starting the 20 seconds on the database clock. It returns the text and the options in the day's order, never the answer, explanation or fact. Opening again returns the same end time.
+4. `daily_submit_answer` takes one answer until the end plus the grace, and returns what `scoreAnswer` needs: the times, right or wrong, and the streak before. `daily_load_score` gives the same for a question that ran out.
+5. `daily_apply_answer` stores the engine's score. It refuses an outcome that disagrees with the answer, then returns the reveal: the right slot, the explanation and the longer fact. This is the first moment the answer reaches the phone.
+6. `daily_finish` needs all 7 scored. For today's Daily it stores the engine's `playStreak` state; a catch-up never touches the streak. It returns the result with the standing counts (`above`, `below`, `players`) among finished first attempts at today's Daily.
+
+**Held out of rooms.** `load_game_start` leaves out every question of a Daily whose date hasn't ended everywhere (`internal.daily_over`: past at UTC−12). Afterwards they join the room pool.
+
+**Analytics.** `daily_started` and `daily_finished` go into `game_events` with no room, mode `daily` (or `challenge` from a challenge link) and the server's language, country and referral headers. A first Daily is a first game in `player_firsts`, so return rates include Daily-only players.
+
+**Retention.** Attempts with their answers, and Daily events, are deleted after 30 days. A streak lives in `daily_players` and goes with the anonymous user, who is never deleted while they keep playing.
+
+The pgTAP file `012_daily.test.sql` covers: no answer key before lock-in, one attempt, the time-zone bounds, order and timing, score checks, the streak and catch-up, the exclusion from rooms, the classic mix, and retention.
 
 ## Reading the question history
 

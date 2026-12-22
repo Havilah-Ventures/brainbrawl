@@ -4,6 +4,8 @@ The first phase of the Daily-first roadmap ([ADR-0023](../adr/0023-daily-first-s
 
 **Gate:** a clean playtest on a phone (390 px) and on desktop, with every item below verified on both.
 
+The owner chose on 2026-12-22 to start Phase B's foundations alongside the gate playtest, not after it: the Daily's design (§16), its engine rules and its schema. Nothing reaches players until the Daily is switched on, after the playtest.
+
 The bugs come from the product review of 20 December 2026 (a full 10-question, two-player game). Each fix ships as a small PR with a test that would have caught it.
 
 ## Bugs and polish
