@@ -412,6 +412,7 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 - **Layout:** logo lockup and tagline → avatar crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy · Get news).
 - **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
 - **Phase B:** once the Daily is switched on, Home leads with it (§16, D1). *Create a room* and *Join a room* move under it.
+- **Solo (§17, ADR-0031):** with the Daily off, the *Play solo* card follows *Create game* and *Join game*.
 - **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–30 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.news` "Get news" · `home.resume` "Back to your game in {code}"
 
 ### 1b. How to play
@@ -624,7 +625,7 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
 ### D1 · Home with today's Daily
 
 - **Purpose:** one tap into today's Daily, and a reason to come back tomorrow.
-- **Layout:** lockup and streak chip → date → *Today's Daily* (the `<h1>`) → the Daily card (overline "Today's theme · #{n}", "Resets in {time}", the theme, "7 questions · about 2 minutes · the same set for everyone on Earth today", seven empty squares, *Play today's Daily* in gold, the player count) → *Yesterday's stumper* → "Playing with friends?", then *Create a room* (purple) and *Join a room* (outline) side by side → the fine print.
+- **Layout:** lockup and streak chip → date → *Today's Daily* (the `<h1>`) → the Daily card (overline "Today's theme · #{n}", "Resets in {time}", the theme, "7 questions · about 2 minutes · the same set for everyone on Earth today", seven empty squares, *Play today's Daily* in gold, the player count) → *Play solo* (§17, S1) → *Yesterday's stumper* → "Playing with friends?", then *Create a room* (purple) and *Join a room* (outline) side by side → the fine print.
 - **Rules:**
   - *Play* is the one gold action on Home. Create and Join step down.
   - "Resets in" counts down to the player's own midnight (ADR-0024). Under an hour it shows minutes only.
@@ -663,7 +664,7 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
 
 ### D4 · Result, share and tomorrow
 
-- **Layout:** back to Home · "Daily #{n} · {theme}" → the score ("6/7", `displayXl` at 56 px) → "{points} points · {standing}" → the result grid → the streak chip → *Share my grid* (gold, full width) → *Challenge a friend* (purple, full width) → *3 things you learned today* → *Was any question wrong or unclear?* → *Tomorrow's theme* with *Remind me* → *Create a room* and *Join a room* (outline).
+- **Layout:** back to Home · "Daily #{n} · {theme}" → the score ("6/7", `displayXl` at 56 px) → "{points} points · {standing}" → the result grid → the streak chip → *Share my grid* (gold, full width) → *Challenge a friend* (purple, full width) → *3 things you learned today* → *Keep playing solo* (purple, §17) → *Was any question wrong or unclear?* → *Tomorrow's theme* with *Remind me* → *Create a room* and *Join a room* (outline).
 - **Standing:** from 50 players of that Daily, by points among first attempts:
   - in the top half: "Top {n}% worldwide today" (rounded up to a whole percent, at least 1%);
   - otherwise: "Better than {n}% of players today", or nothing when that would be 0%. Never "bottom".
@@ -703,3 +704,59 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
 ### Copy keys
 
 `daily.home.title` "Today's Daily" · `daily.home.theme` "Today's theme · #{n}" · `daily.home.resets` "Resets in {time}" · `daily.home.blurb` "7 questions · about 2 minutes · the same set for everyone on Earth today" · `daily.home.play` "Play today's Daily" · `daily.home.carryOn` "Carry on" · `daily.home.next` "Question {n} of 7 next" · `daily.home.played` "{score}/7 · {points} points" · `daily.home.nextDaily` "Next Daily in {time}" · `daily.home.seeResult` "See your result" · `daily.home.count` "{count} players have played today" · `daily.home.atRisk` "Play today to keep your {n}-day streak" · `daily.home.freezeUsed` "We used a streak freeze for yesterday. Your {n}-day streak is safe." · `daily.home.catchUp` "Missed yesterday? Play Daily #{n}. It won't extend your streak." · `daily.home.stumper` "Yesterday's stumper" · `daily.home.stumperEarlier` "A recent stumper" · `daily.home.seeWhy` "See why" · `daily.world.titleDone` "How the world answered" · `daily.home.friends` "Playing with friends?" · `daily.home.create` "Create a room" · `daily.home.join` "Join a room" · `daily.streak` "{n} day streak" · `daily.streakBest` "{n}-day streak · a new best" · `daily.q.top` "Daily · {theme}" · `daily.q.meta` "Question {n} of 7 · {difficulty}" · `daily.q.stumper` "World stumper" · `daily.q.hint` "Faster answers earn more points" · `daily.q.leave` "Leave the Daily" · `daily.leave.title` "Leave the Daily?" · `daily.leave.body` "You can come back to it today. A question left on screen counts as missed." · `daily.leave.stay` "Keep playing" · `daily.leave.go` "Leave" · `daily.reveal.answered` "Answered in {s} s" · `daily.world.title` "The world so far today" · `daily.world.first` "You're one of the first to answer this today." · `daily.world.only` "Only {pct}% got this." · `daily.world.pct` "{pct}% got this." · `daily.world.most` "Most guessed {option}." · `daily.world.you` "you" · `daily.deeper` "Go deeper" · `daily.next` "Next question" · `daily.seeResult` "See my result" · `daily.waits` "The timer waits while you read" · `daily.report` "Report" · `daily.result.title` "Daily #{n} · {theme}" · `daily.result.catchUp` "Catch-up · Daily #{n}" · `daily.result.points` "{points} points" · `daily.result.top` "Top {n}% worldwide today" · `daily.result.better` "Better than {n}% of players today" · `daily.result.first` "You're one of the first 50 to play today" · `daily.result.share` "Share my grid" · `daily.result.challenge` "Challenge a friend" · `daily.result.learned` "3 things you learned today" · `daily.result.save` "Save to your facts" · `daily.result.saved` "Saved to your facts" · `daily.result.tomorrow` "Tomorrow's theme" · `daily.result.unlocks` "Unlocks in {time}" · `daily.result.remind` "Remind me" · `daily.share.challengeText` "Can you beat {score}/7?" · `daily.challenge.kicker` "A friend challenged you" · `daily.challenge.title` "Can you beat {score}/7?" · `daily.challenge.play` "Play the Daily" · `daily.challenge.note` "No sign-up. The questions stay a surprise." · `daily.challenge.you` "You" · `daily.challenge.friend` "Your friend" · `daily.challenge.win` "You beat their score!" · `daily.challenge.tie` "It's a tie!" · `daily.challenge.lose` "They win this one. Tomorrow's yours." · `daily.square.{right,fast,wrong,missed,now}` "right", "right and fast", "not this time", "missed", "question {n}, now"
+
+## 17. Solo (Phase B)
+
+Mockup: [`mockups/solo.html`](mockups/solo.html): Home with four ways in, choosing a solo game, the solo reveal and solo results. The rules are binding in [ADR-0031](../adr/0031-solo-play.md). Scores and percentages in the mockup are samples.
+
+**Benchmark:** Trivia Crack and Kahoot's practice let you play alone, but you never learn how anyone else did, and an explanation is rare. Duolingo's practice is one tap, but behind an account. Solo is one tap with no sign-up, explains every answer, shows how the world answered each question, and leads back to the Daily and to friends.
+
+### Flow
+
+```
+Home (S1) ─► Quick game ───────────────► Q1 ─► Reveal (S3) ─► … ─► Q10 ─► Results (S4) ─► Play again ─► Q1 …
+          └► Choose (S2) ─► Start ─────┘                                              ├─► Play with friends ─► Host setup
+                                                                                      └─► Play today's Daily
+```
+
+- **A room of one** (ADR-0031): the room's server loop, clock, question selection and `classic@v1` scoring. The rooms' round intro, question and reveal screens, with the solo changes below.
+- **No code, no QR, no lobby, no name to type.** The name and avatar are the ones this phone remembers, or "You" and a free avatar. Nobody else sees them.
+- **The same timeline as a room.** The server's times don't change. The reveal stays on screen through the leaderboard's slot too (10 s in all), and there is no leaderboard, podium or awards. Answering early closes the round early, as in rooms.
+
+### S1 · Home, four ways in
+
+- **Order:** the Daily card (gold *Play today's Daily*) → the solo card → *Yesterday's stumper* → "Playing with friends?" with *Create a room* and *Join a room* (outline). Daily off: *Create game* (gold) → *Join game* (purple) → the solo card.
+- **The solo card:** overline "Just you", the title *Play solo*, "10 questions from every topic, any time.", plus "Your best: {points}" once there is one → *Quick game* (purple, bolt icon) → a quiet *Choose topics and length* link.
+- **Quick game:** starts at once: 10 questions, Mixed, 20 s, family-friendly, every category but Faith (opt-in, as in the Daily). After a *Choose*, it uses those settings instead, and the line reads "Your usual: {n} questions · {topics}".
+- **One tap to the first question:** *Quick game* creates the solo room and starts it in one call; the round intro shows while it loads.
+
+### S2 · Choose
+
+- The Host setup screen (§13, 4) titled *Your solo game*, with *Start* (purple) in place of *Open the room*. Same defaults as Quick game. The choice is kept on the phone (`qc.solo.settings`).
+
+### S3 · Solo reveal
+
+- **Top bar:** *Leave* icon button · "Solo · Q {n}/{total}" · your points.
+- **Same as a room reveal (§13, 8–9):** the result, points breakdown, explanation and answer tiles, keys and announcements.
+- **In place of the room's answer counts:** the world card from the Daily (§16), titled *How the world answered*. Under 50 answers: "You're one of the first to answer this." The world's figures come from all modes' first answers (ADR-0025, ADR-0031).
+- **Under it:** a thin bar and "Question {n} in {s} s", counting down the server's time to the next question. *Leave* asks first: *Leave this game?* / "Your score so far won't count." *Keep playing* comes first and has focus.
+
+### S4 · Solo results
+
+- **Layout:** back to Home · "Solo · {n} questions" → the score (`displayXl`, 56 px) → "{right} of {n} right · best streak {s}" → the best chip → *Play again* (gold) → *Play with friends* (purple) → *Today's Daily* card when it's on and not yet played → *Your answers* (each question with a check or cross, its number and text, the right answer and its explanation) → the rating card and the report line.
+- **Best score:** kept on this phone per number of questions (`qc.solo.best`), never on the server. A new best: "New best! Was {points}" in `accent.highlight` with the trophy icon; otherwise "Your best: {points}"; the first game shows neither.
+- **Play again:** a new game in the same room with the same settings and questions you haven't seen. **Play with friends:** Host setup (§13, 4) with these settings filled in.
+- **Rating:** the *Quick question* card shows after the first solo game of the day only, asking "Would you play solo again?" in place of "with this group". The report line (ADR-0030) shows after every game.
+
+### Accessibility and speed
+
+- Everything in §9: keys 1–4, the timer announcements, one `<h1>` per screen (the question, the score), the countdown read politely once ("Next question in 10 seconds"), never every second.
+- The first question is on screen within 1 second of *Quick game* on a mid-range Android over slow 4G. Solo reuses the room's screens, so it adds little to `/r/[code]`; the Home card stays inside `/` and `/daily`'s budgets.
+
+### Analytics (ADR-0025, ADR-0031)
+
+`solo_started` (the game starts, with quick or chosen) · `solo_finished` (results shown, with score, right answers and length) · `game_started` and `game_finished` carry `solo: true`; a solo room fires no `room_created` or `room_joined`, so room metrics stay clean · first answers count in world stats under mode `solo`.
+
+### Copy keys
+
+`solo.card.kicker` "Just you" · `solo.card.title` "Play solo" · `solo.card.blurb` "10 questions from every topic, any time." · `solo.card.usual` "Your usual: {n} questions · {topics}" · `solo.card.best` "Your best: {points}" · `solo.quick` "Quick game" · `solo.choose` "Choose topics and length" · `solo.setup.title` "Your solo game" · `solo.setup.start` "Start" · `solo.top` "Solo · Q {n}/{total}" · `solo.world.title` "How the world answered" · `solo.world.first` "You're one of the first to answer this." · `solo.next` "Question {n} in {s} s" · `solo.leave` "Leave the game" · `solo.leave.title` "Leave this game?" · `solo.leave.body` "Your score so far won't count." · `solo.leave.stay` "Keep playing" · `solo.leave.go` "Leave" · `solo.result.title` "Solo · {n} questions" · `solo.result.sub` "{right} of {n} right · best streak {s}" · `solo.result.newBest` "New best! Was {points}" · `solo.result.best` "Your best: {points}" · `solo.again` "Play again" · `solo.friends` "Play with friends" · `solo.answers` "Your answers" · `solo.daily` "Play today's Daily" · `solo.keepPlaying` "Keep playing solo" · `feedback.againSolo` "Would you play solo again?"
