@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo · Quiz Crown mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Solo pieces, matched to daily.html. Tokens only. */
+  .phone.tall .screen { padding-bottom: var(--qc-space-8); }
+  .overline { font: var(--qc-typography-caption); text-transform: uppercase; letter-spacing: 0.14em; color: var(--qc-semantic-accent-electric); }
+  .muted { color: var(--qc-semantic-text-secondary); font: var(--qc-typography-label); font-weight: 400; }
+  .card { padding: var(--qc-space-4); border-radius: var(--qc-radius-xl); background: #131A3Ae6; border: 1px solid var(--qc-semantic-border-subtle); }
+  .card.feature { border-color: #8B5CF680; box-shadow: var(--qc-shadow-glowPurple); }
+  .card.solo { border-color: #8B5CF655; }
+  .row-between { display: flex; align-items: baseline; justify-content: space-between; gap: var(--qc-space-2); }
+  .theme { font: var(--qc-typography-displayM); margin: 6px 0 4px; }
+  .solo-title { font: var(--qc-typography-displayS); margin: 4px 0 2px; }
+  .chip-streak { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #FF7A1A66; background: #FF7A1A14; font: var(--qc-typography-label); color: var(--qc-semantic-text-primary); }
+  .chip-streak svg { width: 16px; height: 16px; color: var(--qc-semantic-accent-heat); }
+  .chip-streak b { color: var(--qc-semantic-accent-heat); font-variant-numeric: tabular-nums; }
+  .chip-best { border-color: #FFC53D66; background: #FFC53D14; }
+  .chip-best svg, .chip-best b { color: var(--qc-semantic-accent-highlight); }
+  .home-top { display: flex; align-items: center; justify-content: space-between; }
+  .home-top img { height: 28px; }
+  .h1 { font: var(--qc-typography-displayL); }
+  .btn svg.after { width: 18px; height: 18px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--qc-space-3); }
+  .pair .btn { padding: 0 12px; }
+  .stack { display: grid; gap: var(--qc-space-3); }
+  .link { background: none; border: 0; padding: 12px 0; font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); text-decoration: underline; cursor: pointer; text-align: center; }
+  .dtop { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: var(--qc-space-2); }
+  .dtop .label { text-align: center; }
+  .dtop .score { font: var(--qc-typography-displayS); color: var(--qc-semantic-accent-highlight); font-variant-numeric: tabular-nums; }
+  .split { list-style: none; padding: 0; margin: var(--qc-space-3) 0 0; display: grid; gap: 8px; }
+  .split li { display: grid; grid-template-columns: 24px 92px 1fr 40px; align-items: center; gap: 8px; font: var(--qc-typography-label); }
+  .split .mini { width: 22px; height: 22px; }
+  .split .mini svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .split .mini[data-k="a"] { color: var(--qc-color-answer-a); }
+  .split .mini[data-k="b"] { color: var(--qc-color-answer-b); }
+  .split .mini[data-k="c"] { color: var(--qc-color-answer-c); }
+  .split .mini[data-k="d"] { color: var(--qc-color-answer-d); }
+  .split .track { height: 12px; border-radius: 6px; background: var(--qc-semantic-bg-input); overflow: hidden; }
+  .split .fill { height: 100%; border-radius: 6px; background: var(--qc-semantic-border-strong); }
+  .split .is-correct .fill { background: var(--qc-semantic-feedback-correct); }
+  .split .is-correct .name { color: var(--qc-semantic-feedback-correct); display: flex; align-items: center; gap: 2px; }
+  .split .is-correct .name svg { width: 14px; height: 14px; }
+  .split .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--qc-semantic-text-secondary); }
+  .split .name { white-space: nowrap; }
+  .split .is-yours .name::after { content: "\00a0· you"; color: var(--qc-semantic-text-secondary); font-weight: 400; }
+  .world-head { font: var(--qc-typography-bodyStrong); margin-top: 6px; }
+  .world-head em { font-style: normal; color: var(--qc-semantic-accent-electric); }
+  .next-in { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .next-bar { height: 4px; border-radius: 2px; background: var(--qc-semantic-bg-input); overflow: hidden; }
+  .next-bar span { display: block; height: 100%; width: 40%; background: var(--qc-semantic-accent-electric); }
+  .score-big { font: var(--qc-typography-displayXl); font-size: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+  .score-sub { text-align: center; font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); }
+  .center { display: flex; justify-content: center; }
+  .facts { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+  .facts li { font: var(--qc-typography-label); font-weight: 400; }
+  .facts li b { display: block; font-weight: 600; }
+  .facts .mark { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+  .facts .mark svg { width: 14px; height: 14px; }
+  .facts .ok { color: var(--qc-semantic-feedback-correct); }
+  .facts .no { color: var(--qc-semantic-feedback-wrong); }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-solo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h6.5L9 22l11-13h-6.5z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9 17h6"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Solo (Phase B)</h1>
+      <p class="page-sub">Play alone, any time, beside the Daily (ADR-0031). A private room of one on the room's server loop and <code>classic@v1</code> scoring. Scores and percentages are samples. Spec: design guide §17.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- ───────────── S1 HOME ───────────── -->
+    <section class="frame-col" aria-labelledby="s1">
+      <h2 id="s1" class="frame-label">S1 · Home, four ways in</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="home-top">
+            <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+            <span class="chip-streak" aria-label="12-day streak"><svg aria-hidden="true"><use href="#i-flame"/></svg><b>12</b> day streak</span>
+          </div>
+          <h1 class="h1">Today's Daily</h1>
+
+          <section class="card feature" aria-labelledby="t1">
+            <div class="row-between"><p class="overline">Today's theme · #142</p><p class="muted">Resets in 6 h 12 min</p></div>
+            <h2 id="t1" class="theme">The deep ocean</h2>
+            <p class="muted">7 questions · about 2 minutes · the same set for everyone on Earth today</p>
+            <button class="btn btn-primary btn-lg btn-block" style="margin-top:16px">Play today's Daily <svg class="after" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </section>
+
+          <section class="card solo" aria-labelledby="solo1">
+            <p class="overline" style="color:var(--qc-color-purple-400)">Just you</p>
+            <h2 id="solo1" class="solo-title">Play solo</h2>
+            <p class="muted">10 questions from every topic, any time. Your best: 12,400</p>
+            <div class="stack" style="margin-top:12px">
+              <button class="btn btn-secondary btn-block"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Quick game</button>
+              <button class="link" style="padding:4px 0">Choose topics and length</button>
+            </div>
+          </section>
+
+          <div>
+            <p class="muted" style="margin-bottom:8px;text-align:center">Playing with friends?</p>
+            <div class="pair">
+              <button class="btn btn-ghost">Create a room</button>
+              <button class="btn btn-ghost">Join a room</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The Daily keeps the one gold action. Solo is purple and second; friends step down to outline.</li>
+        <li><b>Quick game</b> starts in one tap: 10 questions, Mixed, 20 s, family-friendly, every topic but Faith (opt-in, as in the Daily).</li>
+        <li>"Your best" shows once there is one, from this phone only. The stumper card (D1) sits under this card.</li>
+        <li>Daily switched off: Create game (gold), Join game (purple), then this card.</li>
+      </ul></div>
+    </section>
+
+    <!-- ───────────── S2 CHOOSE ───────────── -->
+    <section class="frame-col" aria-labelledby="s2">
+      <h2 id="s2" class="frame-label">S2 · Choose (optional)</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Your solo game</h1></div>
+
+          <p class="section-label">Topics <b>All but Faith</b></p>
+          <ul class="chips">
+            <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-general"/></svg>General Knowledge<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-science"/></svg>Science<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-geo"/></svg>Geography<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#c-history"/></svg>History<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          </ul>
+          <p class="muted">… and the other categories, as in Host setup.</p>
+
+          <p class="section-label">Difficulty</p>
+          <div class="segmented" role="radiogroup" aria-label="Difficulty"><button role="radio" aria-checked="false">Easy</button><button role="radio" aria-checked="true">Mixed</button><button role="radio" aria-checked="false">Hard</button></div>
+
+          <p class="section-label">Questions</p>
+          <div class="segmented" role="radiogroup" aria-label="Number of questions"><button role="radio" aria-checked="false">5</button><button role="radio" aria-checked="true">10</button><button role="radio" aria-checked="false">15</button><button role="radio" aria-checked="false">20</button></div>
+
+          <p class="section-label">Time per question</p>
+          <div class="segmented" role="radiogroup" aria-label="Seconds per question"><button role="radio" aria-checked="false">10 s</button><button role="radio" aria-checked="false">15 s</button><button role="radio" aria-checked="true">20 s</button><button role="radio" aria-checked="false">30 s</button></div>
+
+          <div class="switch-row"><div><b>Family-friendly</b><small>Questions suitable for all ages</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Family-friendly"></button></div>
+
+          <div class="bottom">
+            <p class="fine" style="font-size:13px">About 6 minutes · 10 questions</p>
+            <button class="btn btn-secondary btn-lg btn-block">Start <svg class="after" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The Host setup screen (§13, 4) with its own title and <b>Start</b>. No code, no lobby, no name to type.</li>
+        <li>The name and avatar are the ones this phone remembers, or "You" and a free avatar; nobody else ever sees them.</li>
+        <li>The choice is remembered for the next Quick game ("Your usual").</li>
+        <li>The time estimate is the room's: the same timeline, so a 10-question game takes about 6 minutes, less when you answer fast.</li>
+      </ul></div>
+    </section>
+
+    <!-- ───────────── S3 REVEAL ───────────── -->
+    <section class="frame-col" aria-labelledby="s3">
+      <h2 id="s3" class="frame-label">S3 · Solo reveal</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="dtop">
+            <button class="btn btn-ghost btn-icon" aria-label="Leave the game"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            <p class="overline label">Solo · Q 4/10</p>
+            <span class="score" aria-label="5,212 points">5,212</span>
+          </div>
+          <section class="result" role="status" aria-label="Correct, plus 1,432 points. 23% of the world got this.">
+            <div class="result-head">
+              <p class="result-title"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct</p>
+              <p class="result-total">+1,432</p>
+            </div>
+            <div class="breakdown">
+              <div>Correct<b>1,000</b></div>
+              <div>Speed<b>332</b></div>
+              <div class="heat">Streak ×2<b>100</b></div>
+            </div>
+            <p class="explain">The Nile and the Amazon are close; most measures put the Nile ahead.</p>
+          </section>
+
+          <section class="card" aria-labelledby="w3">
+            <p class="overline">How the world answered</p>
+            <h2 id="w3" class="world-head">Only <em>23%</em> got this. Most guessed Amazon.</h2>
+            <ul class="split">
+              <li class="is-correct is-yours"><span class="mini" data-k="a"><svg aria-hidden="true"><use href="#shape-a"/></svg></span><span class="name"><svg aria-hidden="true"><use href="#i-check"/></svg>Nile</span><span class="track"><span class="fill" style="display:block;width:23%"></span></span><span class="pct">23%</span></li>
+              <li><span class="mini" data-k="b"><svg aria-hidden="true"><use href="#shape-b"/></svg></span><span class="name">Amazon</span><span class="track"><span class="fill" style="display:block;width:61%"></span></span><span class="pct">61%</span></li>
+              <li><span class="mini" data-k="c"><svg aria-hidden="true"><use href="#shape-c"/></svg></span><span class="name">Yangtze</span><span class="track"><span class="fill" style="display:block;width:9%"></span></span><span class="pct">9%</span></li>
+              <li><span class="mini" data-k="d"><svg aria-hidden="true"><use href="#shape-d"/></svg></span><span class="name">Congo</span><span class="track"><span class="fill" style="display:block;width:7%"></span></span><span class="pct">7%</span></li>
+            </ul>
+          </section>
+
+          <div class="bottom-actions" style="margin-top:auto">
+            <div class="next-bar" aria-hidden="true"><span></span></div>
+            <p class="muted next-in" style="margin-top:8px">Question 5 in 6 s</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The room's reveal (§13, 8–9): result, points breakdown, explanation, answer tiles above (not drawn here).</li>
+        <li>In place of the room's answer counts: the world card, as in the Daily (§16). Under 50 answers: "You're one of the first to answer this."</li>
+        <li>The room's timeline is kept: the reveal stays through the leaderboard's slot too (10 s in all), with no leaderboard. No server timing changes.</li>
+        <li>Leave asks first ("Leave this game? Your score so far won't count.").</li>
+      </ul></div>
+    </section>
+
+    <!-- ───────────── S4 RESULTS ───────────── -->
+    <section class="frame-col" aria-labelledby="s4">
+      <h2 id="s4" class="frame-label">S4 · Solo results</h2>
+      <div class="phone tall arena">
+        <div class="screen" style="gap:var(--qc-space-4)">
+          <div class="dtop">
+            <a class="btn btn-ghost btn-icon" href="#" aria-label="Home"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+            <p class="overline label">Solo · 10 questions</p>
+            <span style="width:48px"></span>
+          </div>
+          <div>
+            <h1 class="score-big">13,120</h1>
+            <p class="score-sub">8 of 10 right · best streak 5</p>
+          </div>
+          <div class="center"><span class="chip-streak chip-best"><svg aria-hidden="true"><use href="#i-trophy"/></svg><span><b>New best!</b> Was 12,400</span></span></div>
+          <div class="stack">
+            <button class="btn btn-primary btn-block"><svg aria-hidden="true"><use href="#i-again"/></svg>Play again</button>
+            <button class="btn btn-secondary btn-block"><svg aria-hidden="true"><use href="#i-group"/></svg>Play with friends</button>
+          </div>
+
+          <section class="card feature" aria-labelledby="d4">
+            <p class="overline">Today's Daily · #142</p>
+            <div class="row-between"><b id="d4" style="font:var(--qc-typography-displayS)">The deep ocean</b></div>
+            <button class="btn btn-ghost btn-block" style="margin-top:12px">Play today's Daily</button>
+          </section>
+
+          <section class="card" aria-labelledby="f4">
+            <h2 id="f4" class="overline" style="color:var(--qc-color-purple-400)">Your answers</h2>
+            <ol class="facts">
+              <li><span class="mark ok"><svg aria-hidden="true"><use href="#i-check"/></svg>1</span> <b>Which river is the longest?</b>Nile. Most measures put it just ahead of the Amazon.</li>
+              <li><span class="mark no"><svg aria-hidden="true"><use href="#i-x"/></svg>2</span> <b>How many bones in an adult human?</b>206. Babies start with about 300.</li>
+              <li class="muted">… all 10, each with its explanation</li>
+            </ol>
+          </section>
+
+          <section class="card" aria-labelledby="r4">
+            <h2 id="r4" class="muted">Quick question</h2>
+            <p class="muted">How fun was that? · Would you play solo again?</p>
+            <button class="link" style="padding:8px 0 0">Was any question wrong or unclear?</button>
+          </section>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>No podium, awards or standings: nobody to compare with. The score is the hero.</li>
+        <li><b>Play again</b> (gold) reuses the room with new questions; <b>Play with friends</b> opens Host setup with these settings.</li>
+        <li>The Daily card shows when it's on and not yet played today.</li>
+        <li>The rating shows after the first solo game of the day only; the report line (ADR-0030) after every game.</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>
