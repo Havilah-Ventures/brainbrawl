@@ -1,7 +1,8 @@
 /* Category chips (design guide §13.4), ported from the mockups. */
 .chips {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* minmax(0, …): a long name ("Knowledge") wraps instead of widening the page on 320 px phones. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--qc-space-2);
   list-style: none;
   padding: 0;
@@ -20,7 +21,15 @@
   color: var(--qc-semantic-text-primary);
   font: var(--qc-typography-label);
   text-align: left;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   cursor: pointer;
+}
+@media (max-width: 359px) {
+  .chip {
+    gap: 8px;
+    padding: 0 8px;
+  }
 }
 .icon {
   width: 22px;
