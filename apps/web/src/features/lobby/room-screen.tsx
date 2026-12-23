@@ -227,6 +227,7 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
   const roomId = snapshot.room.id;
   const meId = snapshot.me?.playerId ?? '';
   const isHost = snapshot.me?.isHost ?? false;
+  const crown = snapshot.room.crown;
   const players = snapshot.players.filter((p) => p.status === 'active');
   const me = players.find((p) => p.id === meId);
   const host = players.find((p) => p.id === snapshot.room.hostPlayerId);
@@ -324,6 +325,8 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
           </>
         ) : null}
 
+        {crown ? <CrownStrip crown={crown} me={meId} /> : null}
+
         <SettingsSummary
           settings={snapshot.room.settings}
           onEdit={
@@ -348,6 +351,7 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
             hostId={snapshot.room.hostPlayerId}
             online={online}
             onRemove={isHost ? setRemoving : undefined}
+            crown={crown}
           />
         </section>
 
@@ -449,6 +453,43 @@ function ReconnectingBanner({ connection }: { connection: Connection }) {
           {t('state.reconnecting.reload')}
         </Button>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * A crown match (design guide §20, C8): the strip under the code, and who can take the crown.
+ * The crown and "Guest" always come with words.
+ */
+function CrownStrip({
+  crown,
+  me,
+}: {
+  crown: NonNullable<RoomSnapshot['room']['crown']>;
+  me: string;
+}) {
+  const guest = !crown.members.includes(me);
+  return (
+    <div className="grid gap-2">
+      <p className={styles.crownStrip}>
+        <svg viewBox="0 0 24 16" aria-hidden="true">
+          <path
+            d="M2 5l5 4 5-8 5 8 5-4-2 10H4z"
+            fill="#FFC53D"
+            stroke="#060918"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+        {t('lobby.crown.strip', { crew: crown.crewName })}
+      </p>
+      <p className={styles.crownNote}>
+        {!crown.counts
+          ? t('lobby.crown.notCounting')
+          : guest
+            ? t('lobby.crown.youGuest')
+            : t('lobby.crown.guests')}
+      </p>
     </div>
   );
 }

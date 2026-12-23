@@ -639,7 +639,9 @@ Migration `20261227090000_crews_and_crowns.sql` ([ADR-0033](../adr/0033-crews-an
 ### Settling a crown match
 1. The server reads `crown_match_input(game)`: the crown, its version, the crew's deadline and every player with their seat (a member is eligible when their seat is older than the game and they played from question 1).
 2. It runs `settleCrown` and writes the result with `crown_settle(game, version, ruleset, result)`, which locks the crown, writes history once (`settled` if it already was), refuses a result computed from an older crown (`crown.stale`, read again and rerun) or a winner who isn't eligible, and adds to the members' records.
-3. `crown_unsettled(limit)` lists finished crown matches with no history, oldest first, for the hourly sweep.
+3. `crown_unsettled(limit)` lists finished crown matches with no history, oldest first, for the sweep.
+4. When it runs (`server/commands/crown.ts`): the server settles a crown match as soon as its last round closes, so the crown moment is ready after the podium. A match that ended unsettled (abandoned, or a failed write) settles when a member opens the crew's page or its history, or when a phone asks for its crown moment. There is no scheduled job (ADR-0011).
+5. The room snapshot (`20261228090000_crown_rooms.sql`) carries `room.crown` only in a crew's crown room: the crew's name, the room players with a seat in the crew, the player holding the crown, and whether the game counts (before the first game, it does). Ordinary rooms never carry the key, since older phones refuse unknown keys.
 
 ### Functions (server only)
 `crew_create`, `crew_preview`, `crew_join`, `crew_list`, `crew_load`, `crew_history`, `crew_leave`, the owner's `crew_rename`, `crew_set_deadline`, `crew_reset_code`, `crew_delete`, `crew_member_rename`, `crew_member_remove`, `crew_rejoin_create`, and `crew_rejoin_redeem`, `crown_match_counts`, `create_room(…, p_crew_id)`, `start_game` (`crownMatch` in the plan), `crown_match_input`, `crown_settle`, `crown_unsettled`, `crown_moment`, `crown_share_create`, `crown_share_load`, `crew_track`.

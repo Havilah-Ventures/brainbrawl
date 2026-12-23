@@ -1,5 +1,6 @@
 'use server';
 
+import { crownMoment } from '@/server/commands/crown';
 import { advanceRound, closeRound, startGame, submitAnswer } from '@/server/commands/game';
 import {
   checkHost,
@@ -52,4 +53,9 @@ export async function voteRematchAction(input: unknown) {
 
 export async function startSoloAction(input: unknown) {
   return runCommand(startSolo, input);
+}
+
+/** The crown moment of a finished crown match (ADR-0033, design guide §20 C9). */
+export async function crownMomentAction(input: unknown) {
+  return runCommand(crownMoment, input);
 }

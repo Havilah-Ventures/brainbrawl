@@ -148,6 +148,25 @@ describe('stageAt', () => {
     expect(stageAt(s, 72_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
   });
 
+  it('shows the crown moment after the podium in a crown match that counts (ADR-0033, C9)', () => {
+    const s = snapshot(
+      {
+        round: round(R2, 2, 40_000, 60_000),
+        result: result(2, { finishedAt: 60_000 }),
+        status: 'finished',
+      },
+      {},
+      'results',
+    );
+    const crown = { crewName: 'Okafors', members: [], holderPlayerId: null, counts: true };
+    const crowned = { ...s, room: { ...s.room, crown } };
+    expect(stageAt(crowned, 72_000)).toEqual({ kind: 'finale', beat: 'crown', endsAt: 79_000 });
+    expect(stageAt(crowned, 79_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
+    // Past the day's limit, a crown room's game plays as an ordinary one.
+    const resting = { ...s, room: { ...s.room, crown: { ...crown, counts: false } } };
+    expect(stageAt(resting, 72_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
+  });
+
   it('shows one award beat per award between the podium and the results', () => {
     const base = snapshot(
       {

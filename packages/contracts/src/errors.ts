@@ -36,6 +36,9 @@ export const COMMAND_ERRORS = [
   'crew.error.young',
   'crew.rejoin.gone',
   'crew.rejoin.seated',
+  'setup.crown.open',
+  'setup.crown.daily',
+  'crew.error.crownsOff',
   'stale',
 ] as const;
 

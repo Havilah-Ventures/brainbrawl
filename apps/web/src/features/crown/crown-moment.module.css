@@ -1,0 +1,126 @@
+/* C9 · The crown moment (design guide §20, mockups/crews.html). Tokens only, but the crown's glow. */
+
+.moment {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: var(--qc-space-4);
+  text-align: center;
+}
+.overline {
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--qc-semantic-accent-highlight);
+}
+.pair {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 36px;
+}
+.from {
+  opacity: 0.55;
+}
+.arrow {
+  width: 28px;
+  height: 28px;
+  color: var(--qc-semantic-accent-highlight);
+}
+.seat {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font: var(--qc-typography-label);
+}
+.crown {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 52px;
+  transform: translateX(-50%);
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, var(--qc-semantic-accent-highlight) 70%, transparent)
+  );
+}
+/* The flight: from the old holder to the new, after the hold. */
+.flies {
+  animation: fly 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--hold);
+}
+@keyframes fly {
+  from {
+    transform: translateX(calc(-50% - var(--distance))) translateY(-24px) scale(0.8);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}
+.lands {
+  animation: land 600ms ease-out both;
+  animation-delay: var(--hold);
+}
+@keyframes land {
+  from {
+    transform: translateX(-50%) translateY(-18px) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}
+.words {
+  display: grid;
+  gap: var(--qc-space-2);
+  animation: show 400ms ease-out both;
+  animation-delay: var(--words);
+}
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.words h2 {
+  font: var(--qc-typography-displayM);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.words p {
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-secondary);
+  text-wrap: balance;
+}
+.fine {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flies,
+  .lands {
+    animation: appear 400ms ease-out both;
+    animation-delay: var(--hold);
+  }
+  .words {
+    animation: appear 400ms ease-out both;
+    animation-delay: var(--words);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

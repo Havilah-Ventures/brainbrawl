@@ -98,6 +98,18 @@ export const RoomSnapshot = z.strictObject({
     settings: GameSettings,
     /** A private room of one (ADR-0031). */
     solo: z.boolean().default(false),
+    /** A crown match (ADR-0033, design guide §20 C8): there only for a crew's crown room. */
+    crown: z
+      .strictObject({
+        crewName: z.string(),
+        /** Room players with a seat in the crew; everyone else plays as a guest. */
+        members: z.array(id),
+        /** The room player who holds the crown, if they are here. */
+        holderPlayerId: id.nullable(),
+        /** The current game plays for the crown (a rematch past the day's limit doesn't). */
+        counts: z.boolean(),
+      })
+      .optional(),
   }),
   me: z
     .strictObject({

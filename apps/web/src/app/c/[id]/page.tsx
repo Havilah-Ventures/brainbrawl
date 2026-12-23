@@ -7,6 +7,7 @@ import { crewsEnabled } from '@/env';
 import { CrewHomeScreen } from '@/features/crew/crew-home';
 import { loadCrew } from '@/server/commands/crew';
 import { requestOrigin } from '@/server/sign-in';
+import { settlePendingCrowns } from '@/server/commands/crown';
 import { adminClient, sessionClient } from '@/server/supabase';
 
 export const metadata: Metadata = {
@@ -27,7 +28,10 @@ export default async function CrewPage({ params, searchParams }: PageProps) {
   const userId = data?.claims.sub;
   const { id } = await params;
   // Anyone else, or a crew that is gone, sees the same page as a wrong address.
-  const crew = userId ? await loadCrew(adminClient(), userId, id) : null;
+  const db = adminClient();
+  // Any crown match that ended unsettled settles now, so the crown shown is current.
+  if (userId) await settlePendingCrowns(db);
+  const crew = userId ? await loadCrew(db, userId, id) : null;
   if (!crew) notFound();
   return (
     <PageShell>

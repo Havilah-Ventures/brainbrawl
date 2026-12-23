@@ -48,3 +48,5 @@ export const RenameMemberInput = z.strictObject({
 /** A rejoin link's secret: 32 base64url characters, carried after the # so no log sees it. */
 export const RejoinToken = z.string().regex(/^[A-Za-z0-9_-]{32}$/);
 export const RejoinInput = z.strictObject({ token: RejoinToken });
+/** The crown moment of a finished game (design guide §20, C9). */
+export const CrownMomentInput = z.strictObject({ gameId: z.uuid() });

@@ -24,6 +24,7 @@ import { z } from 'zod';
 import type { Json } from '../database.types';
 import { log } from '../log';
 import { overLimit } from '../rate-limit';
+import { crownMatchStarts, settleCrownMatch } from './crown';
 import {
   CURRENT_RULESET,
   badInput,
@@ -117,6 +118,8 @@ export async function startGameIn(
       introMs: pacing.introMs,
       rounds: plan.rounds,
       players: start.data.players,
+      // A crown room's game plays for the crown while the day's limit allows (ADR-0033).
+      ...((await crownMatchStarts(ctx.db, roomId)) ? { crownMatch: true } : {}),
     } as unknown as Json,
   });
   if (started.error) return dbFailure('start_game', started.error);
@@ -252,10 +255,20 @@ async function closeRoundFor(
       .object({ status: z.enum(['applied', 'closed', 'too_early', 'stale']) })
       .safeParse(applied.data);
     if (!status.success) return badReply('apply_round_result');
+    // The last round's close finishes the game: a crown match settles now, before the podium ends,
+    // so the crown moment is ready (ADR-0033). The sweep catches any that fail here.
+    if (status.data.status === 'applied' && load.data.round.roundNo === load.data.questionCount) {
+      await settleFinishedGame(ctx, roundId);
+    }
     if (status.data.status !== 'stale') return ok({ status: status.data.status });
   }
   log.warn('closeRound.stale', { roundId });
   return fail('stale');
+}
+
+async function settleFinishedGame(ctx: CommandContext, roundId: string): Promise<void> {
+  const { data } = await ctx.db.from('rounds').select('game_id').eq('id', roundId).maybeSingle();
+  if (data) await settleCrownMatch(ctx.db, data.game_id);
 }
 
 export type AdvanceStatus = 'advanced' | 'too_early' | 'none';

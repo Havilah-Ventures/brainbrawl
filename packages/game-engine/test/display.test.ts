@@ -1,9 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { beatAt, estimateMinutes, secondsLeft, type RoundTimes } from '../src/display';
+import {
+  beatAt,
+  CROWN_MOMENT_MS,
+  estimateMinutes,
+  secondsLeft,
+  type RoundTimes,
+} from '../src/display';
 import { classicV1, classicV2 } from '../src';
 
 const pacing = classicV1.pacing;
-const game = { questionCount: 10, awardCount: 3 };
+const game: { questionCount: number; awardCount: number; crownMoment?: boolean } = {
+  questionCount: 10,
+  awardCount: 3,
+};
 // Intro at 0, question 3 000–23 000.
 const open: RoundTimes = {
   roundNo: 1,
@@ -65,6 +74,26 @@ describe('beatAt: the last round has no leaderboard (ADR-0034)', () => {
       beat: 'results',
       endsAt: null,
     });
+  });
+});
+
+describe('beatAt: a crown match (ADR-0033, design guide §20 C9)', () => {
+  const last = { ...open, roundNo: 10, closedAt: 23_000 };
+  const crown = { questionCount: 10, awardCount: 3, crownMoment: true };
+  it.each([
+    [28_000, 'podium', 34_000],
+    [34_000, 'crown', 34_000 + CROWN_MOMENT_MS],
+    [34_000 + CROWN_MOMENT_MS, 'awards', 38_500 + CROWN_MOMENT_MS],
+    [38_500 + CROWN_MOMENT_MS, 'results', null],
+  ] as const)('at %i: %s until %s', (now, name, endsAt) => {
+    expect(beat(last, now, crown)).toEqual({ beat: name, endsAt });
+  });
+
+  it('shows the crown moment even with no awards, and never in a game that does not count', () => {
+    const noAwards = { questionCount: 10, awardCount: 0, crownMoment: true };
+    expect(beat(last, 34_000, noAwards).beat).toBe('crown');
+    expect(beat(last, 34_000 + CROWN_MOMENT_MS, noAwards).beat).toBe('results');
+    expect(beat(last, 34_000, { ...crown, crownMoment: false }).beat).toBe('awards');
   });
 });
 

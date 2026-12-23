@@ -268,6 +268,10 @@ export interface CrewHome {
   deadlineDays: number;
   /** The database's clock when the crew was read: the only clock (ADR-0004). */
   now: number;
+  /** Crown matches are on for this crew (the pilot, ADR-0033). */
+  crownsOn: boolean;
+  /** The crew's open crown room, to join rather than open another. */
+  liveRoomCode: string | null;
   crown: CrownShown;
   members: CrewMemberShown[];
 }
@@ -278,6 +282,8 @@ const Loaded = z.object({
   isOwner: z.boolean(),
   inviteCode: CrewCode,
   deadlineDays: z.number(),
+  crownsOn: z.boolean(),
+  liveRoomCode: z.string().nullable(),
   meId: z.uuid(),
   now: z.number(),
   crown: DbCrown,
@@ -319,6 +325,8 @@ export async function loadCrew(db: Db, userId: string, crewId: string): Promise<
     inviteCode: crew.inviteCode,
     deadlineDays: crew.deadlineDays,
     now: crew.now,
+    crownsOn: crew.crownsOn,
+    liveRoomCode: crew.liveRoomCode,
     crown: shownCrown(crew.crown, crew.now, holder),
     members,
   };

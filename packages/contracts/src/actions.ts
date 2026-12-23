@@ -34,6 +34,8 @@ export const CreateRoomInput = z.strictObject({
   nickname: NicknameInput,
   avatar: Avatar,
   via: Referral.optional(),
+  /** Play for the crown (ADR-0033): the crew whose crown this room plays for. */
+  crewId: z.uuid().optional(),
 });
 export type CreateRoomInput = z.infer<typeof CreateRoomInput>;
 
