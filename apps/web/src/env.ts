@@ -108,6 +108,14 @@ export function dailyEnabled(): boolean {
   return process.env.DAILY_ENABLED === 'on';
 }
 
+/**
+ * Google sign-in's switch (ADR-0036). Off unless GOOGLE_SIGN_IN is `on`: the button and the
+ * sign-in pages appear only once the Google client is set up in Supabase. Read per request.
+ */
+export function googleSignInEnabled(): boolean {
+  return process.env.GOOGLE_SIGN_IN === 'on';
+}
+
 /** How the app is running, for the content security policy (ADR-0034). */
 export function runtimeMode(): { dev: boolean; preview: boolean } {
   return {

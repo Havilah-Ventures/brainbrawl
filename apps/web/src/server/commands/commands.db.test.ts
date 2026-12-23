@@ -9,6 +9,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { fetchWithAnalytics, withAnalytics } from '../analytics';
 import type { Database } from '../database.types';
 import type { CommandContext } from './context';
+import { createAccount, deleteAccount, renameAccount } from './account';
 import { createRoom } from './create-room';
 import { submitFeedback } from './feedback';
 import { joinNews } from './join-news';
@@ -864,5 +865,68 @@ describe('startSolo (ADR-0031)', () => {
         avatar: avatar('bolt'),
       }),
     ).toEqual({ ok: false, error: 'state.error.title' });
+  });
+});
+
+describe('accounts (ADR-0036)', () => {
+  const thisYear = new Date().getUTCFullYear();
+  const pass = (birthYear: number) => ({ purpose: 'keep' as const, country: 'GB', birthYear });
+
+  it('makes an account from the age step and a checked name, then renames and deletes it', async () => {
+    const someone = await player();
+    expect(await createAccount(someone, { displayName: 'Ada' }, null)).toEqual({
+      ok: false,
+      error: 'signin.again',
+    });
+    expect(await createAccount(someone, { displayName: 'x' }, pass(1990))).toEqual({
+      ok: false,
+      error: 'name.rejected',
+    });
+    expect(await createAccount(someone, { displayName: ' Ada ' }, pass(1990))).toEqual({
+      ok: true,
+      value: { next: '/account' },
+    });
+    // Again (a reload, a second tab): carries on, makes nothing new.
+    expect((await createAccount(someone, { displayName: 'Ada' }, pass(1990))).ok).toBe(true);
+    expect(await renameAccount(someone, { displayName: 'Bea' })).toEqual({
+      ok: true,
+      value: { displayName: 'Bea' },
+    });
+    expect(await deleteAccount(someone)).toEqual({ ok: true, value: null });
+    const { data } = await db.auth.admin.getUserById(someone.userId);
+    expect(data.user).toBeNull();
+  });
+
+  it('keeps rooms family-friendly for account holders under 18 (ADR-0015)', async () => {
+    const teen = await player();
+    expect((await createAccount(teen, { displayName: 'Kit' }, pass(thisYear - 15))).ok).toBe(true);
+    const created = await createRoom(teen, {
+      settings: { ...settings, familyFriendly: false },
+      nickname: 'Kit',
+      avatar: avatar('bolt'),
+    });
+    if (!created.ok) throw new Error(created.error);
+    const { data } = await db
+      .from('rooms')
+      .select('settings')
+      .eq('id', created.value.roomId)
+      .single();
+    expect(data?.settings).toMatchObject({ familyFriendly: true });
+
+    // An adult's choice stands.
+    const adult = await player();
+    expect((await createAccount(adult, { displayName: 'Lee' }, pass(1990))).ok).toBe(true);
+    const theirs = await createRoom(adult, {
+      settings: { ...settings, familyFriendly: false },
+      nickname: 'Lee',
+      avatar: avatar('hoot'),
+    });
+    if (!theirs.ok) throw new Error(theirs.error);
+    const { data: room } = await db
+      .from('rooms')
+      .select('settings')
+      .eq('id', theirs.value.roomId)
+      .single();
+    expect(room?.settings).toMatchObject({ familyFriendly: false });
   });
 });

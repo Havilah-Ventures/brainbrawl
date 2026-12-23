@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import formStyles from '@/components/ui/form.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { t } from '@/copy';
+import { ta } from '@/copy/account';
 import { errorText } from '@/features/entry/error-text';
 import { cn } from '@/lib/cn';
 import { useMounted } from '@/lib/use-mounted';
@@ -61,19 +62,19 @@ export function MoveHere() {
     const { name, streak } = result.value;
     setWelcome(
       name !== null && streak > 0
-        ? t('move.here.welcome', { name, n: streak })
+        ? ta('move.here.welcome', { name, n: streak })
         : name !== null
-          ? t('move.here.welcomeNoStreak', { name })
+          ? ta('move.here.welcomeNoStreak', { name })
           : streak > 0
-            ? t('move.here.welcomeStreak', { n: streak })
-            : t('move.here.welcomePlain'),
+            ? ta('move.here.welcomeStreak', { n: streak })
+            : ta('move.here.welcomePlain'),
     );
   }
 
   if (welcome) {
     return (
       <div className="flex flex-1 flex-col gap-4">
-        <ScreenHeader title={t('move.here.title')} back="/" />
+        <ScreenHeader title={ta('move.here.title')} back="/" />
         <p role="status" className="type-body">
           {welcome}
         </p>
@@ -86,7 +87,7 @@ export function MoveHere() {
             window.location.replace('/');
           }}
         >
-          {t('move.here.home')}
+          {ta('move.here.home')}
         </Button>
       </div>
     );
@@ -100,10 +101,10 @@ export function MoveHere() {
         void moveHere();
       }}
     >
-      <ScreenHeader title={t('move.here.title')} back="/account" />
+      <ScreenHeader title={ta('move.here.title')} back="/account" />
       <div className={formStyles.field}>
         <label className={formStyles.label} htmlFor={id}>
-          {t('move.here.label')}
+          {ta('move.here.label')}
         </label>
         <input
           id={id}
@@ -127,10 +128,10 @@ export function MoveHere() {
           className={cn(formStyles.message, error && formStyles.error)}
           role={error ? 'alert' : undefined}
         >
-          {error ?? t('move.here.hint')}
+          {error ?? ta('move.here.hint')}
         </p>
       </div>
-      {own > 0 ? <p className={styles.notice}>{t('move.here.replace', { n: own })}</p> : null}
+      {own > 0 ? <p className={styles.notice}>{ta('move.here.replace', { n: own })}</p> : null}
       <div className="mt-auto">
         <Button
           type="submit"
@@ -140,7 +141,7 @@ export function MoveHere() {
           disabled={busy || code.length < MOVE_CODE_LENGTH}
           aria-busy={busy}
         >
-          {busy ? t('move.here.moving') : t('move.here.go')}
+          {busy ? ta('move.here.moving') : ta('move.here.go')}
         </Button>
       </div>
     </form>

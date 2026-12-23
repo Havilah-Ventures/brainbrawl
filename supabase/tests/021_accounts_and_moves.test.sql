@@ -102,7 +102,9 @@ select lives_ok(format($$ select public.account_delete(%L) $$, :'linked'), 'An o
 reset role;
 select ok(not exists (select 1 from auth.users where id = :'linked'), 'and their user goes with it');
 set local role service_role;
-select is((select count(*) from public.game_events where type = 'account_deleted' and user_id is null), 1::bigint,
+-- Only this test's own event: now() is the same for its whole transaction.
+select is((select count(*) from public.game_events
+           where type = 'account_deleted' and user_id is null and created_at = now()), 1::bigint,
   'account_deleted is recorded with no user id');
 
 -- ── Clean-up ─────────────────────────────────────────────────────────────────

@@ -1,3 +1,4 @@
+import { lockedSettings } from './account';
 import 'server-only';
 import {
   RemovePlayerInput,
@@ -22,7 +23,7 @@ export async function updateSettings(
   const { error } = await ctx.db.rpc('update_settings', {
     p_user_id: ctx.userId,
     p_room_id: input.data.roomId,
-    p_settings: input.data.settings,
+    p_settings: await lockedSettings(ctx, input.data.settings),
   });
   return error ? dbFailure('update_settings', error) : ok(null);
 }

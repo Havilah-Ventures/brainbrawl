@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ScreenHeader } from '@/components/ui/screen-header';
-import { t } from '@/copy';
+import { ta } from '@/copy/account';
 import { errorText } from '@/features/entry/error-text';
 import { QrCode } from '@/features/lobby/qr-code';
 import { moveStatusAction, startMoveAction, takeBackMoveAction } from './actions';
@@ -92,12 +92,12 @@ export function MovePanel({ move }: { move: PendingMove }) {
   if (status === 'used' || status === 'gone') {
     return (
       <div className="flex flex-1 flex-col gap-4">
-        <ScreenHeader title={t('move.code.title')} back="/" />
+        <ScreenHeader title={ta('move.code.title')} back="/" />
         <p role="status" className="type-body">
-          {t('move.code.used')}
+          {ta('move.code.used')}
         </p>
         <Button asChild variant="primary" block>
-          <Link href="/">{t('move.code.fresh')}</Link>
+          <Link href="/">{ta('move.code.fresh')}</Link>
         </Button>
       </div>
     );
@@ -107,11 +107,11 @@ export function MovePanel({ move }: { move: PendingMove }) {
   const minutes = Math.ceil(left / 60_000);
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <ScreenHeader title={t('move.code.title')} back="/" />
+      <ScreenHeader title={ta('move.code.title')} back="/" />
       {expired ? (
         <>
           <p role="status" className="type-body">
-            {t('move.code.expired')}
+            {ta('move.code.expired')}
           </p>
           <Button
             type="button"
@@ -120,7 +120,7 @@ export function MovePanel({ move }: { move: PendingMove }) {
             disabled={busy}
             onClick={() => void takeBack(false)}
           >
-            {t('move.code.takeBack')}
+            {ta('move.code.takeBack')}
           </Button>
           <Button
             type="button"
@@ -129,30 +129,30 @@ export function MovePanel({ move }: { move: PendingMove }) {
             disabled={busy}
             onClick={() => void takeBack(true)}
           >
-            {t('move.code.new')}
+            {ta('move.code.new')}
           </Button>
         </>
       ) : (
         <>
-          <section className={styles.card} aria-label={t('move.code.title')}>
+          <section className={styles.card} aria-label={ta('move.code.title')}>
             <p
               className={styles.code}
-              aria-label={t('move.code.label', { code: move.code.split('').join(' ') })}
+              aria-label={ta('move.code.label', { code: move.code.split('').join(' ') })}
             >
               {groupMoveCode(move.code)}
             </p>
             <QrCode
               value={`${window.location.origin}/move#${move.code}`}
-              label={t('move.code.qr')}
+              label={ta('move.code.qr')}
               className={styles.qr}
             />
-            <p className={styles.valid}>{t('move.code.valid', { time: mmss(left) })}</p>
+            <p className={styles.valid}>{ta('move.code.valid', { time: mmss(left) })}</p>
             <p className="sr-only" aria-live="polite">
-              {minutes === 5 || minutes === 1 ? t('move.code.announce', { minutes }) : ''}
+              {minutes === 5 || minutes === 1 ? ta('move.code.announce', { minutes }) : ''}
             </p>
-            <p className={styles.muted}>{t('move.code.how')}</p>
+            <p className={styles.muted}>{ta('move.code.how')}</p>
           </section>
-          <p className={styles.notice}>{t('move.code.aside')}</p>
+          <p className={styles.notice}>{ta('move.code.aside')}</p>
           <Button
             type="button"
             variant="ghost"
@@ -160,7 +160,7 @@ export function MovePanel({ move }: { move: PendingMove }) {
             disabled={busy}
             onClick={() => void takeBack(false)}
           >
-            {t('move.code.keep')}
+            {ta('move.code.keep')}
           </Button>
         </>
       )}

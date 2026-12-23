@@ -21,16 +21,19 @@ export const pages = {
     "Rooms, games, feedback and those notes are deleted 30 days after the room was last used. After that we keep only daily totals, like how many games were played, how many players came back the next day, how many played in each country and how many people got each question right, with nothing that points to you. Small groups are counted together, so nobody stands out. The note of which questions you've been asked goes once you haven't played for 30 days.",
   'privacy.phone.title': 'On your phone',
   'privacy.phone.body':
-    'Your phone keeps a sign-in token, your nickname and your avatar, so you can get back into a game, any facts you save from the Daily, and your solo settings and best scores, which never leave your phone. No ads and no tracking cookies.',
+    "Your phone keeps a sign-in token, your nickname and your avatar, so you can get back into a game, any facts you save from the Daily, and your solo settings and best scores, which never leave your phone. While you sign in with Google, a cookie carries your country and birth year for up to 30 minutes; if you're too young for now, your phone remembers that for a day. No ads and no tracking cookies.",
   'privacy.move.title': 'Moving to a new phone',
   'privacy.move.body':
     "If you move your progress to a new phone, this phone hands our server its sign-in key, locked so only our server can open it, and shows you a code. The key is kept until your new phone uses the code, or until you take it back on this phone; then it's deleted. The code itself is never stored, only a scrambled version of it. A note that a move happened is deleted after 24 hours, and a move nobody finishes goes after 30 days. Moving needs no email or name.",
+  'privacy.account.title': 'Signing in with Google',
+  'privacy.account.body':
+    "Playing never needs an account. If you choose to sign in with Google, to keep your progress on any phone or, later, to start a crew or make quizzes, Google tells us your email address, your name and a link to your profile picture, and Supabase keeps them with your sign-in. We also keep the country and birth year you give us, to check you're old enough, and the display name you choose. We use your email only for your account: only you see it, on Your progress, and we never send you email because you signed in. We never see your Google password. You can delete your account at any time under Your progress, and everything goes with it at once. Accounts nobody has used for 24 months are deleted.",
   'privacy.services.title': 'Who runs it',
   'privacy.services.body':
-    'The game is hosted by Vercel, and the data is stored by Supabase. They store it for us and nothing else.',
+    'The game is hosted by Vercel, and the data is stored by Supabase. They store it for us and nothing else. If you sign in with Google, Google checks who you are.',
   'privacy.kids.title': 'Kids',
   'privacy.kids.body':
-    'Everyone plays as a guest. Nicknames are checked for rude words, and the host can remove a player. There is no chat.',
+    "Everyone plays as a guest. Nicknames are checked for rude words, and the host can remove a player. There is no chat. Signing in with Google is only for those aged 13 or over, or older where a country's law says so; rooms hosted by someone under 18 with an account stay family-friendly.",
   'privacy.ask.title': 'Questions or deleting sooner',
   'privacy.ask.body':
     "Quiz Crown is made by Havilah Technologies LLC. Email us with any question, or to have your data or your email address deleted sooner, and we'll do it within 30 days. You can also ask the person who invited you to a game to pass it on.",

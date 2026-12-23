@@ -1,3 +1,4 @@
+import { lockedSettings } from './account';
 import 'server-only';
 import { CreateRoomInput, RoomCode, type CommandResult } from '@quizcrown/contracts';
 import { z } from 'zod';
@@ -30,7 +31,7 @@ export async function createRoom(
 
   const create = ctx.db.rpc('create_room', {
     p_user_id: ctx.userId,
-    p_settings: input.data.settings,
+    p_settings: await lockedSettings(ctx, input.data.settings),
     p_nickname: name.nickname,
     p_nickname_key: name.key,
     p_avatar: input.data.avatar,

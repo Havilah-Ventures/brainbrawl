@@ -1,17 +1,9 @@
 import { en, type CopyKey } from './en';
+import { fill, type Vars } from './fill';
 
 export type { CopyKey };
 
-type Vars = Readonly<Record<string, string | number>>;
-
-/**
- * Looks up a string and fills its {placeholders}. A missing variable throws, so a broken
- * key shows up in tests rather than as "{name}" on a player's screen.
- */
+/** Looks up a string and fills its {placeholders}; a missing variable throws. */
 export function t(key: CopyKey, vars: Vars = {}): string {
-  return en[key].replace(/\{(\w+)\}/g, (_, name: string) => {
-    const value = vars[name];
-    if (value === undefined) throw new Error(`Missing "${name}" for copy key "${key}"`);
-    return String(value);
-  });
+  return fill(en[key], key, vars);
 }
