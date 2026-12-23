@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
 import { boardRows } from '@/room/game-view';
 import styles from './game.module.css';
-import { Pips, type Player, secondsUntil } from './parts';
+import { NextButton, Pips, type NextControl, type Player, secondsUntil } from './parts';
 
 type Standing = NonNullable<RoomSnapshot['game']>['standings'][number];
 
@@ -24,11 +24,13 @@ interface BoardScreenProps {
   nextNo: number | null;
   endsAt: number;
   now: number;
+  /** For the host only (ADR-0034). */
+  next?: NextControl;
 }
 
 /** Screen 10: who's winning, who moved, and one moment worth cheering. */
 export function BoardScreen(props: BoardScreenProps) {
-  const { standings, players, meId, roundNo, total, moment, nextNo, endsAt, now } = props;
+  const { standings, players, meId, roundNo, total, moment, nextNo, endsAt, now, next } = props;
   const seconds = secondsUntil(endsAt, now);
   const banner = momentText(moment, players);
 
@@ -88,6 +90,7 @@ export function BoardScreen(props: BoardScreenProps) {
             ? t('board.last', { s: seconds })
             : t('board.next', { n: nextNo, s: seconds })}
         </span>
+        {next && nextNo !== null ? <NextButton next={next} /> : null}
       </div>
     </div>
   );

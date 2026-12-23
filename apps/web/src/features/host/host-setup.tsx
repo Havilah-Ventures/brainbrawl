@@ -1,6 +1,6 @@
 'use client';
 
-import type { GameDifficulty, GameSettings } from '@quizcrown/contracts';
+import type { GameDifficulty, GamePace, GameSettings } from '@quizcrown/contracts';
 import { estimateMinutes } from '@quizcrown/game-engine/display';
 import { Check, CircleAlert, Clock } from 'lucide-react';
 import { useState } from 'react';
@@ -32,6 +32,7 @@ interface HostSetupProps {
 }
 
 const DIFFICULTIES: readonly GameDifficulty[] = ['easy', 'mixed', 'hard'];
+const PACES: readonly GamePace[] = ['quick', 'relaxed'];
 
 /** Screen 4: pick the game in seconds, or accept the defaults and go. */
 export function HostSetup({
@@ -134,6 +135,14 @@ export function HostSetup({
           onChange({ ...value, timeLimitMs });
         }}
       />
+      <Segmented
+        label={t('setup.host.pace')}
+        options={PACES.map((pace) => ({ value: pace, label: t(`setup.host.pace.${pace}`) }))}
+        value={value.pace ?? 'quick'}
+        onChange={(pace) => {
+          onChange({ ...value, pace });
+        }}
+      />
       <SwitchRow
         label={t('setup.familyFriendly.label')}
         detail={value.familyFriendly ? t('setup.familyFriendly.on') : t('setup.familyFriendly.off')}
@@ -156,7 +165,7 @@ export function HostSetup({
         >
           <Clock className="size-3.5" aria-hidden="true" />
           {t('setup.host.estimate', {
-            min: estimateMinutes(options.pacing, value),
+            min: estimateMinutes(options.paces[value.pace ?? 'quick'], value),
             n: value.questionCount,
           })}
         </p>

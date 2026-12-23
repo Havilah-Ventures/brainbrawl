@@ -12,7 +12,7 @@ import type { CommandContext } from './context';
 import { createRoom } from './create-room';
 import { submitFeedback } from './feedback';
 import { joinNews } from './join-news';
-import { closeRound, startGame, submitAnswer } from './game';
+import { advanceRound, closeRound, startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
 import { checkHost, leaveRoom, removePlayer, updateSettings, voteRematch } from './lobby';
 import { peekRoom } from './peek-room';
@@ -445,6 +445,52 @@ describe('game commands', () => {
     expect(scores?.[0]?.score).toBeGreaterThan(1400);
     expect(scores?.[1]?.score).toBe(0);
     expect((await currentRound(gameId)).no).toBe(2);
+  });
+
+  it("plays classic@v2 at the host's pace, and the host's Next moves the room on (ADR-0034)", async () => {
+    const { host, sam, roomId, gameId } = await twoPlayerGame();
+    const { data: game } = await db
+      .from('games')
+      .select('ruleset_version, pacing')
+      .eq('id', gameId)
+      .single();
+    expect(game?.ruleset_version).toBe(2);
+    expect(game?.pacing).toMatchObject({ revealMs: 3500, boardMs: 2000, nextMinMs: 1000 });
+
+    // Nothing to skip during the first question.
+    expect(await advanceRound(host, { roomId })).toEqual({ ok: true, value: { status: 'none' } });
+
+    const round = await currentRound(gameId);
+    await revealed(round.id, 2000);
+    await submitAnswer(host, { roundId: round.id, choice: round.correct });
+    await submitAnswer(sam, { roundId: round.id, choice: round.wrong });
+    const next = await currentRound(gameId);
+    const introAt = async () => {
+      const { data } = await db.from('rounds').select('intro_at').eq('id', next.id).single();
+      return Date.parse(data?.intro_at ?? '');
+    };
+    // The quick pace: the next intro 5.5 s after the close.
+    expect((await introAt()) - Date.now()).toBeGreaterThan(4_000);
+
+    expect(await advanceRound(sam, { roomId })).toEqual({ ok: false, error: 'stale' });
+    expect(await advanceRound(host, { roomId })).toEqual({
+      ok: true,
+      value: { status: 'too_early' },
+    });
+
+    // As if the reveal had shown for 1.5 s: Next brings the standings now, for their 2 s.
+    const { error } = await db
+      .from('rounds')
+      .update({ closed_at: new Date(Date.now() - 1500).toISOString() })
+      .eq('id', round.id);
+    if (error) throw error;
+    expect(await advanceRound(host, { roomId })).toEqual({
+      ok: true,
+      value: { status: 'advanced' },
+    });
+    const left = (await introAt()) - Date.now();
+    expect(left).toBeGreaterThan(1_000);
+    expect(left).toBeLessThanOrEqual(2_000);
   });
 
   it('closes at the deadline once, for anyone in the room, and refuses late answers', async () => {

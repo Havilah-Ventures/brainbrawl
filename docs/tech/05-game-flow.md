@@ -25,7 +25,11 @@ intro_at        revealed_at                      ends_at  +500 ms          close
 | Leaderboard | `closed_at + revealMs` | `pacing.boardMs` (5 s) | 10 Leaderboard |
 | Next intro | `closed_at + revealMs + boardMs` | | set by the close transaction |
 
-After the last round, the leaderboard reads "Final results in {s}…" and is followed by the podium (`pacing.podiumMs`, 6 s), the awards (`pacing.awardMs` × the number of awards, 1.5 s each) and the final results, which stay until a rematch or the room closes.
+The times above are `classic@v1`'s. `classic@v2` (ADR-0034) stores the pace the host picked in `games.pacing`: Quick (intro 1.5 s, reveal 3.5 s, leaderboard 2 s) or Relaxed (as above). Closing a round schedules the next one from that stored pace.
+
+**Next (ADR-0034).** `advance_round`, for the host only, moves the next round's `intro_at`, `revealed_at` and `ends_at` earlier by the same amount, once the screen has shown for `pacing.nextMinMs` (1 s). From the reveal, the new `intro_at` is now + `boardMs`, so the leaderboard shows in full; from the leaderboard, or in solo, it is now. Phones derive `closed_at` from the next `intro_at`, so they follow with no new field. It logs `round.advanced` and broadcasts `round.advanced`, which makes every phone fetch a snapshot.
+
+After the last round there is no leaderboard (ADR-0034): the reveal reads "The podium in {seconds}…" and is followed by the podium (`pacing.podiumMs`, 6 s), the awards (`pacing.awardMs` × the number of awards, 1.5 s each) and the final results, which stay until a rematch or the room closes.
 
 **Early close.** If every eligible player has answered, the round closes at once instead of waiting for `ends_at`, and the reveal starts sooner. A 10-question, 20 s game takes about 6 minutes at full length, matching the design guide's estimate.
 

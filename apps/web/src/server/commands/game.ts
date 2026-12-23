@@ -5,6 +5,7 @@ import {
   CloseRoundInput,
   Difficulty,
   GameSettings,
+  Pacing,
   RoomInput,
   SubmitAnswerInput,
   type CommandResult,
@@ -15,6 +16,7 @@ import {
   calibratedDifficulty,
   closeRound as scoreRound,
   getRuleset,
+  pacingFor,
   planGame,
 } from '@quizcrown/game-engine';
 import { randomInt } from 'node:crypto';
@@ -78,6 +80,7 @@ export async function startGameIn(
   if (!start.success) return badReply('load_game_start');
 
   const ruleset = CURRENT_RULESET;
+  const pacing = pacingFor(ruleset, start.data.settings.pace);
   // Chosen on the server, stored with the game: the same seed replays the same game.
   const seed = randomInt(0, 2 ** 32);
   let plan;
@@ -108,10 +111,10 @@ export async function startGameIn(
     p_plan: {
       rulesetId: ruleset.id,
       rulesetVersion: ruleset.version,
-      pacing: ruleset.pacing,
+      pacing,
       answerGraceMs: ruleset.scoring.acceptanceGraceMs,
       seed,
-      introMs: ruleset.pacing.introMs,
+      introMs: pacing.introMs,
       rounds: plan.rounds,
       players: start.data.players,
     } as unknown as Json,
@@ -179,6 +182,7 @@ const CloseLoad = z.object({
   closable: z.boolean(),
   rulesetId: z.string(),
   rulesetVersion: z.int(),
+  pacing: Pacing,
   questionCount: z.int(),
   round: z.object({
     roundNo: z.int(),
@@ -232,6 +236,7 @@ async function closeRoundFor(
       players: load.data.players,
       answers: load.data.answers,
       eligible: load.data.eligible,
+      pacing: load.data.pacing,
     });
 
     const applied = await ctx.db.rpc('apply_round_result', {
@@ -251,4 +256,27 @@ async function closeRoundFor(
   }
   log.warn('closeRound.stale', { roundId });
   return fail('stale');
+}
+
+export type AdvanceStatus = 'advanced' | 'too_early' | 'none';
+
+/**
+ * Host only: Next, from a reveal or a leaderboard (ADR-0034). The database decides whether the
+ * screen has shown long enough, by its own clock; a tap too soon or too late changes nothing.
+ */
+export async function advanceRound(
+  ctx: CommandContext,
+  raw: unknown,
+): Promise<CommandResult<{ status: AdvanceStatus }>> {
+  const input = RoomInput.safeParse(raw);
+  if (!input.success) return badInput('advanceRound');
+  if (await overLimit(ctx.db, 'command', ctx)) return fail('join.error.rateLimited');
+  const { data, error } = await ctx.db.rpc('advance_round', {
+    p_user_id: ctx.userId,
+    p_room_id: input.data.roomId,
+  });
+  if (error) return dbFailure('advance_round', error);
+  const reply = z.object({ status: z.enum(['advanced', 'too_early', 'none']) }).safeParse(data);
+  if (!reply.success) return badReply('advance_round');
+  return ok({ status: reply.data.status });
 }

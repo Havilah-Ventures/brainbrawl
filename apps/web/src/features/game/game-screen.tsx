@@ -10,7 +10,7 @@ import { t } from '@/copy';
 import { AwardsScreen } from '@/features/finale/awards-screen';
 import { PodiumScreen } from '@/features/finale/podium-screen';
 import { ResultsScreen } from '@/features/finale/results-screen';
-import { leaveRoomAction } from '@/features/lobby/actions';
+import { advanceRoundAction, leaveRoomAction } from '@/features/lobby/actions';
 import { SoloResults } from '@/features/solo/solo-results';
 import type { useGame } from '@/room/use-game';
 import type { SettingsOptions } from '@/server/ruleset';
@@ -51,6 +51,7 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
   const [seen, setSeen] = useState<Seen | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [leaveBusy, setLeaveBusy] = useState(false);
+  const [nextBusy, setNextBusy] = useState(false);
   if (stage?.kind === 'round') {
     const { id, myChoice } = stage.round;
     if (seen?.roundId !== id) setSeen({ roundId: id, streak: myStanding?.streak ?? 0, myChoice });
@@ -88,6 +89,24 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
       }}
     />
   ) : null;
+
+  // The host's Next (ADR-0034): the server moves the next round's times, and every phone follows
+  // the broadcast. A tap too soon or too late changes nothing, so its reply needs no message.
+  const nextOffered =
+    (snapshot.me?.isHost ?? false) && snapshot.game?.pacing.nextMinMs !== undefined;
+  const next = nextOffered
+    ? {
+        busy: nextBusy,
+        onNext: () => {
+          setNextBusy(true);
+          advanceRoundAction({ roomId: snapshot.room.id })
+            .catch(() => undefined)
+            .finally(() => {
+              setNextBusy(false);
+            });
+        },
+      }
+    : undefined;
 
   const myAvatar = snapshot.players.find((p) => p.id === meId)?.avatar.presetId;
   if (stage.kind === 'nextGame') {
@@ -151,9 +170,12 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
     const local = answers[result.roundId];
     const myChoice = local && local.state !== 'tooLate' ? local.choice : (known?.myChoice ?? null);
     const pacing = snapshot.game?.pacing;
+    const last = stage.nextNo === null;
     if (solo && pacing) {
       // The reveal stays through the leaderboard's slot: one countdown to the next question.
-      const endsAt = stage.beat === 'reveal' ? stage.endsAt + pacing.boardMs : stage.endsAt;
+      // The last question has no leaderboard, so its reveal leads straight to the results.
+      const boardMs = last ? 0 : pacing.boardMs;
+      const endsAt = stage.beat === 'reveal' ? stage.endsAt + boardMs : stage.endsAt;
       return (
         <>
           <RevealScreen
@@ -171,8 +193,9 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
               total,
               score: myScore(snapshot),
               nextNo: stage.nextNo,
-              spanMs: pacing.revealMs + pacing.boardMs,
+              spanMs: pacing.revealMs + boardMs,
               onLeave: askLeave,
+              ...(next && !last ? { next } : {}),
             }}
           />
           {leaveDialog}
@@ -190,6 +213,8 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
           streakBefore={known?.streak ?? 0}
           endsAt={stage.endsAt}
           now={now}
+          last={last}
+          {...(next && !last ? { next } : {})}
         />
       );
     }
@@ -204,6 +229,7 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
         nextNo={stage.nextNo}
         endsAt={stage.endsAt}
         now={now}
+        {...(next ? { next } : {})}
       />
     );
   }

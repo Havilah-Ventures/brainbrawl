@@ -608,6 +608,9 @@ isOneToOne: false
             "add_late_player":
 { Args: { "p_first_round_no": number,"p_game_id": string,"p_player_id": string,"p_rank": number }; Returns: undefined
                            },
+"advance_round":
+{ Args: { "p_room_id": string,"p_user_id": string }; Returns: Json
+                           },
 "apply_round_result":
 { Args: { "p_answer_count": number,"p_latest_received_at": number,"p_outcome": Json,"p_round_id": string,"p_user_id": string }; Returns: Json
                            },

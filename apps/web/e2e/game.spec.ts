@@ -38,6 +38,8 @@ test('a host and two players play a whole game', async ({ browser }) => {
     await page.getByRole('button', { name: 'Select all' }).click();
     await page.getByText('5', { exact: true }).click();
     await page.getByText('10 s', { exact: true }).click();
+    // Relaxed (5 s reveal, 5 s standings), so the host's Next is plainly faster than waiting.
+    await page.getByText('Relaxed', { exact: true }).click();
   });
   const sam = await phone(browser);
   await joinRoom(sam, code, 'Sam', 'qr');
@@ -73,9 +75,30 @@ test('a host and two players play a whole game', async ({ browser }) => {
     await expect(kim.getByText(no === 2 ? 'Not this time' : 'Correct!')).toBeVisible();
     if (no === 2) await expect(kim.getByText('2 of 3 got it right')).toBeVisible();
 
-    await expect(host.getByRole('heading', { name: 'Standings' })).toBeVisible({
-      timeout: 10_000,
-    });
+    if (no === 1) {
+      // ADR-0034: the host's Next moves every phone on, long before the 5 s beats run out.
+      const next = host.getByRole('button', { name: 'Next: move everyone on now' });
+      await host.waitForTimeout(1_200); // Next works once a screen has shown for 1 s
+      await next.click();
+      await expect(sam.getByRole('heading', { name: 'Standings' })).toBeVisible({
+        timeout: 2_500,
+      });
+      await host.waitForTimeout(1_200);
+      await next.click();
+      for (const page of phones) {
+        await expect(page.getByRole('heading', { name: 'Standings' })).toBeHidden({
+          timeout: 2_500,
+        });
+      }
+      await expect(sam.getByRole('button', { name: 'Next: move everyone on now' })).toHaveCount(0);
+    } else if (no < QUESTIONS) {
+      await expect(host.getByRole('heading', { name: 'Standings' })).toBeVisible({
+        timeout: 10_000,
+      });
+    } else {
+      // The last reveal leads to the podium: no standings to spoil it.
+      await expect(host.getByText(/The podium in/)).toBeVisible();
+    }
   }
 
   // The finale follows the scores the server computed; Kim's miss puts Kim last.
@@ -86,6 +109,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
   // Podium, then the awards: Brainiac always goes to the top score.
   for (const page of phones) {
     await expect(page.getByText('Crown winner')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { name: 'Standings' })).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: new RegExp(`${champion} wins!|It's a tie!`) }),
     ).toBeVisible();

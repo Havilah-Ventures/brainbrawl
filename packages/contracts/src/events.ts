@@ -21,6 +21,8 @@ export const ROOM_EVENTS = {
     standings: z.array(StandingEntry),
   }),
   'rematch.voted': z.object({ playerId: id, votes: count, stateVersion: count }),
+  /** The host's Next moved the next round earlier (ADR-0034): fetch the new times. */
+  'round.advanced': z.object({ stateVersion: count }),
 } as const;
 
 export type RoomEventName = keyof typeof ROOM_EVENTS;

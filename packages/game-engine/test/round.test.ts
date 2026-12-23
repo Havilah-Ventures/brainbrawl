@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classicV1, closeRound, type PlayerState, type SubmittedAnswer } from '../src';
+import { classicV1, classicV2, closeRound, type PlayerState, type SubmittedAnswer } from '../src';
 import { players, round, state } from './helpers';
 
 const R = round(1);
@@ -180,6 +180,26 @@ describe('closeRound', () => {
     const out = close({ roundNo: 3, players: players(2), answers: [] });
     expect(out.next).toEqual({ kind: 'round', roundNo: 4 });
     expect(out.schedule).toEqual({ introDelayMs: 10_000, introMs: 3_000, timeLimitMs: 20_000 });
+  });
+
+  it("schedules from the game's own pace when it has one (ADR-0034)", () => {
+    const out = closeRound({
+      ruleset: classicV2,
+      questionCount: 10,
+      round: round(3),
+      players: players(2),
+      answers: [],
+      pacing: classicV2.paces?.relaxed ?? classicV2.pacing,
+    });
+    expect(out.schedule).toEqual({ introDelayMs: 10_000, introMs: 3_000, timeLimitMs: 20_000 });
+    const quick = closeRound({
+      ruleset: classicV2,
+      questionCount: 10,
+      round: round(3),
+      players: players(2),
+      answers: [],
+    });
+    expect(quick.schedule).toEqual({ introDelayMs: 5_500, introMs: 1_500, timeLimitMs: 20_000 });
   });
 
   it('finishes the game after the last round, with awards', () => {

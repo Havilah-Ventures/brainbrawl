@@ -1,6 +1,6 @@
 import 'server-only';
 import type { CommandError, CommandResult, GameSettings } from '@quizcrown/contracts';
-import { assertSettings, classicV1 } from '@quizcrown/game-engine';
+import { assertSettings, classicV2 } from '@quizcrown/game-engine';
 import type { PostgrestError } from '@supabase/supabase-js';
 import { commandErrorFrom } from '../db-errors';
 import { log } from '../log';
@@ -20,7 +20,7 @@ export interface CommandContext {
 }
 
 /** The ruleset new games use. Published rulesets never change (ADR-0005). */
-export const CURRENT_RULESET = classicV1;
+export const CURRENT_RULESET = classicV2;
 
 export const ok = <T>(value: T): CommandResult<T> => ({ ok: true, value });
 export const fail = (error: CommandError): { ok: false; error: CommandError } => ({

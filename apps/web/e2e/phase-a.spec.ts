@@ -52,6 +52,7 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
     await expect(host.getByText('Locked', { exact: true })).toBeVisible();
     // The guest misses question 1, so the first standings are not a tie.
     await answer(guest, no === 1 ? (right + 1) % 4 : right).click();
+    if (no === QUESTIONS) break; // no standings after the last question (ADR-0034)
 
     await expect(host.getByRole('heading', { name: 'Standings' })).toBeVisible({
       timeout: 10_000,

@@ -1,4 +1,6 @@
 import type { RoomSnapshot } from '@quizcrown/contracts';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import styles from './game.module.css';
@@ -48,4 +50,26 @@ export function secondsUntil(at: number, now: number): number {
 export function answerLabel(slot: number, text: string, extra?: string): string {
   const base = t('question.answerLabel', { letter: (SLOTS[slot] ?? 'a').toUpperCase(), text });
   return extra ? `${base}, ${extra}` : base;
+}
+
+/** The host's Next on a reveal or the standings (ADR-0034); the player's own in solo. */
+export interface NextControl {
+  onNext: () => void;
+  busy: boolean;
+}
+
+export function NextButton({ next, solo = false }: { next: NextControl; solo?: boolean }) {
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      onClick={next.onNext}
+      disabled={next.busy}
+      aria-busy={next.busy}
+      aria-label={solo ? t('game.next.solo') : t('game.next.label')}
+    >
+      {t('game.next')}
+      <ArrowRight aria-hidden="true" />
+    </Button>
+  );
 }

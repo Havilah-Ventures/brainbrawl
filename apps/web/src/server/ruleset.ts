@@ -1,5 +1,5 @@
 import 'server-only';
-import type { GameSettings, Pacing } from '@quizcrown/contracts';
+import type { GamePace, GameSettings, Pacing } from '@quizcrown/contracts';
 import { dailyV1 } from '@quizcrown/game-engine';
 import { CURRENT_RULESET } from './commands/context';
 
@@ -9,6 +9,8 @@ export interface SettingsOptions {
   timeLimitsMs: number[];
   defaults: GameSettings;
   pacing: Pacing;
+  /** The paces a host may pick (ADR-0034), each with its timings for the estimate. */
+  paces: Record<GamePace, Pacing>;
   /** The world card's thresholds, for a solo reveal (ADR-0025, ADR-0031). */
   world: { statsMinAnswers: number; onlyMaxShare: number };
 }
@@ -18,7 +20,7 @@ export interface SettingsOptions {
  * design guide §13.4: General Knowledge, Mixed, the ruleset's count and time, family-friendly on.
  */
 export function settingsOptions(): SettingsOptions {
-  const { game, pacing } = CURRENT_RULESET;
+  const { game, pacing, paces } = CURRENT_RULESET;
   return {
     questionCounts: [...game.questionCounts],
     timeLimitsMs: [...game.timeLimitsMs],
@@ -28,8 +30,10 @@ export function settingsOptions(): SettingsOptions {
       questionCount: game.defaultQuestionCount,
       timeLimitMs: game.defaultTimeLimitMs,
       familyFriendly: true,
+      pace: 'quick',
     },
     pacing: { ...pacing },
+    paces: { quick: { ...(paces?.quick ?? pacing) }, relaxed: { ...(paces?.relaxed ?? pacing) } },
     world: { statsMinAnswers: dailyV1.statsMinAnswers, onlyMaxShare: dailyV1.onlyMaxShare },
   };
 }
