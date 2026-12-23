@@ -1,6 +1,6 @@
 # ADR-0015: Host accounts from age 13; players stay guests
 
-- Status: Accepted; the marketing-email line is amended by [ADR-0019](0019-tester-mailing-list.md) (an opt-in mailing list for adults in Phase 1), and hosts can create crews ([ADR-0021](0021-crews.md)). Scheduled in Phase C of the Daily-first roadmap ([ADR-0023](0023-daily-first-strategy.md))
+- Status: Accepted; the marketing-email line is amended by [ADR-0019](0019-tester-mailing-list.md) (an opt-in mailing list for adults in Phase 1), and hosts can create crews ([ADR-0021](0021-crews.md)). Partly superseded by [ADR-0036](0036-host-sign-in-and-moving-phones.md): an account is needed only to own a crew, make quizzes or buy the host pass, and Google sign-in comes first
 - Date: 2026-12-18
 - Supersedes: for hosts only, the "no email" line of [ADR-0009](0009-children-and-privacy.md) and the "requiring accounts" rejection in [ADR-0006](0006-guest-identity.md). Everything those ADRs say about players stands.
 
