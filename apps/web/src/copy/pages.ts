@@ -4,7 +4,7 @@
  */
 export const pages = {
   'privacy.title': 'Privacy',
-  'privacy.updated': 'Updated 22 December 2026',
+  'privacy.updated': 'Updated 23 December 2026',
   'privacy.intro':
     "Quiz Crown is a trivia game we're testing with friends and families. This is everything we keep, in plain words.",
   'privacy.keep.title': 'What we keep',
@@ -22,6 +22,9 @@ export const pages = {
   'privacy.phone.title': 'On your phone',
   'privacy.phone.body':
     'Your phone keeps a sign-in token, your nickname and your avatar, so you can get back into a game, any facts you save from the Daily, and your solo settings and best scores, which never leave your phone. No ads and no tracking cookies.',
+  'privacy.move.title': 'Moving to a new phone',
+  'privacy.move.body':
+    "If you move your progress to a new phone, this phone hands our server its sign-in key, locked so only our server can open it, and shows you a code. The key is kept until your new phone uses the code, or until you take it back on this phone; then it's deleted. The code itself is never stored, only a scrambled version of it. A note that a move happened is deleted after 24 hours, and a move nobody finishes goes after 30 days. Moving needs no email or name.",
   'privacy.services.title': 'Who runs it',
   'privacy.services.body':
     'The game is hosted by Vercel, and the data is stored by Supabase. They store it for us and nothing else.',

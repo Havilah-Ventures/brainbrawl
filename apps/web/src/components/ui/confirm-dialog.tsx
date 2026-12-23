@@ -11,6 +11,8 @@ interface ConfirmDialogProps {
   cancelLabel: string;
   confirmLabel: string;
   busy?: boolean;
+  /** Danger for what can't be undone; primary for a step that can (design guide §19, A3). */
+  confirmVariant?: 'danger' | 'primary';
   onCancel: () => void;
   onConfirm: () => void;
 }
@@ -26,6 +28,7 @@ export function ConfirmDialog({
   cancelLabel,
   confirmLabel,
   busy = false,
+  confirmVariant = 'danger',
   onCancel,
   onConfirm,
 }: ConfirmDialogProps) {
@@ -55,7 +58,13 @@ export function ConfirmDialog({
         <Button type="button" variant="ghost" autoFocus onClick={onCancel}>
           {cancelLabel}
         </Button>
-        <Button type="button" variant="danger" disabled={busy} aria-busy={busy} onClick={onConfirm}>
+        <Button
+          type="button"
+          variant={confirmVariant}
+          disabled={busy}
+          aria-busy={busy}
+          onClick={onConfirm}
+        >
           {confirmLabel}
         </Button>
       </div>

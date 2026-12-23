@@ -437,3 +437,14 @@
 .stumperWhy[hidden] {
   display: none;
 }
+
+/* Design guide §19, A1: Keep your streak safe on a new phone. */
+.quietLink {
+  justify-self: center;
+  padding: var(--qc-space-2) 0;
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+  text-decoration: underline;
+}

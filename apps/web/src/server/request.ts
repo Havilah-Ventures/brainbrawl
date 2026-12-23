@@ -40,3 +40,23 @@ export async function runCommand<T>(
     return { ok: false, error: 'state.error.title' };
   }
 }
+
+/**
+ * Runs a command that needs no session: a phone that stepped aside for a move has none, and proves
+ * itself with the take-back secret it kept instead (ADR-0036).
+ */
+export async function runWithoutSession<T>(
+  command: (db: ReturnType<typeof adminClient>, input: unknown) => Promise<CommandResult<T>>,
+  input: unknown,
+): Promise<CommandResult<T>> {
+  try {
+    const request = await headers();
+    return await withAnalytics(analyticsContextFrom(request), () => command(adminClient(), input));
+  } catch (error) {
+    log.error('command.failed', {
+      command: command.name,
+      message: error instanceof Error ? error.message : 'unknown',
+    });
+    return { ok: false, error: 'state.error.title' };
+  }
+}

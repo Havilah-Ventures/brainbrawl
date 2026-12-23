@@ -3,15 +3,15 @@
  * and connections to our own Supabase project.
  *
  * Two script rules, because static pages can't carry a per-request nonce:
- * - Pages rendered on each request that show other people's words (rooms, joining, the Daily, the
- *   news form) get a fresh nonce and 'strict-dynamic': only scripts Next.js marked run there.
+ * - Pages rendered on each request that show other people's words or a player's own progress
+ *   (rooms, joining, the Daily, the news form, your progress, moving) get a fresh nonce and 'strict-dynamic': only scripts Next.js marked run there.
  * - Static pages (home, host setup, solo, how to play, privacy, terms) show only our own text and
  *   stay on the CDN, fast on slow connections; there, scripts come from our own address, and
  *   inline scripts are allowed for Next.js's page data.
  */
 
 /** Pages that render on each request and show what other people typed: these get a nonce. */
-const NONCE_PAGES = /^\/(?:r|join|daily|news)(?:\/|$)/;
+const NONCE_PAGES = /^\/(?:r|join|daily|news|account|move)(?:\/|$)/;
 
 export function usesNonce(pathname: string): boolean {
   return NONCE_PAGES.test(pathname);

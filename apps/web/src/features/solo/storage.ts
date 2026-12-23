@@ -83,6 +83,12 @@ function loadBests(): Record<string, number> {
   return bests;
 }
 
+/** The best solo score at any length, for Your progress (design guide §19). */
+export function bestSolo(): number | null {
+  const scores = Object.values(loadBests());
+  return scores.length > 0 ? Math.max(...scores) : null;
+}
+
 export function loadBest(questionCount: number): number | null {
   return loadBests()[String(questionCount)] ?? null;
 }

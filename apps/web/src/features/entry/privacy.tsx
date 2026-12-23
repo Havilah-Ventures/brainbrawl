@@ -13,6 +13,7 @@ const SECTIONS: readonly {
   { title: 'privacy.room.title', body: 'privacy.room.body' },
   { title: 'privacy.delete.title', body: 'privacy.delete.body' },
   { title: 'privacy.phone.title', body: 'privacy.phone.body' },
+  { title: 'privacy.move.title', body: 'privacy.move.body' },
   {
     title: 'privacy.news.title',
     body: 'privacy.news.body',

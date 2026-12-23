@@ -11,7 +11,15 @@ const directive = (policy: string, name: string) =>
 
 describe('content security policy (ADR-0034)', () => {
   it('gives a nonce to pages that show what other people typed', () => {
-    for (const path of ['/r/K7RX4M', '/join', '/join/K7RX4M', '/daily', '/news'])
+    for (const path of [
+      '/r/K7RX4M',
+      '/join',
+      '/join/K7RX4M',
+      '/daily',
+      '/news',
+      '/account',
+      '/move',
+    ])
       expect(usesNonce(path), path).toBe(true);
     for (const path of ['/', '/host', '/solo', '/how-to-play', '/privacy', '/terms', '/rules'])
       expect(usesNonce(path), path).toBe(false);

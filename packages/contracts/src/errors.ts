@@ -18,6 +18,11 @@ export const COMMAND_ERRORS = [
   'setup.host.notEnough',
   'question.tooLate',
   'state.error.title',
+  // Moving to a new phone (ADR-0036).
+  'move.here.wrong',
+  'move.here.tooMany',
+  'move.code.tooMany',
+  'move.code.gone',
   'stale',
 ] as const;
 

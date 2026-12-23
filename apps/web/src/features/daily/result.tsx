@@ -88,6 +88,12 @@ export function DailyResult({ result, onHome, onSaved, onShare }: ResultProps) {
           />
         </div>
       ) : null}
+      {result.streak && result.streak.current >= 3 ? (
+        // Design guide §19, A1: a streak worth keeping can follow its player to a new phone.
+        <Link className={styles.quietLink} href="/account">
+          {t('daily.result.keepSafe')}
+        </Link>
+      ) : null}
 
       {result.versus ? (
         <section className={`${styles.card} ${styles.challenge}`} aria-labelledby="versus-line">
