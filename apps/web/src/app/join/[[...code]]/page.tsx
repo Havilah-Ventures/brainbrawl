@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: t('join.meta.title', { code }),
     description,
+    // An invite is for the people it was sent to: never in search results (ADR-0034).
+    robots: { index: false, follow: false },
     openGraph: {
       title: t('join.meta.ogTitle'),
       description,

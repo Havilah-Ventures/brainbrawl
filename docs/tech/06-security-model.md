@@ -176,8 +176,8 @@ False positives are fixed in `additions.ts`, with a test for each one in `filter
 
 | Control | Setting |
 |---|---|
-| Content Security Policy | Nonce-based, set in `proxy.ts`: scripts from self only; `connect-src` limited to the Supabase project and Sentry; `frame-ancestors 'none'`; no `unsafe-eval` |
-| Other headers | `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`, `Permissions-Policy` allowing only `screen-wake-lock`, `web-share` and `clipboard-write` for our own origin. HTTPS and HSTS come from Vercel |
+| Content Security Policy | Set per request in `proxy.ts` from `src/lib/security-headers.ts` (ADR-0034). Pages rendered per request that show what other people typed (`/r`, `/join`, `/daily`, `/news`) get a fresh nonce and `'strict-dynamic'`. Static pages (home, host setup, solo, how to play, privacy, terms) can't carry a nonce and stay on the CDN: scripts from `'self'` plus inline page data. Everywhere: `connect-src` only us and our Supabase project (https and wss), `frame-ancestors 'none'`, `object-src 'none'`, `base-uri` and `form-action` `'self'`, no `unsafe-eval` outside `next dev`. Vercel previews also allow the Vercel toolbar |
+| Other headers | From `next.config.ts` on every response: `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and a `Permissions-Policy` turning off camera, microphone, geolocation and topics (wake lock, sharing and the clipboard keep their default: our own origin). HTTPS and HSTS come from Vercel |
 | Server actions | Next's built-in origin check stays on; every action validates input whatever the caller |
 | Output | React escapes everything; no `dangerouslySetInnerHTML`. Question and nickname text is always rendered as text |
 | Share card | Drawn locally from data already on the phone; nothing is uploaded |
