@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { beatAt, estimateMinutes, secondsLeft, type RoundTimes } from '../src/display';
-import { classicV1 } from '../src';
+import { classicV1, classicV2 } from '../src';
 
 const pacing = classicV1.pacing;
 const game = { questionCount: 10, awardCount: 3 };
@@ -45,21 +45,23 @@ describe('beatAt: an early close', () => {
   });
 });
 
-describe('beatAt: the last round', () => {
+describe('beatAt: the last round has no leaderboard (ADR-0034)', () => {
   const last = { ...open, roundNo: 10, closedAt: 23_000 };
   it.each([
-    [33_000, 'podium', 39_000],
-    [38_999, 'podium', 39_000],
-    [39_000, 'awards', 43_500],
-    [43_499, 'awards', 43_500],
-    [43_500, 'results', null],
+    [23_000, 'reveal', 28_000],
+    [27_999, 'reveal', 28_000],
+    [28_000, 'podium', 34_000],
+    [33_999, 'podium', 34_000],
+    [34_000, 'awards', 38_500],
+    [38_499, 'awards', 38_500],
+    [38_500, 'results', null],
     [999_999, 'results', null],
   ] as const)('at %i: %s until %s', (now, name, endsAt) => {
     expect(beat(last, now)).toEqual({ beat: name, endsAt });
   });
 
   it('skips the awards when there are none', () => {
-    expect(beat(last, 39_000, { questionCount: 10, awardCount: 0 })).toEqual({
+    expect(beat(last, 34_000, { questionCount: 10, awardCount: 0 })).toEqual({
       beat: 'results',
       endsAt: null,
     });
@@ -85,8 +87,12 @@ describe('estimateMinutes', () => {
 
   it.each([
     [5, 10_000, 2],
-    [20, 30_000, 15],
+    [20, 30_000, 14],
   ])('%i questions at %i ms ≈ %i minutes', (questionCount, timeLimitMs, minutes) => {
     expect(estimateMinutes(pacing, { questionCount, timeLimitMs })).toBe(minutes);
+  });
+
+  it('is shorter at the classic@v2 quick pace: 10 questions at 20 s ≈ 5 minutes', () => {
+    expect(estimateMinutes(classicV2.pacing, { questionCount: 10, timeLimitMs: 20_000 })).toBe(5);
   });
 });

@@ -22,6 +22,11 @@ export const Pacing = z.object({
   podiumMs: positiveInt,
   awardMs: positiveInt,
   closeFallbackMs: positiveInt,
+  /**
+   * How long a reveal or standings must show before the host's Next can move on (ADR-0034).
+   * Absent in `classic@v1`, which has no Next.
+   */
+  nextMinMs: positiveInt.optional(),
 });
 export type Pacing = z.infer<typeof Pacing>;
 
@@ -42,7 +47,10 @@ export const Ruleset = RulesetRef.extend({
     streakStep: nonNegativeInt,
     streakCap: nonNegativeInt,
   }),
+  /** The default pace: what new games use unless the host picks another. */
   pacing: Pacing,
+  /** The paces a host may pick (ADR-0034); `quick` equals `pacing`. Absent in `classic@v1`. */
+  paces: z.object({ quick: Pacing, relaxed: Pacing }).optional(),
   awards: z.object({
     speedDemonMinCorrect: positiveInt,
     comebackMinGain: positiveInt,

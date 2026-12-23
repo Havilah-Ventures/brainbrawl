@@ -8,6 +8,10 @@ import { CategoryId } from './question.ts';
 export const GameDifficulty = z.enum(['easy', 'mixed', 'hard']);
 export type GameDifficulty = z.infer<typeof GameDifficulty>;
 
+/** How long the screens between questions stay (ADR-0034). */
+export const GamePace = z.enum(['quick', 'relaxed']);
+export type GamePace = z.infer<typeof GamePace>;
+
 export const GameSettings = z.strictObject({
   categories: z
     .array(CategoryId)
@@ -17,6 +21,8 @@ export const GameSettings = z.strictObject({
   questionCount: z.int().positive(),
   timeLimitMs: z.int().positive(),
   familyFriendly: z.boolean(),
+  /** Absent in rooms made before `classic@v2`: those play at the ruleset's default pace. */
+  pace: GamePace.optional(),
 });
 export type GameSettings = z.infer<typeof GameSettings>;
 

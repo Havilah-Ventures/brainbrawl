@@ -10,7 +10,7 @@ import { formatPoints } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { play } from '@/lib/sound';
 import styles from './game.module.css';
-import { SLOTS, answerLabel, secondsUntil } from './parts';
+import { NextButton, SLOTS, answerLabel, secondsUntil, type NextControl } from './parts';
 import { LeaveButton } from './question-screen';
 
 interface RevealScreenProps {
@@ -26,6 +26,10 @@ interface RevealScreenProps {
   endsAt: number;
   now: number;
   solo?: SoloReveal;
+  /** The last question: the podium follows, not the standings (ADR-0034). */
+  last?: boolean;
+  /** For the host only, when there is a next question. */
+  next?: NextControl;
 }
 
 /**
@@ -40,11 +44,13 @@ export interface SoloReveal {
   /** The whole reveal, in ms, for the countdown bar. */
   spanMs: number;
   onLeave: () => void;
+  next?: NextControl;
 }
 
 /** Screen 9: how you did, the right answer and why, and how the room did. */
 export function RevealScreen(props: RevealScreenProps) {
-  const { result, question, meId, myChoice, missed, streakBefore, endsAt, now, solo } = props;
+  const { result, question, meId, myChoice, missed, streakBefore, endsAt, now, solo, last, next } =
+    props;
   const mine = result.players.find((p) => p.playerId === meId);
   const correct = mine?.correct ?? false;
   const title = correct ? t('reveal.correct') : missed ? t('reveal.missed') : t('reveal.wrong');
@@ -174,8 +180,9 @@ export function RevealScreen(props: RevealScreenProps) {
         <div className={`${styles.footer} mt-auto`}>
           <span>{t('reveal.gotIt', { count: result.gotIt, total: answeredTotal })}</span>
           <span className={styles.footerEnd}>
-            {t('reveal.next', { seconds: secondsUntil(endsAt, now) })}
+            {t(last ? 'reveal.finale' : 'reveal.next', { seconds: secondsUntil(endsAt, now) })}
           </span>
+          {next ? <NextButton next={next} /> : null}
         </div>
       )}
     </div>
@@ -225,6 +232,7 @@ function SoloFooter({
         <p className="sr-only" role="status">
           {announcement}
         </p>
+        {solo.next ? <NextButton next={solo.next} solo /> : null}
       </div>
     </>
   );

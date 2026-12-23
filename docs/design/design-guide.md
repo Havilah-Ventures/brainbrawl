@@ -29,6 +29,8 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 14. [Open decisions](#14-open-decisions)
 15. [Working with the tokens](#15-working-with-the-tokens)
 16. [The Daily (Phase B)](#16-the-daily-phase-b)
+17. [Solo (Phase B)](#17-solo-phase-b)
+18. [Pace, Next and the ending (ADR-0034)](#18-pace-next-and-the-ending-adr-0034)
 
 ---
 
@@ -760,3 +762,37 @@ Home (S1) ─► Quick game ───────────────► Q1 
 ### Copy keys
 
 `solo.card.kicker` "Just you" · `solo.card.title` "Play solo" · `solo.card.blurb` "10 questions from every topic, any time." · `solo.card.usual` "Your usual: {n} questions · {topics}" · `solo.card.best` "Your best: {points}" · `solo.quick` "Quick game" · `solo.choose` "Choose topics and length" · `solo.setup.title` "Your solo game" · `solo.setup.start` "Start" · `solo.top` "Solo · Q {n}/{total}" · `solo.world.title` "How the world answered" · `solo.world.first` "You're one of the first to answer this." · `solo.next` "Question {n} in {s} s" · `solo.leave` "Leave the game" · `solo.leave.title` "Leave this game?" · `solo.leave.body` "Your score so far won't count." · `solo.leave.stay` "Keep playing" · `solo.leave.go` "Leave" · `solo.result.title` "Solo · {n} questions" · `solo.result.sub` "{right} of {n} right · best streak {s}" · `solo.result.newBest` "New best! Was {points}" · `solo.result.best` "Your best: {points}" · `solo.again` "Play again" · `solo.friends` "Play with friends" · `solo.answers` "Your answers" · `solo.daily` "Play today's Daily" · `solo.keepPlaying` "Keep playing solo" · `feedback.againSolo` "Would you play solo again?" · added in the build: `solo.card.allTopics` "every topic" · `solo.card.topics` "{n} topics" · `solo.starting` "Getting your questions" · `solo.nextAnnounce` "Next question in {s} seconds" · `solo.last` "Your result in {s} s" (after the last question) · `solo.result.score` "Your score: {points}" · `solo.answer.right` "Right" · `solo.answer.notThisTime` "Not this time" · `solo.you` "You"
+
+---
+
+## 18. Pace, Next and the ending (ADR-0034)
+
+`classic@v2` keeps every point of `classic@v1` and changes the beats between questions.
+
+### Pace (Host setup, §13, 4)
+
+- A segmented control under *Time per question*: **Pace between questions**, *Quick* (default) or *Relaxed*.
+
+  | Pace | Intro | Reveal | Standings | Fixed time a question |
+  |---|---|---|---|---|
+  | Quick | 1.5 s | 3.5 s | 2 s | 7 s |
+  | Relaxed | 3 s | 5 s | 5 s | 13 s |
+
+- The "About {min} minutes" estimate follows the pace.
+- Solo's *Choose* (§17, S2) uses the same screen, so solo gets the same choice; *Quick game* plays at Quick.
+
+### Next
+
+- **Who:** the host, on the reveal and the standings, for every question but the last. In solo, the player, on the reveal.
+- **Where:** in the footer, after the countdown text: a ghost button "Next" with an arrow (`game.next`). Its accessible name says what it does: "Next: move everyone on now" (`game.next.label`); in solo, "Next question now" (`game.next.solo`).
+- **What it does:** from the reveal, the standings show now, for their full time; from the standings, the next intro starts now. In solo, the next intro starts now. Every phone moves at the same moment: the server moves the next round's times and the room follows.
+- **When:** once the screen has shown for 1 second. An earlier tap does nothing, with no message. The button never shows to players who aren't the host.
+
+### The ending
+
+- The last question's reveal is followed straight by the podium: no standings, so nothing spoils the winner. Its footer reads "The podium in {seconds}…" (`reveal.finale`).
+- The podium then reveals third, second and the crown, as in ADR-0028; the awards and the final results follow.
+
+### Copy keys
+
+`setup.host.pace` "Pace between questions" · `setup.host.pace.quick` "Quick" · `setup.host.pace.relaxed` "Relaxed" · `game.next` "Next" · `game.next.label` "Next: move everyone on now" · `game.next.solo` "Next question now" · `reveal.finale` "The podium in {seconds}…". `board.last` stays for games already playing when this ships.

@@ -41,7 +41,7 @@ Rules today:
 - 2–30 players, a room code plus QR, late joiners enter at the next question;
 - 11 categories; Easy, Mixed or Hard; 5, 10, 15 or 20 questions; 10, 15, 20 or 30 seconds; the family-friendly filter;
 - sound styles: classic, arcade, soft;
-- `classic@v1` points: 1,000 for correct, up to 500 for speed, up to 500 for a streak; points are never lost;
+- `classic@v2` (ADR-0034): `classic@v1`'s points (1,000 for correct, up to 500 for speed, up to 500 for a streak; never lost), a Quick or Relaxed pace, a host Next button, and no standings after the last question;
 - the reveal fires as soon as everyone has answered, with a points breakdown and an explanation;
 - awards: Brainiac, Speed Demon, Comeback King, Unlucky Genius; a rematch vote at the end.
 
@@ -101,7 +101,7 @@ Accepted ADRs are binding. If a task conflicts with one, stop and say so. To cha
 - **Server-authoritative play.** The browser never decides timing, correctness or score. The database clock is the only clock (ADR-0004).
 - **One owner per concern.** Rules (scoring, streaks, transitions, awards) live only in `packages/game-engine`. Postgres stores state, accepts answers and enforces locking and uniqueness, but never computes scores. Realtime messages are hints; clients rebuild from authoritative snapshots.
 - **The engine is pure.** No I/O, no framework imports, no `Date.now()` or `Math.random()`; time and seeds are passed in. Depends only on `packages/contracts`.
-- **Scoring follows the `classic@v1` ruleset** in ADR-0005. Published rulesets are never edited; changes get a new version.
+- **Scoring follows the `classic@v1` points** in ADR-0005, played as `classic@v2` (ADR-0034). Published rulesets are never edited; changes get a new version.
 - **Answer keys never reach the client** before a round closes. Clients cannot read `questions` directly.
 - **Security:** RLS on every table. Zod validation on every server input. Service-role keys and API secrets stay server-side and are never committed. `security definer` functions set an explicit `search_path`.
 - **No AI calls during gameplay.** OpenAI is used only in the offline question pipeline, and human approval is mandatory (ADR-0007).

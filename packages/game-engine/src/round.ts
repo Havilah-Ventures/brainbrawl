@@ -1,4 +1,4 @@
-import type { Award, Moment, Ruleset } from '@quizcrown/contracts';
+import type { Award, Moment, Pacing, Ruleset } from '@quizcrown/contracts';
 import { computeAwards } from './awards';
 import { pickMoment } from './moments';
 import type { PlayerState } from './player-state';
@@ -64,8 +64,11 @@ export function closeRound(input: {
    * connected). Defaults to everyone in the round. Used only for "Everyone got it!".
    */
   eligible?: readonly string[];
+  /** The game's pace, stored when it started (ADR-0034). Defaults to the ruleset's. */
+  pacing?: Readonly<Pacing>;
 }): RoundOutcome {
   const { ruleset, questionCount, round, players, answers } = input;
+  const pacing = input.pacing ?? ruleset.pacing;
   validate(input);
 
   const inRound = (p: PlayerState) => p.firstRoundNo <= round.roundNo;
@@ -128,8 +131,8 @@ export function closeRound(input: {
     schedule: last
       ? null
       : {
-          introDelayMs: ruleset.pacing.revealMs + ruleset.pacing.boardMs,
-          introMs: ruleset.pacing.introMs,
+          introDelayMs: pacing.revealMs + pacing.boardMs,
+          introMs: pacing.introMs,
           timeLimitMs: round.timeLimitMs,
         },
   };

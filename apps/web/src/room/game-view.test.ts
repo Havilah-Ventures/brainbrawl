@@ -132,7 +132,7 @@ describe('stageAt', () => {
     expect(stageAt(s, 41_000)).toMatchObject({ kind: 'round', beat: 'intro' });
   });
 
-  it('ends on the final standings after the last leaderboard', () => {
+  it('goes from the last reveal straight to the podium: no standings to spoil it (ADR-0034)', () => {
     const s = snapshot(
       {
         round: round(R2, 2, 40_000, 60_000),
@@ -143,10 +143,9 @@ describe('stageAt', () => {
       'results',
     );
     expect(stageAt(s, 61_000)).toMatchObject({ kind: 'result', beat: 'reveal', nextNo: null });
-    expect(stageAt(s, 66_000)).toMatchObject({ kind: 'result', beat: 'board' });
-    // No awards: the podium (6 s), then the results, which stay.
-    expect(stageAt(s, 71_000)).toEqual({ kind: 'finale', beat: 'podium', endsAt: 76_000 });
-    expect(stageAt(s, 77_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
+    // No awards: the podium (6 s) right after the reveal, then the results, which stay.
+    expect(stageAt(s, 65_000)).toEqual({ kind: 'finale', beat: 'podium', endsAt: 71_000 });
+    expect(stageAt(s, 72_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
   });
 
   it('shows one award beat per award between the podium and the results', () => {
@@ -173,9 +172,9 @@ describe('stageAt', () => {
         },
       },
     };
-    // Board ends at 70 s, podium at 76 s, two awards at 1.5 s each until 79 s.
-    expect(stageAt(s, 77_000)).toEqual({ kind: 'finale', beat: 'awards', endsAt: 79_000 });
-    expect(stageAt(s, 79_500)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
+    // Reveal ends at 65 s, podium at 71 s, two awards at 1.5 s each until 74 s.
+    expect(stageAt(s, 72_000)).toEqual({ kind: 'finale', beat: 'awards', endsAt: 74_000 });
+    expect(stageAt(s, 74_500)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
   });
 
   it('shows the results to a room member who sat this game out', () => {

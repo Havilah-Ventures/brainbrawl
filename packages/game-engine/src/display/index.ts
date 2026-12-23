@@ -27,7 +27,8 @@ export interface RoundTimes {
 /**
  * Which screen a phone shows at `now` (database time, estimated), and when that beat ends
  * (docs/tech/05#timeline). `next` means this round is done: render the next round's beats.
- * After the last round come the podium, the awards and the final results, which stay.
+ * After the last round come the podium, the awards and the final results, which stay; the last
+ * round has no leaderboard, so nothing spoils the podium (ADR-0034).
  */
 export function beatAt(
   pacing: Pacing,
@@ -42,12 +43,9 @@ export function beatAt(
     return { beat: 'timesUp', endsAt: null };
   }
 
-  const steps: [Beat, number][] = [
-    ['reveal', pacing.revealMs],
-    ['board', pacing.boardMs],
-  ];
+  const steps: [Beat, number][] = [['reveal', pacing.revealMs]];
   if (round.roundNo < game.questionCount) {
-    steps.push(['next', Number.POSITIVE_INFINITY]);
+    steps.push(['board', pacing.boardMs], ['next', Number.POSITIVE_INFINITY]);
   } else {
     steps.push(['podium', pacing.podiumMs]);
     if (game.awardCount > 0) steps.push(['awards', pacing.awardMs * game.awardCount]);
@@ -75,6 +73,6 @@ export function estimateMinutes(
   settings: { questionCount: number; timeLimitMs: number },
 ): number {
   const perRound = pacing.introMs + settings.timeLimitMs + pacing.revealMs + pacing.boardMs;
-  const finale = pacing.podiumMs + pacing.awardMs * 4;
+  const finale = pacing.podiumMs + pacing.awardMs * 4 - pacing.boardMs; // no last leaderboard
   return Math.max(1, Math.round((settings.questionCount * perRound + finale) / 60_000));
 }

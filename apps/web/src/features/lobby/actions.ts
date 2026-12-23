@@ -1,6 +1,6 @@
 'use server';
 
-import { closeRound, startGame, submitAnswer } from '@/server/commands/game';
+import { advanceRound, closeRound, startGame, submitAnswer } from '@/server/commands/game';
 import {
   checkHost,
   leaveRoom,
@@ -40,6 +40,10 @@ export async function submitAnswerAction(input: unknown) {
 
 export async function closeRoundAction(input: unknown) {
   return runCommand(closeRound, input);
+}
+
+export async function advanceRoundAction(input: unknown) {
+  return runCommand(advanceRound, input);
 }
 
 export async function voteRematchAction(input: unknown) {
