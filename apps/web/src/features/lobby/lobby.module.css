@@ -1,9 +1,11 @@
 /* Lobby (design guide §13.5), ported from docs/design/mockups/flow-host.html. */
 
 .codeCard {
+  /* Sizes follow the card, so the code and the QR fit side by side down to 320 px (ADR-0034). */
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
   align-items: center;
   padding: 16px;
   border-radius: var(--qc-radius-xl);
@@ -22,7 +24,8 @@
 }
 .codeValue {
   font: var(--qc-typography-displayXl);
-  font-size: 34px;
+  font-size: clamp(24px, 10.5cqi, 34px);
+  white-space: nowrap;
   letter-spacing: 0.1em;
   background: linear-gradient(180deg, #fff, var(--qc-color-cyan-300));
   background-clip: text;
@@ -34,17 +37,89 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.qrButton {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--qc-radius-md);
+  background: none;
+  cursor: zoom-in;
+}
+.qrButton:focus-visible {
+  outline: 3px solid var(--qc-semantic-border-focus);
+  outline-offset: 3px;
+}
 .qr {
-  width: 132px;
-  height: 132px;
-  padding: 8px;
+  width: clamp(88px, 36cqi, 132px);
+  aspect-ratio: 1;
+  padding: 6px;
   border-radius: var(--qc-radius-md);
   background: #fff;
 }
-.qr svg {
+.qr svg,
+.qrBig svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Full screen: dark on white, as large as the screen allows. */
+.qrDialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 24px 16px;
+  border: 0;
+  background: #fff;
+  color: #060918;
+  cursor: zoom-out;
+}
+.qrDialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.qrDialog::backdrop {
+  background: #fff;
+}
+.qrScan {
+  font: var(--qc-typography-label);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.qrBig {
+  width: min(92vw, calc(100dvh - 220px));
+  aspect-ratio: 1;
+}
+.qrCode {
+  font: var(--qc-typography-displayXl);
+  font-size: clamp(32px, 10vw, 56px);
+  letter-spacing: 0.14em;
+}
+.qrClose {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid #060918;
+  border-radius: 999px;
+  background: #fff;
+  color: #060918;
+  font: var(--qc-typography-label);
+  cursor: pointer;
+}
+.qrClose:focus-visible {
+  outline: 3px solid #060918;
+  outline-offset: 3px;
+}
+.qrClose svg {
+  width: 20px;
+  height: 20px;
 }
 
 .summary {

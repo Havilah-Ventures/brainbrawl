@@ -2,7 +2,15 @@ import { encode } from 'uqr';
 import styles from './lobby.module.css';
 
 /** A scannable QR code, drawn as one SVG path (uqr, MIT). Dark on white for every camera. */
-export function QrCode({ value, label }: { value: string; label: string }) {
+export function QrCode({
+  value,
+  label,
+  className = styles.qr,
+}: {
+  value: string;
+  label: string;
+  className?: string | undefined;
+}) {
   const { data, size } = encode(value, { ecc: 'M', border: 1 });
   let path = '';
   data.forEach((row, y) => {
@@ -11,7 +19,7 @@ export function QrCode({ value, label }: { value: string; label: string }) {
     });
   });
   return (
-    <div className={styles.qr} role="img" aria-label={label}>
+    <div className={className} role="img" aria-label={label}>
       <svg
         viewBox={`0 0 ${String(size)} ${String(size)}`}
         shapeRendering="crispEdges"

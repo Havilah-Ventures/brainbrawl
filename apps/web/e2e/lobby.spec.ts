@@ -12,7 +12,7 @@ test('a host and two players gather; the host removes one, the other leaves', as
   const host = await phone(browser);
   const code = await createRoom(host, 'Ada');
   await expect(host.getByRole('heading', { name: "You're hosting, Ada" })).toBeVisible();
-  await expect(host.getByRole('img', { name: `QR code to join room ${code}` })).toBeVisible();
+  await expect(host.getByRole('button', { name: 'Show the QR code full screen' })).toBeVisible();
   await expect(host.getByRole('button', { name: 'Need 2 players' })).toBeVisible();
 
   // Sound is on until the player turns it off, and the phone remembers.

@@ -1,6 +1,7 @@
 'use client';
 
-import { Copy, Share2 } from 'lucide-react';
+import { Copy, Share2, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
 import { clientEnv } from '@/env';
@@ -18,6 +19,7 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
   // Always the permanent address, even when the host opened one of Vercel's per-deploy ones,
   // which friends can't open. Each way of passing it on is marked, to count new players per share.
   const origin = clientEnv().NEXT_PUBLIC_SITE_URL ?? window.location.origin;
+  const [big, setBig] = useState(false);
 
   async function copy(text: string, notice: string) {
     try {
@@ -65,7 +67,68 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
           </Button>
         </div>
       </div>
-      <QrCode value={inviteLink(origin, code, 'qr')} label={t('lobby.qr', { code })} />
+      {/* Tap for full screen: to hold up across a table or pass round (ADR-0034). */}
+      <button
+        type="button"
+        className={styles.qrButton}
+        aria-label={t('lobby.qr.open')}
+        onClick={() => {
+          setBig(true);
+        }}
+      >
+        <QrCode value={inviteLink(origin, code, 'qr')} label={t('lobby.qr', { code })} />
+      </button>
+      <QrFullScreen
+        open={big}
+        code={code}
+        value={inviteLink(origin, code, 'qr')}
+        onClose={() => {
+          setBig(false);
+        }}
+      />
     </section>
+  );
+}
+
+/** The QR code as large as the screen allows, with the code under it. Any tap or Escape closes. */
+function QrFullScreen({
+  open,
+  code,
+  value,
+  onClose,
+}: {
+  open: boolean;
+  code: string;
+  value: string;
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  return (
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- Escape and the Close button cover keyboards; a tap anywhere is a shortcut
+    <dialog
+      ref={ref}
+      className={styles.qrDialog}
+      aria-label={t('lobby.qr', { code })}
+      onClose={onClose}
+      onClick={onClose}
+    >
+      <p className={styles.qrScan}>{t('lobby.qr.scan')}</p>
+      <QrCode value={value} label={t('lobby.qr', { code })} className={styles.qrBig} />
+      <p className={styles.qrCode} aria-label={code.replace(/(.)(?=.)/g, '$1 ')}>
+        {code}
+      </p>
+      {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the one control in the dialog */}
+      <button type="button" className={styles.qrClose} autoFocus onClick={onClose}>
+        <X aria-hidden="true" />
+        {t('lobby.qr.close')}
+      </button>
+    </dialog>
   );
 }

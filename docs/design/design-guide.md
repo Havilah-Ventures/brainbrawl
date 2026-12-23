@@ -30,7 +30,7 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 15. [Working with the tokens](#15-working-with-the-tokens)
 16. [The Daily (Phase B)](#16-the-daily-phase-b)
 17. [Solo (Phase B)](#17-solo-phase-b)
-18. [Pace, Next and the ending (ADR-0034)](#18-pace-next-and-the-ending-adr-0034)
+18. [Pace, Next, the ending and the QR code (ADR-0034)](#18-pace-next-the-ending-and-the-qr-code-adr-0034)
 
 ---
 
@@ -765,7 +765,7 @@ Home (S1) ─► Quick game ───────────────► Q1 
 
 ---
 
-## 18. Pace, Next and the ending (ADR-0034)
+## 18. Pace, Next, the ending and the QR code (ADR-0034)
 
 `classic@v2` keeps every point of `classic@v1` and changes the beats between questions.
 
@@ -793,6 +793,12 @@ Home (S1) ─► Quick game ───────────────► Q1 
 - The last question's reveal is followed straight by the podium: no standings, so nothing spoils the winner. Its footer reads "The podium in {seconds}…" (`reveal.finale`).
 - The podium then reveals third, second and the crown, as in ADR-0028; the awards and the final results follow.
 
+### The lobby QR code
+
+- The code card keeps the code and the QR side by side down to a 320 px screen: the code's size and the QR's (88–132 px) follow the card's width. The QR keeps a white surround for every camera.
+- **Tap the QR** to show it full screen: dark on white, as large as the screen allows, "Scan to join" above and the code below, *Close* under it. A tap anywhere or Escape closes it, and focus returns to the QR.
+- Host setup's category chips wrap long names instead of widening the page on a 320 px screen.
+
 ### Copy keys
 
-`setup.host.pace` "Pace between questions" · `setup.host.pace.quick` "Quick" · `setup.host.pace.relaxed` "Relaxed" · `game.next` "Next" · `game.next.label` "Next: move everyone on now" · `game.next.solo` "Next question now" · `reveal.finale` "The podium in {seconds}…". `board.last` stays for games already playing when this ships.
+`lobby.qr.open` "Show the QR code full screen" · `lobby.qr.scan` "Scan to join" · `lobby.qr.close` "Close" · `setup.host.pace` "Pace between questions" · `setup.host.pace.quick` "Quick" · `setup.host.pace.relaxed` "Relaxed" · `game.next` "Next" · `game.next.label` "Next: move everyone on now" · `game.next.solo` "Next question now" · `reveal.finale` "The podium in {seconds}…". `board.last` stays for games already playing when this ships.
