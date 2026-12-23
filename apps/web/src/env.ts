@@ -102,3 +102,11 @@ export function canonicalOrigin(): string | null {
 export function dailyEnabled(): boolean {
   return process.env.DAILY_ENABLED === 'on';
 }
+
+/** How the app is running, for the content security policy (ADR-0034). */
+export function runtimeMode(): { dev: boolean; preview: boolean } {
+  return {
+    dev: process.env.NODE_ENV === 'development',
+    preview: process.env.VERCEL_ENV === 'preview',
+  };
+}

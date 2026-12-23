@@ -88,6 +88,10 @@ export function HomeScreen({ daily = false }: { daily?: boolean }) {
             {t('home.privacy')}
           </Link>
           {' · '}
+          <Link className="text-text-secondary underline" href="/terms">
+            {t('home.terms')}
+          </Link>
+          {' · '}
           <Link className="text-text-secondary underline" href="/news?from=home">
             {t('home.news')}
           </Link>

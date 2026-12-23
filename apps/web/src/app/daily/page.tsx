@@ -30,6 +30,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   return {
     title: { absolute: title },
     description: t('daily.meta.description'),
+    // A challenge is for the friend it was sent to; /daily itself is in the sitemap (ADR-0034).
+    robots: { index: false, follow: true },
     openGraph: {
       title,
       description: t('daily.meta.description'),

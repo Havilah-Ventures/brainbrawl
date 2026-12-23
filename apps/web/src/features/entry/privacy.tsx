@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { ScreenHeader } from '@/components/ui/screen-header';
-import { t, type CopyKey } from '@/copy';
+import { tp, type PageKey } from '@/copy/server';
 import styles from './privacy.module.css';
 
 const SECTIONS: readonly {
-  title: CopyKey;
-  body: CopyKey;
-  link?: { href: string; label: CopyKey };
+  title: PageKey;
+  body: PageKey;
+  link?: { href: string; label: PageKey };
 }[] = [
   { title: 'privacy.keep.title', body: 'privacy.keep.body' },
   { title: 'privacy.feedback.title', body: 'privacy.feedback.body' },
@@ -34,22 +34,28 @@ const SECTIONS: readonly {
 export function Privacy() {
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <ScreenHeader title={t('privacy.title')} back="/" />
-      <p className={styles.intro}>{t('privacy.intro')}</p>
+      <ScreenHeader title={tp('privacy.title')} back="/" />
+      <p className={styles.intro}>{tp('privacy.intro')}</p>
       {SECTIONS.map(({ title, body, link }) => (
         <section key={title} className={styles.section}>
-          <h2>{t(title)}</h2>
-          <p>{t(body)}</p>
+          <h2>{tp(title)}</h2>
+          <p>{tp(body)}</p>
           {link ? (
             <p>
               <Link className="underline" href={link.href}>
-                {t(link.label)}
+                {tp(link.label)}
               </Link>
             </p>
           ) : null}
         </section>
       ))}
-      <p className={styles.updated}>{t('privacy.updated')}</p>
+      <p className={styles.updated}>
+        {tp('privacy.updated')}
+        {' · '}
+        <Link className="underline" href="/terms">
+          {tp('privacy.terms')}
+        </Link>
+      </p>
     </div>
   );
 }
