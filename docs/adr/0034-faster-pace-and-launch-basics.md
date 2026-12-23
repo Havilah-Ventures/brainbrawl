@@ -1,6 +1,6 @@
 # ADR-0034: A faster pace, a spoiler-free ending, and launch basics
 
-- Status: Accepted
+- Status: Accepted; the Daily category rule applies to classic mixes only ([ADR-0041](0041-one-category-rule-for-mixes.md))
 - Date: 2026-12-22
 - Adds to: [ADR-0005](0005-scoring-ruleset.md), with a new ruleset version `classic@v2` (`classic@v1` is never edited), and to [ADR-0024](0024-daily-challenge.md), with a per-category limit on the Daily.
 - Builds on: [ADR-0028](0028-game-show-polish-and-sharing.md), where the winner is revealed last.

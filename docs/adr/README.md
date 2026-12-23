@@ -39,13 +39,14 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0031](0031-solo-play.md) | Solo play beside the Daily | Accepted |
 | [0032](0032-build-complete-then-prove.md) | Build the complete game, prove it with testers, then move | Accepted |
 | [0033](0033-crews-and-the-traveling-crown.md) | Crews and the traveling crown | Accepted |
-| [0034](0034-faster-pace-and-launch-basics.md) | A faster pace, a spoiler-free ending, and launch basics | Accepted |
+| [0034](0034-faster-pace-and-launch-basics.md) | A faster pace, a spoiler-free ending, and launch basics | Accepted; the Daily category rule narrowed to mixes by 0041 |
 | [0035](0035-tv-mode.md) | TV and big-screen mode | Accepted |
 | [0036](0036-host-sign-in-and-moving-phones.md) | Sign-in for hosts who want it, and a code to move to a new phone | Accepted |
 | [0037](0037-rounds-teams-and-reactions.md) | New rounds, team play, reactions and more awards | Accepted |
 | [0038](0038-host-made-quizzes.md) | Host-made quizzes | Accepted |
 | [0039](0039-host-pass.md) | The host pass, built now and switched on later | Accepted |
 | [0040](0040-moving-to-aws.md) | Moving the backend to AWS, when and how | Accepted as a plan; the move is confirmed by a later ADR |
+| [0041](0041-one-category-rule-for-mixes.md) | One question per category applies to classic mixes, not themed Dailies | Accepted |
 
 ## Template
 

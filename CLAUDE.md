@@ -62,7 +62,7 @@ Rules today:
 **Build the complete game, then prove it (ADR-0032).** Phases A and B are live: the party game, the Daily with world answer stats, share and challenge links, question reports and solo play (1,371 live questions).
 
 Now, in order, each feature behind its own switch, on quizcrown.vercel.app:
-1. **Basics (ADR-0034):** `classic@v2` pace with a host Next button, a spoiler-free ending, a QR code that fits every phone, one Daily question per category, terms, sitemap and security headers.
+1. **Basics (ADR-0034):** `classic@v2` pace with a host Next button, a spoiler-free ending, a QR code that fits every phone, one question per category in Daily mixes (ADR-0041), terms, sitemap and security headers.
 2. **Sign-in (ADR-0036):** Google sign-in for crew owners, quiz makers and the pass; a move code to a new phone for anyone.
 3. **Crews and the traveling crown (ADR-0033).**
 4. **TV mode (ADR-0035).**

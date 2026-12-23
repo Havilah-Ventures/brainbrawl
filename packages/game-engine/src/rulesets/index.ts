@@ -2,8 +2,9 @@ import type { DailyRuleset, Ruleset, RulesetRef } from '@quizcrown/contracts';
 import { classicV1 } from './classic-v1';
 import { classicV2 } from './classic-v2';
 import { dailyV1 } from './daily-v1';
+import { dailyV2 } from './daily-v2';
 
-export { classicV1, classicV2, dailyV1 };
+export { classicV1, classicV2, dailyV1, dailyV2 };
 
 const published: readonly Readonly<Ruleset>[] = [classicV1, classicV2];
 
@@ -14,7 +15,7 @@ export function getRuleset(ref: RulesetRef): Readonly<Ruleset> {
   return found;
 }
 
-const publishedDaily: readonly Readonly<DailyRuleset>[] = [dailyV1];
+const publishedDaily: readonly Readonly<DailyRuleset>[] = [dailyV1, dailyV2];
 
 /** Looks up a published Daily ruleset by version. Throws for an unknown one. */
 export function getDailyRuleset(version: number): Readonly<DailyRuleset> {

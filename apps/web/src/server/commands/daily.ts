@@ -19,7 +19,7 @@ import {
   addDays,
   canCatchUp,
   dailyNumber,
-  dailyV1,
+  dailyV2,
   dateSeed,
   getRuleset,
   isTimeZone,
@@ -49,7 +49,8 @@ import { badInput, badReply, dbFailure, fail, ok, type CommandContext } from './
 // order and the one attempt; the engine decides the day, the points, the streak and the result
 // rules. The phone never sees an answer before its own is locked.
 
-const RULES = dailyV1;
+/** Every Daily plays by these; new classic mixes record their version (ADR-0041). */
+const RULES = dailyV2;
 const SCORING = getRuleset(RULES.scoring);
 
 // ── Database replies ─────────────────────────────────────────────────────────
@@ -353,6 +354,7 @@ async function scheduleMix(ctx: CommandContext, date: string): Promise<boolean> 
   const stored = await ctx.db.rpc('daily_schedule_mix', {
     p_date: date,
     p_rounds: rounds as unknown as Json,
+    p_ruleset_version: RULES.version,
   });
   return !stored.error;
 }
