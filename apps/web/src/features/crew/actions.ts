@@ -4,6 +4,7 @@ import {
   createCrew,
   deleteCrew,
   joinCrew,
+  joinFromRoom,
   leaveCrew,
   makeRejoinLink,
   previewCrew,
@@ -54,4 +55,7 @@ export async function makeRejoinLinkAction(input: unknown) {
 }
 export async function redeemRejoinAction(input: unknown) {
   return runCommand(redeemRejoin, input);
+}
+export async function joinFromRoomAction(input: unknown) {
+  return runCommand(joinFromRoom, input);
 }

@@ -32,7 +32,11 @@ export default async function CrewPage({ params, searchParams }: PageProps) {
   // Any crown match that ended unsettled settles now, so the crown shown is current.
   if (userId) await settlePendingCrowns(db);
   const crew = userId ? await loadCrew(db, userId, id) : null;
-  if (!crew) notFound();
+  if (!crew || !userId) notFound();
+  // The crown seen up for grabs (ADR-0025, design guide §20 analytics): C5 here, C1 on Home.
+  if (crew.crown.kind === 'upForGrabs') {
+    await db.rpc('crew_track', { p_user_id: userId, p_type: 'crown_up_for_grabs_seen' });
+  }
   return (
     <PageShell>
       <CrewHomeScreen

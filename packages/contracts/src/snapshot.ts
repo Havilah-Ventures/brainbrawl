@@ -110,6 +110,15 @@ export const RoomSnapshot = z.strictObject({
         counts: z.boolean(),
       })
       .optional(),
+    /** Keep this group? (design guide §20, C3): there only once the host made a crew from it. */
+    crew: z
+      .strictObject({
+        crewName: z.string(),
+        ownerName: z.string().nullable(),
+        /** This phone already has a seat in the crew. */
+        joined: z.boolean(),
+      })
+      .optional(),
   }),
   me: z
     .strictObject({

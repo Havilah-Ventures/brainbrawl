@@ -39,6 +39,7 @@ export const COMMAND_ERRORS = [
   'setup.crown.open',
   'setup.crown.daily',
   'crew.error.crownsOff',
+  'crown.error.noShare',
   'stale',
 ] as const;
 

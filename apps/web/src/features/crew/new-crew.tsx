@@ -4,7 +4,7 @@ import type { AvatarId } from '@quizcrown/contracts';
 import { CircleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import formStyles from '@/components/ui/form.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
@@ -20,10 +20,54 @@ import { createCrewAction } from './actions';
 import { aboutName, SeatFields } from './seat-fields';
 import styles from './crew.module.css';
 
+/** Keep this group? (C3): the room a crew is started from, and its code to go back to. */
+export interface FromRoom {
+  roomId: string;
+  code: string;
+}
+
+// Kept for the trip through sign-in, which comes back to /c/new without the address's room.
+const FROM_ROOM_KEY = 'qc.crewFromRoom';
+
+function keptRoom(): FromRoom | null {
+  try {
+    const raw = window.sessionStorage.getItem(FROM_ROOM_KEY);
+    const parsed: unknown = raw === null ? null : JSON.parse(raw);
+    if (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      'roomId' in parsed &&
+      'code' in parsed &&
+      typeof parsed.roomId === 'string' &&
+      typeof parsed.code === 'string'
+    ) {
+      return { roomId: parsed.roomId, code: parsed.code };
+    }
+  } catch {
+    // Storage can hold anything, or be off.
+  }
+  return null;
+}
+
+function keepRoom(room: FromRoom | null) {
+  try {
+    if (room) window.sessionStorage.setItem(FROM_ROOM_KEY, JSON.stringify(room));
+    else window.sessionStorage.removeItem(FROM_ROOM_KEY);
+  } catch {
+    // A convenience only.
+  }
+}
+
 const DEADLINES = [7, 14] as const;
 
 /** C2 · Start a crew (design guide §20): a name, the defence deadline and the owner's seat. */
-export function NewCrew({ displayName }: { displayName: string }) {
+export function NewCrew({
+  displayName,
+  fromRoom = null,
+}: {
+  displayName: string;
+  fromRoom?: FromRoom | null;
+}) {
   const router = useRouter();
   const nameId = useId();
   const [name, setName] = useState('');
@@ -36,6 +80,9 @@ export function NewCrew({ displayName }: { displayName: string }) {
   const [chosen, setChosen] = useState<AvatarId | null>(null);
   const nickname = typedName ?? (mounted ? (profile?.nickname ?? displayName) : displayName);
   const avatar = chosen ?? (mounted ? (profile?.avatar ?? fallbackAvatar) : null);
+  const [room] = useState(() =>
+    typeof window === 'undefined' ? fromRoom : (fromRoom ?? keptRoom()),
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ about: 'crew' | 'seat' | 'other'; text: string } | null>(
     null,
@@ -50,6 +97,7 @@ export function NewCrew({ displayName }: { displayName: string }) {
       deadlineDays: deadline,
       nickname,
       avatar: { kind: 'preset', presetId: avatar },
+      ...(room ? { roomId: room.roomId } : {}),
     });
     if (!result.ok) {
       setBusy(false);
@@ -58,7 +106,9 @@ export function NewCrew({ displayName }: { displayName: string }) {
       setError({ about, text: errorText(result.error) });
       return;
     }
-    router.push(`/c/${result.value.crewId}?invite=1`);
+    keepRoom(null);
+    // From a game's results: back to the room, where everyone is now offered to join (C3).
+    router.push(room ? `/r/${room.code}` : `/c/${result.value.crewId}?invite=1`);
   }
 
   const crewMessage = error?.about === 'crew' ? error.text : null;
@@ -143,7 +193,17 @@ export function NewCrew({ displayName }: { displayName: string }) {
 }
 
 /** C2 for someone who can't start a crew yet: sign in first, or ask an adult. */
-export function NewCrewBlocked({ reason }: { reason: 'signIn' | 'young' | 'unavailable' }) {
+export function NewCrewBlocked({
+  reason,
+  fromRoom = null,
+}: {
+  reason: 'signIn' | 'young' | 'unavailable';
+  fromRoom?: FromRoom | null;
+}) {
+  // Signing in leaves this page: keep the room for when it comes back.
+  useEffect(() => {
+    if (fromRoom) keepRoom(fromRoom);
+  }, [fromRoom]);
   return (
     <div className="flex flex-1 flex-col gap-4">
       <ScreenHeader title={tc('crew.new.title')} back="/account" />

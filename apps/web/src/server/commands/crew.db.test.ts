@@ -9,16 +9,18 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Database } from '../database.types';
 import { createAccount } from './account';
 import { createRoom } from './create-room';
-import { crownMoment } from './crown';
+import { answerSteal, crownMoment, loadSteal, shareSteal, stealPreview } from './crown';
 import { startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
 import type { CommandContext } from './context';
 import {
   canStartCrew,
   createCrew,
+  crewBanner,
   crewHistory,
   deleteCrew,
   joinCrew,
+  joinFromRoom,
   leaveCrew,
   listCrews,
   loadCrew,
@@ -453,5 +455,94 @@ describe('crown matches (ADR-0033, design guide §20 C7 to C9)', () => {
     ]);
     // Only the game's players see its moment.
     expect(await crownMoment(await player(), { gameId })).toEqual({ ok: false, error: 'stale' });
+
+    // Home's banner (C1): Ben's crew, Ben wearing the crown.
+    expect(await crewBanner(ben, null)).toMatchObject({
+      ok: true,
+      value: { sub: 'Sunday Quiz Club', avatar: 'hoot', crowned: true },
+    });
+    expect(await crewBanner(await player(), null)).toEqual({ ok: true, value: null });
+
+    // Share it (C9): without names, then with them. Only the game's players can.
+    expect(await shareSteal(await player(), { gameId, showNames: true })).toEqual({
+      ok: false,
+      error: 'stale',
+    });
+    const anon = await shareSteal(eve, { gameId, showNames: false });
+    const named = await shareSteal(ada, { gameId, showNames: true });
+    if (!anon.ok || !named.ok) throw new Error('No share');
+    const shown = await loadSteal(db, anon.value.token);
+    expect(shown).toMatchObject({ kind: 'claimed', winnerName: null, holderName: null });
+    expect(shown?.question.options).toHaveLength(4);
+    expect(shown?.question).not.toHaveProperty('correct_index');
+    expect(await loadSteal(db, named.value.token)).toMatchObject({ winnerName: 'Ben' });
+    expect(await stealPreview(db, named.value.token)).toEqual({ kind: 'claimed', winner: 'Ben' });
+    expect(await loadSteal(db, 'A'.repeat(32))).toBeNull();
+    expect(await loadSteal(db, 'not a token')).toBeNull();
+
+    // The reader answers with no session; the answer key comes only then.
+    const answered = await answerSteal(db, { token: anon.value.token, choice: 0 });
+    if (!answered.ok) throw new Error(answered.error);
+    expect(answered.value.right).toBe(answered.value.correctIndex === 0);
+    expect(answered.value.explanation.length).toBeGreaterThan(0);
+    expect(await answerSteal(db, { token: 'A'.repeat(32), choice: 0 })).toEqual({
+      ok: false,
+      error: 'stale',
+    });
+    // An expired share is old news.
+    await db
+      .from('crown_shares')
+      .update({ expires_at: new Date(Date.now() - 1000).toISOString() })
+      .eq('game_id', gameId)
+      .throwOnError();
+    expect(await loadSteal(db, anon.value.token)).toBeNull();
+  });
+});
+
+describe('Keep this group? (design guide §20, C3)', () => {
+  it("offers a quick game's players the crew its host started, and adds only who taps", async () => {
+    const ada = await owner();
+    const opened = await createRoom(ada, { settings, nickname: 'Ada', avatar: avatar('bolt') });
+    if (!opened.ok) throw new Error(opened.error);
+    const ben = await player();
+    await joinRoom(ben, { code: opened.value.code, nickname: 'Ben', avatar: avatar('hoot') });
+    const outsider = await player();
+
+    // Only the room's host can tie a crew to it.
+    const stranger = await owner();
+    expect(
+      await createCrew(stranger, {
+        name: 'Not yours',
+        deadlineDays: 7,
+        nickname: 'Sam',
+        avatar: avatar('pip'),
+        roomId: opened.value.roomId,
+      }),
+    ).toEqual({ ok: false, error: 'stale' });
+
+    const made = await createCrew(ada, {
+      name: 'Friday Club',
+      deadlineDays: 7,
+      nickname: 'Ada',
+      avatar: avatar('bolt'),
+      roomId: opened.value.roomId,
+    });
+    if (!made.ok) throw new Error(made.error);
+    expect(
+      await joinFromRoom(outsider, {
+        roomId: opened.value.roomId,
+        nickname: 'Out',
+        avatar: avatar('pip'),
+      }),
+    ).toEqual({ ok: false, error: 'crew.join.wrong' });
+    expect(
+      await joinFromRoom(ben, {
+        roomId: opened.value.roomId,
+        nickname: 'Ben',
+        avatar: avatar('hoot'),
+      }),
+    ).toEqual({ ok: true, value: { crewId: made.value.crewId } });
+    const home = await loadCrew(db, ben.userId, made.value.crewId);
+    expect(home?.members.map((m) => m.nickname).sort()).toEqual(['Ada', 'Ben']);
   });
 });

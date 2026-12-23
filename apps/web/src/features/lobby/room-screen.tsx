@@ -54,11 +54,13 @@ export function RoomScreen({
   code,
   options,
   daily = false,
+  crews = false,
 }: {
   code: string;
   options: SettingsOptions;
   /** The Daily is on: guests see it at the end (ADR-0028). */
   daily?: boolean;
+  crews?: boolean;
 }) {
   const router = useRouter();
   const { toasts, show, dismiss } = useToasts();
@@ -113,6 +115,7 @@ export function RoomScreen({
             showToast={show}
             options={options}
             daily={daily}
+            crews={crews}
             onLeft={leave}
           />
         </div>

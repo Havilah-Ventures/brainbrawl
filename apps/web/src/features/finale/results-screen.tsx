@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import type { CommandResult, GameSettings, RoomSnapshot } from '@quizcrown/contracts';
 import { Crown, Hand, LogOut, Settings2, Share2 } from 'lucide-react';
 import Link from 'next/link';
@@ -25,17 +26,31 @@ import { FeedbackCard } from './feedback-card';
 import styles from './finale.module.css';
 import { drawShareCard, shareCard } from './share-card-canvas';
 
+// Only crew members' and crown matches' results load it.
+const ResultsCrew = dynamic(() =>
+  import('@/features/crown/results-crew').then((m) => m.ResultsCrew),
+);
+
 interface ResultsScreenProps {
   snapshot: RoomSnapshot;
   options: SettingsOptions;
   /** The Daily is on: a guest's next step after their own room (design guide §16). */
   daily: boolean;
+  /** Crews are on (ADR-0033): a quick game offers to keep the group (design guide §20, C3). */
+  crews?: boolean;
   showToast: (text: string, tone?: 'info' | 'error') => void;
   onLeft: () => void;
 }
 
 /** Screen 13: your result, the final standings, and the rematch vote (the Phase 1 metric). */
-export function ResultsScreen({ snapshot, options, daily, showToast, onLeft }: ResultsScreenProps) {
+export function ResultsScreen({
+  snapshot,
+  options,
+  daily,
+  crews = false,
+  showToast,
+  onLeft,
+}: ResultsScreenProps) {
   const [busy, setBusy] = useState(false);
   const [voted, setVoted] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -232,6 +247,11 @@ export function ResultsScreen({ snapshot, options, daily, showToast, onLeft }: R
           <p className="text-text-secondary text-center text-sm">
             {t('final.rematch.waiting', { host: host.nickname })}
           </p>
+        ) : null}
+
+        {/* The crew's part, after Rematch (ADR-0028's order stays): C3 and C9. */}
+        {snapshot.room.crown || (crews && !snapshot.room.solo) ? (
+          <ResultsCrew snapshot={snapshot} showToast={showToast} />
         ) : null}
 
         {/* Every room recruits (ADR-0028): a guest can host their own game in two taps. */}

@@ -13,6 +13,7 @@ import { CrownCard } from './crown-card';
 import { CrewAvatar, CrownIcon } from './parts';
 import { Sheet } from './sheet';
 import { reignText } from './time';
+import { rememberCrews } from './crew-flag';
 import styles from './crew.module.css';
 
 // Loaded when first opened, so the crew home arrives light (design guide §20: under 35 KB).
@@ -43,6 +44,10 @@ export function CrewHomeScreen({
   useEffect(() => {
     if (inviteFirst) window.history.replaceState(null, '', window.location.pathname);
   }, [inviteFirst]);
+  // This phone is in a crew: Home shows its banner (C1).
+  useEffect(() => {
+    rememberCrews();
+  }, []);
 
   return (
     <div className="flex flex-1 flex-col gap-4">

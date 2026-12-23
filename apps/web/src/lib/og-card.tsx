@@ -121,3 +121,35 @@ export async function challengeCard(score: number, theme: string | null) {
     font,
   );
 }
+
+/**
+ * A shared steal (design guide §20, C10): the crown and what happened. A name only when the
+ * sharer ticked Show names; never an id, a question or anything else about the crew.
+ */
+export async function stealCard(kind: 'claimed' | 'stolen', winner: string | null) {
+  const { font, mark } = await assets();
+  const title =
+    kind === 'stolen'
+      ? winner
+        ? t('og.steal.title', { winner })
+        : t('og.steal.titleAnon')
+      : winner
+        ? t('og.steal.claim', { winner })
+        : t('og.steal.claimAnon');
+  return respond(
+    <div style={stage}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
+      <img src={mark} width={150} height={150} alt="" />
+      <div style={{ fontSize: 34, marginTop: 36, color: SOFT, letterSpacing: 6 }}>
+        {t('og.steal.kicker')}
+      </div>
+      <div
+        style={{ fontSize: 78, marginTop: 18, color: GOLD, textAlign: 'center', maxWidth: 1040 }}
+      >
+        {title}
+      </div>
+      <div style={{ fontSize: 40, marginTop: 30 }}>{t('og.steal.sub')}</div>
+    </div>,
+    font,
+  );
+}

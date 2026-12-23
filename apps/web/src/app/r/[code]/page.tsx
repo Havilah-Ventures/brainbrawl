@@ -1,7 +1,7 @@
 import { ROOM_CODE_LENGTH, normaliseRoomCodeInput } from '@quizcrown/contracts';
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/ui/page-shell';
-import { dailyEnabled } from '@/env';
+import { crewsEnabled, dailyEnabled } from '@/env';
 import { RoomScreen } from '@/features/lobby/room-screen';
 import { settingsOptions } from '@/server/ruleset';
 
@@ -17,6 +17,7 @@ export default async function RoomPage({ params }: { params: Promise<{ code: str
         code={normaliseRoomCodeInput(code).slice(0, ROOM_CODE_LENGTH)}
         options={settingsOptions()}
         daily={dailyEnabled()}
+        crews={crewsEnabled()}
       />
     </PageShell>
   );

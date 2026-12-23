@@ -1,6 +1,6 @@
 'use server';
 
-import { crownMoment } from '@/server/commands/crown';
+import { crownMoment, shareSteal } from '@/server/commands/crown';
 import { advanceRound, closeRound, startGame, submitAnswer } from '@/server/commands/game';
 import {
   checkHost,
@@ -58,4 +58,9 @@ export async function startSoloAction(input: unknown) {
 /** The crown moment of a finished crown match (ADR-0033, design guide §20 C9). */
 export async function crownMomentAction(input: unknown) {
   return runCommand(crownMoment, input);
+}
+
+/** Share the steal (ADR-0033, design guide §20 C9): a public link, names only if ticked. */
+export async function shareStealAction(input: unknown) {
+  return runCommand(shareSteal, input);
 }

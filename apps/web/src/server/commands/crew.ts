@@ -7,6 +7,7 @@ import {
   CrewCode,
   CrewInput,
   JoinCrewInput,
+  JoinFromRoomInput,
   MemberInput,
   normaliseCrewCodeInput,
   oldEnough,
@@ -18,7 +19,9 @@ import {
 } from '@quizcrown/contracts';
 import { viewCrown } from '@quizcrown/game-engine';
 import { z } from 'zod';
+import { tc } from '@/copy/crew';
 import { serverEnv } from '@/env';
+import { clockText } from '@/features/crew/time';
 import { log } from '../log';
 import { hashForDb, moveKeys } from '../move-crypto';
 import { checkCrewName } from '../nickname/filter';
@@ -122,6 +125,8 @@ export async function createCrew(
     p_nickname: nickname.nickname,
     p_nickname_key: nickname.key,
     p_avatar: input.data.avatar,
+    // Keep this group? (C3): the room's players are offered to join. Only its host may.
+    ...(input.data.roomId ? { p_room_id: input.data.roomId } : {}),
   });
   if (error) return dbFailure('crew_create', error);
   const reply = z.object({ crewId: z.uuid() }).safeParse(data);
@@ -196,6 +201,32 @@ export async function joinCrew(
   return reply.success ? ok({ crewId: reply.data.crewId }) : badReply('crew_join');
 }
 
+/**
+ * Join the crew made from a quick game's room (C3), from its results: under the name and avatar
+ * played with. Only the room's players can; nobody is added without tapping on their own phone.
+ */
+export async function joinFromRoom(
+  ctx: CommandContext,
+  raw: unknown,
+): Promise<CommandResult<{ crewId: string }>> {
+  const input = JoinFromRoomInput.safeParse(raw);
+  if (!input.success) return badInput('joinFromRoom');
+  const nickname = await checkName(ctx, input.data.nickname);
+  if (!nickname.ok) return nickname;
+  const { data, error } = await ctx.db.rpc('crew_join', {
+    p_user_id: ctx.userId,
+    // From the room: no code. The generated types can't say a SQL argument may be null.
+    p_code: null as unknown as string,
+    p_room_id: input.data.roomId,
+    p_nickname: nickname.nickname,
+    p_nickname_key: nickname.key,
+    p_avatar: input.data.avatar,
+  });
+  if (error) return dbFailure('crew_join', error);
+  const reply = z.object({ crewId: z.uuid() }).safeParse(data);
+  return reply.success ? ok({ crewId: reply.data.crewId }) : badReply('crew_join');
+}
+
 // ── Your crews (Your progress, C1) ────────────────────────────────────────────
 
 export interface CrewSummary {
@@ -217,6 +248,70 @@ const Listed = z.array(
 );
 
 /** The caller's crews, most urgent crown first. Empty for anyone in none. */
+/**
+ * C1 · Home, for crew members: the most urgent crew (crew_list orders them: up for grabs first,
+ * then the shortest clock), or null for a phone in no crew. Seeing the crown up for grabs is
+ * recorded (ADR-0025).
+ */
+export async function crewBanner(
+  ctx: CommandContext,
+  _raw: unknown,
+): Promise<CommandResult<CrewBanner | null>> {
+  const [first] = await listCrews(ctx.db, ctx.userId);
+  if (!first) return ok(null);
+  if (first.crown.kind === 'upForGrabs') {
+    await ctx.db.rpc('crew_track', { p_user_id: ctx.userId, p_type: 'crown_up_for_grabs_seen' });
+  }
+  return ok(bannerFor(first));
+}
+
+/**
+ * C1's words, written here so Home carries no crew copy (its budget is 15 KB): who holds the
+ * crown, and the clock in words, never a ring alone.
+ */
+export interface CrewBanner {
+  crewId: string;
+  title: string;
+  sub: string | null;
+  /** The holder's avatar, crowned while they hold it; none before the first crown. */
+  avatar: AvatarId | null;
+  crowned: boolean;
+}
+
+export function bannerFor(crew: CrewSummary): CrewBanner {
+  const { crown, name, crewId } = crew;
+  switch (crown.kind) {
+    case 'held':
+      return {
+        crewId,
+        avatar: crown.holder.avatar,
+        crowned: true,
+        ...(crown.holder.isMe
+          ? { title: tc('crew.banner.you', { time: clockText(crown.msLeft) }), sub: name }
+          : {
+              title: tc('crew.banner.holds', { holder: crown.holder.nickname }),
+              sub: tc('crew.banner.left', { time: clockText(crown.msLeft), crew: name }),
+            }),
+      };
+    case 'upForGrabs':
+      return {
+        crewId,
+        avatar: crown.holder.avatar,
+        crowned: false,
+        title: tc('crew.banner.grabs', { crew: name }),
+        sub: null,
+      };
+    case 'none':
+      return {
+        crewId,
+        avatar: null,
+        crowned: false,
+        title: tc('crew.banner.none', { crew: name }),
+        sub: null,
+      };
+  }
+}
+
 export async function listCrews(db: Db, userId: string): Promise<CrewSummary[]> {
   const { data, error } = await db.rpc('crew_list', { p_user_id: userId });
   if (error) {
