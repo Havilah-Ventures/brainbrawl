@@ -59,6 +59,150 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"crew_members": {
+                  Row: {
+                    "avatar": NonNullable<Json>,"crew_id": string,"crowns_won": number,"defences": number,"games_played": number,"id": string,"joined_at": string,"left_at": string | null,"longest_reign_ms": number,"nickname": string,"nickname_key": string,"status": string,"steals": number,"total_points": number,"user_id": string | null,"wins": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "avatar": NonNullable<Json>,"crew_id": string,"crowns_won"?: number,"defences"?: number,"games_played"?: number,"id"?: string,"joined_at"?: string,"left_at"?: string | null,"longest_reign_ms"?: number,"nickname": string,"nickname_key": string,"status"?: string,"steals"?: number,"total_points"?: number,"user_id"?: string | null,"wins"?: number
+                  }
+                  Update: {
+                    "avatar"?: NonNullable<Json>,"crew_id"?: string,"crowns_won"?: number,"defences"?: number,"games_played"?: number,"id"?: string,"joined_at"?: string,"left_at"?: string | null,"longest_reign_ms"?: number,"nickname"?: string,"nickname_key"?: string,"status"?: string,"steals"?: number,"total_points"?: number,"user_id"?: string | null,"wins"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "crew_members_crew_id_fkey"
+      columns: ["crew_id"]
+isOneToOne: false
+      referencedRelation: "crews"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"crew_rejoins": {
+                  Row: {
+                    "created_at": string,"expires_at": string,"id": string,"member_id": string,"token_hash": string,"used_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"expires_at": string,"id"?: string,"member_id": string,"token_hash": string,"used_at"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"expires_at"?: string,"id"?: string,"member_id"?: string,"token_hash"?: string,"used_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "crew_rejoins_member_id_fkey"
+      columns: ["member_id"]
+isOneToOne: false
+      referencedRelation: "crew_members"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"crews": {
+                  Row: {
+                    "created_at": string,"crowns_on": boolean,"deadline_days": number,"id": string,"invite_code": string,"last_game_at": string | null,"name": string,"owner_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"crowns_on"?: boolean,"deadline_days"?: number,"id"?: string,"invite_code": string,"last_game_at"?: string | null,"name": string,"owner_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"crowns_on"?: boolean,"deadline_days"?: number,"id"?: string,"invite_code"?: string,"last_game_at"?: string | null,"name"?: string,"owner_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"crown_history": {
+                  Row: {
+                    "crew_id": string,"defences": number,"ended_reign_ms": number | null,"game_id": string,"kind": string,"margin": number | null,"previous_id": string | null,"ruleset_version": number,"settled_at": string,"up_for_grabs": boolean,"void_reason": string | null,"winner_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "crew_id": string,"defences"?: number,"ended_reign_ms"?: number | null,"game_id": string,"kind": string,"margin"?: number | null,"previous_id"?: string | null,"ruleset_version": number,"settled_at"?: string,"up_for_grabs": boolean,"void_reason"?: string | null,"winner_id"?: string | null
+                  }
+                  Update: {
+                    "crew_id"?: string,"defences"?: number,"ended_reign_ms"?: number | null,"game_id"?: string,"kind"?: string,"margin"?: number | null,"previous_id"?: string | null,"ruleset_version"?: number,"settled_at"?: string,"up_for_grabs"?: boolean,"void_reason"?: string | null,"winner_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "crown_history_crew_id_fkey"
+      columns: ["crew_id"]
+isOneToOne: false
+      referencedRelation: "crews"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "crown_history_previous_id_fkey"
+      columns: ["previous_id"]
+isOneToOne: false
+      referencedRelation: "crew_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "crown_history_winner_id_fkey"
+      columns: ["winner_id"]
+isOneToOne: false
+      referencedRelation: "crew_members"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"crown_shares": {
+                  Row: {
+                    "created_at": string,"crew_id": string,"expires_at": string,"game_id": string,"holder_name": string | null,"id": string,"question_id": string,"token_hash": string,"winner_name": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"crew_id": string,"expires_at": string,"game_id": string,"holder_name"?: string | null,"id"?: string,"question_id": string,"token_hash": string,"winner_name"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"crew_id"?: string,"expires_at"?: string,"game_id"?: string,"holder_name"?: string | null,"id"?: string,"question_id"?: string,"token_hash"?: string,"winner_name"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "crown_shares_crew_id_fkey"
+      columns: ["crew_id"]
+isOneToOne: false
+      referencedRelation: "crews"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "crown_shares_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "crown_history"
+      referencedColumns: ["game_id"]
+    },{
+      foreignKeyName: "crown_shares_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"crowns": {
+                  Row: {
+                    "crew_id": string,"defences": number,"defend_by": string | null,"held_since": string | null,"holder_id": string | null,"reign_days": number | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "crew_id": string,"defences"?: number,"defend_by"?: string | null,"held_since"?: string | null,"holder_id"?: string | null,"reign_days"?: number | null,"version"?: number
+                  }
+                  Update: {
+                    "crew_id"?: string,"defences"?: number,"defend_by"?: string | null,"held_since"?: string | null,"holder_id"?: string | null,"reign_days"?: number | null,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "crowns_crew_id_fkey"
+      columns: ["crew_id"]
+isOneToOne: true
+      referencedRelation: "crews"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "crowns_holder_id_fkey"
+      columns: ["holder_id"]
+isOneToOne: false
+      referencedRelation: "crew_members"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"daily_answers": {
                   Row: {
                     "attempt_id": string,"choice": number | null,"ends_at": string,"opened_at": string,"outcome": string | null,"points": number | null,"position": number,"received_at": string | null,"speed_points": number | null,"streak": number | null,"streak_points": number | null,"t_ms": number | null
@@ -259,17 +403,23 @@ isOneToOne: false
                   ]
                 },"games": {
                   Row: {
-                    "answer_grace_ms": number,"awards": Json | null,"finished_at": string | null,"id": string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at": string,"status": string
+                    "answer_grace_ms": number,"awards": Json | null,"crew_id": string | null,"finished_at": string | null,"id": string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at": string,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "answer_grace_ms"?: number,"awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at"?: string,"status"?: string
+                    "answer_grace_ms"?: number,"awards"?: Json | null,"crew_id"?: string | null,"finished_at"?: string | null,"id"?: string,"pacing": NonNullable<Json>,"question_count": number,"room_id": string,"ruleset_id": string,"ruleset_version": number,"seed": number,"seq": number,"settings": NonNullable<Json>,"started_at"?: string,"status"?: string
                   }
                   Update: {
-                    "answer_grace_ms"?: number,"awards"?: Json | null,"finished_at"?: string | null,"id"?: string,"pacing"?: NonNullable<Json>,"question_count"?: number,"room_id"?: string,"ruleset_id"?: string,"ruleset_version"?: number,"seed"?: number,"seq"?: number,"settings"?: NonNullable<Json>,"started_at"?: string,"status"?: string
+                    "answer_grace_ms"?: number,"awards"?: Json | null,"crew_id"?: string | null,"finished_at"?: string | null,"id"?: string,"pacing"?: NonNullable<Json>,"question_count"?: number,"room_id"?: string,"ruleset_id"?: string,"ruleset_version"?: number,"seed"?: number,"seq"?: number,"settings"?: NonNullable<Json>,"started_at"?: string,"status"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "games_crew_id_fkey"
+      columns: ["crew_id"]
+isOneToOne: false
+      referencedRelation: "crews"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "games_room_id_fkey"
       columns: ["room_id"]
 isOneToOne: false
@@ -577,17 +727,23 @@ isOneToOne: false
                   ]
                 },"rooms": {
                   Row: {
-                    "closed_at": string | null,"code": string,"created_at": string,"created_by": string,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"solo": boolean,"state_version": number,"status": string
+                    "closed_at": string | null,"code": string,"created_at": string,"created_by": string,"crew_id": string | null,"crown_match": boolean,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"solo": boolean,"state_version": number,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
+                    "closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
                   }
                   Update: {
-                    "closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
+                    "closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "rooms_crew_id_fkey"
+      columns: ["crew_id"]
+isOneToOne: false
+      referencedRelation: "crews"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "rooms_current_game_fk"
       columns: ["current_game_id"]
 isOneToOne: false
@@ -655,7 +811,76 @@ isOneToOne: false
 { Args: { "p_answer_count": number,"p_latest_received_at": number,"p_outcome": Json,"p_round_id": string,"p_user_id": string }; Returns: Json
                            },
 "create_room":
-{ Args: { "p_avatar": Json,"p_nickname": string,"p_nickname_key": string,"p_settings": Json,"p_solo"?: boolean,"p_user_id": string }; Returns: Json
+{ Args: { "p_avatar": Json,"p_crew_id"?: string,"p_nickname": string,"p_nickname_key": string,"p_settings": Json,"p_solo"?: boolean,"p_user_id": string }; Returns: Json
+                           },
+"crew_create":
+{ Args: { "p_avatar": Json,"p_deadline_days": number,"p_name": string,"p_nickname": string,"p_nickname_key": string,"p_room_id"?: string,"p_user_id": string }; Returns: Json
+                           },
+"crew_delete":
+{ Args: { "p_crew_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"crew_history":
+{ Args: { "p_crew_id": string,"p_user_id": string }; Returns: Json
+                           },
+"crew_join":
+{ Args: { "p_avatar": Json,"p_code": string,"p_nickname": string,"p_nickname_key": string,"p_room_id": string,"p_user_id": string }; Returns: Json
+                           },
+"crew_leave":
+{ Args: { "p_crew_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"crew_list":
+{ Args: { "p_user_id": string }; Returns: Json
+                           },
+"crew_load":
+{ Args: { "p_crew_id": string,"p_user_id": string }; Returns: Json
+                           },
+"crew_member_remove":
+{ Args: { "p_crew_id": string,"p_member_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"crew_member_rename":
+{ Args: { "p_crew_id": string,"p_member_id": string,"p_nickname": string,"p_nickname_key": string,"p_user_id": string }; Returns: undefined
+                           },
+"crew_preview":
+{ Args: { "p_code": string,"p_user_id": string }; Returns: Json
+                           },
+"crew_rejoin_create":
+{ Args: { "p_crew_id": string,"p_member_id": string,"p_token_hash": string,"p_user_id": string }; Returns: string
+                           },
+"crew_rejoin_redeem":
+{ Args: { "p_token_hash": string,"p_user_id": string }; Returns: Json
+                           },
+"crew_rename":
+{ Args: { "p_crew_id": string,"p_name": string,"p_user_id": string }; Returns: undefined
+                           },
+"crew_reset_code":
+{ Args: { "p_crew_id": string,"p_user_id": string }; Returns: string
+                           },
+"crew_set_deadline":
+{ Args: { "p_crew_id": string,"p_days": number,"p_user_id": string }; Returns: undefined
+                           },
+"crew_track":
+{ Args: { "p_type": string,"p_user_id": string }; Returns: undefined
+                           },
+"crown_match_counts":
+{ Args: { "p_crew_id": string,"p_user_id": string }; Returns: Json
+                           },
+"crown_match_input":
+{ Args: { "p_game_id": string }; Returns: Json
+                           },
+"crown_moment":
+{ Args: { "p_game_id": string,"p_user_id": string }; Returns: Json
+                           },
+"crown_settle":
+{ Args: { "p_crown_version": number,"p_game_id": string,"p_result": Json,"p_ruleset_version": number }; Returns: string
+                           },
+"crown_share_create":
+{ Args: { "p_game_id": string,"p_show_names": boolean,"p_token_hash": string,"p_user_id": string }; Returns: string
+                           },
+"crown_share_load":
+{ Args: { "p_token_hash": string }; Returns: Json
+                           },
+"crown_unsettled":
+{ Args: { "p_limit": number }; Returns: string[]
                            },
 "daily_apply_answer":
 { Args: { "p_attempt_id": string,"p_position": number,"p_scored": Json,"p_user_id": string }; Returns: Json

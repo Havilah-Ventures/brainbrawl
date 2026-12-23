@@ -35,7 +35,10 @@ describe('move-code crypto (ADR-0036)', () => {
     expect(sealToken(keys, 'refresh-token-123')).not.toBe(sealed);
     const other = moveKeys('another-key-that-is-at-least-32-chars!');
     expect(openToken(other, sealed)).toBeNull();
-    const flipped = `${sealed.slice(0, -2)}${sealed.endsWith('A') ? 'B' : 'A'}${sealed.slice(-1)}`;
+    // Change one character in the middle, where every bit counts, to a different one.
+    const at = Math.floor(sealed.length / 2);
+    const flipped = `${sealed.slice(0, at)}${sealed[at] === 'A' ? 'B' : 'A'}${sealed.slice(at + 1)}`;
+    expect(flipped).not.toBe(sealed);
     expect(openToken(keys, flipped)).toBeNull();
     expect(openToken(keys, 'short')).toBeNull();
   });

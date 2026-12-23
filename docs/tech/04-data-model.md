@@ -623,6 +623,30 @@ Account events use mode `account` and carry no room, email, name or code.
 - A used or taken-back move goes after 24 hours; one never used, after 30 days. A guest with a move started in the last 30 days is kept.
 - An account goes after 24 months without being seen: sign-in, the account page, the Daily or a room.
 
+## Crews and the traveling crown
+
+Migration `20261227090000_crews_and_crowns.sql` ([ADR-0033](../adr/0033-crews-and-the-traveling-crown.md), design guide §20). The rules are the engine's `crown@v1`; the database stores them and settles each match once.
+
+### Tables
+- **`crews`:** name, owner (an account holder; deleting the account deletes their crews), an 8-symbol invite code, the deadline for the next reign (7 or 14 days), the pilot switch `crowns_on`, and when it last played.
+- **`crew_members`:** a seat: nickname, avatar, status and the anonymous id holding it (null once that user is gone: "Former member"), plus the running record (games, wins, points, crowns, steals, defences, longest reign). Names unique among active seats; 200 at most.
+- **`crowns`:** one per crew: holder, held since, defend by, defences, the reign's own deadline, and a version that moves on every change. "Up for grabs" is never stored.
+- **`crown_history`:** one row per settled crown match, keyed by the game id without a reference, so old rooms can be deleted and the history stays.
+- **`crown_shares`:** a steal link for 30 days, stored as a hash; names are copied only with *Show names*.
+- **`crew_rejoins`:** a one-time seat link for 24 hours, stored as a hash.
+- **`rooms.crew_id`, `rooms.crown_match`:** a crown room, one live per crew. **`games.crew_id`:** set when a game starts as a crown match.
+
+### Settling a crown match
+1. The server reads `crown_match_input(game)`: the crown, its version, the crew's deadline and every player with their seat (a member is eligible when their seat is older than the game and they played from question 1).
+2. It runs `settleCrown` and writes the result with `crown_settle(game, version, ruleset, result)`, which locks the crown, writes history once (`settled` if it already was), refuses a result computed from an older crown (`crown.stale`, read again and rerun) or a winner who isn't eligible, and adds to the members' records.
+3. `crown_unsettled(limit)` lists finished crown matches with no history, oldest first, for the hourly sweep.
+
+### Functions (server only)
+`crew_create`, `crew_preview`, `crew_join`, `crew_list`, `crew_load`, `crew_history`, `crew_leave`, the owner's `crew_rename`, `crew_set_deadline`, `crew_reset_code`, `crew_delete`, `crew_member_rename`, `crew_member_remove`, `crew_rejoin_create`, and `crew_rejoin_redeem`, `crown_match_counts`, `create_room(…, p_crew_id)`, `start_game` (`crownMatch` in the plan), `crown_match_input`, `crown_settle`, `crown_unsettled`, `crown_moment`, `crown_share_create`, `crown_share_load`, `crew_track`.
+
+### Retention
+A crew 12 months after its last game, or at once when its owner deletes it or their account. Expired shares and used or expired rejoin links go daily. The 30-day clean-up keeps guests with an active seat in a crew used in the last 12 months.
+
 ## Reading the question history
 
 Rematches use questions nobody in the room has seen (design guide §13). The start command builds the candidate list in one query: approved questions matching the settings, each with the last time any current player saw it (through `rounds → game_players → room_players.user_id`, across all rooms that user played in). The engine then prefers unseen questions and falls back to the least recently seen. It never fails for lack of fresh questions; it only repeats sooner.
