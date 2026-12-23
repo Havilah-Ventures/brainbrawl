@@ -5,6 +5,7 @@ import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
+import { CrewHomeBanner } from '@/features/crew/home-banner';
 import { SoloCard } from '@/features/solo/solo-card';
 import { cn } from '@/lib/cn';
 import styles from './home.module.css';
@@ -22,7 +23,7 @@ const CREW: readonly { id: AvatarId; size: number; className: string | undefined
  * Screen 1: start or join a game in one tap. With the Daily on, Home leads with it and the rooms
  * move under it (design guide §6, Phase B).
  */
-export function HomeScreen({ daily = false }: { daily?: boolean }) {
+export function HomeScreen({ daily = false, crews = false }: { daily?: boolean; crews?: boolean }) {
   return (
     <main className="relative mx-auto flex min-h-dvh w-full max-w-content flex-col gap-4 px-4 pt-14 pb-6">
       {/* Design guide §19, A1: the way to Your progress. Home never asks anyone to sign in. */}
@@ -60,6 +61,8 @@ export function HomeScreen({ daily = false }: { daily?: boolean }) {
       </div>
 
       <div className="mt-auto grid gap-3">
+        {/* C1 (design guide §20): only for crew members, above the Daily. */}
+        {crews ? <CrewHomeBanner /> : null}
         {daily ? (
           <>
             <Button asChild variant="primary" size="lg" block>

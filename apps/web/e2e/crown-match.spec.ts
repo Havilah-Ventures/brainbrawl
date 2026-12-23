@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { localDb } from './db';
-import { joinRoom, phone } from './phones';
+import { createRoom, joinRoom, phone } from './phones';
 import { answer, correctSlot } from './rounds';
 
 // A crown match (ADR-0033, design guide §20 C7 to C9): a member opens a crown room from the crew
@@ -108,6 +108,40 @@ test('a crown match: the guest wins the game, the best crew member claims the cr
       });
     }
 
+    // C9: Eve, a guest, shares it with names; a friend opens the link on a new phone (C10).
+    await eve.evaluate(() => {
+      const shared = window as unknown as { sharedUrl?: string };
+      navigator.share = (data?: ShareData) => {
+        shared.sharedUrl = data?.url ?? '';
+        return Promise.resolve();
+      };
+    });
+    const shareButton = eve.getByRole('button', { name: 'Share the crown' });
+    await expect(shareButton).toBeVisible({ timeout: 30_000 });
+    await eve.getByLabel(/Show names/).check();
+    await shareButton.click();
+    await expect
+      .poll(() => eve.evaluate(() => (window as unknown as { sharedUrl?: string }).sharedUrl))
+      .toMatch(/\/s\/[A-Za-z0-9_-]{32}$/);
+    const url = await eve.evaluate(
+      () => (window as unknown as { sharedUrl?: string }).sharedUrl ?? '',
+    );
+    const friend = await phone(browser);
+    await friend.goto(new URL(url).pathname);
+    await expect(
+      friend.getByRole('heading', {
+        name: 'Ben just claimed the crown. Think you could take it?',
+      }),
+    ).toBeVisible();
+    await friend.keyboard.press('1');
+    await expect(friend.getByText(/^(Correct!|Not this time)/)).toBeVisible();
+    await expect(friend.getByRole('link', { name: 'Start your own crew' })).toBeVisible();
+    // An old or wrong link says so.
+    await friend.goto(`/s/${'A'.repeat(32)}`);
+    await expect(
+      friend.getByRole('heading', { name: 'This steal is old news. Start your own crew?' }),
+    ).toBeVisible();
+
     // The crew page shows the new holder.
     await ada.goto(`/c/${crewId}`);
     await expect(ada.getByText('Ben', { exact: true }).first()).toBeVisible();
@@ -119,6 +153,68 @@ test('a crown match: the guest wins the game, the best crew member claims the cr
     await sql`delete from public.rooms where created_by = ${adaId}`;
     await sql`delete from public.crews where id in
               (select crew_id from public.crew_members where user_id = ${adaId})`;
+    await sql`delete from public.accounts where user_id = ${adaId}`;
+  }
+});
+
+test("Keep this group? A quick game's host starts a crew; a player joins it from the results", async ({
+  browser,
+}) => {
+  test.setTimeout(180_000);
+  const ada = await phone(browser);
+  const adaId = await guest(ada);
+  await sql`update auth.users set is_anonymous = false, email = ${`${adaId}@test.invalid`}
+            where id = ${adaId}`;
+  await sql`insert into public.accounts (user_id, display_name, country, birth_year)
+            values (${adaId}, 'Ada', 'GB', 1990)`;
+  try {
+    const code = await createRoom(ada, 'Ada', async (page) => {
+      await page.getByRole('button', { name: 'Select all' }).click();
+      await page.getByText('5', { exact: true }).click();
+      await page.getByText('10 s', { exact: true }).click();
+    });
+    const ben = await phone(browser);
+    await joinRoom(ben, code, 'Ben', 'code');
+    await ada.getByRole('button', { name: 'Start game' }).click();
+    for (let no = 1; no <= QUESTIONS; no++) {
+      for (const page of [ada, ben]) {
+        await expect(page.getByText(`Q ${String(no)}/${String(QUESTIONS)}`)).toBeVisible({
+          timeout: 15_000,
+        });
+      }
+      const right = await correctSlot(sql, code, no);
+      await answer(ada, right).click();
+      await expect(ada.getByText('Locked', { exact: true })).toBeVisible();
+      await answer(ben, right).click();
+    }
+
+    // C3: the host's gold card, after Rematch.
+    await expect(ada.getByRole('heading', { name: 'Keep this group?' })).toBeVisible({
+      timeout: 30_000,
+    });
+    await ada.getByRole('link', { name: 'Start a crew' }).click();
+    const go = ada.getByRole('button', { name: 'Start the crew' });
+    await expect(async () => {
+      await ada.getByLabel('Crew name').fill('Friday Club');
+      await expect(go).toBeEnabled({ timeout: 1000 });
+    }).toPass();
+    await go.click();
+    // Back to the room, where everyone is offered the crew.
+    await ada.waitForURL(new RegExp(`/r/${code}$`));
+
+    await expect(ben.getByRole('heading', { name: "Join Ada's crew, Friday Club?" })).toBeVisible({
+      timeout: 15_000,
+    });
+    await expect(ben.getByText("You'll play for its crown as Ben. No sign-up.")).toBeVisible();
+    await ben.getByRole('button', { name: 'Join the crew' }).click();
+    await expect(ben.getByText("You're in Friday Club.")).toBeVisible();
+
+    // C1: Home now shows Ben the crew, above the Daily.
+    await ben.goto('/');
+    await expect(ben.getByRole('link', { name: /No crown yet · Friday Club/ })).toBeVisible();
+  } finally {
+    await sql`delete from public.rooms where created_by = ${adaId}`;
+    await sql`delete from public.crews where owner_id = ${adaId}`;
     await sql`delete from public.accounts where user_id = ${adaId}`;
   }
 });

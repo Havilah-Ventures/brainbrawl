@@ -29,6 +29,8 @@ export const CreateCrewInput = z.strictObject({
   deadlineDays: DeadlineDays,
   nickname: NicknameInput,
   avatar: Avatar,
+  /** Keep this group? (C3): the quick game's room whose players are offered to join. */
+  roomId: z.uuid().optional(),
 });
 export const PreviewCrewInput = z.strictObject({ code: z.string().max(32) });
 export const JoinCrewInput = z.strictObject({
@@ -50,3 +52,17 @@ export const RejoinToken = z.string().regex(/^[A-Za-z0-9_-]{32}$/);
 export const RejoinInput = z.strictObject({ token: RejoinToken });
 /** The crown moment of a finished game (design guide §20, C9). */
 export const CrownMomentInput = z.strictObject({ gameId: z.uuid() });
+/** Join the crew made from this room's game (C3), as the name and avatar played under. */
+export const JoinFromRoomInput = z.strictObject({
+  roomId: z.uuid(),
+  nickname: NicknameInput,
+  avatar: Avatar,
+});
+/** Share the steal (C9, C10): names only when the sharer ticks Show names. */
+export const ShareStealInput = z.strictObject({ gameId: z.uuid(), showNames: z.boolean() });
+/** A shared steal's secret, from its link (/s/[token]). */
+export const StealToken = z.string().regex(/^[A-Za-z0-9_-]{32}$/);
+export const AnswerStealInput = z.strictObject({
+  token: StealToken,
+  choice: z.int().min(0).max(3),
+});

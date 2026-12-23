@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type HistoryEntry, reignsFrom } from './crew';
+import { bannerFor, type CrewSummary, type HistoryEntry, reignsFrom } from './crew';
 
 const DAY = 86_400_000;
 const seat = (memberId: string, nickname: string, former = false) => ({
@@ -90,5 +90,57 @@ describe('reignsFrom', () => {
       60 * DAY,
     );
     expect(reigns.map((r) => r.longest)).toEqual([true, false]);
+  });
+});
+
+describe('bannerFor (design guide §20, C1)', () => {
+  const holder = (isMe: boolean) => ({
+    memberId: null,
+    nickname: 'Maya',
+    avatar: 'fizz' as const,
+    isMe,
+  });
+  const crew = (crown: CrewSummary['crown']): CrewSummary => ({
+    crewId: 'c1',
+    name: 'Sunday Quiz Club',
+    isOwner: false,
+    crown,
+  });
+
+  it('names the holder and the clock, in words', () => {
+    expect(
+      bannerFor(
+        crew({
+          kind: 'held',
+          holder: holder(false),
+          reignMs: 0,
+          defences: 0,
+          msLeft: 2 * DAY + 4 * 3_600_000,
+        }),
+      ),
+    ).toEqual({
+      crewId: 'c1',
+      avatar: 'fizz',
+      crowned: true,
+      title: 'Maya holds the crown',
+      sub: '2 days 4 hours left · Sunday Quiz Club',
+    });
+  });
+
+  it('tells the holder to defend it', () => {
+    expect(
+      bannerFor(crew({ kind: 'held', holder: holder(true), reignMs: 0, defences: 0, msLeft: DAY }))
+        .title,
+    ).toBe('You hold the crown · defend within 1 day');
+  });
+
+  it('says when the crown is up for grabs, or not won yet', () => {
+    expect(
+      bannerFor(crew({ kind: 'upForGrabs', holder: holder(false), reignMs: 0, defences: 0 })),
+    ).toMatchObject({ title: 'The crown is up for grabs · Sunday Quiz Club', crowned: false });
+    expect(bannerFor(crew({ kind: 'none' }))).toMatchObject({
+      title: 'No crown yet · Sunday Quiz Club',
+      avatar: null,
+    });
   });
 });

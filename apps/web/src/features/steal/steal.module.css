@@ -1,0 +1,46 @@
+/* C10 · A shared steal (design guide §20). */
+.head {
+  display: grid;
+  justify-items: center;
+  gap: var(--qc-space-3);
+  text-align: center;
+}
+.head h1 {
+  font: var(--qc-typography-displayM);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.crown {
+  width: 56px;
+}
+.overline {
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--qc-semantic-accent-highlight);
+  margin-bottom: var(--qc-space-2);
+}
+.after {
+  display: grid;
+  gap: var(--qc-space-3);
+  text-align: center;
+}
+.result {
+  font: var(--qc-typography-label);
+  text-align: center;
+}
+.right {
+  color: var(--qc-semantic-feedback-correct);
+}
+.explain {
+  color: var(--qc-semantic-text-secondary);
+  text-wrap: pretty;
+}
+.link {
+  justify-self: center;
+  min-height: var(--qc-size-touchMin);
+  display: inline-flex;
+  align-items: center;
+  color: var(--qc-semantic-accent-electric);
+  font-weight: 700;
+}

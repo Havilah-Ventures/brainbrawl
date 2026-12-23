@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
-select plan(77);
+select plan(82);
 
 select pg_temp.new_user() as dad \gset
 select pg_temp.new_user() as maya \gset
@@ -229,6 +229,38 @@ update public.crews set last_game_at = now() - interval '13 months', created_at 
 select internal.delete_old_data();
 select is((select count(*)::int from public.crews where id = :'crew'), 0, 'A crew goes 12 months after its last game');
 select is((select count(*)::int from public.crown_shares), 0, 'with its shares');
+
+-- Keep this group? (C3): the host starts a crew from a quick game's room; every phone is told,
+-- and each player's snapshot offers it until they join.
+set local role service_role;
+select public.create_room(:'dad', '{"categories":["science"],"difficulty":"mixed","questionCount":5,"timeLimitMs":20000,"familyFriendly":true}',
+  'Dad', 'dad', '{"kind":"preset","presetId":"brick"}') as quick \gset
+select (:'quick'::jsonb ->> 'roomId') as quick_room, (:'quick'::jsonb ->> 'code') as quick_code \gset
+select public.join_room(:'maya', :'quick_code', 'Maya', 'maya', '{"kind":"preset","presetId":"fizz"}') ->> 'playerId' as q_maya \gset
+reset role;
+select state_version as v_before from public.rooms where id = :'quick_room' \gset
+select pg_temp.act_as(:'maya');
+select ok(not ((public.get_room_snapshot(:'quick_code') -> 'room') ? 'crew'), 'A quick room offers no crew before its host starts one');
+reset role;
+set local role service_role;
+reset role;
+insert into public.accounts (user_id, display_name, country, birth_year) values (:'stranger', 'Sam', 'GB', 1980);
+set local role service_role;
+select throws_ok(format($$ select public.crew_create(%L, 'Not mine', 7::smallint, 'Sam', 'sam', '{"kind":"preset","presetId":"pip"}', %L) $$, :'stranger', :'quick_room'),
+  '42501', 'not_host', 'Only the host ties a crew to the room');
+select public.crew_create(:'dad', 'Friday Club', 7::smallint, 'Dad', 'dad', '{"kind":"preset","presetId":"brick"}', :'quick_room') ->> 'crewId' as crew3 \gset
+reset role;
+select ok((select state_version from public.rooms where id = :'quick_room') > :v_before, 'Every phone in the room is told');
+select pg_temp.act_as(:'maya');
+select is(public.get_room_snapshot(:'quick_code') -> 'room' -> 'crew',
+  '{"crewName":"Friday Club","ownerName":"Dad","joined":false}'::jsonb, 'and each player is offered the crew');
+reset role;
+set local role service_role;
+select public.crew_join(:'maya', null, :'quick_room', 'Maya', 'maya', '{"kind":"preset","presetId":"fizz"}');
+reset role;
+select pg_temp.act_as(:'maya');
+select is((public.get_room_snapshot(:'quick_code') -> 'room' -> 'crew' ->> 'joined')::boolean, true, 'until they join');
+reset role;
 
 -- Deleting the owner's account deletes their crews at once.
 set local role service_role;

@@ -1,0 +1,51 @@
+/* C1 · Home, for crew members: a banner above the Daily. */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--qc-space-3);
+  min-height: var(--qc-size-touchMin);
+  padding: 10px 14px;
+  border-radius: var(--qc-radius-md);
+  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 45%, transparent);
+  background: var(--qc-semantic-bg-raised);
+  color: var(--qc-semantic-text-primary);
+  text-decoration: none;
+}
+.bannerText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bannerText b {
+  font: var(--qc-typography-label);
+}
+.bannerText span {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+.bannerFace {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  min-height: 36px;
+}
+/* Worn by the holder; alone before the first crown. */
+.bannerFace svg {
+  width: 36px;
+}
+.bannerFace svg:not(:only-child) {
+  position: absolute;
+  top: -12px;
+  width: 26px;
+  z-index: 1;
+}
+.bannerAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--qc-semantic-bg-base);
+  box-shadow: 0 0 0 2px var(--qc-semantic-accent-highlight);
+}

@@ -1,0 +1,60 @@
+/* The crew's part of the results (design guide §20, C3 and C9): a gold card after Rematch. */
+.card {
+  display: grid;
+  justify-items: center;
+  gap: var(--qc-space-3);
+  padding: var(--qc-space-4);
+  border-radius: var(--qc-radius-lg);
+  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 45%, transparent);
+  background: var(--qc-semantic-bg-raised);
+  text-align: center;
+}
+.card h2 {
+  font: var(--qc-typography-displayS);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.card p {
+  color: var(--qc-semantic-text-secondary);
+  text-wrap: balance;
+}
+.crown {
+  width: 36px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--qc-space-3);
+  width: 100%;
+}
+.done {
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-primary) !important;
+}
+.error {
+  color: var(--qc-semantic-feedback-wrong) !important;
+}
+.tick {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qc-space-3);
+  width: 100%;
+  min-height: var(--qc-size-touchMin);
+  text-align: left;
+  cursor: pointer;
+}
+.tick input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--qc-semantic-accent-highlight);
+}
+.tick span {
+  display: grid;
+  gap: 2px;
+  font: var(--qc-typography-label);
+}
+.tick small {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}

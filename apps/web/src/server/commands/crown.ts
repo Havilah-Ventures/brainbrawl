@@ -1,11 +1,21 @@
 import 'server-only';
-import { AvatarId, type CommandResult, CrownMomentInput } from '@quizcrown/contracts';
+import { randomBytes } from 'node:crypto';
+import {
+  AnswerStealInput,
+  AvatarId,
+  type CommandResult,
+  CrownMomentInput,
+  ShareStealInput,
+  StealToken,
+} from '@quizcrown/contracts';
 import { canStartCrownMatch, crownV1, settleCrown, type CrownResult } from '@quizcrown/game-engine';
 import { z } from 'zod';
 import type { Json } from '../database.types';
+import { serverEnv } from '@/env';
 import { log } from '../log';
+import { hashForDb, moveKeys } from '../move-crypto';
 import type { Db } from '../supabase';
-import { badInput, badReply, dbFailure, ok, type CommandContext } from './context';
+import { badInput, badReply, dbFailure, fail, ok, type CommandContext } from './context';
 
 // The crown in the game (ADR-0033, design guide §20, C7 to C9). The rules are the engine's
 // (crown@v1); the database stores the result under the crown's lock and refuses a stale one.
@@ -245,5 +255,150 @@ export async function crownMoment(
     defences: moment.data.defences ?? 0,
     winner: person(moment.data.winner),
     previous: person(moment.data.previous),
+  });
+}
+
+// ── Shared steals (C9, C10) ───────────────────────────────────────────────────
+
+/** The database keeps only the HMAC of a shared steal's secret, as for rejoin links. */
+function stealHash(token: string): string | null {
+  const key = serverEnv().MOVE_CODE_KEY;
+  return key ? hashForDb(moveKeys(key), `crown-share|${token}`) : null;
+}
+
+/**
+ * Share the steal (C9): a player of a crown match that took the crown makes a public link for 30
+ * days. Names are copied only when they ticked Show names; the link carries no ids.
+ */
+export async function shareSteal(
+  ctx: CommandContext,
+  raw: unknown,
+): Promise<CommandResult<{ token: string }>> {
+  const input = ShareStealInput.safeParse(raw);
+  if (!input.success) return badInput('shareSteal');
+  const token = randomBytes(24).toString('base64url');
+  const hash = stealHash(token);
+  if (!hash) {
+    log.error('crown.shareKeyMissing', {});
+    return fail('state.error.title');
+  }
+  const { error } = await ctx.db.rpc('crown_share_create', {
+    p_user_id: ctx.userId,
+    p_game_id: input.data.gameId,
+    p_token_hash: hash,
+    p_show_names: input.data.showNames,
+  });
+  if (error) return dbFailure('crown_share_create', error);
+  return ok({ token });
+}
+
+export interface SharedSteal {
+  kind: 'claimed' | 'stolen';
+  winnerName: string | null;
+  holderName: string | null;
+  question: { text: string; options: string[] };
+}
+
+const Share = z
+  .object({
+    kind: z.enum(['claimed', 'stolen']),
+    winnerName: z.string().nullable(),
+    holderName: z.string().nullable(),
+    questionId: z.uuid(),
+  })
+  .nullable();
+
+/**
+ * A shared steal (C10), for its public page: null when the link is wrong or old. The question
+ * comes without its answer: that is sent only once the reader has answered.
+ */
+export async function loadSteal(db: Db, rawToken: string): Promise<SharedSteal | null> {
+  const token = StealToken.safeParse(rawToken);
+  if (!token.success) return null;
+  const hash = stealHash(token.data);
+  if (!hash) return null;
+  const { data, error } = await db.rpc('crown_share_load', { p_token_hash: hash });
+  if (error) {
+    log.error('crown.shareLoadFailed', { message: error.message });
+    return null;
+  }
+  const share = Share.safeParse(data);
+  if (!share.success || share.data === null) return null;
+  const { data: question } = await db
+    .from('questions')
+    .select('text, options')
+    .eq('id', share.data.questionId)
+    .maybeSingle();
+  if (!question) return null;
+  return {
+    kind: share.data.kind,
+    winnerName: share.data.winnerName,
+    holderName: share.data.holderName,
+    question: { text: question.text, options: question.options },
+  };
+}
+
+/**
+ * What a shared steal's preview image shows: the kind and the winner's name, if allowed. Read
+ * directly, so link previews don't count as the page being opened.
+ */
+export async function stealPreview(
+  db: Db,
+  rawToken: string,
+): Promise<{ kind: 'claimed' | 'stolen'; winner: string | null } | null> {
+  const token = StealToken.safeParse(rawToken);
+  if (!token.success) return null;
+  const hash = stealHash(token.data);
+  if (!hash) return null;
+  const { data: share } = await db
+    .from('crown_shares')
+    .select('game_id, winner_name, expires_at')
+    .eq('token_hash', hash)
+    .maybeSingle();
+  if (!share || Date.parse(share.expires_at) <= Date.now()) return null;
+  const { data: history } = await db
+    .from('crown_history')
+    .select('kind')
+    .eq('game_id', share.game_id)
+    .maybeSingle();
+  if (history?.kind !== 'claimed' && history?.kind !== 'stolen') return null;
+  return { kind: history.kind, winner: share.winner_name };
+}
+
+export interface StealAnswer {
+  correctIndex: number;
+  right: boolean;
+  explanation: string;
+}
+
+/**
+ * The reader answers a shared steal's question (C10): no sign-up and no session, so it needs none.
+ * The answer is recorded only as crown_share_answered, with no id.
+ */
+export async function answerSteal(db: Db, raw: unknown): Promise<CommandResult<StealAnswer>> {
+  const input = AnswerStealInput.safeParse(raw);
+  if (!input.success) return badInput('answerSteal');
+  const hash = stealHash(input.data.token);
+  if (!hash) return fail('state.error.title');
+  const { data: share } = await db
+    .from('crown_shares')
+    .select('question_id, expires_at')
+    .eq('token_hash', hash)
+    .maybeSingle();
+  if (!share || Date.parse(share.expires_at) <= Date.now()) return fail('stale');
+  const { data: question } = await db
+    .from('questions')
+    .select('correct_index, explanation')
+    .eq('id', share.question_id)
+    .maybeSingle();
+  if (!question) return fail('stale');
+  await db.rpc('crew_track', {
+    p_user_id: null as unknown as string,
+    p_type: 'crown_share_answered',
+  });
+  return ok({
+    correctIndex: question.correct_index,
+    right: question.correct_index === input.data.choice,
+    explanation: question.explanation,
   });
 }

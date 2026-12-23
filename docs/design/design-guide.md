@@ -911,6 +911,7 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
 - **The most urgent crew shows** when there are several: up for grabs first, then the shortest clock. The rest are listed on Your progress.
 - **Variants:** "You hold the crown · defend within {time}" · "The crown is up for grabs · {crew}" · "No crown yet · {crew}".
 - Nobody else sees anything new on Home.
+- **As built:** Home stays a static page. A phone that has joined a crew remembers it (`qc.crews`), and only then asks `/c/banner` for the banner's words, written by the server, so Home carries no crew copy and stays under 15 KB.
 
 ### C2 · Start a crew
 
@@ -923,6 +924,7 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
 
 - **The host**, on a quick game's results, after *Rematch* (ADR-0028's order stays): a gold card, *Keep this group?* / "Start a crew and play for a crown that stays with the winner until someone takes it." → *Start a crew*.
 - **Each player**, once the crew exists: "Join {owner}'s crew, {crew}?" / "You'll play for its crown as {name}. No sign-up." → *Join the crew* (purple) · *Not now*.
+- **As built:** after starting the crew, the host goes back to the room, where every phone is offered it at once. A host who has to sign in first keeps the room through the trip.
 - Nobody is added without tapping on their own phone. Their seat takes the name and avatar they played under.
 
 ### C4 · Join a crew
@@ -977,6 +979,7 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
   - up for grabs, taken: "{winner} takes the crown!";
   - void: "This one doesn't count for the crown." / "It needs 2 crew members from the first question." Nothing is shown as lost.
 - **Then:** a *Show names* tick (off by default) → *Share the steal* (gold) → "{holder} wants it back: rematch" (purple) after a steal, or *Rematch* otherwise. *Continue* goes to awards.
+- **As built:** the moment runs on the room's clock like the podium (about 8 s on every phone, then the awards), so the share sits on the results, under Rematch: *Show names* and *Share the steal* (or *Share the crown* for a claim). The "wants it back" rematch label is still to come.
 
 ### C10 · A shared steal, and crown history
 
