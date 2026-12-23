@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { PageShell } from '@/components/ui/page-shell';
 import { ta } from '@/copy/account';
 import { googleSignInEnabled } from '@/env';
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
 
 /** After Google (design guide §19): the display name that makes the account. */
 export default async function NamePage() {
+  // Read the switch per request, so turning sign-in on or off needs no new build.
+  await connection();
   if (!googleSignInEnabled()) notFound();
   const { data } = await (await sessionClient()).auth.getClaims();
   const userId = data?.claims.sub;

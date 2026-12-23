@@ -1,6 +1,7 @@
 import { AccountPurpose } from '@quizcrown/contracts';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { PageShell } from '@/components/ui/page-shell';
 import { ta } from '@/copy/account';
 import { googleSignInEnabled } from '@/env';
@@ -26,6 +27,8 @@ interface PageProps {
  * belongs to another Quiz Crown account; `?again=1` when the answers ran out on the way.
  */
 export default async function SignInPage({ searchParams }: PageProps) {
+  // Read the switch per request, so turning sign-in on or off needs no new build.
+  await connection();
   if (!googleSignInEnabled()) notFound();
   const params = await searchParams;
   const purpose = AccountPurpose.catch('keep').parse(params.for);
