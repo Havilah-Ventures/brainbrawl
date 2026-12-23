@@ -71,7 +71,8 @@ select lives_ok(format($$ select public.crew_join(%L, %L, null, 'Kenji', 'kenji'
   'A second guest joins');
 reset role;
 select is((select count(*)::int from public.crew_members where crew_id = :'crew' and status = 'active'), 3, 'Three seats');
-select is((select count(*)::int from public.game_events where type = 'crew_joined' and payload ->> 'how' = 'code'), 2,
+select is((select count(*)::int from public.game_events where type = 'crew_joined' and payload ->> 'how' = 'code'
+            and user_id in (:'maya', :'kenji')), 2,
   'crew_joined is recorded once per member, with how');
 set local role service_role;
 

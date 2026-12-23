@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkNickname } from './filter';
+import { checkCrewName, checkNickname } from './filter';
 
 const allowed = (name: string) => checkNickname(name).ok;
 
@@ -82,5 +82,25 @@ describe('checkNickname', () => {
   it('tidies the name and keys it with case and spacing ignored', () => {
     expect(checkNickname('  Sam   Lee ')).toEqual({ ok: true, nickname: 'Sam Lee', key: 'samlee' });
     expect(checkNickname('SAM LEE')).toMatchObject({ key: 'samlee' });
+  });
+});
+
+describe('checkCrewName', () => {
+  it('keeps an ordinary crew name, tidied', () => {
+    expect(checkCrewName('  Sunday   Quiz Club ')).toBe('Sunday Quiz Club');
+    expect(checkCrewName('The Okafors & Co.')).toBe('The Okafors & Co.');
+    expect(checkCrewName('Équipe Étoile')).toBe('Équipe Étoile');
+  });
+
+  it('refuses names that are too short, too long or oddly made', () => {
+    expect(checkCrewName('A')).toBeNull();
+    expect(checkCrewName('A crew name far too long to fit')).toBeNull();
+    expect(checkCrewName('Crew <script>')).toBeNull();
+    expect(checkCrewName('Crewwwww')).toBeNull();
+  });
+
+  it('runs the same blocklist as nicknames', () => {
+    expect(checkCrewName('Nazi Quiz Club')).toBeNull();
+    expect(checkCrewName('Hitler Fans')).toBeNull();
   });
 });

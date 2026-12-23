@@ -27,6 +27,11 @@ const STATE_MISMATCH = new Set([
   'daily.notOpen',
   // A report from a phone that hasn't seen the reveal yet.
   'report.notRevealed',
+  // Crews: a screen a step behind (a removed member, a reset code) reloads.
+  'not_owner',
+  'crew.error.noMember',
+  'crew.error.ownerLeaves',
+  'crew.error.invalid',
 ]);
 
 /** Maps a raised message to what the phone receives; null for anything unexpected. */

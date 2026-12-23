@@ -19,9 +19,21 @@ describe('content security policy (ADR-0034)', () => {
       '/news',
       '/account',
       '/move',
+      '/c/new',
+      '/c/join/K7RX4MZP',
+      '/c/2d1c9a3e-0000-4000-8000-000000000000/history',
     ])
       expect(usesNonce(path), path).toBe(true);
-    for (const path of ['/', '/host', '/solo', '/how-to-play', '/privacy', '/terms', '/rules'])
+    for (const path of [
+      '/',
+      '/host',
+      '/solo',
+      '/how-to-play',
+      '/privacy',
+      '/terms',
+      '/rules',
+      '/crown',
+    ])
       expect(usesNonce(path), path).toBe(false);
   });
 

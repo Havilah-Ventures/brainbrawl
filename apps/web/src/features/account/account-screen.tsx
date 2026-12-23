@@ -2,7 +2,7 @@
 
 import { Smartphone } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -27,10 +27,12 @@ interface AccountScreenProps {
   google: boolean;
   /** Back from Google without signing in. */
   signInFailed: boolean;
+  /** Your crews (design guide §20), when crews are on. */
+  crews?: ReactNode;
 }
 
 /** A2 · Your progress (design guide §19): what this phone holds, and moving it to a new one. */
-export function AccountScreen({ streak, google, signInFailed }: AccountScreenProps) {
+export function AccountScreen({ streak, google, signInFailed, crews }: AccountScreenProps) {
   const mounted = useMounted();
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -114,6 +116,7 @@ export function AccountScreen({ streak, google, signInFailed }: AccountScreenPro
           {ta('move.have')}
         </Link>
       </section>
+      {crews}
       {google ? (
         <section className={styles.card} aria-labelledby="keep">
           <h2 id="keep" className={styles.title}>

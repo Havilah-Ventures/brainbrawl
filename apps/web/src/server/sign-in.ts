@@ -66,9 +66,10 @@ export async function clearAgePass() {
 /** Where a purpose returns to once signed in. Crews, quizzes and the pass add theirs. */
 export function afterSignIn(purpose: AccountPurpose): string {
   switch (purpose) {
+    case 'crew':
+      return '/c/new';
     case 'keep':
     case 'quiz':
-    case 'crew':
     case 'pass':
       return '/account';
   }

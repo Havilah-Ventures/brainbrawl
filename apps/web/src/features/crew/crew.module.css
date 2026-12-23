@@ -1,0 +1,392 @@
+/* Crews and the traveling crown (design guide §20, mockups/crews.html). Tokens only. */
+
+.lead {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+}
+.card {
+  display: grid;
+  gap: var(--qc-space-3);
+  padding: var(--qc-space-4);
+  border-radius: var(--qc-radius-xl);
+  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
+  border: 1px solid var(--qc-semantic-border-subtle);
+}
+.gold {
+  border-color: color-mix(in srgb, var(--qc-semantic-accent-highlight) 40%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--qc-semantic-accent-highlight) 8%, transparent),
+    color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent) 60%
+  );
+}
+.sectionTitle {
+  font: var(--qc-typography-bodyStrong);
+}
+
+/* An avatar that may wear the crown. */
+.avatar {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+}
+.crowned {
+  margin-top: calc(var(--s) * 0.3);
+}
+.avatarCrown {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(var(--s) * -0.42);
+  width: calc(var(--s) * 0.62);
+  transform: translateX(-50%);
+  filter: drop-shadow(
+    0 0 8px color-mix(in srgb, var(--qc-semantic-accent-highlight) 60%, transparent)
+  );
+}
+
+/* C5 · The holder card. */
+.holder {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.overline {
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--qc-semantic-accent-highlight);
+}
+.holderName {
+  display: block;
+  font: var(--qc-typography-displayS);
+  overflow-wrap: anywhere;
+}
+.muted {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+}
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-accent-heat);
+  font-variant-numeric: tabular-nums;
+}
+.clock svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.grabs {
+  display: grid;
+  gap: 4px;
+  padding: var(--qc-space-3);
+  border-radius: var(--qc-radius-md);
+  border: 1px dashed color-mix(in srgb, var(--qc-semantic-accent-highlight) 55%, transparent);
+  text-align: center;
+  font: var(--qc-typography-bodyStrong);
+  color: var(--qc-semantic-accent-highlight);
+}
+.grabs span {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+}
+
+/* Members, ranked. */
+.rank {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 22px 36px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--qc-radius-md);
+  background: var(--qc-semantic-bg-input);
+  color: var(--qc-semantic-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.row:focus-visible {
+  outline: 3px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
+.place {
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-muted);
+  text-align: center;
+}
+.who {
+  min-width: 0;
+}
+.who b {
+  display: block;
+  font: var(--qc-typography-label);
+  overflow-wrap: anywhere;
+}
+.who span {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: var(--qc-radius-pill);
+  font: var(--qc-typography-caption);
+  background: var(--qc-semantic-bg-raised);
+  color: var(--qc-semantic-text-secondary);
+}
+.crowns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-accent-highlight);
+}
+.crowns svg {
+  width: 16px;
+  height: 12px;
+}
+
+/* A member's record. */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--qc-space-2);
+  margin: 0;
+}
+.facts div {
+  padding: var(--qc-space-2) var(--qc-space-3);
+  border-radius: var(--qc-radius-md);
+  background: var(--qc-semantic-bg-input);
+}
+.facts dt {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+.facts dd {
+  margin: 0;
+  font: var(--qc-typography-bodyStrong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The invite. */
+.code {
+  font: var(--qc-typography-displayS);
+  letter-spacing: 0.14em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.qr {
+  justify-self: center;
+  width: 148px;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: var(--qc-radius-md);
+  background: #fff;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.codeInput {
+  min-height: 56px;
+  font: var(--qc-typography-displayS);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* C6 · The settings sheet: a list of actions. */
+.sheet {
+  display: grid;
+  gap: 0;
+}
+.sheetButton {
+  min-height: 48px;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  background: none;
+  color: var(--qc-semantic-text-primary);
+  font: var(--qc-typography-label);
+  text-align: left;
+  cursor: pointer;
+}
+.sheetButton:focus-visible {
+  outline: 3px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
+.danger {
+  color: var(--qc-semantic-feedback-wrong);
+  border-bottom: 0;
+}
+.memberLine {
+  display: grid;
+  grid-template-columns: 32px 1fr auto auto;
+  gap: var(--qc-space-2);
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+}
+.memberLine b {
+  font: var(--qc-typography-label);
+  overflow-wrap: anywhere;
+}
+.small {
+  min-height: 44px;
+  padding: 0 var(--qc-space-2);
+  border: 0;
+  background: none;
+  color: var(--qc-semantic-accent-electric);
+  font: var(--qc-typography-label);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.notice {
+  padding: var(--qc-space-3);
+  border-radius: var(--qc-radius-md);
+  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 35%, transparent);
+  background: color-mix(in srgb, var(--qc-semantic-accent-highlight) 7%, transparent);
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.link {
+  padding: var(--qc-space-2) 0;
+  border: 0;
+  background: none;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* C10 · Crown history. */
+.reigns {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reign {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--qc-radius-md);
+  background: var(--qc-semantic-bg-input);
+}
+.longest {
+  outline: 2px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 55%, transparent);
+}
+.reign b {
+  display: block;
+  font: var(--qc-typography-label);
+  overflow-wrap: anywhere;
+}
+.reign span {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+.reignSide {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+.best {
+  color: var(--qc-semantic-accent-highlight);
+}
+
+/* Your crews, on Your progress. */
+.crewLink {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--qc-radius-lg);
+  background: var(--qc-semantic-bg-input);
+  color: inherit;
+  text-decoration: none;
+}
+.crewLink:focus-visible {
+  outline: 3px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
+.crewLink b {
+  display: block;
+  color: var(--qc-semantic-text-primary);
+  font: var(--qc-typography-label);
+  overflow-wrap: anywhere;
+}
+.crewLink span {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+.go {
+  width: 18px;
+  height: 18px;
+  color: var(--qc-semantic-text-secondary);
+}
+
+/* A sheet: the native modal dialog, from the bottom on a phone. */
+.sheetDialog {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 480px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: var(--qc-space-4) var(--qc-space-4) var(--qc-space-6);
+  border: 1px solid var(--qc-semantic-border-strong);
+  border-bottom: 0;
+  border-radius: var(--qc-radius-xl) var(--qc-radius-xl) 0 0;
+  background: var(--qc-semantic-bg-raised);
+  color: var(--qc-semantic-text-primary);
+}
+.sheetDialog::backdrop {
+  background: rgb(3 5 15 / 72%);
+}
+@media (min-width: 640px) {
+  .sheetDialog {
+    margin: auto;
+    border-bottom: 1px solid var(--qc-semantic-border-strong);
+    border-radius: var(--qc-radius-xl);
+  }
+}
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-2);
+  margin-bottom: var(--qc-space-3);
+}
+.sheetHead h2 {
+  font: var(--qc-typography-displayS);
+  overflow-wrap: anywhere;
+}
+.sheetBody {
+  display: grid;
+  gap: var(--qc-space-3);
+}

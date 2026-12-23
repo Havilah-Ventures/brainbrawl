@@ -14,6 +14,11 @@
     "/host": 66,
     "/r/[code]": 165,
     "/daily": 42,
-    "/solo": 34
+    "/solo": 34,
+    "/c/new": 32,
+    "/c/join/[[...code]]": 32,
+    "/c/[id]": 33,
+    "/c/[id]/history": 6,
+    "/c/rejoin": 28
   }
 }

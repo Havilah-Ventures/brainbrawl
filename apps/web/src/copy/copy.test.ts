@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { t } from '.';
 import { accountCopy, ta } from './account';
+import { crewCopy, tc } from './crew';
 import { en } from './en';
 import { pages } from './pages';
 
-const ALL = { ...en, ...pages, ...accountCopy };
+const ALL = { ...en, ...pages, ...accountCopy, ...crewCopy };
 
 describe('t', () => {
   it('returns plain strings unchanged', () => {
@@ -28,6 +29,22 @@ describe('t', () => {
     for (const key of Object.keys(accountCopy)) expect(Object.keys(en)).not.toContain(key);
     expect(ta('move.code.valid', { time: '14:52' })).toBe('Valid for 14:52');
     expect(() => ta('move.code.valid')).toThrow(/time/);
+  });
+
+  it("keeps the crew screens' copy in its own dictionary, apart from every other", () => {
+    for (const key of Object.keys(crewCopy)) {
+      expect(Object.keys(en)).not.toContain(key);
+      expect(Object.keys(accountCopy)).not.toContain(key);
+    }
+    expect(tc('crew.home.defend', { time: '2 days' })).toBe('Defend within 2 days');
+    expect(() => tc('crew.home.defend')).toThrow(/time/);
+  });
+
+  // Copy never guesses who someone is (CLAUDE.md): no he, she, his or her in crew lines.
+  it('keeps crew copy free of gendered pronouns', () => {
+    for (const [key, text] of Object.entries(crewCopy)) {
+      expect(text, key).not.toMatch(/\b(he|she|him|his|her|hers)\b/i);
+    }
   });
 
   it('keeps keys in the dotted design-guide style', () => {

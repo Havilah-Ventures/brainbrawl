@@ -12,7 +12,8 @@
     "./room-code": "./src/room-code.ts",
     "./categories": "./src/categories.ts",
     "./avatars": "./src/avatars.ts",
-    "./move-code": "./src/move-code.ts"
+    "./move-code": "./src/move-code.ts",
+    "./crew-code": "./src/crew-code.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json",
