@@ -1,6 +1,15 @@
 // Public API of @quizcrown/game-engine. Pure functions only: time and seeds are passed in.
 // Browser code imports @quizcrown/game-engine/display instead (docs/tech/02).
-export { classicV1, classicV2, dailyV1, dailyV2, getDailyRuleset, getRuleset } from './rulesets';
+export {
+  classicV1,
+  classicV2,
+  crownV1,
+  dailyV1,
+  dailyV2,
+  getCrownRuleset,
+  getDailyRuleset,
+  getRuleset,
+} from './rulesets';
 export { calibratedDifficulty, calibrationV1 } from './calibration';
 export * from './daily';
 export { scoreAnswer, type AnswerOutcome, type ScoreInput, type ScoredAnswer } from './scoring';
@@ -25,3 +34,16 @@ export { pickMoment } from './moments';
 export { computeAwards } from './awards';
 export { firstEligibleRound } from './late-join';
 export { assertSettings, pacingFor } from './settings';
+export {
+  canStartCrownMatch,
+  crownAfterLeaving,
+  isUpForGrabs,
+  settleCrown,
+  vacantCrown,
+  viewCrown,
+  type CrownMatch,
+  type CrownMatchCheck,
+  type CrownPlayer,
+  type CrownResult,
+  type CrownView,
+} from './crown';
