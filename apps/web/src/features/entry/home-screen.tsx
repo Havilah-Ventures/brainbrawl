@@ -4,6 +4,7 @@ import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
+import { SoloCard } from '@/features/solo/solo-card';
 import { cn } from '@/lib/cn';
 import styles from './home.module.css';
 import { ResumeBanner } from './resume-banner';
@@ -51,12 +52,13 @@ export function HomeScreen({ daily = false }: { daily?: boolean }) {
             <Button asChild variant="primary" size="lg" block>
               <Link href="/daily">{t('home.daily.play')}</Link>
             </Button>
+            <SoloCard />
             <p className="type-caption mt-2 text-center text-text-secondary">
               {t('home.daily.friends')}
             </p>
-            {/* The same pair as the Daily screen: one filled, one outlined, never wrapping. */}
+            {/* The same pair as the Daily screen: purple is solo's, so both are outlined. */}
             <div className="grid grid-cols-2 gap-3">
-              <Button asChild variant="secondary" block className="whitespace-nowrap">
+              <Button asChild variant="ghost" block className="whitespace-nowrap">
                 <Link href="/host">{t('daily.home.create')}</Link>
               </Button>
               <Button asChild variant="ghost" block className="whitespace-nowrap">
@@ -72,6 +74,7 @@ export function HomeScreen({ daily = false }: { daily?: boolean }) {
             <Button asChild variant="secondary" size="lg" block>
               <Link href="/join">{t('home.join')}</Link>
             </Button>
+            <SoloCard />
           </>
         )}
         <p className="type-caption text-center text-text-muted">

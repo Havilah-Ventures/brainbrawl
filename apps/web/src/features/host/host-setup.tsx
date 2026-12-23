@@ -25,6 +25,10 @@ interface HostSetupProps {
   onSubmit: () => void;
   /** "Open the room" when creating; "Save settings" when editing from the lobby. */
   submitLabel?: string;
+  /** "Your solo game" for solo (design guide §17, S2). */
+  title?: string;
+  /** Purple for solo's Start: gold stays the Daily's (§17). */
+  submitVariant?: 'primary' | 'secondary';
 }
 
 const DIFFICULTIES: readonly GameDifficulty[] = ['easy', 'mixed', 'hard'];
@@ -39,6 +43,8 @@ export function HostSetup({
   onBack,
   onSubmit,
   submitLabel = t('setup.host.submit'),
+  title = t('setup.host.title'),
+  submitVariant = 'primary',
 }: HostSetupProps) {
   const [minOne, setMinOne] = useState(false);
   const allSelected = value.categories.length === CATEGORIES.length;
@@ -52,7 +58,7 @@ export function HostSetup({
         onSubmit();
       }}
     >
-      <ScreenHeader title={t('setup.host.title')} back={onBack} />
+      <ScreenHeader title={title} back={onBack} />
 
       <section className="grid gap-3" aria-labelledby="categories-label">
         <h2 id="categories-label" className={formStyles.sectionLabel}>
@@ -154,7 +160,14 @@ export function HostSetup({
             n: value.questionCount,
           })}
         </p>
-        <Button type="submit" size="lg" block disabled={busy} aria-busy={busy}>
+        <Button
+          type="submit"
+          variant={submitVariant}
+          size="lg"
+          block
+          disabled={busy}
+          aria-busy={busy}
+        >
           {submitLabel}
         </Button>
       </div>

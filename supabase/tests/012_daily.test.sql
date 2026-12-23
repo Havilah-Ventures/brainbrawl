@@ -79,9 +79,13 @@ select throws_ok(format($$ select public.daily_start(%L, %L, 'today', 'UTC', %L)
 select throws_ok(format($$ select public.daily_start(%L, %L, 'today', 'UTC', %L) $$,
   (select me from u), (select today from d), (select today from d) - 1),
   'P0001', 'daily.notToday', 'The recorded zone date must be the date played');
+-- Before noon UTC the other live date is yesterday, which has a Daily above: set it aside here.
+savepoint no_daily;
+delete from public.daily_questions where date = (select other from d);
 select throws_ok(format($$ select public.daily_start(%L, %L, 'today', 'Pacific/Kiritimati', %L) $$,
   (select me from u), (select other from d), (select other from d)),
   'P0001', 'daily.notScheduled', 'A live date without a Daily asks for one to be made');
+rollback to savepoint no_daily;
 
 -- ── One attempt per Daily ────────────────────────────────────────────────────
 create temp table a as select (public.daily_start((select me from u), (select today from d), 'today',
@@ -205,8 +209,8 @@ select ok(not exists (select 1 from jsonb_array_elements(public.daily_mix_candid
 create temp table mix as
   select jsonb_agg(jsonb_build_object('position', n, 'questionId', e ->> 'id', 'optionOrder', '[0,1,2,3]'::jsonb)) as j
   from (select e, row_number() over () as n from jsonb_array_elements(public.daily_mix_candidates()) e limit 7) x;
-select is(public.daily_schedule_mix((select other from d), (select j from mix)), true, 'A mix fills an empty date');
-select is(public.daily_schedule_mix((select other from d), (select j from mix)), false,
+select is(public.daily_schedule_mix((select today from d) + 1, (select j from mix)), true, 'A mix fills an empty date');
+select is(public.daily_schedule_mix((select today from d) + 1, (select j from mix)), false,
   'and never replaces a Daily that exists');
 -- Six family-safe questions and one rated adult.
 create temp table adult as

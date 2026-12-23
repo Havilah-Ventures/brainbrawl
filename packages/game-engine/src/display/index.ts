@@ -2,6 +2,7 @@
 // Pure helpers for showing the right screen at the right time. Nothing here scores.
 
 import type { Pacing } from '@quizcrown/contracts';
+export { type WorldSplit, worldSplit } from './world';
 
 export type Beat =
   | 'waiting'

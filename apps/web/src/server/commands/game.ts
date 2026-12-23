@@ -61,10 +61,17 @@ export async function startGame(
   const input = RoomInput.safeParse(raw);
   if (!input.success) return badInput('startGame');
   if (await overLimit(ctx.db, 'command', ctx)) return fail('join.error.rateLimited');
+  return startGameIn(ctx, input.data.roomId);
+}
 
+/** Plans and starts a game in a room the caller hosts; for rooms and solo (ADR-0031). */
+export async function startGameIn(
+  ctx: CommandContext,
+  roomId: string,
+): Promise<CommandResult<{ gameId: string }>> {
   const loaded = await ctx.db.rpc('load_game_start', {
     p_user_id: ctx.userId,
-    p_room_id: input.data.roomId,
+    p_room_id: roomId,
   });
   if (loaded.error) return dbFailure('load_game_start', loaded.error);
   const start = GameStart.safeParse(loaded.data);
@@ -97,7 +104,7 @@ export async function startGame(
 
   const started = await ctx.db.rpc('start_game', {
     p_user_id: ctx.userId,
-    p_room_id: input.data.roomId,
+    p_room_id: roomId,
     p_plan: {
       rulesetId: ruleset.id,
       rulesetVersion: ruleset.version,

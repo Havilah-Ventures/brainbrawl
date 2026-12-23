@@ -80,6 +80,7 @@ export function WorldCard({
   correctChoice,
   choice,
   title = t('daily.world.title'),
+  firstText,
 }: {
   world: WorldSplit;
   options: readonly string[];
@@ -87,13 +88,17 @@ export function WorldCard({
   choice: number | null;
   /** The card's overline; "The world so far today" on a live reveal. */
   title?: string;
+  /** Under 50 answers, in place of "…the first to answer this today" (solo, §17). */
+  firstText?: string;
 }) {
   return (
     <section className={styles.card} aria-labelledby="world-title">
       <p id="world-title" className={styles.overline}>
         {title}
       </p>
-      <p className={styles.worldHead}>{worldHeadline(world, options)}</p>
+      <p className={styles.worldHead}>
+        {world.kind === 'first' && firstText ? firstText : worldHeadline(world, options)}
+      </p>
       {world.kind === 'split' ? (
         <ul className={styles.split}>
           {options.map((text, slot) => {

@@ -1,5 +1,6 @@
 import 'server-only';
 import type { GameSettings, Pacing } from '@quizcrown/contracts';
+import { dailyV1 } from '@quizcrown/game-engine';
 import { CURRENT_RULESET } from './commands/context';
 
 /** What Host setup may offer, from the current ruleset (presets only, ADR-0005). */
@@ -8,6 +9,8 @@ export interface SettingsOptions {
   timeLimitsMs: number[];
   defaults: GameSettings;
   pacing: Pacing;
+  /** The world card's thresholds, for a solo reveal (ADR-0025, ADR-0031). */
+  world: { statsMinAnswers: number; onlyMaxShare: number };
 }
 
 /**
@@ -27,5 +30,6 @@ export function settingsOptions(): SettingsOptions {
       familyFriendly: true,
     },
     pacing: { ...pacing },
+    world: { statsMinAnswers: dailyV1.statsMinAnswers, onlyMaxShare: dailyV1.onlyMaxShare },
   };
 }

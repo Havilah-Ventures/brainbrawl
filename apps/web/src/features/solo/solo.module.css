@@ -1,0 +1,169 @@
+/* Solo (design guide §17, mockups/solo.html). Tokens only. */
+
+.card {
+  display: grid;
+  gap: var(--qc-space-1);
+  padding: var(--qc-space-4);
+  border-radius: var(--qc-radius-xl);
+  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--qc-color-purple-500) 35%, transparent);
+  text-align: left;
+}
+.kicker {
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--qc-color-purple-400);
+}
+.title {
+  font: var(--qc-typography-displayS);
+  margin: 2px 0;
+}
+.muted {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+}
+.actions {
+  display: grid;
+  gap: var(--qc-space-1);
+  margin-top: var(--qc-space-3);
+}
+.link {
+  padding: var(--qc-space-2) 0;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+  text-decoration: underline;
+}
+
+/* S3 · the countdown to the next question. */
+.next {
+  display: grid;
+  gap: var(--qc-space-2);
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--qc-semantic-bg-input);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--qc-semantic-accent-electric);
+  transition: width 250ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    transition: none;
+  }
+}
+
+/* S4 · results. */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-4);
+  padding-bottom: var(--qc-space-6);
+}
+.resultsTop {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+}
+.resultsTop p {
+  text-align: center;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
+}
+.score {
+  font: var(--qc-typography-displayXl);
+  font-size: 56px;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.sub {
+  text-align: center;
+  color: var(--qc-semantic-text-secondary);
+}
+.chip {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qc-space-1);
+  min-height: 32px;
+  padding: 0 var(--qc-space-3);
+  border-radius: 999px;
+  border: 1px solid var(--qc-semantic-border-subtle);
+  font: var(--qc-typography-label);
+}
+.chip svg {
+  width: 16px;
+  height: 16px;
+}
+.newBest {
+  border-color: color-mix(in srgb, var(--qc-semantic-accent-highlight) 40%, transparent);
+  background: color-mix(in srgb, var(--qc-semantic-accent-highlight) 8%, transparent);
+  color: var(--qc-semantic-accent-highlight);
+}
+.answers {
+  display: grid;
+  gap: var(--qc-space-3);
+}
+.answers h2 {
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--qc-semantic-text-secondary);
+}
+.answers ol {
+  display: grid;
+  gap: var(--qc-space-2);
+}
+.answer {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--qc-space-2);
+  padding: var(--qc-space-3);
+  border-radius: var(--qc-radius-lg);
+  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
+  border: 1px solid var(--qc-semantic-border-subtle);
+}
+.answer > svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+.right > svg {
+  color: var(--qc-semantic-feedback-correct);
+}
+.wrong > svg {
+  color: var(--qc-semantic-text-secondary);
+}
+.answer p {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+}
+.answer .q {
+  font-weight: 700;
+  color: var(--qc-semantic-text-primary);
+}
+.answer .a {
+  color: var(--qc-semantic-feedback-correct);
+}
+.answer .why {
+  color: var(--qc-semantic-text-secondary);
+}
+.daily {
+  display: grid;
+  gap: var(--qc-space-3);
+  padding: var(--qc-space-4);
+  border-radius: var(--qc-radius-xl);
+  border: 1px solid var(--qc-semantic-border-subtle);
+}

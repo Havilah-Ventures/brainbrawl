@@ -8,6 +8,7 @@ import {
   updateSettings,
   voteRematch,
 } from '@/server/commands/lobby';
+import { startSolo } from '@/server/commands/solo';
 import { runCommand } from '@/server/request';
 
 // Server actions for the lobby (docs/tech/05#commands). Input is untrusted: each command parses
@@ -43,4 +44,8 @@ export async function closeRoundAction(input: unknown) {
 
 export async function voteRematchAction(input: unknown) {
   return runCommand(voteRematch, input);
+}
+
+export async function startSoloAction(input: unknown) {
+  return runCommand(startSolo, input);
 }

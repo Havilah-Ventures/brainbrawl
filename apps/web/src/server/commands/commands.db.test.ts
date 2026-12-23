@@ -16,6 +16,7 @@ import { closeRound, startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
 import { checkHost, leaveRoom, removePlayer, updateSettings, voteRematch } from './lobby';
 import { peekRoom } from './peek-room';
+import { startSolo } from './solo';
 
 const status = Object.fromEntries(
   execSync('pnpm exec supabase status -o env', {
@@ -750,5 +751,72 @@ describe('mailing list (ADR-0019)', () => {
       results.push(await joinNews(someone, { ...sign, email: `news-${randomUUID()}@example.com` }));
     }
     expect(results.at(-1)).toEqual({ ok: false, error: 'join.error.rateLimited' });
+  });
+});
+
+describe('startSolo (ADR-0031)', () => {
+  it('opens a private room of one and starts its game in one call', async () => {
+    const me = await player();
+    const started = await startSolo(me, { settings, nickname: 'You', avatar: avatar('bolt') });
+    if (!started.ok) throw new Error(started.error);
+    const { data: room } = await db
+      .from('rooms')
+      .select('id, solo, status, current_game_id')
+      .eq('code', started.value.code)
+      .single();
+    expect(room).toMatchObject({ solo: true, status: 'playing' });
+    expect(room?.current_game_id).not.toBeNull();
+
+    // Nobody else can find it, let alone join it.
+    const other = await player();
+    expect(await peekRoom(other, { code: started.value.code })).toEqual({
+      ok: false,
+      error: 'join.error.notFound',
+    });
+    expect(
+      await joinRoom(other, { code: started.value.code, nickname: 'Sam', avatar: avatar('hoot') }),
+    ).toEqual({ ok: false, error: 'join.error.notFound' });
+  });
+
+  it('plays again in the same room once a game is over, with the new settings', async () => {
+    const me = await player();
+    const first = await startSolo(me, { settings, nickname: 'You', avatar: avatar('bolt') });
+    if (!first.ok) throw new Error(first.error);
+    const { data: room } = await db
+      .from('rooms')
+      .select('id, current_game_id')
+      .eq('code', first.value.code)
+      .single();
+    if (!room?.current_game_id) throw new Error('no game');
+    await db
+      .from('games')
+      .update({ status: 'finished', finished_at: new Date().toISOString(), awards: [] })
+      .eq('id', room.current_game_id);
+    await db.from('rooms').update({ status: 'results' }).eq('id', room.id);
+
+    const again = await startSolo(me, {
+      settings: { ...settings, questionCount: 10 },
+      nickname: 'You',
+      avatar: avatar('bolt'),
+    });
+    expect(again).toEqual({ ok: true, value: { code: first.value.code } });
+    const { data: after } = await db
+      .from('rooms')
+      .select('status, settings, current_game_id')
+      .eq('id', room.id)
+      .single();
+    expect(after?.status).toBe('playing');
+    expect(after?.current_game_id).not.toBe(room.current_game_id);
+    expect(after?.settings).toMatchObject({ questionCount: 10 });
+  });
+
+  it('refuses settings Host setup never offers', async () => {
+    expect(
+      await startSolo(await player(), {
+        settings: { ...settings, questionCount: 7 },
+        nickname: 'You',
+        avatar: avatar('bolt'),
+      }),
+    ).toEqual({ ok: false, error: 'state.error.title' });
   });
 });

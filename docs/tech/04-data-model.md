@@ -592,6 +592,8 @@ A private room of one ([ADR-0031](../adr/0031-solo-play.md), migration `20261224
 - **World stats:** first answers count in `question_stats` under mode `solo`.
 - **Totals:** `metrics_daily` leaves solo rooms out of the room totals and counts `solo_games_started` and `solo_games_finished` on their own.
 - **Retention:** a solo room is a room: deleted with everything in it 30 days after its last activity.
+- **The snapshot** (migration `20261224150000_solo_snapshot.sql`): `room.solo`; on a solo reveal, `result.world`, the world's first answers over every mode in the order the options were shown, or null under 50 (`internal.world_counts_all`; the phone rounds it with the engine's `worldSplit`); and in a finished game's `final.questions`, each question's right answer, explanation and whether this player got it.
+- **Starting:** one server call, `startSolo`, reuses the player's open solo room (lobby or results) with the new settings, or creates one, then starts the game. Best scores and the last settings stay on the phone (`qc.solo.best`, `qc.solo.settings`), never on the server.
 
 ## Reading the question history
 

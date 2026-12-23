@@ -34,6 +34,7 @@ Routes:
 - `/join`, `/join/[code]`: a player enters a 6-character code, name and avatar;
 - `/r/[code]`: lobby, questions, reveal, standings, podium, awards, results;
 - `/daily`: today's Daily (Phase B), off unless `DAILY_ENABLED=on`; production keeps it off until launch;
+- `/solo`: play alone (ADR-0031): Quick game starts at once, `?choose=1` picks topics and length first; the game itself runs in a private room of one at `/r/[code]`;
 - `/how-to-play`, `/privacy`.
 
 Rules today:
