@@ -5,7 +5,21 @@ export type Database = {
   
   "public": {
           Tables: {
-            "answers": {
+            "accounts": {
+                  Row: {
+                    "birth_year": number,"country": string,"created_at": string,"display_name": string,"last_seen_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "birth_year": number,"country": string,"created_at"?: string,"display_name": string,"last_seen_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "birth_year"?: number,"country"?: string,"created_at"?: string,"display_name"?: string,"last_seen_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"answers": {
                   Row: {
                     "choice": number,"correct": boolean | null,"id": string,"player_id": string,"points": number | null,"received_at": string,"round_id": string,"speed_points": number | null,"streak_points": number | null,"t_ms": number | null
                   }
@@ -262,6 +276,20 @@ isOneToOne: false
       referencedRelation: "rooms"
       referencedColumns: ["id"]
     }
+                  ]
+                },"identity_moves": {
+                  Row: {
+                    "code_hash": string,"created_at": string,"expires_at": string,"id": string,"take_back_hash": string,"taken_back_at": string | null,"token": string | null,"used_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code_hash": string,"created_at"?: string,"expires_at": string,"id"?: string,"take_back_hash": string,"taken_back_at"?: string | null,"token"?: string | null,"used_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "code_hash"?: string,"created_at"?: string,"expires_at"?: string,"id"?: string,"take_back_hash"?: string,"taken_back_at"?: string | null,"token"?: string | null,"used_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"mailing_list": {
                   Row: {
@@ -605,7 +633,19 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "add_late_player":
+            "account_create":
+{ Args: { "p_birth_year": number,"p_country": string,"p_display_name": string,"p_purpose": string,"p_user_id": string }; Returns: undefined
+                           },
+"account_delete":
+{ Args: { "p_user_id": string }; Returns: undefined
+                           },
+"account_load":
+{ Args: { "p_user_id": string }; Returns: Json
+                           },
+"account_rename":
+{ Args: { "p_display_name": string,"p_user_id": string }; Returns: undefined
+                           },
+"add_late_player":
 { Args: { "p_first_round_no": number,"p_game_id": string,"p_player_id": string,"p_rank": number }; Returns: undefined
                            },
 "advance_round":
@@ -665,6 +705,9 @@ isOneToOne: false
 "daily_theme":
 { Args: { "p_date": string }; Returns: string
                            },
+"discard_guest":
+{ Args: { "p_user_id": string }; Returns: boolean
+                           },
 "get_room_snapshot":
 { Args: { "p_code": string }; Returns: Json
                            },
@@ -694,6 +737,18 @@ isOneToOne: false
                            },
 "load_round_for_close":
 { Args: { "p_round_id": string,"p_user_id": string }; Returns: Json
+                           },
+"move_redeem":
+{ Args: { "p_code_hash": string,"p_user_id": string }; Returns: Json
+                           },
+"move_start":
+{ Args: { "p_code_hash": string,"p_take_back_hash": string,"p_token": string,"p_user_id": string }; Returns: string
+                           },
+"move_status":
+{ Args: { "p_take_back_hash": string }; Returns: string
+                           },
+"move_take_back":
+{ Args: { "p_take_back_hash": string }; Returns: Json
                            },
 "remove_player":
 { Args: { "p_player_id": string,"p_room_id": string,"p_user_id": string }; Returns: undefined
