@@ -307,14 +307,14 @@ isOneToOne: false
                   ]
                 },"metrics_daily": {
                   Row: {
-                    "day": string,"games_finished": number,"games_started": number,"median_game_s": number | null,"players_per_game": number | null,"players_total": number,"rematch_votes": number,"rematches_started": number,"returning_players": number,"rooms_created": number
+                    "day": string,"games_finished": number,"games_started": number,"median_game_s": number | null,"players_per_game": number | null,"players_total": number,"rematch_votes": number,"rematches_started": number,"returning_players": number,"rooms_created": number,"solo_games_finished": number,"solo_games_started": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "day": string,"games_finished": number,"games_started": number,"median_game_s"?: number | null,"players_per_game"?: number | null,"players_total": number,"rematch_votes": number,"rematches_started": number,"returning_players": number,"rooms_created": number
+                    "day": string,"games_finished": number,"games_started": number,"median_game_s"?: number | null,"players_per_game"?: number | null,"players_total": number,"rematch_votes": number,"rematches_started": number,"returning_players": number,"rooms_created": number,"solo_games_finished"?: number,"solo_games_started"?: number
                   }
                   Update: {
-                    "day"?: string,"games_finished"?: number,"games_started"?: number,"median_game_s"?: number | null,"players_per_game"?: number | null,"players_total"?: number,"rematch_votes"?: number,"rematches_started"?: number,"returning_players"?: number,"rooms_created"?: number
+                    "day"?: string,"games_finished"?: number,"games_started"?: number,"median_game_s"?: number | null,"players_per_game"?: number | null,"players_total"?: number,"rematch_votes"?: number,"rematches_started"?: number,"returning_players"?: number,"rooms_created"?: number,"solo_games_finished"?: number,"solo_games_started"?: number
                   }
                   Relationships: [
                     
@@ -549,14 +549,14 @@ isOneToOne: false
                   ]
                 },"rooms": {
                   Row: {
-                    "closed_at": string | null,"code": string,"created_at": string,"created_by": string,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"state_version": number,"status": string
+                    "closed_at": string | null,"code": string,"created_at": string,"created_by": string,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"solo": boolean,"state_version": number,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"state_version"?: number,"status"?: string
+                    "closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
                   }
                   Update: {
-                    "closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"state_version"?: number,"status"?: string
+                    "closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
                   }
                   Relationships: [
                     {
@@ -612,7 +612,7 @@ isOneToOne: false
 { Args: { "p_answer_count": number,"p_latest_received_at": number,"p_outcome": Json,"p_round_id": string,"p_user_id": string }; Returns: Json
                            },
 "create_room":
-{ Args: { "p_avatar": Json,"p_nickname": string,"p_nickname_key": string,"p_settings": Json,"p_user_id": string }; Returns: Json
+{ Args: { "p_avatar": Json,"p_nickname": string,"p_nickname_key": string,"p_settings": Json,"p_solo"?: boolean,"p_user_id": string }; Returns: Json
                            },
 "daily_apply_answer":
 { Args: { "p_attempt_id": string,"p_position": number,"p_scored": Json,"p_user_id": string }; Returns: Json
