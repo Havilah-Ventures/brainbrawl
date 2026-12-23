@@ -59,29 +59,32 @@ Rules today:
 
 ## Current status
 
-**Daily-first roadmap (ADR-0023), Phase A next.** The party game built so far (Phase 1) is the foundation:
-- rooms of 2–30 and 36 avatars;
-- server-timed questions and `classic@v1` scoring;
-- live leaderboard, podium, awards and rematch;
-- reconnect and late join, sound styles;
-- 11 categories and 1,273 live questions;
-- How to play, privacy page, and the rating after each game.
+**Build the complete game, then prove it (ADR-0032).** Phases A and B are live: the party game, the Daily with world answer stats, share and challenge links, question reports and solo play (1,371 live questions).
 
-It's live for Playtest 1 (`docs/playtest/`), which runs to its four-week mark as a baseline.
+Now, in order, each feature behind its own switch, on quizcrown.vercel.app:
+1. **Basics (ADR-0034):** `classic@v2` pace with a host Next button, a spoiler-free ending, a QR code that fits every phone, one Daily question per category, terms, sitemap and security headers.
+2. **Sign-in (ADR-0036):** Google sign-in for crew owners, quiz makers and the pass; a move code to a new phone for anyone.
+3. **Crews and the traveling crown (ADR-0033).**
+4. **TV mode (ADR-0035).**
+5. **New rounds, teams, reactions and awards (ADR-0037).**
+6. **Host-made quizzes (ADR-0038).**
+7. **The host pass (ADR-0039),** in Stripe test mode, switched off for real money.
 
-Phases and gates:
-- **A · Fix and rebrand:** playtest fixes and link previews, mailing list (ADR-0019), analytics events, the Quiz Crown rename (ADR-0022).
-- **B · Daily and world stats:** Daily (ADR-0024), world answer stats (ADR-0025), content standard (ADR-0026). **Gate:** players return the next day without reminders.
-- **C · Curiosity and reach:** Go deeper, challenge links, profile, host accounts (ADR-0015), Crews (ADR-0021), translation layer (ADR-0027).
-- **D · Monetise:** TV mode, Pro, first languages. **Gate:** ready to raise.
+Alongside: the question bank grows toward 10,000, every question approved by a person (ADR-0026).
 
-Update this section as phases complete.
+Then:
+- **Playtest 2** with the complete game, including a 10-crew crown pilot.
+- **Gate:** at least 100 players a day who also played the Daily the day before, for 14 days in a row.
+- **After the gate:** the owned domain, the Daily launch date, and then the AWS decision (ADR-0040).
+
+The owner registers the domain and the trademark meanwhile. Update this section as steps complete.
 
 ## Read first
 
 | Need | File |
 |---|---|
-| Quiz Crown direction, phases, gates | `docs/adr/0023-daily-first-strategy.md` |
+| Quiz Crown direction, pillars, non-goals | `docs/adr/0023-daily-first-strategy.md` |
+| Build order, Playtest 2 and the 100-returner gate | `docs/adr/0032-build-complete-then-prove.md` |
 | Every feature, benchmark and phase | `docs/product/feature-specs.md` |
 | Phase A bugs and polish (B1–B10) | `docs/product/phase-a.md` |
 | Direction, phases, scope, principles | `docs/strategy.md` |
@@ -117,7 +120,7 @@ Accepted ADRs are binding. If a task conflicts with one, stop and say so. To cha
 
 ## Scope discipline
 
-Build only the current phase of the Daily-first roadmap (ADR-0023). Don't build anything outside it without approval. These each need their own ADR first: optional player accounts, payments and Pro, ads, TV mode, uploads, creator and AI packs, power-ups, chat, matchmaking with strangers, native apps, 3D, and a room server.
+Build what ADR-0032 lists, in its order. Don't build anything outside it without approval. These still need their own ADR first: uploads, a public quiz library, power-ups that players spend, ads, chat, matchmaking with strangers, more languages, native apps, 3D, and a room server.
 Planned packages (`ai`, `ui`, `mobile`, `room-server`) are created only when their phase starts.
 
 ## Definition of done (every feature)

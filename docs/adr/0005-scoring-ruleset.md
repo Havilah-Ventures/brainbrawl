@@ -1,6 +1,6 @@
 # ADR-0005: Scoring ruleset `classic@v1`
 
-- Status: Accepted (supersedes the brief's fixed "+250 at 3 / +500 at 5" streak rule)
+- Status: Accepted (supersedes the brief's fixed "+250 at 3 / +500 at 5" streak rule); `classic@v2` adds pace presets and a host Next ([ADR-0034](0034-faster-pace-and-launch-basics.md)); new rounds and modifiers in [ADR-0037](0037-rounds-teams-and-reactions.md)
 - Date: 2026-12-17
 
 ## Context

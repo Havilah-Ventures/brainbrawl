@@ -1,6 +1,6 @@
 # ADR-0007: OpenAI question pipeline
 
-- Status: Accepted (implementation in Phase 2; the question schema applies from Phase 1)
+- Status: Accepted (implementation in Phase 2; the question schema applies from Phase 1); AI drafts for hosts in the quiz maker, off until approved, added by [ADR-0038](0038-host-made-quizzes.md)
 - Date: 2026-12-17
 
 ## Context
