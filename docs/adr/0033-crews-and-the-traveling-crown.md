@@ -1,6 +1,6 @@
 # ADR-0033: Crews and the traveling crown
 
-- Status: Accepted
+- Status: Accepted; who may start a crown match is changed by the note at the end (2026-12-23)
 - Date: 2026-12-22
 - Supersedes: [ADR-0021](0021-crews.md). It keeps the crew, its invite link and guest members, and adds a crown that travels. Seasons and the Crew Champion give way to the crown.
 - Changes:
@@ -181,3 +181,9 @@ Changes to existing screens:
   - cash prizes, never.
 
   Each waits for the pilot to show that groups care about the crown.
+
+## Note: any member may start a crown match (2026-12-23, approved by the owner)
+- **Changed:** any crew member can host a room as *Play for the crown*, not only the owner. Families rarely wait for the owner, and the defence deadline needs matches to happen.
+- **Unchanged:** only the owner manages the crew (names, members, rejoin links, the invite code, the deadline, deleting it), and nobody can hand the crown to anyone. One live crown match per crew and at most 5 a day still apply.
+- **Where the crown moment sits:** after the podium, before the awards, so the podium never spoils it and the crew's question comes last. The screens are in the design guide, §20.
+

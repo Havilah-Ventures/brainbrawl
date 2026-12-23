@@ -888,3 +888,115 @@ Create a crew · Make a quiz · Host pass ─► (no account) ─► A5 ─► G
 
 `account.open` "Your progress" · `account.title` "Your progress" · `account.guest` "Playing as a guest on this phone" · `account.lives` "Your progress lives on this phone. Getting a new one? Take it with you." · `account.fact.streak` "{n}-day streak" · `account.fact.dailies` "{n} Dailies" · `account.fact.solo` "Best solo {points}" · `account.fact.crews` "{n} crews" · `account.keep.title` "Keep it with an account" · `account.keep.body` "Optional. Sign in to keep your progress safe on any phone, and to start a crew or make quizzes. Playing never needs it." · `account.google` "Sign in with Google" · `account.guestNote` "Guests' progress is deleted after 30 days without a game." · `account.signedIn` "Signed in with Google · {email}" · `account.rename` "Change display name" · `account.signOut` "Sign out of this phone" · `account.anywhere` "Signing in on another phone brings all of this with you." · `account.delete` "Delete my account" · `account.delete.title` "Delete your account?" · `account.delete.body` "Your streak, history and the crews you started go for good." · `account.delete.keep` "Keep it" · `account.delete.go` "Delete" · `daily.result.keepSafe` "Keep your streak safe on a new phone" · `move.start` "Move to a new phone" · `move.confirm.title` "Move to a new phone?" · `move.confirm.body` "Your streak, history and crews go with you. This phone steps aside." · `move.confirm.go` "Show my move code" · `move.confirm.later` "Not now" · `move.code.title` "Your move code" · `move.code.valid` "Valid for {time}" · `move.code.how` "On your new phone, open Quiz Crown, tap Your progress, then I have a move code. Or scan this." · `move.code.aside` "This phone has stepped aside: it's no longer you until you take it back. Nothing is lost if the code runs out." · `move.code.keep` "Keep it on this phone" · `move.code.used` "Done: you're now playing on your other phone." · `move.code.fresh` "Start fresh here" · `move.code.expired` "This code has run out. Nothing was lost." · `move.code.takeBack` "Take it back" · `move.code.new` "New code" · `move.have` "I have a move code" · `move.here.title` "Move here" · `move.here.label` "Move code" · `move.here.hint` "It's on your old phone, under Your progress." · `move.here.replace` "This phone has its own progress (a {n}-day streak). Moving here replaces it." · `move.here.go` "Move here" · `move.here.welcome` "Welcome back, {name}. Your {n}-day streak is here." · `move.here.wrong` "That code didn't work. Check it, or make a new one on your old phone." · `move.here.tooMany` "Too many tries. Try again in an hour." · `age.title` "Before you sign in" · `age.lead` "Two quick questions, asked once." · `age.country` "Your country" · `age.country.choose` "Choose your country" · `age.year` "The year you were born" · `age.year.choose` "Choose a year" · `age.continue` "Continue" · `age.young.crew` "Crews are started by adults. Ask a parent or another adult to start one; you can still join theirs." · `age.young.pass` "Ask a parent or another adult to get the pass for your games." · `age.young.account` "You can keep playing as a guest, and move your progress to a new phone with a move code." · `name.title` "Your display name" · `name.lead` "What should your crew call you?" · `name.done` "Done" · `google.taken.title` "This Google account belongs to another Quiz Crown account." · `google.taken.body` "Sign in to that one? This phone's guest progress stays behind." · `google.taken.go` "Sign in to it" · `google.taken.cancel` "Cancel"
 
+
+## 20. Crews and the traveling crown (ADR-0033)
+
+Mockup: [`mockups/crews.html`](mockups/crews.html). The rules are binding in [ADR-0033](../adr/0033-crews-and-the-traveling-crown.md) and its `crown@v1` table; this section is how they look. Names, crews and numbers in the mockup are samples.
+
+**Benchmark:** Jackbox and Kahoot forget a group the moment the game ends; Duolingo leagues rank you against strangers; a pub-quiz league keeps its tally on paper. A Quiz Crown crew remembers who holds the crown, makes the steal a scene everyone in the room sees at once, and turns it into a link that has the reader playing in seconds.
+
+### Flow
+
+```
+Quick game results ─► Keep this group? (C3) ─► Start a crew (C2) ─► each player: Join the crew (C3)
+Invite link or code ─► Join a crew (C4) ─► Crew home (C5)
+Home banner (C1) ─► Crew home (C5) ─► Play for the crown ─► Create a room (C7) ─► Lobby (C8) ─► questions
+  ─► podium ─► The crown moment (C9) ─► awards ─► results ─► Share the steal ─► A shared steal (C10)
+Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
+```
+
+### C1 · Home, for crew members
+
+- **A banner above the Daily**, only for members: the holder's avatar wearing the crown, "{holder} holds the crown", and the clock with the crew's name: "2 days left · Sunday Quiz Club". It links to the crew home.
+- **The most urgent crew shows** when there are several: up for grabs first, then the shortest clock. The rest are listed on Your progress.
+- **Variants:** "You hold the crown · defend within {time}" · "The crown is up for grabs · {crew}" · "No crown yet · {crew}".
+- Nobody else sees anything new on Home.
+
+### C2 · Start a crew
+
+- **Route:** `/c/new`, rendered per request. From C3, from Your progress, and from the Join screen's "Start your own crew".
+- **Owners are signed in and 18 or over** (ADR-0033, ADR-0036). Without an account, it opens *Before you sign in* (§19, A5) for a crew, then comes back.
+- **Crew name** (2–24 characters, nickname filter) → **Defend the crown within** *7 days* (default) · *14 days* → **Your seat**: the name and avatar this phone last played as, with *Change* → *Start the crew* (gold).
+- An owner can own several crews.
+
+### C3 · Keep this group? (results)
+
+- **The host**, on a quick game's results, after *Rematch* (ADR-0028's order stays): a gold card, *Keep this group?* / "Start a crew and play for a crown that stays with the winner until someone takes it." → *Start a crew*.
+- **Each player**, once the crew exists: "Join {owner}'s crew, {crew}?" / "You'll play for its crown as {name}. No sign-up." → *Join the crew* (purple) · *Not now*.
+- Nobody is added without tapping on their own phone. Their seat takes the name and avatar they played under.
+
+### C4 · Join a crew
+
+- **Route:** `/c/join/[code]`, from the invite link or the 8-character code (the room-code alphabet, no look-alikes) typed under *Join*. Not indexed.
+- **Shows** the crew name, the holder wearing the crown and the member count, then *Your name in this crew* and the avatar → *Join the crew* (gold).
+- **Names are unique in a crew:** "Someone in this crew already uses that name." **Full** at 200: "This crew is full." **Wrong code:** "That crew code didn't work. Check it with whoever invited you."
+- Members are guests: no email, no real name ([ADR-0009](../adr/0009-children-and-privacy.md)).
+
+### C5 · Crew home
+
+- **Route:** `/c/[id]`, members only, rendered per request. Not indexed.
+- **The holder card** (gold border): the holder's avatar wearing the crown, the reign ("12 days · 3 defences") and the clock ("Defend within 2 days 4 hours", heat orange, under a day: "Defend by 9 pm today").
+  - **Up for grabs:** "The crown is up for grabs" in a dashed gold box: "The next crown match decides it, whoever plays."
+  - **No crown yet:** "No crown yet. Win the first crown match to claim it."
+- *Play for the crown* (gold): **any member** can start a crown match (ADR-0033, note of 2026-12-23). It opens Create a room with the crew chosen.
+- **A share nudge** (ghost, share icon): "Remind {holder}: {time} left"; for the holder: "Dare your crew to take it".
+- **Members**, ranked by crowns won, then total points: avatar, name, "14 games · 18,400 pts", and crowns with the crown icon and the number in words for screen readers. A row opens that member's record: wins, average, defences, longest reign, steals.
+- *Invite to the crew* (purple) → the link, the 8-character code and a QR code (the lobby's, §18). *See crown history* (link).
+- The settings button (three dots, labelled *Crew settings*) opens C6.
+
+### C6 · Owner tools
+
+- **A sheet**, owner only: *Rename the crew* · *Members* (rename, remove, *Send a rejoin link*) · *Defence deadline* · *Reset the invite code* · *Delete the crew* (danger).
+- **The rejoin link** restores one member's seat, name and history on a new phone: it works once, within 24 hours. The move code of §19 does the same for anyone.
+- **The deadline** changes only between reigns: "You can change this when the crown next changes hands."
+- **The owner can never hand the crown to anyone.**
+- **Delete** asks first: *Delete {crew}?* / "Its crown and history go for good." → *Keep it* (focus) · *Delete* (danger).
+- **Members** see *Leave the crew* instead: "You'll show as Former member in its history." If they hold the crown it goes vacant: "The crown will be up for grabs."
+
+### C7 · Create a room
+
+- **A choice at the top** for crew members: *Quick game* · *Play for the crown* (segmented). Choosing the crown shows the **crew picker** (their crews, with who holds each crown).
+- Every other setting stays as §13; a crown match needs **5 questions or more** (the 5 option stays, smaller numbers don't exist).
+- **One live crown match per crew:** "{crew} already has a crown match open. Join it with code {code}." **At most 5 a day:** "That's 5 crown matches today. The crown rests until tomorrow."
+
+### C8 · Lobby, a crown match
+
+- **A strip** under the code: the crown icon and "Crown match · {crew}".
+- **The holder** wears the crown on their player card (the podium's crown, smaller). **Non-members** carry a "Guest" tag in words.
+- **A note** when guests are in: "{name} is a guest: they can win the game, but not the crown." On a guest's own phone: "You're a guest in this crown match: play to win the game; only crew members can take the crown."
+- Members who arrive after question 1 see: "You joined late: this game won't count for you for the crown."
+
+### C9 · The crown moment
+
+- **Where:** after the podium, before awards, on every phone in the room. The podium names the game's winner; this answers the crew's question: did the crown move?
+- **The beat:** a hold of about 1.5 s on "The crown goes to…" (overline, gold), then the crown flies from the old holder's avatar to the new one (about 900 ms, ease-out, a gold trail) with its own sound in the room's sound style. Reduced motion: no flight; the crown appears on the new holder with a fade.
+- **Headlines** (`displayM`, announced with `role="status"`):
+  - steal: "{winner} stole the crown!" / "{holder} ruled for {days} days. Won by {margin} points.";
+  - defence: "{holder} keeps the crown." / "{n} defences.";
+  - first crown: "{winner} claims the first crown!";
+  - up for grabs, taken: "{winner} takes the crown!";
+  - void: "This one doesn't count for the crown." / "It needs 2 crew members from the first question." Nothing is shown as lost.
+- **Then:** a *Show names* tick (off by default) → *Share the steal* (gold) → "{holder} wants it back: rematch" (purple) after a steal, or *Rematch* otherwise. *Continue* goes to awards.
+
+### C10 · A shared steal, and crown history
+
+- **A shared steal**, `/s/[token]`, public for 30 days, with a preview image of the moment:
+  - "Maya just stole the crown. Think you could take it?"; without names: "The crown was just stolen. Think you could take it?";
+  - one real question from that match, playable at once with no name first, with the reveal and its explanation;
+  - then *Start your own crew* (gold) and *Play today's Daily* (link).
+  - No ids, ever; names only when the sharer ticked *Show names*. Expired: "This steal is old news. Start your own crew?"
+- **Crown history**, `/c/[id]/history`, members only: every reign, newest first: avatar, name, how it began ("Stole it from Dad", "Claimed the first crown", "Took it while up for grabs"), its length and defences, and dates. The longest reign is outlined in gold and labelled "longest reign" in words. Members who left show as "Former member".
+
+### Accessibility and speed
+
+- Real buttons and links; the clock is text ("2 days 4 hours"), never a ring alone; the crown and "Guest" always come with words.
+- The crown moment is announced once to screen readers ("Maya stole the crown from Dad"); its sound respects the room's sound setting; reduced motion has no flight.
+- `/c/*` and `/s/*` load no game code: under 35 KB each (`pnpm size`). Home adds one banner, rendered on the server, and stays under 15 KB.
+
+### Analytics (ADR-0025, ADR-0033)
+
+`crew_created` · `crew_joined` (with how: invite, code or results) · `crown_claimed` · `crown_stolen` · `crown_defended` · `crown_up_for_grabs_seen` (C1 or C5 showing it) · `crown_share_created` · `crown_share_opened` · `crown_share_answered`. None carries a name or a nickname.
+
+### Copy keys
+
+`crew.banner.holds` "{holder} holds the crown" · `crew.banner.left` "{time} left · {crew}" · `crew.banner.you` "You hold the crown · defend within {time}" · `crew.banner.grabs` "The crown is up for grabs · {crew}" · `crew.banner.none` "No crown yet · {crew}" · `crew.new.title` "Start a crew" · `crew.new.lead` "A lasting group with one crown. Win a crown match to take it; hold it by defending it." · `crew.new.name` "Crew name" · `crew.new.deadline` "Defend the crown within" · `crew.new.days` "{n} days" · `crew.new.seat` "Your seat" · `crew.new.go` "Start the crew" · `crew.keep.title` "Keep this group?" · `crew.keep.body` "Start a crew and play for a crown that stays with the winner until someone takes it." · `crew.keep.go` "Start a crew" · `crew.invite.title` "Join {owner}'s crew, {crew}?" · `crew.invite.body` "You'll play for its crown as {name}. No sign-up." · `crew.join.go` "Join the crew" · `crew.join.later` "Not now" · `crew.join.name` "Your name in this crew" · `crew.join.members` "holds the crown · {n} members" · `crew.join.nameTaken` "Someone in this crew already uses that name." · `crew.join.full` "This crew is full." · `crew.join.wrong` "That crew code didn't work. Check it with whoever invited you." · `crew.home.reign` "{days} days · {n} defences" · `crew.home.defend` "Defend within {time}" · `crew.home.defendToday` "Defend by {time} today" · `crew.home.grabs` "The crown is up for grabs" · `crew.home.grabsBody` "The next crown match decides it, whoever plays." · `crew.home.none` "No crown yet. Win the first crown match to claim it." · `crew.home.play` "Play for the crown" · `crew.home.nudge` "Remind {holder}: {time} left" · `crew.home.nudgeHolder` "Dare your crew to take it" · `crew.home.members` "Members" · `crew.home.record` "{games} games · {points} pts" · `crew.home.crowns` "{n} crowns" · `crew.home.invite` "Invite to the crew" · `crew.home.history` "See crown history" · `crew.home.settings` "Crew settings" · `crew.owner.rename` "Rename the crew" · `crew.owner.members` "Members" · `crew.owner.rejoin` "Send a rejoin link" · `crew.owner.deadline` "Defence deadline" · `crew.owner.deadlineLater` "You can change this when the crown next changes hands." · `crew.owner.reset` "Reset the invite code" · `crew.owner.delete` "Delete the crew" · `crew.owner.delete.title` "Delete {crew}?" · `crew.owner.delete.body` "Its crown and history go for good." · `crew.owner.delete.keep` "Keep it" · `crew.owner.delete.go` "Delete" · `crew.leave` "Leave the crew" · `crew.leave.body` "You'll show as Former member in its history." · `crew.leave.holder` "The crown will be up for grabs." · `setup.kind.quick` "Quick game" · `setup.kind.crown` "Play for the crown" · `setup.kind.crew` "Crew" · `setup.crown.open` "{crew} already has a crown match open. Join it with code {code}." · `setup.crown.daily` "That's 5 crown matches today. The crown rests until tomorrow." · `lobby.crown.strip` "Crown match · {crew}" · `lobby.crown.guest` "Guest" · `lobby.crown.guestNote` "{name} is a guest: they can win the game, but not the crown." · `lobby.crown.youGuest` "You're a guest in this crown match: play to win the game; only crew members can take the crown." · `lobby.crown.late` "You joined late: this game won't count for you for the crown." · `crown.goesTo` "The crown goes to…" · `crown.stole` "{winner} stole the crown!" · `crown.stole.body` "{holder} ruled for {days} days. Won by {margin} points." · `crown.kept` "{holder} keeps the crown." · `crown.kept.body` "{n} defences." · `crown.first` "{winner} claims the first crown!" · `crown.took` "{winner} takes the crown!" · `crown.void` "This one doesn't count for the crown." · `crown.void.body` "It needs 2 crew members from the first question." · `crown.announce` "{winner} stole the crown from {holder}" · `crown.showNames` "Show names" · `crown.share` "Share the steal" · `crown.wantsBack` "{holder} wants it back: rematch" · `crown.continue` "Continue" · `steal.title` "{winner} just stole the crown. Think you could take it?" · `steal.titleAnon` "The crown was just stolen. Think you could take it?" · `steal.question` "A question from that match" · `steal.start` "Start your own crew" · `steal.daily` "Play today's Daily" · `steal.expired` "This steal is old news. Start your own crew?" · `history.title` "Crown history" · `history.stole` "Stole it from {holder}" · `history.first` "Claimed the first crown" · `history.grabs` "Took it while up for grabs" · `history.reign` "{days} days · {n} defences" · `history.longest` "longest reign" · `history.holding` "holding" · `history.former` "Former member"

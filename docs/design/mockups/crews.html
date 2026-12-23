@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crews and the traveling crown · Quiz Crown mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Crew pieces, matched to account.html. Tokens only, but for the crown's gold glow. */
+  .phone.tall .screen { padding-bottom: var(--qc-space-8); }
+  .overline { font: var(--qc-typography-caption); text-transform: uppercase; letter-spacing: 0.14em; color: var(--qc-semantic-accent-highlight); }
+  .muted { color: var(--qc-semantic-text-secondary); font: var(--qc-typography-label); font-weight: 400; }
+  .card { padding: var(--qc-space-4); border-radius: var(--qc-radius-xl); background: #131A3Ae6; border: 1px solid var(--qc-semantic-border-subtle); display: grid; gap: var(--qc-space-3); }
+  .card h2 { font: var(--qc-typography-bodyStrong); }
+  .card.gold { border-color: #FFC53D66; background: linear-gradient(180deg, #FFC53D14, #131A3Ae6 60%); }
+  .av { position: relative; display: inline-block; width: var(--s, 56px); height: var(--s, 56px); flex: none; }
+  .av img { width: 100%; height: 100%; border-radius: 50%; }
+  .av .crown { position: absolute; left: 50%; top: calc(var(--s, 56px) * -0.42); width: calc(var(--s, 56px) * 0.62); transform: translateX(-50%); filter: drop-shadow(0 0 8px #FFC53D99); }
+  .holder { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding-top: 12px; }
+  .holder b { display: block; font: var(--qc-typography-displayS); }
+  .clock { display: inline-flex; align-items: center; gap: 6px; font: var(--qc-typography-label); color: var(--qc-semantic-accent-heat); }
+  .clock svg { width: 16px; height: 16px; }
+  .grabs { padding: var(--qc-space-3); border-radius: var(--qc-radius-md); border: 1px dashed #FFC53D88; text-align: center; font: var(--qc-typography-bodyStrong); color: var(--qc-semantic-accent-highlight); }
+  .banner { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--qc-radius-lg); background: #FFC53D14; border: 1px solid #FFC53D55; }
+  .banner { text-decoration: none; color: inherit; }
+  .banner b { display: block; font: var(--qc-typography-label); }
+  .banner svg.go { width: 18px; height: 18px; color: var(--qc-semantic-text-secondary); }
+  .rank { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .rank li { display: grid; grid-template-columns: 22px 36px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: var(--qc-radius-md); background: var(--qc-semantic-bg-input); }
+  .rank .n { font: var(--qc-typography-label); color: var(--qc-semantic-text-muted); text-align: center; }
+  .rank .who b { display: block; font: var(--qc-typography-label); }
+  .rank .who span { font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); }
+  .rank .crowns { display: inline-flex; align-items: center; gap: 4px; font: var(--qc-typography-label); color: var(--qc-semantic-accent-highlight); }
+  .rank .crowns svg { width: 16px; height: 12px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 999px; background: var(--qc-semantic-bg-input); }
+  .seg span { text-align: center; padding: 10px 0; border-radius: 999px; font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); }
+  .seg span.on { background: var(--qc-semantic-action-primary); color: var(--qc-semantic-text-onAccent); }
+  .select { display: flex; justify-content: space-between; align-items: center; }
+  .strip { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: #FFC53D14; border: 1px solid #FFC53D55; font: var(--qc-typography-label); }
+  .strip svg { width: 18px; height: 12px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font: var(--qc-typography-caption); background: var(--qc-semantic-bg-input); color: var(--qc-semantic-text-secondary); }
+  .moment { display: grid; gap: 16px; justify-items: center; text-align: center; padding-top: 24px; }
+  .moment .pair { display: flex; align-items: center; gap: 18px; margin-top: 32px; }
+  .moment .pair .from { opacity: 0.55; }
+  .moment .arrow { width: 28px; height: 28px; color: var(--qc-semantic-accent-highlight); }
+  .moment h2 { font: var(--qc-typography-displayM); }
+  .moment p { font: var(--qc-typography-body); color: var(--qc-semantic-text-secondary); }
+  .tick { display: flex; align-items: center; gap: 10px; font: var(--qc-typography-label); }
+  .tick .box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--qc-semantic-border-strong); }
+  .q { padding: var(--qc-space-4); border-radius: var(--qc-radius-xl); background: var(--qc-semantic-bg-surface); display: grid; gap: 10px; }
+  .q .ans { padding: 12px; border-radius: var(--qc-radius-md); background: var(--qc-semantic-bg-input); font: var(--qc-typography-label); }
+  .reign { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .reign li { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: var(--qc-radius-md); background: var(--qc-semantic-bg-input); }
+  .reign li.best { outline: 2px solid #FFC53D88; }
+  .reign b { display: block; font: var(--qc-typography-label); }
+  .reign span { font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); }
+  .sheet { border-top-left-radius: var(--qc-radius-xl); border-top-right-radius: var(--qc-radius-xl); background: var(--qc-semantic-bg-raised); padding: var(--qc-space-4); display: grid; gap: 4px; }
+  .sheet button { text-align: left; padding: 12px 4px; background: none; border: 0; border-bottom: 1px solid var(--qc-semantic-border-subtle); color: var(--qc-semantic-text-primary); font: var(--qc-typography-label); }
+  .sheet button.danger { color: var(--qc-semantic-feedback-wrong); border-bottom: 0; }
+  .link { background: none; border: 0; padding: 8px 0; font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); text-decoration: underline; cursor: pointer; text-align: center; }
+  .notice { padding: var(--qc-space-3); border-radius: var(--qc-radius-md); border: 1px solid #FFC53D55; background: #FFC53D12; font: var(--qc-typography-label); font-weight: 400; }
+  .code8 { font: var(--qc-typography-displayS); letter-spacing: 0.14em; text-align: center; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 16"><path d="M2 5l5 4 5-8 5 8 5-4-2 10H4z" fill="#FFC53D" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Crews and the traveling crown</h1>
+      <p class="page-sub">One crown per crew that someone always holds and someone always wants to take (ADR-0033). Names, crews and numbers are samples. Spec: design guide §20.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- C1 HOME BANNER -->
+    <section class="frame-col" aria-labelledby="c1">
+      <h2 id="c1" class="frame-label">C1 · Home, for crew members</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <a class="banner" href="#">
+            <span class="av" style="--s:40px"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg><img src="../assets/avatars/brick.svg" alt=""></span>
+            <span><b>Dad holds the crown</b><span class="clock"><svg aria-hidden="true"><use href="#i-clock"/></svg>2 days left · Sunday Quiz Club</span></span>
+            <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="muted">… then the Daily card, solo and friends, as in §16 and §17</p>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Only for members, above the Daily. With several crews, the most urgent clock shows; the rest are on Your progress.</li>
+        <li>When the clock has run out: "The crown is up for grabs · Sunday Quiz Club". If you hold it: "You hold the crown · defend within 2 days".</li>
+      </ul></div>
+    </section>
+
+    <!-- C2 START A CREW -->
+    <section class="frame-col" aria-labelledby="c2">
+      <h2 id="c2" class="frame-label">C2 · Start a crew</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Start a crew</h1></div>
+          <p class="muted">A lasting group with one crown. Win a crown match to take it; hold it by defending it.</p>
+          <div class="field">
+            <label class="field-label" for="cn">Crew name</label>
+            <input class="input" id="cn" value="Sunday Quiz Club">
+          </div>
+          <div class="field">
+            <span class="field-label">Defend the crown within</span>
+            <div class="seg" role="radiogroup"><span class="on" role="radio" aria-checked="true">7 days</span><span role="radio" aria-checked="false">14 days</span></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Your seat</span>
+            <div class="holder" style="padding-top:0"><span class="av" style="--s:44px"><img src="../assets/avatars/brick.svg" alt=""></span><span>Dad <span class="link">Change</span></span></div>
+          </div>
+          <div class="bottom"><button class="btn btn-primary btn-lg btn-block">Start the crew</button></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Owners are signed in and 18 or over (ADR-0033, ADR-0036). Without an account, this opens <i>Before you sign in</i> for a crew, then comes back.</li>
+        <li>The name goes through the nickname filter. Members never need an account.</li>
+      </ul></div>
+    </section>
+
+    <!-- C3 KEEP THIS GROUP -->
+    <section class="frame-col" aria-labelledby="c3">
+      <h2 id="c3" class="frame-label">C3 · Keep this group? (results)</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <section class="card gold">
+            <p class="overline">For the host</p>
+            <h2>Keep this group?</h2>
+            <p class="muted">Start a crew and play for a crown that stays with the winner until someone takes it.</p>
+            <button class="btn btn-primary btn-block">Start a crew</button>
+          </section>
+          <section class="card">
+            <p class="overline">On each player's phone</p>
+            <h2>Join Dad's crew, Sunday Quiz Club?</h2>
+            <p class="muted">You'll play for its crown as Maya. No sign-up.</p>
+            <button class="btn btn-secondary btn-block">Join the crew</button>
+            <button class="link">Not now</button>
+          </section>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>After Rematch, on the results screen of a quick game (ADR-0028's order stays: Rematch first).</li>
+        <li>Each player accepts on their own phone, with the name and avatar they played under. Nobody is added without tapping.</li>
+      </ul></div>
+    </section>
+
+    <!-- C4 JOIN -->
+    <section class="frame-col" aria-labelledby="c4">
+      <h2 id="c4" class="frame-label">C4 · Join a crew</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><h1>Sunday Quiz Club</h1></div>
+          <div class="holder"><span class="av"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg><img src="../assets/avatars/brick.svg" alt=""></span><span><b>Dad</b><span class="muted">holds the crown · 9 members</span></span></div>
+          <div class="field">
+            <label class="field-label" for="nn">Your name in this crew</label>
+            <input class="input" id="nn" value="Kenji">
+          </div>
+          <p class="muted">Avatar: <img src="../assets/avatars/frost.svg" alt="" style="width:28px;vertical-align:middle"> <span class="link">Change</span></p>
+          <div class="bottom"><button class="btn btn-primary btn-lg btn-block">Join the crew</button></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>From the invite link (<code>/c/join/7KQ2MXRP</code>) or the 8-character code typed under <b>Join</b>.</li>
+        <li>Names are unique in a crew: "Someone in this crew already uses that name". Full at 200: "This crew is full".</li>
+      </ul></div>
+    </section>
+
+    <!-- C5 CREW HOME -->
+    <section class="frame-col" aria-labelledby="c5">
+      <h2 id="c5" class="frame-label">C5 · Crew home</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Sunday Quiz Club</h1><a class="btn btn-ghost btn-icon" href="#" aria-label="Crew settings"><svg aria-hidden="true"><use href="#i-more"/></svg></a></div>
+          <section class="card gold">
+            <div class="holder"><span class="av" style="--s:64px"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg><img src="../assets/avatars/brick.svg" alt=""></span><span><b>Dad</b><span class="muted">12 days · 3 defences</span><br><span class="clock"><svg aria-hidden="true"><use href="#i-clock"/></svg>Defend within 2 days 4 hours</span></span></div>
+            <button class="btn btn-primary btn-block">Play for the crown</button>
+            <button class="btn btn-ghost btn-block"><svg aria-hidden="true"><use href="#i-share"/></svg>Remind Dad: 2 days left</button>
+          </section>
+          <h2 class="muted">Members</h2>
+          <ol class="rank">
+            <li><span class="n">1</span><span class="av" style="--s:36px"><img src="../assets/avatars/brick.svg" alt=""></span><span class="who"><b>Dad</b><span>14 games · 18,400 pts</span></span><span class="crowns"><svg viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg>3</span></li>
+            <li><span class="n">2</span><span class="av" style="--s:36px"><img src="../assets/avatars/fizz.svg" alt=""></span><span class="who"><b>Maya</b><span>12 games · 17,900 pts</span></span><span class="crowns"><svg viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg>2</span></li>
+            <li><span class="n">3</span><span class="av" style="--s:36px"><img src="../assets/avatars/frost.svg" alt=""></span><span class="who"><b>Kenji</b><span>9 games · 11,200 pts</span></span><span class="crowns"><svg viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg>0</span></li>
+          </ol>
+          <button class="btn btn-secondary btn-block">Invite to the crew</button>
+          <button class="link">See crown history</button>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Members only. Ranked by crowns won, then total points; each row also has wins, defences, longest reign and steals.</li>
+        <li>Up for grabs: the holder card becomes "The crown is up for grabs" with the dashed gold box. No crown yet: "No crown yet. Win the first crown match to claim it."</li>
+        <li>Any member can tap <b>Play for the crown</b>: it opens Create a room with the crew chosen (C7).</li>
+        <li>Invite shows the link, the 8-character code and a QR code.</li>
+      </ul></div>
+    </section>
+
+    <!-- C6 OWNER TOOLS -->
+    <section class="frame-col" aria-labelledby="c6">
+      <h2 id="c6" class="frame-label">C6 · Owner tools</h2>
+      <div class="phone arena">
+        <div class="screen" style="justify-content:flex-end">
+          <div class="sheet" role="dialog" aria-label="Crew settings">
+            <button>Rename the crew</button>
+            <button>Members: rename, remove or send a rejoin link</button>
+            <button>Defence deadline: 7 days</button>
+            <button>Reset the invite code</button>
+            <button class="danger">Delete the crew</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Owner only. A rejoin link restores one member's seat on a new phone; it works once, for 24 hours.</li>
+        <li>The deadline changes only between reigns. The owner can never hand the crown to anyone.</li>
+        <li>Delete asks first: "Delete Sunday Quiz Club? Its crown and history go for good." <b>Keep it</b> (focus) · <b>Delete</b>.</li>
+        <li>Members see <b>Leave the crew</b> here instead.</li>
+      </ul></div>
+    </section>
+
+    <!-- C7 CREATE A ROOM -->
+    <section class="frame-col" aria-labelledby="c7">
+      <h2 id="c7" class="frame-label">C7 · Create a room</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Game settings</h1></div>
+          <div class="seg" role="radiogroup" aria-label="Kind of game"><span role="radio" aria-checked="false">Quick game</span><span class="on" role="radio" aria-checked="true">Play for the crown</span></div>
+          <div class="field"><span class="field-label">Crew</span><div class="input select">Sunday Quiz Club <span class="muted">Dad holds it</span></div></div>
+          <p class="muted">… categories, difficulty, questions (5 or more), time and pace, as today</p>
+          <div class="bottom"><button class="btn btn-primary btn-lg btn-block">Open the room</button></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Shown only to crew members. 5 questions is the shortest crown match.</li>
+        <li>One live crown match per crew: "Sunday Quiz Club already has a crown match open. Join it with code …". At most 5 a day.</li>
+      </ul></div>
+    </section>
+
+    <!-- C8 LOBBY -->
+    <section class="frame-col" aria-labelledby="c8">
+      <h2 id="c8" class="frame-label">C8 · Lobby, a crown match</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="strip"><svg viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg>Crown match · Sunday Quiz Club</div>
+          <ul class="players">
+            <li class="player"><span class="av" style="--s:52px"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg><img src="../assets/avatars/brick.svg" alt=""></span><span>Dad</span></li>
+            <li class="player"><span class="av" style="--s:52px"><img src="../assets/avatars/fizz.svg" alt=""></span><span>Maya</span></li>
+            <li class="player"><span class="av" style="--s:52px"><img src="../assets/avatars/mango.svg" alt=""></span><span>Ana <span class="tag">Guest</span></span></li>
+          </ul>
+          <div class="notice">Ana is a guest: they can win the game, but not the crown.</div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The crown badge marks the holder; "Guest" marks anyone not in the crew. Never colour alone: the word is always there.</li>
+        <li>On a guest's own phone: "You're a guest in this crown match: play to win the game; only crew members can take the crown."</li>
+        <li>Members who join after question 1 can't take the crown either (ADR-0033).</li>
+      </ul></div>
+    </section>
+
+    <!-- C9 CROWN MOMENT -->
+    <section class="frame-col" aria-labelledby="c9">
+      <h2 id="c9" class="frame-label">C9 · The crown moment</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="moment">
+            <p class="overline">The crown goes to…</p>
+            <div class="pair">
+              <span class="av from" style="--s:56px"><img src="../assets/avatars/brick.svg" alt=""></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="av" style="--s:84px"><svg class="crown" viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg><img src="../assets/avatars/fizz.svg" alt=""></span>
+            </div>
+            <h2 role="status">Maya stole the crown!</h2>
+            <p>Dad ruled for 12 days. Won by 40 points.</p>
+          </div>
+          <label class="tick"><span class="box" aria-hidden="true"></span>Show names</label>
+          <button class="btn btn-primary btn-block"><svg aria-hidden="true"><use href="#i-share"/></svg>Share the steal</button>
+          <button class="btn btn-secondary btn-block">Dad wants it back: rematch</button>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>After the podium, before awards. A short hold on "The crown goes to…", then the crown flies from one avatar to the other with its own sound. Reduced motion: the crown simply appears on the new holder.</li>
+        <li>Defence: "Dad keeps the crown. 4 defences." · First crown: "Maya claims the first crown!" · Up for grabs, taken: "Maya takes the crown!"</li>
+        <li>Void: "This one doesn't count for the crown: it needs 2 crew members from the first question." Nothing moves, and nothing is shown as lost.</li>
+        <li><b>Show names</b> is off by default: the shared link then reads "The crown was just stolen".</li>
+      </ul></div>
+    </section>
+
+    <!-- C10a SHARED STEAL -->
+    <section class="frame-col" aria-labelledby="c10a">
+      <h2 id="c10a" class="frame-label">C10 · A shared steal</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <p class="overline">Quiz Crown</p>
+          <h1 style="font:var(--qc-typography-displayS)">Maya just stole the crown. Think you could take it?</h1>
+          <section class="q">
+            <p class="muted">A question from that match</p>
+            <b>Which planet has the shortest day?</b>
+            <span class="ans">A · Mercury</span><span class="ans">B · Jupiter</span><span class="ans">C · Earth</span><span class="ans">D · Mars</span>
+          </section>
+          <button class="btn btn-primary btn-block">Start your own crew</button>
+          <button class="link">Play today's Daily</button>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Public at <code>/s/[token]</code>, for 30 days. No ids, and names only if <b>Show names</b> was ticked.</li>
+        <li>The question plays at once, with no name first; the reveal shows the answer and the explanation, then the two ways on.</li>
+      </ul></div>
+    </section>
+
+    <!-- C10b HISTORY -->
+    <section class="frame-col" aria-labelledby="c10b">
+      <h2 id="c10b" class="frame-label">C10 · Crown history</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Crown history</h1></div>
+          <ol class="reign">
+            <li><span class="av" style="--s:40px"><img src="../assets/avatars/fizz.svg" alt=""></span><span><b>Maya</b><span>Stole it from Dad · today</span></span><span class="muted">holding</span></li>
+            <li class="best"><span class="av" style="--s:40px"><img src="../assets/avatars/brick.svg" alt=""></span><span><b>Dad</b><span>12 days · 3 defences · longest reign</span></span><span class="muted">2–14 Dec</span></li>
+            <li><span class="av" style="--s:40px"><img src="../assets/avatars/frost.svg" alt=""></span><span><b>Former member</b><span>4 days · took it while up for grabs</span></span><span class="muted">28 Nov</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Members only, newest first; the longest reign is outlined in gold and labelled in words.</li>
+        <li>Someone who left shows as "Former member".</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>
