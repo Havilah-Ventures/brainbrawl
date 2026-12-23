@@ -595,6 +595,34 @@ A private room of one ([ADR-0031](../adr/0031-solo-play.md), migration `20261224
 - **The snapshot** (migration `20261224150000_solo_snapshot.sql`): `room.solo`; on a solo reveal, `result.world`, the world's first answers over every mode in the order the options were shown, or null under 50 (`internal.world_counts_all`; the phone rounds it with the engine's `worldSplit`); and in a finished game's `final.questions`, each question's right answer, explanation and whether this player got it.
 - **Starting:** one server call, `startSolo`, reuses the player's open solo room (lobby or results) with the new settings, or creates one, then starts the game. Best scores and the last settings stay on the phone (`qc.solo.best`, `qc.solo.settings`), never on the server.
 
+## Accounts and moving phones
+
+[ADR-0036](../adr/0036-host-sign-in-and-moving-phones.md), migration `20261226090000_accounts_and_moves.sql`.
+
+### `accounts`
+
+One row per user who linked Google: `display_name` (2–16 characters, checked like nicknames), `country` (two letters), `birth_year`, `created_at` and `last_seen_at`. The email stays in `auth.users`, never copied here. No direct access from phones: the owner reads their own row through the server (`account_load`, which also notes them as seen).
+
+### `identity_moves`
+
+A move code (ADR-0036's note): `code_hash` and `take_back_hash` (HMAC-SHA256s made by the server with `MOVE_CODE_KEY`), `token` (the old phone's refresh token, encrypted by the server with the same key; null once used or taken back), `expires_at` (15 minutes), `used_at` and `taken_back_at`. Nobody reads the table directly, not even the server's key: only the functions below.
+
+### Functions (server only)
+
+- `account_create(user, display name, country, birth year, purpose)`: only for a user who is no longer anonymous; logs `account_linked` with the purpose (`crew`, `quiz`, `pass` or `keep`).
+- `account_load`, `account_rename`, `account_delete` (deletes the user and everything of theirs; logs `account_deleted` with no user id).
+- `move_start`: at most 3 an hour per player; drops an earlier unused move; logs `move_started`.
+- `move_redeem`: 10 tries an hour per phone; a wrong code returns null so the try still counts; hands over the user id and encrypted token once; logs `identity_moved`.
+- `move_take_back` and `move_status` (`waiting`, `expired`, `used` or `gone`) for the old phone.
+- `discard_guest`: replaces the new phone's own guest after a move; never deletes a signed-in user.
+
+Account events use mode `account` and carry no room, email, name or code.
+
+### Retention
+
+- A used or taken-back move goes after 24 hours; one never used, after 30 days. A guest with a move started in the last 30 days is kept.
+- An account goes after 24 months without being seen: sign-in, the account page, the Daily or a room.
+
 ## Reading the question history
 
 Rematches use questions nobody in the room has seen (design guide §13). The start command builds the candidate list in one query: approved questions matching the settings, each with the last time any current player saw it (through `rounds → game_players → room_players.user_id`, across all rooms that user played in). The engine then prefers unseen questions and falls back to the least recently seen. It never fails for lack of fresh questions; it only repeats sooner.
