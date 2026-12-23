@@ -7,6 +7,8 @@ import {
   type CandidateQuestion,
   type PlayerState,
 } from '../src';
+import { worldSplit } from '../src/display';
+import { dailyV1 } from '../src/rulesets';
 import { round, settings } from './helpers';
 
 // Solo play (ADR-0031): a room of one on the same rules. Nothing new in the engine; these tests
@@ -92,5 +94,18 @@ describe('a solo game', () => {
       halftimeRank: 1,
     };
     expect(computeAwards(classicV1, [me]).map((a) => a.kind)).toContain('brainiac');
+  });
+});
+
+describe('the world card on a solo reveal', () => {
+  it('rounds the world by the Daily rules, from the display entry, and shows nothing under 50', () => {
+    const world = (picks: number[]) => worldSplit(dailyV1, { picks, missed: 0, correct: 0 });
+    expect(world([10, 39, 0, 0])).toEqual({ kind: 'first' });
+    expect(world([12, 30, 5, 3])).toMatchObject({
+      kind: 'split',
+      percent: 24,
+      only: true,
+      mostGuessed: 1,
+    });
   });
 });

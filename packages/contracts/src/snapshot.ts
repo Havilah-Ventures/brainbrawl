@@ -55,6 +55,14 @@ export const RoundResult = z.strictObject({
   ),
   moment: Moment.nullable(),
   next: z.union([z.strictObject({ introAt: epochMs }), z.strictObject({ finishedAt: epochMs })]),
+  /**
+   * Solo only (ADR-0031): the world's first answers in this display order, all modes, or null
+   * under 50. The phone rounds them with the engine's worldSplit.
+   */
+  world: z
+    .strictObject({ picks: z.tuple([count, count, count, count]), missed: count, correct: slot })
+    .nullable()
+    .optional(),
 });
 export type RoundResult = z.infer<typeof RoundResult>;
 
@@ -88,6 +96,8 @@ export const RoomSnapshot = z.strictObject({
     status: RoomStatus,
     hostPlayerId: id.nullable(),
     settings: GameSettings,
+    /** A private room of one (ADR-0031). */
+    solo: z.boolean().default(false),
   }),
   me: z
     .strictObject({
@@ -123,7 +133,17 @@ export const RoomSnapshot = z.strictObject({
           awards: z.array(Award),
           /** The rounds this player was shown, for reporting a question after the game (ADR-0030). */
           questions: z
-            .array(z.strictObject({ roundId: id, no: z.int().positive(), text: z.string() }))
+            .array(
+              z.strictObject({
+                roundId: id,
+                no: z.int().positive(),
+                text: z.string(),
+                /** The right answer and why, and whether this player got it: for solo results. */
+                answer: z.string().optional(),
+                explanation: z.string().optional(),
+                correct: z.boolean().optional(),
+              }),
+            )
             .default([]),
         })
         .nullable(),

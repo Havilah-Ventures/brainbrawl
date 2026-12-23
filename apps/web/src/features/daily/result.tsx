@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, Bookmark, Share2, Swords } from 'lucide-react';
+import { ArrowLeft, Bookmark, Share2, Swords, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -201,6 +201,14 @@ export function DailyResult({ result, onHome, onSaved, onShare }: ResultProps) {
           </ul>
         </section>
       ) : null}
+
+      {/* Done for today, and more to play (design guide §17). */}
+      <Button asChild variant="secondary" size="lg" block>
+        <Link href="/solo" prefetch={false}>
+          <Zap aria-hidden="true" />
+          {t('solo.keepPlaying')}
+        </Link>
+      </Button>
 
       <ReportQuestions
         items={result.questions.map((q) => ({

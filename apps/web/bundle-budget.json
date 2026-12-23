@@ -8,6 +8,7 @@
     "/join/[[...code]]": 63,
     "/host": 66,
     "/r/[code]": 165,
-    "/daily": 40
+    "/daily": 42,
+    "/solo": 66
   }
 }

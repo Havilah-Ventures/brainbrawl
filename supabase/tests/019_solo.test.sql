@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
-select plan(16);
+select plan(22);
 
 select pg_temp.new_user() as u_me \gset
 select pg_temp.new_user() as u_other \gset
@@ -65,6 +65,8 @@ select is((select mode from public.game_events where room_id = :'room' and type 
 
 -- ── World stats and finishing ────────────────────────────────────────────────
 select pg_temp.schedule(:'game', 1, interval '-25 seconds') as r1 \gset
+-- Shown in another order than written, so the world's split must follow the screen.
+update public.rounds set option_order = '{2,0,1,3}' where id = :'r1';
 update public.rounds set status = 'closed', closed_at = now(), correct_choice = 0,
   summary = jsonb_build_object('counts', '[1,0,0,0]'::jsonb, 'gotIt', 1, 'moment', null,
     'players', jsonb_build_array(jsonb_build_object('playerId', :'me', 'correct', false)))
@@ -74,6 +76,25 @@ select is((select shown from public.question_stats s join public.rounds r on r.q
 select is((select count(*)::int from public.question_stats s join public.rounds r on r.question_id = s.question_id
            where r.id = :'r1' and s.mode = 'room'), 0, 'not under room');
 
+-- ── The snapshot, as the player sees it ─────────────────────────────────────
+select pg_temp.act_as(:'u_me');
+select ok((public.get_room_snapshot(:'code') -> 'room' ->> 'solo')::boolean, 'The snapshot says the room is solo');
+select is(public.get_room_snapshot(:'code') -> 'game' -> 'result' -> 'world', 'null'::jsonb,
+  'Under 50 answers the reveal has no world split');
+reset role;
+insert into public.question_stats (question_id, mode, shown, answered, correct, picks)
+select question_id, 'room', 60, 58, 30, '{30,20,5,3}' from public.rounds where id = :'r1';
+-- Room 30,20,5,3 plus solo's one missed answer; shown as written options 2, 0, 1, 3.
+select array_position('{2,0,1,3}'::smallint[], q.correct_index::smallint) - 1 as shown_correct,
+       q.options[q.correct_index + 1] as right_answer
+from public.rounds r join public.questions q on q.id = r.question_id where r.id = :'r1' \gset
+select pg_temp.act_as(:'u_me');
+select is(public.get_room_snapshot(:'code') -> 'game' -> 'result' -> 'world' -> 'picks', '[5,30,20,3]'::jsonb,
+  'From 50 answers, the world adds every mode, in the order the options were shown');
+select is((public.get_room_snapshot(:'code') -> 'game' -> 'result' -> 'world' ->> 'correct')::int, :shown_correct,
+  'and marks the right answer where it was shown');
+reset role;
+
 update public.game_players set score = 4200, correct_count = 3, best_streak = 2 where game_id = :'game';
 update public.games set status = 'finished', finished_at = now(), awards = '[]' where id = :'game';
 select is((select payload ->> 'score' from public.game_events where room_id = :'room' and type = 'solo_finished'), '4200',
@@ -81,9 +102,18 @@ select is((select payload ->> 'score' from public.game_events where room_id = :'
 select is((select count(*)::int from public.game_events where room_id = :'room' and type = 'game_finished'), 0,
   'and no game_finished');
 
+select pg_temp.act_as(:'u_me');
+select is(public.get_room_snapshot(:'code') -> 'game' -> 'final' -> 'questions' -> 0 ->> 'answer', :'right_answer',
+  'The results list each question with its right answer');
+select is((public.get_room_snapshot(:'code') -> 'game' -> 'final' -> 'questions' -> 0 ->> 'correct')::boolean, false,
+  'and whether the player got it: no answer is not right');
+reset role;
+
 -- ── Daily totals ─────────────────────────────────────────────────────────────
 select internal.roll_up_metrics(current_date);
-select is((select solo_games_started from public.metrics_daily where day = current_date), 1,
+select is((select solo_games_started from public.metrics_daily where day = current_date),
+  (select count(*)::int from public.games g join public.rooms r on r.id = g.room_id
+   where r.solo and g.started_at >= current_date::timestamptz and g.started_at < (current_date + 1)::timestamptz),
   'Solo games are counted on their own');
 select is((select games_started from public.metrics_daily where day = current_date),
   (select count(*)::int from public.games g join public.rooms r on r.id = g.room_id

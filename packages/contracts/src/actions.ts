@@ -37,6 +37,14 @@ export const CreateRoomInput = z.strictObject({
 });
 export type CreateRoomInput = z.infer<typeof CreateRoomInput>;
 
+/** Play solo (ADR-0031): a private room of one, started at once. */
+export const StartSoloInput = z.strictObject({
+  settings: GameSettings,
+  nickname: NicknameInput,
+  avatar: Avatar,
+});
+export type StartSoloInput = z.infer<typeof StartSoloInput>;
+
 export const JoinRoomInput = z.strictObject({
   code: RoomCodeInput,
   nickname: NicknameInput,

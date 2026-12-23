@@ -1,8 +1,8 @@
 'use client';
 
 import type { CommandError, GameSettings } from '@quizcrown/contracts';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { t } from '@/copy';
 import { createRoomAction } from '@/features/entry/actions';
 import { errorText } from '@/features/entry/error-text';
@@ -10,6 +10,7 @@ import { pickAvatar } from '@/features/entry/pick-avatar';
 import { PlayerSetup, type PlayerChoice } from '@/features/entry/player-setup';
 import { saveLastRoom } from '@/features/entry/last-room';
 import { loadProfile, saveProfile } from '@/features/entry/profile';
+import { soloSettings } from '@/features/solo/storage';
 import { referralFrom } from '@/lib/invite';
 import { preloadWhenIdle } from '@/lib/preload';
 import { useMounted } from '@/lib/use-mounted';
@@ -19,7 +20,11 @@ import { HostSetup } from './host-setup';
 /** Create: Player setup ("You're hosting"), then Host setup, then the lobby (design guide §13 flow). */
 export function HostFlow({ options }: { options: SettingsOptions }) {
   // The remembered profile and the random avatar exist only in the browser.
-  return useMounted() ? <HostSteps options={options} /> : null;
+  return useMounted() ? (
+    <Suspense fallback={null}>
+      <HostSteps options={options} />
+    </Suspense>
+  ) : null;
 }
 
 function HostSteps({ options }: { options: SettingsOptions }) {
@@ -28,7 +33,11 @@ function HostSteps({ options }: { options: SettingsOptions }) {
   const [suggested] = useState(() => pickAvatar([], profile?.avatar ?? null));
   const [player, setPlayer] = useState<PlayerChoice | null>(null);
   const [editingPlayer, setEditingPlayer] = useState(true);
-  const [settings, setSettings] = useState<GameSettings>(options.defaults);
+  // From solo's "Play with friends" (/host?from=solo): the settings just played (design guide §17).
+  const fromSolo = useSearchParams().get('from') === 'solo';
+  const [settings, setSettings] = useState<GameSettings>(() =>
+    fromSolo ? soloSettings() : options.defaults,
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<CommandError | null>(null);
   // Fetch Supabase once the page is idle, so the first tap doesn't wait for it.

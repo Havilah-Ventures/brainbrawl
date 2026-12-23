@@ -1,13 +1,17 @@
 'use client';
 
 import type { AvatarId, RoomSnapshot } from '@quizcrown/contracts';
+import { worldSplit } from '@quizcrown/game-engine/display';
 import { Clock } from 'lucide-react';
 import { useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { t } from '@/copy';
 import { AwardsScreen } from '@/features/finale/awards-screen';
 import { PodiumScreen } from '@/features/finale/podium-screen';
 import { ResultsScreen } from '@/features/finale/results-screen';
+import { leaveRoomAction } from '@/features/lobby/actions';
+import { SoloResults } from '@/features/solo/solo-results';
 import type { useGame } from '@/room/use-game';
 import type { SettingsOptions } from '@/server/ruleset';
 import { BoardScreen } from './board-screen';
@@ -45,6 +49,8 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
   // Remember the round in play (React's "adjust state while rendering"): after it closes, the
   // snapshot moves on to the next round, but the reveal still needs your streak and answer.
   const [seen, setSeen] = useState<Seen | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const [leaveBusy, setLeaveBusy] = useState(false);
   if (stage?.kind === 'round') {
     const { id, myChoice } = stage.round;
     if (seen?.roundId !== id) setSeen({ roundId: id, streak: myStanding?.streak ?? 0, myChoice });
@@ -52,6 +58,36 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
   }
 
   if (!stage || stage.kind === 'lobby') return null;
+
+  // Solo (ADR-0031, design guide §17): a room of one, with a Leave that asks first.
+  const solo = snapshot.room.solo;
+  const askLeave = () => {
+    setLeaving(true);
+  };
+  const leaveDialog = solo ? (
+    <ConfirmDialog
+      open={leaving}
+      title={t('solo.leave.title')}
+      body={t('solo.leave.body')}
+      cancelLabel={t('solo.leave.stay')}
+      confirmLabel={t('solo.leave.go')}
+      busy={leaveBusy}
+      onCancel={() => {
+        setLeaving(false);
+      }}
+      onConfirm={() => {
+        setLeaveBusy(true);
+        // Leaving stops the game where it is: it never finishes, so it never counts.
+        leaveRoomAction({ roomId: snapshot.room.id })
+          .catch(() => undefined)
+          .finally(() => {
+            setLeaveBusy(false);
+            setLeaving(false);
+            onLeft();
+          });
+      }}
+    />
+  ) : null;
 
   const myAvatar = snapshot.players.find((p) => p.id === meId)?.avatar.presetId;
   if (stage.kind === 'nextGame') {
@@ -89,19 +125,23 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
         ? null
         : { choice: round.myChoice, state: 'locked' as const, lockedAtS: 0 });
     return (
-      <QuestionScreen
-        no={round.no}
-        total={total}
-        question={questions[round.id] ?? null}
-        endsAt={round.endsAt}
-        timeLimitMs={round.timeLimitMs}
-        now={now}
-        timesUp={beat === 'timesUp'}
-        score={myScore(snapshot)}
-        mine={mine}
-        answered={answeredCount}
-        onAnswer={submit}
-      />
+      <>
+        <QuestionScreen
+          no={round.no}
+          total={total}
+          question={questions[round.id] ?? null}
+          endsAt={round.endsAt}
+          timeLimitMs={round.timeLimitMs}
+          now={now}
+          timesUp={beat === 'timesUp'}
+          score={myScore(snapshot)}
+          mine={mine}
+          answered={solo ? null : answeredCount}
+          onAnswer={submit}
+          {...(solo ? { solo: { onLeave: askLeave } } : {})}
+        />
+        {leaveDialog}
+      </>
     );
   }
 
@@ -110,6 +150,35 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
     const known = seen?.roundId === result.roundId ? seen : null;
     const local = answers[result.roundId];
     const myChoice = local && local.state !== 'tooLate' ? local.choice : (known?.myChoice ?? null);
+    const pacing = snapshot.game?.pacing;
+    if (solo && pacing) {
+      // The reveal stays through the leaderboard's slot: one countdown to the next question.
+      const endsAt = stage.beat === 'reveal' ? stage.endsAt + pacing.boardMs : stage.endsAt;
+      return (
+        <>
+          <RevealScreen
+            key={result.roundId}
+            result={result}
+            question={questions[result.roundId] ?? null}
+            meId={meId}
+            myChoice={myChoice}
+            missed={myChoice === null && known !== null}
+            streakBefore={known?.streak ?? 0}
+            endsAt={endsAt}
+            now={now}
+            solo={{
+              world: result.world ? worldSplit(options.world, result.world) : { kind: 'first' },
+              total,
+              score: myScore(snapshot),
+              nextNo: stage.nextNo,
+              spanMs: pacing.revealMs + pacing.boardMs,
+              onLeave: askLeave,
+            }}
+          />
+          {leaveDialog}
+        </>
+      );
+    }
     if (stage.beat === 'reveal') {
       return (
         <RevealScreen
@@ -138,6 +207,8 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
       />
     );
   }
+
+  if (solo) return <SoloResults snapshot={snapshot} daily={daily} showToast={showToast} />;
 
   const players = playerMap(snapshot);
   const standings = snapshot.game?.standings ?? [];

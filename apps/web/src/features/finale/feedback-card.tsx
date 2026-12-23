@@ -21,6 +21,8 @@ interface FeedbackCardProps {
   /** The game's questions this player saw, for "Was any question wrong or unclear?" (ADR-0030). */
   questions: readonly ReportItem[];
   showToast: (text: string, tone?: 'info' | 'error') => void;
+  /** Solo (design guide §17): "Would you play solo again?", and asked once a day only. */
+  solo?: { rate: boolean };
 }
 
 /**
@@ -28,7 +30,7 @@ interface FeedbackCardProps {
  * whether you'd play again with this group. The comment is optional, behind "Add a comment";
  * once opened, Send waits for it.
  */
-export function FeedbackCard({ gameId, questions, showToast }: FeedbackCardProps) {
+export function FeedbackCard({ gameId, questions, showToast, solo }: FeedbackCardProps) {
   const [fun, setFun] = useState<number | null>(null);
   const [again, setAgain] = useState<'yes' | 'no' | null>(null);
   const [moment, setMoment] = useState('');
@@ -58,13 +60,15 @@ export function FeedbackCard({ gameId, questions, showToast }: FeedbackCardProps
       });
   }
 
-  if (sent) {
+  if (sent || (solo && !solo.rate)) {
     return (
       <div className="grid gap-1">
-        <p className={styles.thanks} role="status">
-          <Check aria-hidden="true" />
-          {t('feedback.thanks')}
-        </p>
+        {sent ? (
+          <p className={styles.thanks} role="status">
+            <Check aria-hidden="true" />
+            {t('feedback.thanks')}
+          </p>
+        ) : null}
         <ReportQuestions items={questions} />
       </div>
     );
@@ -98,7 +102,7 @@ export function FeedbackCard({ gameId, questions, showToast }: FeedbackCardProps
         </p>
       </div>
       <Segmented
-        label={t('feedback.again')}
+        label={t(solo ? 'feedback.againSolo' : 'feedback.again')}
         options={AGAIN}
         value={again}
         onChange={(value) => {

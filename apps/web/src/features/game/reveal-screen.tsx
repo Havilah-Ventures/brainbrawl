@@ -1,13 +1,17 @@
 import type { QuestionView, RoundResult } from '@quizcrown/contracts';
+import type { WorldSplit } from '@quizcrown/game-engine/display';
 import { Check, Flame, X } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnswerTile } from '@/components/brand/answer-tile';
 import { t } from '@/copy';
+import { WorldCard } from '@/features/daily/parts';
+import soloStyles from '@/features/solo/solo.module.css';
 import { formatPoints } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { play } from '@/lib/sound';
 import styles from './game.module.css';
 import { SLOTS, answerLabel, secondsUntil } from './parts';
+import { LeaveButton } from './question-screen';
 
 interface RevealScreenProps {
   result: RoundResult;
@@ -21,11 +25,26 @@ interface RevealScreenProps {
   streakBefore: number;
   endsAt: number;
   now: number;
+  solo?: SoloReveal;
+}
+
+/**
+ * Solo's reveal (design guide §17, S3): how the world answered in place of the room's counts,
+ * and a countdown to the next question. It stays through the leaderboard's slot too.
+ */
+export interface SoloReveal {
+  world: WorldSplit | null;
+  total: number;
+  score: number;
+  nextNo: number | null;
+  /** The whole reveal, in ms, for the countdown bar. */
+  spanMs: number;
+  onLeave: () => void;
 }
 
 /** Screen 9: how you did, the right answer and why, and how the room did. */
 export function RevealScreen(props: RevealScreenProps) {
-  const { result, question, meId, myChoice, missed, streakBefore, endsAt, now } = props;
+  const { result, question, meId, myChoice, missed, streakBefore, endsAt, now, solo } = props;
   const mine = result.players.find((p) => p.playerId === meId);
   const correct = mine?.correct ?? false;
   const title = correct ? t('reveal.correct') : missed ? t('reveal.missed') : t('reveal.wrong');
@@ -40,6 +59,20 @@ export function RevealScreen(props: RevealScreenProps) {
 
   return (
     <div className={styles.screen}>
+      {solo ? (
+        <div className={styles.topbar}>
+          <LeaveButton onLeave={solo.onLeave} />
+          <span className={`${styles.pill} ${styles.count}`}>
+            {t('solo.top', { n: result.no, total: solo.total })}
+          </span>
+          <span
+            className={styles.pill}
+            aria-label={t('question.score', { score: formatPoints(solo.score) })}
+          >
+            <span className={styles.score}>{formatPoints(solo.score)}</span>
+          </span>
+        </div>
+      ) : null}
       <section
         className={cn(styles.result, !correct && (missed ? styles.missed : styles.wrong))}
         role="status"
@@ -88,7 +121,9 @@ export function RevealScreen(props: RevealScreenProps) {
             {question.options.map((text, slot) => {
               const isCorrect = slot === result.correctChoice;
               const isMine = slot === myChoice;
-              const count = String(result.counts[slot] ?? 0);
+              // Solo shows the world below, not a room of one's counts.
+              const count = solo ? null : String(result.counts[slot] ?? 0);
+              const withCount = (label: string) => (count === null ? label : `${label} · ${count}`);
               return (
                 <li key={SLOTS[slot]}>
                   <AnswerTile
@@ -99,15 +134,15 @@ export function RevealScreen(props: RevealScreenProps) {
                       isCorrect ? (
                         <>
                           <Check aria-hidden="true" />
-                          {`${t('reveal.breakdown.base')} · ${count}`}
+                          {withCount(t('reveal.breakdown.base'))}
                         </>
                       ) : isMine ? (
                         <>
                           <X aria-hidden="true" />
-                          {`${t('answer.yours')} · ${count}`}
+                          {withCount(t('answer.yours'))}
                         </>
                       ) : (
-                        count
+                        (count ?? undefined)
                       )
                     }
                     label={answerLabel(
@@ -126,12 +161,71 @@ export function RevealScreen(props: RevealScreenProps) {
         </>
       ) : null}
 
-      <div className={`${styles.footer} mt-auto`}>
-        <span>{t('reveal.gotIt', { count: result.gotIt, total: answeredTotal })}</span>
-        <span className={styles.footerEnd}>
-          {t('reveal.next', { seconds: secondsUntil(endsAt, now) })}
-        </span>
-      </div>
+      {solo ? (
+        <SoloFooter
+          solo={solo}
+          result={result}
+          question={question}
+          myChoice={myChoice}
+          endsAt={endsAt}
+          now={now}
+        />
+      ) : (
+        <div className={`${styles.footer} mt-auto`}>
+          <span>{t('reveal.gotIt', { count: result.gotIt, total: answeredTotal })}</span>
+          <span className={styles.footerEnd}>
+            {t('reveal.next', { seconds: secondsUntil(endsAt, now) })}
+          </span>
+        </div>
+      )}
     </div>
+  );
+}
+
+function SoloFooter({
+  solo,
+  result,
+  question,
+  myChoice,
+  endsAt,
+  now,
+}: {
+  solo: SoloReveal;
+  result: RoundResult;
+  question: QuestionView | null;
+  myChoice: number | null;
+  endsAt: number;
+  now: number;
+}) {
+  const seconds = secondsUntil(endsAt, now);
+  const text = (s: number) =>
+    solo.nextNo === null ? t('solo.last', { s }) : t('solo.next', { n: solo.nextNo, s });
+  // Read once, politely, when the reveal opens; never every second (design guide §17).
+  const [announcement] = useState(() =>
+    solo.nextNo === null ? text(seconds) : t('solo.nextAnnounce', { s: seconds }),
+  );
+  const left = Math.min(1, Math.max(0, (endsAt - now) / solo.spanMs));
+  return (
+    <>
+      {solo.world && question ? (
+        <WorldCard
+          world={solo.world}
+          options={question.options}
+          correctChoice={result.correctChoice}
+          choice={myChoice}
+          title={t('solo.world.title')}
+          firstText={t('solo.world.first')}
+        />
+      ) : null}
+      <div className={`${soloStyles.next} mt-auto`}>
+        <div className={soloStyles.bar} aria-hidden="true">
+          <span style={{ width: `${String(Math.round(left * 1000) / 10)}%` }} />
+        </div>
+        <p aria-hidden="true">{text(seconds)}</p>
+        <p className="sr-only" role="status">
+          {announcement}
+        </p>
+      </div>
+    </>
   );
 }

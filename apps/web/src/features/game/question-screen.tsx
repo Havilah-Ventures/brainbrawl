@@ -1,10 +1,11 @@
 'use client';
 
 import type { QuestionView } from '@quizcrown/contracts';
-import { Check, CircleAlert, Hourglass, LoaderCircle } from 'lucide-react';
+import { Check, CircleAlert, Hourglass, LoaderCircle, LogOut } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
 import { AnswerTile } from '@/components/brand/answer-tile';
 import { TimerRing } from '@/components/brand/timer-ring';
+import { Button } from '@/components/ui/button';
 import { SoundToggle } from '@/components/ui/sound-toggle';
 import { t } from '@/copy';
 import { CATEGORIES } from '@/features/host/categories';
@@ -26,6 +27,8 @@ interface QuestionScreenProps {
   mine: MyAnswer | null;
   answered: { answered: number; eligible: number } | null;
   onAnswer: (choice: number) => void;
+  /** Solo (design guide §17, S3): a Leave button and "Solo · Q 3/10" in the top bar. */
+  solo?: { onLeave: () => void };
 }
 
 const KEYS: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
@@ -46,6 +49,7 @@ export function QuestionScreen(props: QuestionScreenProps) {
     mine,
     answered,
     onAnswer,
+    solo,
   } = props;
   const canAnswer = !timesUp && mine === null && question !== null;
   // Tapping is the lock: the sound and buzz answer the tap at once (design guide §10).
@@ -94,8 +98,9 @@ export function QuestionScreen(props: QuestionScreenProps) {
   return (
     <div className={styles.screen}>
       <div className={styles.topbar}>
+        {solo ? <LeaveButton onLeave={solo.onLeave} /> : null}
         <span className={`${styles.pill} ${styles.count}`}>
-          {t('question.counter', { n: no, total })}
+          {t(solo ? 'solo.top' : 'question.counter', { n: no, total })}
         </span>
         {category && CategoryIcon ? (
           <span className={styles.pill}>
@@ -193,5 +198,20 @@ export function QuestionScreen(props: QuestionScreenProps) {
         </p>
       ) : null}
     </div>
+  );
+}
+
+/** Solo's way out, at the start of the top bar; it asks first (design guide §17). */
+export function LeaveButton({ onLeave }: { onLeave: () => void }) {
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-label={t('solo.leave')}
+      onClick={onLeave}
+    >
+      <LogOut aria-hidden="true" />
+    </Button>
   );
 }

@@ -5,6 +5,7 @@ import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
 import { formatDuration, worldAnnouncement } from '@/daily/view';
+import { SoloCard } from '@/features/solo/solo-card';
 import { formatPoints } from '@/lib/format';
 import type { DailyHomeView, DailyStumperView } from '@/server/commands/daily';
 import styles from './daily.module.css';
@@ -118,6 +119,8 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
         </button>
       ) : null}
 
+      <SoloCard />
+
       {home.stumper ? <Stumper stumper={home.stumper} /> : null}
 
       <section className={styles.card} aria-labelledby="daily-friends">
@@ -125,7 +128,7 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
           {t('daily.home.friends')}
         </h2>
         <div className={styles.pair}>
-          <Button asChild variant="secondary">
+          <Button asChild variant="ghost">
             <Link href="/host">{t('daily.home.create')}</Link>
           </Button>
           <Button asChild variant="ghost">
