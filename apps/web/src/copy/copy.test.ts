@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { t } from '.';
+import { accountCopy, ta } from './account';
 import { en } from './en';
 import { pages } from './pages';
 
-const ALL = { ...en, ...pages };
+const ALL = { ...en, ...pages, ...accountCopy };
 
 describe('t', () => {
   it('returns plain strings unchanged', () => {
@@ -21,6 +22,12 @@ describe('t', () => {
 
   it('keeps server-page copy apart from the copy that ships to the browser', () => {
     for (const key of Object.keys(pages)) expect(Object.keys(en)).not.toContain(key);
+  });
+
+  it("keeps the account screens' copy in its own dictionary, filled the same way", () => {
+    for (const key of Object.keys(accountCopy)) expect(Object.keys(en)).not.toContain(key);
+    expect(ta('move.code.valid', { time: '14:52' })).toBe('Valid for 14:52');
+    expect(() => ta('move.code.valid')).toThrow(/time/);
   });
 
   it('keeps keys in the dotted design-guide style', () => {

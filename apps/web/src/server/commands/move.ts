@@ -1,7 +1,6 @@
 import 'server-only';
 import { type CommandResult, MoveCode, MoveStatus, TakeBackSecret } from '@quizcrown/contracts';
 import { createClient, type Session } from '@supabase/supabase-js';
-import { cookies } from 'next/headers';
 import { z } from 'zod';
 import { clientEnv, serverEnv } from '@/env';
 import { log } from '../log';
@@ -13,6 +12,7 @@ import {
   openToken,
   sealToken,
 } from '../move-crypto';
+import { forgetSession } from '../sign-in';
 import { type Db, sessionClient } from '../supabase';
 import { badInput, badReply, type CommandContext, dbFailure, fail, ok } from './context';
 import { streakOf } from './daily';
@@ -25,12 +25,6 @@ function keys() {
   const secret = serverEnv().MOVE_CODE_KEY;
   if (!secret) throw new Error('MOVE_CODE_KEY is not set');
   return moveKeys(secret);
-}
-
-/** Forgets this phone's session without signing out on the server, which would end the session. */
-async function stepAside() {
-  const store = await cookies();
-  for (const { name } of store.getAll()) if (name.startsWith('sb-')) store.delete(name);
 }
 
 /** Turns a handed-over refresh token into a session on this phone (cookies set by the server). */
@@ -110,7 +104,7 @@ export async function startMove(ctx: CommandContext): Promise<CommandResult<Star
   }
   const expiresAt = z.string().safeParse(started.data);
   if (!expiresAt.success) return badReply('move_start');
-  await stepAside();
+  await forgetSession();
   return ok({ code, takeBack, expiresAt: new Date(expiresAt.data).toISOString() });
 }
 

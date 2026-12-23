@@ -90,3 +90,44 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* A2 · Sign in with Google: Google's own colours, as its branding rules require. */
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 var(--qc-space-4);
+  border-radius: var(--qc-radius-pill);
+  border: 1px solid #747775;
+  background: #fff;
+  color: #1f1f1f;
+  font: var(--qc-typography-label);
+}
+.google:focus-visible {
+  outline: 3px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
+.googleMark {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.title {
+  font: var(--qc-typography-bodyStrong);
+}
+.danger {
+  padding: var(--qc-space-2) 0;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-feedback-wrong);
+  text-align: center;
+  text-decoration: underline;
+}
+.form {
+  display: grid;
+  gap: var(--qc-space-3);
+}
+.select {
+  min-height: 48px;
+}

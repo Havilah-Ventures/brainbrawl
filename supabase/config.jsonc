@@ -192,7 +192,11 @@
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": [],
+    // Quiz Crown: where Google sends people back (ADR-0036), on the dev server and the e2e one.
+    "additional_redirect_urls": [
+      "http://localhost:3000/auth/callback",
+      "http://localhost:3005/auth/callback",
+    ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -210,7 +214,8 @@
     // Quiz Crown: every player is an anonymous user (ADR-0006).
     "enable_anonymous_sign_ins": true,
     // Allow/disallow testing manual linking of accounts
-    "enable_manual_linking": false,
+    // Quiz Crown: a guest links Google to keep their own id and progress (ADR-0036).
+    "enable_manual_linking": true,
     // Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
     "minimum_password_length": 6,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
@@ -383,6 +388,18 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // Quiz Crown (ADR-0036): on locally so the app builds Google's address and tests can stop
+      // there. The client id is a placeholder: nothing signs in with Google on this machine. The
+      // real client lives only in the production project's settings.
+      "google": {
+        "enabled": true,
+        "client_id": "quiz-crown-local.apps.googleusercontent.com",
+        "secret": "local-placeholder-not-a-secret",
+        "redirect_uri": "",
+        "url": "",
+        "skip_nonce_check": false,
+        "email_optional": false,
+      },
       "apple": {
         "enabled": false,
         "client_id": "",

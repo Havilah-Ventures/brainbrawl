@@ -23,6 +23,10 @@ export const COMMAND_ERRORS = [
   'move.here.tooMany',
   'move.code.tooMany',
   'move.code.gone',
+  // Signing in (ADR-0036).
+  'name.rejected',
+  'signin.again',
+  'signin.failed',
   'stale',
 ] as const;
 

@@ -3,7 +3,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "env": ["DAILY_ENABLED"],
+      "env": ["DAILY_ENABLED", "GOOGLE_SIGN_IN"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "typecheck": {

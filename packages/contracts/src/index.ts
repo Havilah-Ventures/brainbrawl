@@ -5,6 +5,7 @@ export * from './errors.ts';
 export * from './events.ts';
 export * from './game.ts';
 export * from './ids.ts';
+export * from './account.ts';
 export * from './move.ts';
 export * from './question.ts';
 export * from './ruleset.ts';
