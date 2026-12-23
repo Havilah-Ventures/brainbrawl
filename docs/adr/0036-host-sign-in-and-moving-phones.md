@@ -1,6 +1,6 @@
 # ADR-0036: Sign-in for hosts who want it, and a code to move to a new phone
 
-- Status: Accepted
+- Status: Accepted; how a move hands over is set out in the note at the end (2026-12-23)
 - Date: 2026-12-22
 - Supersedes, in [ADR-0015](0015-host-accounts.md):
   - "Hosts need an account to create a room": a quick game still needs no sign-up;
@@ -90,3 +90,18 @@ Children play, so the players' answer must work without personal data ([ADR-0009
 - **Email only, now:** blocked until the domain exists, and Google covers most people.
 - **Optional player accounts with email for everyone:** children play. The move code solves the lost-phone problem with no personal data.
 - **Recovery by nickname,** where you tap your name: easily abused outside a crew. A crew's owner can vouch with a rejoin link. A stranger can't.
+
+## Note: how a move hands over (2026-12-23, approved by the owner)
+Supabase can't sign a phone in as an existing player who has no email, so a move hands over the old phone's own session instead of re-keying any data:
+- **Showing a code:** the old phone gives its session's refresh token to the server and steps aside at once: it forgets its session on the phone, without signing out on the server.
+- **Stored for a move:**
+  - the code, hashed;
+  - the refresh token, encrypted with a server-only key (`MOVE_CODE_KEY`, never in the repo);
+  - a take-back secret, hashed, kept on the old phone;
+  - the expiry and the time it was used.
+- **Using the code** within 15 minutes: the server redeems the token once and gives the new phone a fresh session for the same user. The token is deleted.
+- **Taking it back:** the old phone can redeem its own token with its take-back secret at any time until the code is used, so nothing is lost if the code runs out. Unused tokens are deleted with the player after 30 days without a game.
+- **One phone at a time:** only one side ever uses the token, so Supabase's refresh-token reuse detection never ends the new phone's session.
+- **Clean-up:** a used code's record is deleted after 24 hours, as above. A move that's never used waits for its take-back for up to 30 days, then goes with the player, as any guest's data does.
+- Everything else in this ADR stands: 10 characters, 15 minutes, 3 codes an hour per player, 10 attempts an hour per phone.
+

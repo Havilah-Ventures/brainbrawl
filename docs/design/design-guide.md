@@ -31,6 +31,7 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 16. [The Daily (Phase B)](#16-the-daily-phase-b)
 17. [Solo (Phase B)](#17-solo-phase-b)
 18. [Pace, Next, the ending and the QR code (ADR-0034)](#18-pace-next-the-ending-and-the-qr-code-adr-0034)
+19. [Your progress, moving phones and sign-in (ADR-0036)](#19-your-progress-moving-phones-and-sign-in-adr-0036)
 
 ---
 
@@ -802,3 +803,88 @@ Home (S1) ─► Quick game ───────────────► Q1 
 ### Copy keys
 
 `lobby.qr.open` "Show the QR code full screen" · `lobby.qr.scan` "Scan to join" · `lobby.qr.close` "Close" · `setup.host.pace` "Pace between questions" · `setup.host.pace.quick` "Quick" · `setup.host.pace.relaxed` "Relaxed" · `game.next` "Next" · `game.next.label` "Next: move everyone on now" · `game.next.solo` "Next question now" · `reveal.finale` "The podium in {seconds}…". `board.last` stays for games already playing when this ships.
+
+---
+
+## 19. Your progress, moving phones and sign-in (ADR-0036)
+
+Mockup: [`mockups/account.html`](mockups/account.html). The rules are binding in [ADR-0036](../adr/0036-host-sign-in-and-moving-phones.md) and [ADR-0015](../adr/0015-host-accounts.md) (age). Names, streaks and emails in the mockup are samples.
+
+**Benchmark:** Wordle loses your streak with a new phone unless you make an account; Duolingo asks for an account before your second lesson. Quiz Crown never asks to play, moves a streak to a new phone with a 10-character code and no personal data, and asks for Google sign-in only at the moment a crew, a quiz or the pass needs an owner.
+
+### Flow
+
+```
+Home (A1) ─► Your progress (A2) ─► Move to a new phone ─► confirm ─► Move code (A3) ─► (new phone uses it) ─► Done
+                               ├─► I have a move code (A4) ─► Move here ─► Home
+                               └─► Sign in with Google ─► Before you sign in (A5) ─► Google ─► Display name ─► Your progress (A6)
+Create a crew · Make a quiz · Host pass ─► (no account) ─► A5 ─► Google ─► Display name ─► back to where they were
+```
+
+### A1 · The way in
+
+- **Home:** an icon button, *Your progress* (person icon, ghost, 48 px), at the right of the top bar, beside the streak chip. Home never prompts anyone to sign in.
+- **The Daily result:** from a 3-day streak, one quiet line, "Keep your streak safe on a new phone", links to A2.
+- **Crews, the quiz maker and the pass** send people without an account to A5 at the moment they need one, then back.
+
+### A2 · Your progress (a guest)
+
+- **Route:** `/account`, rendered per request.
+- **This phone card:** avatar, nickname, "Playing as a guest on this phone", fact chips (streak, Dailies played, best solo, crews), "Your progress lives on this phone. Getting a new one? Take it with you." → *Move to a new phone* (purple, phone icon) → *I have a move code* (link).
+- **Account card:** *Keep it with an account*, "Optional. Sign in to keep your progress safe on any phone, and to start a crew or make quizzes. Playing never needs it." → *Sign in with Google*.
+- **Footnote:** "Guests' progress is deleted after 30 days without a game."
+- **The Google button** follows Google's branding rules: white, Google's four-colour mark, "Sign in with Google". It's the one outside mark in the interface, as Google requires; everything else stays our own.
+
+### A3 · Move to a new phone
+
+- **Confirm first** (dialog): *Move to a new phone?* / "Your streak, history and crews go with you. This phone steps aside." → *Show my move code* (gold) · *Not now* (ghost, focus).
+- **The code screen:**
+  - the code in `displayM`, two groups of 5 with a dot between, read out one character at a time;
+  - a QR code (132 px, white surround) that opens `/move#CODE`, so the code stays in the page and never reaches a server log;
+  - "Valid for {mm:ss}", counting down 15 minutes;
+  - "On your new phone, open Quiz Crown, tap Your progress, then I have a move code. Or scan this."
+- **The phone steps aside:** a notice, "This phone has stepped aside: it's no longer you until you take it back. Nothing is lost if the code runs out." → *Keep it on this phone* (ghost) takes it back at once.
+- **Used:** "Done: you're now playing on your other phone." → *Start fresh here*.
+- **Run out:** "This code has run out. Nothing was lost." → *Take it back* (gold) · *New code*.
+- **Codes:** 10 characters from the room-code alphabet (no 0, O, 1 or I); at most 3 an hour per player.
+
+### A4 · I have a move code
+
+- **Route:** `/move`, also opened by the QR (`/move#CODE` fills the field).
+- **A field** like the room code's: upper-cases, ignores spaces and dashes; "It's on your old phone, under Your progress." → *Move here* (gold).
+- **When this phone has its own progress:** a notice before the button: "This phone has its own progress (a {n}-day streak). Moving here replaces it."
+- **Done:** "Welcome back, {name}. Your {n}-day streak is here." then Home. **Wrong:** "That code didn't work. Check it, or make a new one on your old phone." **Too many tries** (10 an hour per phone): "Too many tries. Try again in an hour."
+- **Not moved:** settings kept only on the phone (sound, solo bests); the old phone's are lost, and the new phone keeps its own.
+
+### A5 · Before you sign in
+
+- "Two quick questions, asked once." → *Your country* (a select, no default: "Choose your country") → *The year you were born* (a select, no default) → *Continue* (gold), off until both are chosen.
+- **The age rule** (ADR-0015): 13, or the country's higher age of digital consent, to make quizzes or keep progress with an account; 18 for a crew or the pass. No hint of the age that passes.
+- **Too young:** one calm screen by purpose, never "denied":
+  - crew or pass: "Crews are started by adults. Ask a parent or another adult to start one; you can still join theirs." (the pass: "…to get the pass for your games.");
+  - an account or quizzes: "You can keep playing as a guest, and move your progress to a new phone with a move code."
+
+  The phone remembers it for 24 hours (`qc.age.wait`).
+- **Then Google.** Back from Google: *Your display name*, "What should your crew call you?", checked like nicknames → *Done* → back to where they were.
+- **Google account already used** for another Quiz Crown account: "This Google account belongs to another Quiz Crown account. Sign in to that one? This phone's guest progress stays behind." → *Sign in to it* · *Cancel*.
+
+### A6 · Your progress (signed in)
+
+- **Card:** avatar, display name, "Signed in with Google · {email}" (only its owner ever sees the email), fact chips → *Change display name* · *Sign out of this phone* (ghost).
+- "Signing in on another phone brings all of this with you."
+- **Delete my account** (danger link) → dialog *Delete your account?* / "Your streak, history and the crews you started go for good." → *Keep it* (focus) · *Delete* (danger). Then Home as a new guest.
+- Signing out leaves the progress with the account; the phone starts fresh as a guest.
+
+### Accessibility and speed
+
+- Real buttons and links; the code read one character at a time; the countdown announced politely at 5 minutes and 1 minute, never every second; every dialog's safe choice has focus; errors in `role="alert"`.
+- `/account` and `/move` load no game code: under 30 KB each (`pnpm size`). Nothing is added to Home but one icon button.
+
+### Analytics (ADR-0025, ADR-0036)
+
+`account_linked` (Google linked, with the purpose: crew, quiz, pass or keep) · `identity_moved` (a move code used) · `move_started` (a code shown) · `account_deleted`. None carries an email, name or code.
+
+### Copy keys
+
+`account.open` "Your progress" · `account.title` "Your progress" · `account.guest` "Playing as a guest on this phone" · `account.lives` "Your progress lives on this phone. Getting a new one? Take it with you." · `account.fact.streak` "{n}-day streak" · `account.fact.dailies` "{n} Dailies" · `account.fact.solo` "Best solo {points}" · `account.fact.crews` "{n} crews" · `account.keep.title` "Keep it with an account" · `account.keep.body` "Optional. Sign in to keep your progress safe on any phone, and to start a crew or make quizzes. Playing never needs it." · `account.google` "Sign in with Google" · `account.guestNote` "Guests' progress is deleted after 30 days without a game." · `account.signedIn` "Signed in with Google · {email}" · `account.rename` "Change display name" · `account.signOut` "Sign out of this phone" · `account.anywhere` "Signing in on another phone brings all of this with you." · `account.delete` "Delete my account" · `account.delete.title` "Delete your account?" · `account.delete.body` "Your streak, history and the crews you started go for good." · `account.delete.keep` "Keep it" · `account.delete.go` "Delete" · `daily.result.keepSafe` "Keep your streak safe on a new phone" · `move.start` "Move to a new phone" · `move.confirm.title` "Move to a new phone?" · `move.confirm.body` "Your streak, history and crews go with you. This phone steps aside." · `move.confirm.go` "Show my move code" · `move.confirm.later` "Not now" · `move.code.title` "Your move code" · `move.code.valid` "Valid for {time}" · `move.code.how` "On your new phone, open Quiz Crown, tap Your progress, then I have a move code. Or scan this." · `move.code.aside` "This phone has stepped aside: it's no longer you until you take it back. Nothing is lost if the code runs out." · `move.code.keep` "Keep it on this phone" · `move.code.used` "Done: you're now playing on your other phone." · `move.code.fresh` "Start fresh here" · `move.code.expired` "This code has run out. Nothing was lost." · `move.code.takeBack` "Take it back" · `move.code.new` "New code" · `move.have` "I have a move code" · `move.here.title` "Move here" · `move.here.label` "Move code" · `move.here.hint` "It's on your old phone, under Your progress." · `move.here.replace` "This phone has its own progress (a {n}-day streak). Moving here replaces it." · `move.here.go` "Move here" · `move.here.welcome` "Welcome back, {name}. Your {n}-day streak is here." · `move.here.wrong` "That code didn't work. Check it, or make a new one on your old phone." · `move.here.tooMany` "Too many tries. Try again in an hour." · `age.title` "Before you sign in" · `age.lead` "Two quick questions, asked once." · `age.country` "Your country" · `age.country.choose` "Choose your country" · `age.year` "The year you were born" · `age.year.choose` "Choose a year" · `age.continue` "Continue" · `age.young.crew` "Crews are started by adults. Ask a parent or another adult to start one; you can still join theirs." · `age.young.pass` "Ask a parent or another adult to get the pass for your games." · `age.young.account` "You can keep playing as a guest, and move your progress to a new phone with a move code." · `name.title` "Your display name" · `name.lead` "What should your crew call you?" · `name.done` "Done" · `google.taken.title` "This Google account belongs to another Quiz Crown account." · `google.taken.body` "Sign in to that one? This phone's guest progress stays behind." · `google.taken.go` "Sign in to it" · `google.taken.cancel` "Cancel"
+

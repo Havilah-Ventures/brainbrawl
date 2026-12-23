@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your progress and sign-in · Quiz Crown mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Account pieces, matched to solo.html. Tokens only. */
+  .phone.tall .screen { padding-bottom: var(--qc-space-8); }
+  .overline { font: var(--qc-typography-caption); text-transform: uppercase; letter-spacing: 0.14em; color: var(--qc-semantic-accent-electric); }
+  .muted { color: var(--qc-semantic-text-secondary); font: var(--qc-typography-label); font-weight: 400; }
+  .card { padding: var(--qc-space-4); border-radius: var(--qc-radius-xl); background: #131A3Ae6; border: 1px solid var(--qc-semantic-border-subtle); display: grid; gap: var(--qc-space-3); }
+  .card h2 { font: var(--qc-typography-bodyStrong); }
+  .home-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .home-top img { height: 28px; }
+  .home-top .right { display: flex; align-items: center; gap: 8px; }
+  .chip-streak { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #FF7A1A66; background: #FF7A1A14; font: var(--qc-typography-label); color: var(--qc-semantic-text-primary); }
+  .chip-streak svg { width: 16px; height: 16px; color: var(--qc-semantic-accent-heat); }
+  .chip-streak b { color: var(--qc-semantic-accent-heat); }
+  .me { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+  .me img { width: 56px; height: 56px; border-radius: 50%; }
+  .me b { display: block; font: var(--qc-typography-bodyStrong); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fact { padding: 4px 10px; border-radius: 999px; background: var(--qc-semantic-bg-input); font: var(--qc-typography-caption); color: var(--qc-semantic-text-secondary); }
+  .move-code { font: var(--qc-typography-displayM); letter-spacing: 0.12em; text-align: center; font-variant-numeric: tabular-nums; }
+  .move-code span { color: var(--qc-semantic-text-muted); padding: 0 6px; }
+  .qr-box { width: 132px; height: 132px; margin: 0 auto; border-radius: 12px; background: #fff; display: grid; place-items: center; color: #060918; font: var(--qc-typography-caption); }
+  .valid { text-align: center; font: var(--qc-typography-label); color: var(--qc-semantic-accent-electric); }
+  .google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: 999px; background: #fff; color: #1f1f1f; font: 500 15px/1 Inter, system-ui, sans-serif; border: 1px solid #747775; width: 100%; }
+  .google svg { width: 18px; height: 18px; }
+  .select { display: flex; justify-content: space-between; align-items: center; }
+  .danger-link { background: none; border: 0; padding: 12px 0; font: var(--qc-typography-label); color: var(--qc-semantic-feedback-wrong); text-decoration: underline; cursor: pointer; }
+  .link { background: none; border: 0; padding: 8px 0; font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); text-decoration: underline; cursor: pointer; text-align: center; }
+  .notice { padding: var(--qc-space-3); border-radius: var(--qc-radius-md); border: 1px solid #FFC53D55; background: #FFC53D12; font: var(--qc-typography-label); font-weight: 400; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="g-mark" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Your progress, moving phones and sign-in</h1>
+      <p class="page-sub">A move code for every player and Google sign-in only where it's needed (ADR-0036). Names, streaks and emails are samples. Spec: design guide §19.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- A1 HOME -->
+    <section class="frame-col" aria-labelledby="a1">
+      <h2 id="a1" class="frame-label">A1 · Home, the way in</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="home-top">
+            <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+            <div class="right">
+              <span class="chip-streak"><svg aria-hidden="true"><use href="#i-flame"/></svg><b>12</b> day streak</span>
+              <a class="btn btn-ghost btn-icon" href="#" aria-label="Your progress"><svg aria-hidden="true"><use href="#i-person"/></svg></a>
+            </div>
+          </div>
+          <p class="muted">… the Daily card, solo and friends, as in §16 and §17</p>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>One icon button beside the streak: <b>Your progress</b>. No sign-in prompt on Home, ever.</li>
+        <li>Also reached from the Daily result ("Keep your streak safe") once a streak reaches 3 days, and from crews and the quiz maker when they need an account.</li>
+      </ul></div>
+    </section>
+
+    <!-- A2 YOUR PROGRESS -->
+    <section class="frame-col" aria-labelledby="a2">
+      <h2 id="a2" class="frame-label">A2 · Your progress (a guest)</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Your progress</h1></div>
+          <section class="card">
+            <div class="me"><img src="../assets/avatars/fizz.svg" alt=""><div><b>Ada</b><span class="muted">Playing as a guest on this phone</span></div></div>
+            <div class="facts"><span class="fact">12-day streak</span><span class="fact">41 Dailies</span><span class="fact">Best solo 12,400</span></div>
+            <p class="muted">Your progress lives on this phone. Getting a new one? Take it with you.</p>
+            <button class="btn btn-secondary btn-block"><svg aria-hidden="true"><use href="#i-phone"/></svg>Move to a new phone</button>
+            <button class="link">I have a move code</button>
+          </section>
+          <section class="card">
+            <h2>Keep it with an account</h2>
+            <p class="muted">Optional. Sign in to keep your progress safe on any phone, and to start a crew or make quizzes. Playing never needs it.</p>
+            <button class="google"><svg aria-hidden="true"><use href="#g-mark"/></svg>Sign in with Google</button>
+          </section>
+          <p class="muted" style="text-align:center">Guests' progress is deleted after 30 days without a game.</p>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Move comes first: it works for everyone, children included, with no personal data.</li>
+        <li>Google's button follows Google's own branding rules: its mark and colours are the one outside asset we show (ADR-0036).</li>
+      </ul></div>
+    </section>
+
+    <!-- A3 MOVE CODE -->
+    <section class="frame-col" aria-labelledby="a3">
+      <h2 id="a3" class="frame-label">A3 · Move to a new phone</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="head"><h1>Your move code</h1></div>
+          <section class="card">
+            <p class="move-code" aria-label="K 7 R X 4, M 2 Q P Z">K7RX4<span>·</span>M2QPZ</p>
+            <div class="qr-box">QR</div>
+            <p class="valid" role="timer">Valid for 14:32</p>
+            <p class="muted">On your new phone, open Quiz Crown, tap <b>Your progress</b>, then <b>I have a move code</b>. Or scan this.</p>
+          </section>
+          <div class="notice">This phone has stepped aside: it's no longer you until you take it back. Nothing is lost if the code runs out.</div>
+          <button class="btn btn-ghost btn-block">Keep it on this phone</button>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Before this screen, a confirm: <i>Move to a new phone?</i> / "Your streak, history and crews go with you. This phone steps aside." <b>Show my move code</b> (gold) · <b>Not now</b>.</li>
+        <li>10 characters, no 0/O or 1/I, shown in two groups of 5 and read out one by one. The QR opens <code>/move#K7RX4M2QPZ</code>: the code never reaches a server log.</li>
+        <li>When the new phone takes it: "Done: you're now playing on your other phone." with <b>Start fresh here</b>.</li>
+        <li>Run out: "This code has run out. Nothing was lost." <b>Take it back</b> (gold) · <b>New code</b>.</li>
+      </ul></div>
+    </section>
+
+    <!-- A4 I HAVE A MOVE CODE -->
+    <section class="frame-col" aria-labelledby="a4">
+      <h2 id="a4" class="frame-label">A4 · I have a move code</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Move here</h1></div>
+          <div class="field" style="margin-top:16px">
+            <label class="field-label" for="mc">Move code</label>
+            <input class="input" id="mc" value="K7RX4 M2QPZ" autocomplete="off">
+            <p class="field-msg">It's on your old phone, under Your progress.</p>
+          </div>
+          <div class="notice">This phone has its own progress (a 3-day streak). Moving here replaces it.</div>
+          <div class="bottom"><button class="btn btn-primary btn-lg btn-block">Move here</button></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The warning shows only when this phone already has progress.</li>
+        <li>Done: "Welcome back, Ada. Your 12-day streak is here." then Home.</li>
+        <li>Wrong code: "That code didn't work. Check it, or make a new one on your old phone." Too many tries: "Too many tries. Try again in an hour."</li>
+      </ul></div>
+    </section>
+
+    <!-- A5 AGE STEP -->
+    <section class="frame-col" aria-labelledby="a5">
+      <h2 id="a5" class="frame-label">A5 · Before you sign in</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Before you sign in</h1></div>
+          <p class="lead" style="margin-top:12px">Two quick questions, asked once.</p>
+          <div class="field"><label class="field-label" for="ct">Your country</label><div class="input select" id="ct"><span class="muted">Choose your country</span><svg width="18" height="18" aria-hidden="true"><use href="#i-down"/></svg></div></div>
+          <div class="field"><label class="field-label" for="by">The year you were born</label><div class="input select" id="by"><span class="muted">Choose a year</span><svg width="18" height="18" aria-hidden="true"><use href="#i-down"/></svg></div></div>
+          <div class="bottom"><button class="btn btn-primary btn-lg btn-block" aria-disabled="true">Continue</button></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>No default and no hint of the age that passes (ADR-0015). Only then does Google open.</li>
+        <li>Too young: one calm screen, by purpose. Crew or pass: "Crews are started by adults. Ask a parent or another adult to start one; you can still join theirs." Kept on the phone for 24 hours.</li>
+        <li>After Google: <b>Your display name</b> ("What should your crew call you?"), checked like nicknames, then back to what they were doing.</li>
+      </ul></div>
+    </section>
+
+    <!-- A6 SIGNED IN -->
+    <section class="frame-col" aria-labelledby="a6">
+      <h2 id="a6" class="frame-label">A6 · Your progress (signed in)</h2>
+      <div class="phone tall arena">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Your progress</h1></div>
+          <section class="card">
+            <div class="me"><img src="../assets/avatars/fizz.svg" alt=""><div><b>Ada K.</b><span class="muted">Signed in with Google · ada@example.com</span></div></div>
+            <div class="facts"><span class="fact">12-day streak</span><span class="fact">41 Dailies</span><span class="fact">1 crew</span></div>
+            <button class="btn btn-ghost btn-block">Change display name</button>
+            <button class="btn btn-ghost btn-block">Sign out of this phone</button>
+          </section>
+          <p class="muted">Signing in on another phone brings all of this with you.</p>
+          <button class="danger-link">Delete my account</button>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The email shows only here, to its owner. Crews see the display name.</li>
+        <li><b>Delete my account</b> asks first: <i>Delete your account?</i> / "Your streak, history and the crews you started go for good." <b>Keep it</b> (focus) · <b>Delete</b> (danger).</li>
+        <li>Google account already used elsewhere: "This Google account belongs to another Quiz Crown account. Sign in to that one? This phone's guest progress stays behind." <b>Sign in to it</b> · <b>Cancel</b>.</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>
