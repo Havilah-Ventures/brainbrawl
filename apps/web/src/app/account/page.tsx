@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { PageShell } from '@/components/ui/page-shell';
 import { ta } from '@/copy/account';
-import { googleSignInEnabled } from '@/env';
+import { crewsEnabled, googleSignInEnabled } from '@/env';
 import { AccountScreen } from '@/features/account/account-screen';
 import { SignedIn } from '@/features/account/signed-in';
+import { CrewList } from '@/features/crew/crew-list';
 import { loadAccount } from '@/server/commands/account';
+import { listCrews } from '@/server/commands/crew';
 import { streakOf } from '@/server/commands/daily';
 import { adminClient, sessionClient } from '@/server/supabase';
 
@@ -23,9 +25,16 @@ export default async function AccountPage({ searchParams }: PageProps) {
   const { data } = await (await sessionClient()).auth.getClaims();
   const userId = data?.claims.sub;
   const db = adminClient();
-  const [streak, account] = userId
-    ? await Promise.all([streakOf(db, userId), loadAccount(db, userId)])
-    : [null, null];
+  const crewsOn = crewsEnabled();
+  const [streak, account, crews] = userId
+    ? await Promise.all([
+        streakOf(db, userId),
+        loadAccount(db, userId),
+        crewsOn ? listCrews(db, userId) : [],
+      ])
+    : [null, null, []];
+  // Your crews (design guide §20): only while crews are switched on.
+  const crewList = crewsOn ? <CrewList crews={crews} /> : null;
 
   if (userId && account) {
     // The email lives with the sign-in, not in our tables; only its owner sees it, here.
@@ -36,6 +45,7 @@ export default async function AccountPage({ searchParams }: PageProps) {
           displayName={account.displayName}
           email={user.user?.email ?? null}
           streak={streak}
+          crews={crewList}
         />
       </PageShell>
     );
@@ -51,6 +61,7 @@ export default async function AccountPage({ searchParams }: PageProps) {
         streak={streak}
         google={googleSignInEnabled()}
         signInFailed={(await searchParams).signIn === 'failed'}
+        crews={crewList}
       />
     </PageShell>
   );

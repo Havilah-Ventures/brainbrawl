@@ -95,3 +95,15 @@ export function checkNickname(input: string): CheckedNickname {
     return { ok: false };
   return shaped;
 }
+
+/**
+ * A crew's name (ADR-0033): up to 24 characters of the same kinds as a nickname, through the same
+ * blocklist. Returns the tidied name, or null.
+ */
+export function checkCrewName(input: string): string | null {
+  const name = input.normalize('NFC').trim().replace(/\s+/gu, ' ');
+  const length = Array.from(new Intl.Segmenter().segment(name)).length;
+  if (length < 2 || length > 24 || !/^[\p{L}\p{M}\p{Nd} .'&_-]+$/u.test(name)) return null;
+  if (/(.)\1{3,}/u.test(name.toLowerCase())) return null;
+  return blocked(name, 'i') || blocked(name, 'l') ? null : name;
+}

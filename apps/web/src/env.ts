@@ -116,6 +116,14 @@ export function googleSignInEnabled(): boolean {
   return process.env.GOOGLE_SIGN_IN === 'on';
 }
 
+/**
+ * Crews' switch (ADR-0033). Off unless CREWS is `on`: the crew pages and the links to them appear
+ * only then. Crown matches need each crew's own pilot switch as well. Read per request.
+ */
+export function crewsEnabled(): boolean {
+  return process.env.CREWS === 'on';
+}
+
 /** How the app is running, for the content security policy (ADR-0034). */
 export function runtimeMode(): { dev: boolean; preview: boolean } {
   return {

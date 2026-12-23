@@ -27,6 +27,15 @@ export const COMMAND_ERRORS = [
   'name.rejected',
   'signin.again',
   'signin.failed',
+  // Crews (ADR-0033).
+  'crew.join.wrong',
+  'crew.join.nameTaken',
+  'crew.join.full',
+  'crew.error.tooMany',
+  'crew.error.account',
+  'crew.error.young',
+  'crew.rejoin.gone',
+  'crew.rejoin.seated',
   'stale',
 ] as const;
 

@@ -57,6 +57,17 @@ export const en = {
   'name.rejected': "That name can't be used. Try another.",
   'signin.again': 'That took a while. Answer the two questions again to sign in.',
   'signin.failed': "Signing in didn't finish. Nothing changed: try again.",
+  // Crews (design guide §20, ADR-0033): errors any crew screen can show, and Your progress's link.
+  'crew.join.wrong': "That crew code didn't work. Check it with whoever invited you.",
+  'crew.join.nameTaken': 'Someone in this crew already uses that name.',
+  'crew.join.full': 'This crew is full.',
+  'crew.error.tooMany': 'Too many tries. Wait an hour, then try again.',
+  'crew.error.account': 'Sign in first to start a crew.',
+  'crew.error.young':
+    'Crews are started by adults. Ask a parent or another adult to start one; you can still join theirs.',
+  'crew.rejoin.gone':
+    'This rejoin link has been used or has run out. Ask the crew owner for a new one.',
+  'crew.rejoin.seated': 'This phone already has a seat in that crew.',
   'daily.result.keepSafe': 'Keep your streak safe on a new phone',
   'move.code.tooMany': "You've made 3 codes this hour. Try again in an hour.",
   'move.code.gone': 'This move is over: the code was used on another phone.',

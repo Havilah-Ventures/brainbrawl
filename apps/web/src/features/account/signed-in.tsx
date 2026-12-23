@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -20,10 +20,12 @@ interface SignedInProps {
   /** Shown only to its owner, on this page. */
   email: string | null;
   streak: { current: number; best: number } | null;
+  /** Your crews (design guide §20), when crews are on. */
+  crews?: ReactNode;
 }
 
 /** A6 · Your progress, signed in (design guide §19). */
-export function SignedIn({ displayName, email, streak }: SignedInProps) {
+export function SignedIn({ displayName, email, streak, crews }: SignedInProps) {
   const mounted = useMounted();
   const fieldId = useId();
   const [name, setName] = useState(displayName);
@@ -162,6 +164,7 @@ export function SignedIn({ displayName, email, streak }: SignedInProps) {
           {ta('account.signOut')}
         </Button>
       </section>
+      {crews}
       <button
         type="button"
         className={styles.danger}
