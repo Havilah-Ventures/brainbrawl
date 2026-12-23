@@ -68,6 +68,21 @@ export const en = {
   'crew.rejoin.gone':
     'This rejoin link has been used or has run out. Ask the crew owner for a new one.',
   'crew.rejoin.seated': 'This phone already has a seat in that crew.',
+  // Crown matches in the room (design guide §20, C7 and C8).
+  'setup.kind.label': 'Crew · {crew}',
+  'setup.kind.quick': 'Quick game',
+  'setup.kind.crown': 'Play for the crown',
+  'setup.crown.open': 'This crew already has a crown match open. Join it from the crew page.',
+  'setup.crown.daily': "That's 5 crown matches today. The crown rests until tomorrow.",
+  'crew.error.crownsOff': "Crown matches aren't on for this crew yet.",
+  'lobby.crown.strip': 'Crown match · {crew}',
+  'lobby.crown.holder': 'Holds the crown',
+  'lobby.crown.guest': 'Guest',
+  'lobby.crown.guests': 'Guests can win the game, but not the crown.',
+  'lobby.crown.youGuest':
+    "You're a guest in this crown match: play to win the game; only crew members can take the crown.",
+  'lobby.crown.late': "You joined late: this game won't count for you for the crown.",
+  'lobby.crown.notCounting': "This game doesn't count for the crown: that's 5 crown matches today.",
   'daily.result.keepSafe': 'Keep your streak safe on a new phone',
   'move.code.tooMany': "You've made 3 codes this hour. Try again in an hour.",
   'move.code.gone': 'This move is over: the code was used on another phone.',

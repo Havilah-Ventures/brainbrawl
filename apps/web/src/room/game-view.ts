@@ -29,7 +29,7 @@ export type Stage =
   /** After the last leaderboard: the podium, the awards, then the final results, which stay. */
   | { kind: 'finale'; beat: FinaleBeat; endsAt: number | null };
 
-export type FinaleBeat = 'podium' | 'awards' | 'results';
+export type FinaleBeat = 'podium' | 'crown' | 'awards' | 'results';
 
 const RESULTS: Stage = { kind: 'finale', beat: 'results', endsAt: null };
 
@@ -49,7 +49,12 @@ export function stageAt(snapshot: RoomSnapshot, now: number): Stage {
 
   const total = game.questionCount;
   const firstRoundNo = me.firstRoundNo ?? 1;
-  const timing = { questionCount: total, awardCount: game.final?.awards.length ?? 0 };
+  const timing = {
+    questionCount: total,
+    awardCount: game.final?.awards.length ?? 0,
+    // A crown match shows the crown moment after the podium (design guide §20, C9).
+    crownMoment: snapshot.room.crown?.counts === true,
+  };
 
   // The last closed round's reveal and leaderboard, until the next round's intro.
   const result = game.result;
@@ -76,7 +81,12 @@ export function stageAt(snapshot: RoomSnapshot, now: number): Stage {
         nextNo: result.no < total ? result.no + 1 : null,
       };
     }
-    if (at.beat === 'podium' || at.beat === 'awards' || at.beat === 'results') {
+    if (
+      at.beat === 'podium' ||
+      at.beat === 'crown' ||
+      at.beat === 'awards' ||
+      at.beat === 'results'
+    ) {
       return { kind: 'finale', beat: at.beat, endsAt: at.endsAt };
     }
   }

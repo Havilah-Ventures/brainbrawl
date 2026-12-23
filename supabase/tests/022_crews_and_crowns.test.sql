@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
-select plan(74);
+select plan(77);
 
 select pg_temp.new_user() as dad \gset
 select pg_temp.new_user() as maya \gset
@@ -123,6 +123,18 @@ select current_game_id as game from public.rooms where id = :'room' \gset
 select is((select crew_id::text from public.games where id = :'game'), :'crew', 'The game carries its crew');
 set local role service_role;
 select is((public.crown_match_counts(:'kenji', :'crew') ->> 'startedToday')::int, 1, 'and counts toward the day''s matches');
+
+-- The room's snapshot shows the crown match (design guide §20, C8): who is in the crew, no holder yet.
+reset role;
+select pg_temp.act_as(:'maya');
+select public.get_room_snapshot(:'room_code') -> 'room' -> 'crown' as snap_crown \gset
+reset role;
+select is(:'snap_crown'::jsonb ->> 'crewName', 'Sunday Quiz Club', 'A crown room''s snapshot names its crew');
+select ok((:'snap_crown'::jsonb -> 'members') ? :'p_dad' and not ((:'snap_crown'::jsonb -> 'members') ? :'p_ana'),
+  'and marks the crew''s members, not the guest');
+select ok((:'snap_crown'::jsonb -> 'holderPlayerId') = 'null'::jsonb and (:'snap_crown'::jsonb ->> 'counts')::boolean,
+  'with no holder yet, and a game that counts');
+set local role service_role;
 
 -- Finish it: Ana (guest) tops the game, then Maya, Dad, Kenji (who joined late).
 reset role;

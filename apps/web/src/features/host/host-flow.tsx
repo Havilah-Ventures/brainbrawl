@@ -15,6 +15,7 @@ import { referralFrom } from '@/lib/invite';
 import { preloadWhenIdle } from '@/lib/preload';
 import { useMounted } from '@/lib/use-mounted';
 import type { SettingsOptions } from '@/server/ruleset';
+import { Segmented } from '@/components/ui/segmented';
 import { HostSetup } from './host-setup';
 
 /** Create: Player setup ("You're hosting"), then Host setup, then the lobby (design guide §13 flow). */
@@ -34,7 +35,12 @@ function HostSteps({ options }: { options: SettingsOptions }) {
   const [player, setPlayer] = useState<PlayerChoice | null>(null);
   const [editingPlayer, setEditingPlayer] = useState(true);
   // From solo's "Play with friends" (/host?from=solo): the settings just played (design guide §17).
-  const fromSolo = useSearchParams().get('from') === 'solo';
+  const search = useSearchParams();
+  const fromSolo = search.get('from') === 'solo';
+  // From a crew's "Play for the crown" (/c/[id] → /host?crew=…&name=…): the crew to play for
+  // (design guide §20, C7). The server checks membership and the crew's crown again.
+  const crew = crewFrom(search.get('crew'), search.get('name'));
+  const [forCrown, setForCrown] = useState(crew !== null);
   const [settings, setSettings] = useState<GameSettings>(() =>
     fromSolo ? soloSettings() : options.defaults,
   );
@@ -58,6 +64,7 @@ function HostSteps({ options }: { options: SettingsOptions }) {
         nickname: player.nickname,
         avatar: { kind: 'preset', presetId: player.avatar },
         ...(via ? { via } : {}),
+        ...(crew && forCrown ? { crewId: crew.id } : {}),
       });
       if (!created.ok) {
         setError(created.error);
@@ -109,6 +116,30 @@ function HostSteps({ options }: { options: SettingsOptions }) {
         setEditingPlayer(true);
       }}
       onSubmit={() => void open()}
+      top={
+        crew ? (
+          <Segmented
+            label={t('setup.kind.label', { crew: crew.name })}
+            options={[
+              { value: 'quick', label: t('setup.kind.quick') },
+              { value: 'crown', label: t('setup.kind.crown') },
+            ]}
+            value={forCrown ? 'crown' : 'quick'}
+            onChange={(kind) => {
+              setForCrown(kind === 'crown');
+              setError(null);
+            }}
+          />
+        ) : null
+      }
     />
   );
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** The crew from the address, when it looks like one; the name is only shown, never trusted. */
+function crewFrom(id: string | null, name: string | null): { id: string; name: string } | null {
+  if (!id || !UUID.test(id)) return null;
+  return { id, name: (name ?? '').slice(0, 24) };
 }

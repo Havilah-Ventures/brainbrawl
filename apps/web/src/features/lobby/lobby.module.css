@@ -294,3 +294,36 @@
     animation: none;
   }
 }
+
+/* A crown match (design guide §20, C8). */
+.crownStrip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--qc-radius-pill);
+  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 35%, transparent);
+  background: color-mix(in srgb, var(--qc-semantic-accent-highlight) 8%, transparent);
+  font: var(--qc-typography-label);
+  overflow-wrap: anywhere;
+}
+.crownStrip svg {
+  width: 20px;
+  height: 14px;
+  flex: none;
+}
+.crownNote {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+}
+.cardCrown {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 30px;
+  transform: translateX(-50%);
+  filter: drop-shadow(
+    0 0 6px color-mix(in srgb, var(--qc-semantic-accent-highlight) 60%, transparent)
+  );
+}

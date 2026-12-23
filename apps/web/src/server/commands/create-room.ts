@@ -4,6 +4,7 @@ import { CreateRoomInput, RoomCode, type CommandResult } from '@quizcrown/contra
 import { z } from 'zod';
 import { ANALYTICS_HEADERS } from '../analytics';
 import { overLimit } from '../rate-limit';
+import { crownRoomCheck } from './crown';
 import {
   badInput,
   badReply,
@@ -28,6 +29,16 @@ export async function createRoom(
   if (await overLimit(ctx.db, 'create', ctx)) return fail('join.error.rateLimited');
   const name = await checkName(ctx, input.data.nickname);
   if (!name.ok) return name;
+  // Play for the crown (ADR-0033, design guide §20 C7): a member of a crew with crowns on, one
+  // crown room at a time, crown@v1's matches a day.
+  const crewId = input.data.crewId;
+  if (crewId) {
+    const check = await crownRoomCheck(ctx.db, ctx.userId, crewId);
+    if (check === 'live') return fail('setup.crown.open');
+    if (check === 'daily') return fail('setup.crown.daily');
+    if (check === 'off') return fail('crew.error.crownsOff');
+    if (check === 'notMember') return fail('stale');
+  }
 
   const create = ctx.db.rpc('create_room', {
     p_user_id: ctx.userId,
@@ -35,6 +46,7 @@ export async function createRoom(
     p_nickname: name.nickname,
     p_nickname_key: name.key,
     p_avatar: input.data.avatar,
+    ...(crewId ? { p_crew_id: crewId } : {}),
   });
   // A guest recruited by a game's end screen (ADR-0028), for room_created (ADR-0025).
   const { data, error } = await (input.data.via

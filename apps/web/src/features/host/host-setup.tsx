@@ -3,7 +3,7 @@
 import type { GameDifficulty, GamePace, GameSettings } from '@quizcrown/contracts';
 import { estimateMinutes } from '@quizcrown/game-engine/display';
 import { Check, CircleAlert, Clock } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import formStyles from '@/components/ui/form.module.css';
 import { ScreenHeader } from '@/components/ui/screen-header';
@@ -29,6 +29,8 @@ interface HostSetupProps {
   title?: string;
   /** Purple for solo's Start: gold stays the Daily's (§17). */
   submitVariant?: 'primary' | 'secondary';
+  /** Above the settings: the crown choice for a crew member (design guide §20, C7). */
+  top?: ReactNode;
 }
 
 const DIFFICULTIES: readonly GameDifficulty[] = ['easy', 'mixed', 'hard'];
@@ -46,6 +48,7 @@ export function HostSetup({
   submitLabel = t('setup.host.submit'),
   title = t('setup.host.title'),
   submitVariant = 'primary',
+  top,
 }: HostSetupProps) {
   const [minOne, setMinOne] = useState(false);
   const allSelected = value.categories.length === CATEGORIES.length;
@@ -60,6 +63,7 @@ export function HostSetup({
       }}
     >
       <ScreenHeader title={title} back={onBack} />
+      {top}
 
       <section className="grid gap-3" aria-labelledby="categories-label">
         <h2 id="categories-label" className={formStyles.sectionLabel}>

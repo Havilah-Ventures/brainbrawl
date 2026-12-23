@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
-select plan(30);
+select plan(31);
 
 select pg_temp.new_user() as host_user \gset
 select pg_temp.new_user() as player_user \gset
@@ -42,6 +42,7 @@ select pg_temp.act_as(:'player_user');
 select public.get_room_snapshot('k7rx4m') as snap \gset
 select is((:'snap'::jsonb -> 'me' ->> 'playerId'), :'player', 'The snapshot knows who I am (code case ignored)');
 select is((:'snap'::jsonb -> 'me' ->> 'isHost')::boolean, false, 'and that I am not the host');
+select ok(not ((:'snap'::jsonb -> 'room') ? 'crown'), 'An ordinary room''s snapshot has no crown key (older phones refuse unknown keys)');
 select is((:'snap'::jsonb -> 'game' -> 'round' -> 'question'), 'null'::jsonb, 'No question in the snapshot before it appears');
 select public.get_round_question(:'round1') as early \gset
 select ok((:'early'::jsonb ->> 'retryAfterMs')::int between 1 and 10000, 'Asking early returns how long to wait');

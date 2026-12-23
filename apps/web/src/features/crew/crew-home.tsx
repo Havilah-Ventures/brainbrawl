@@ -65,7 +65,23 @@ export function CrewHomeScreen({
       />
 
       <CrownCard crown={crew.crown} loadedAt={crew.now} />
-      <p className={styles.lead}>{tc('crew.home.soon')}</p>
+      {crew.liveRoomCode ? (
+        <Button asChild size="lg" block>
+          <Link href={`/join/${crew.liveRoomCode}`}>
+            {tc('crew.home.joinMatch', { code: crew.liveRoomCode })}
+          </Link>
+        </Button>
+      ) : crew.crownsOn ? (
+        <Button asChild size="lg" block>
+          <Link
+            href={`/host?${new URLSearchParams({ crew: crew.crewId, name: crew.name }).toString()}`}
+          >
+            {tc('crew.home.play')}
+          </Link>
+        </Button>
+      ) : (
+        <p className={styles.lead}>{tc('crew.home.soon')}</p>
+      )}
 
       <section className="grid gap-2" aria-labelledby="members">
         <h2 id="members" className={styles.sectionTitle}>

@@ -1,8 +1,9 @@
 'use client';
 
 import type { AvatarId, RoomSnapshot } from '@quizcrown/contracts';
-import { worldSplit } from '@quizcrown/game-engine/display';
+import { CROWN_MOMENT_MS, worldSplit } from '@quizcrown/game-engine/display';
 import { Clock } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -21,6 +22,11 @@ import { RevealScreen } from './reveal-screen';
 import { RoundIntro } from './round-intro';
 
 type Game = ReturnType<typeof useGame>;
+
+// Only crown matches show it: loaded when the beat comes, so other games carry none of it.
+const CrownMoment = dynamic(() =>
+  import('@/features/crown/crown-moment').then((m) => m.CrownMoment),
+);
 
 interface GameScreenProps {
   snapshot: RoomSnapshot;
@@ -119,7 +125,16 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
       <Waiting
         avatar={myAvatar}
         title={t('state.late.title')}
-        body={`${t('state.late.at', { n: stage.firstRoundNo, total: stage.total })} ${t('state.late.missed')}`}
+        body={[
+          t('state.late.at', { n: stage.firstRoundNo, total: stage.total }),
+          t('state.late.missed'),
+          // A crew member who arrives after question 1 can't take the crown this game (C8).
+          snapshot.room.crown?.counts && snapshot.room.crown.members.includes(meId)
+            ? t('lobby.crown.late')
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
       />
     );
   }
@@ -250,6 +265,15 @@ export function GameScreen({ snapshot, game, showToast, options, daily, onLeft }
         endsAt={stage.endsAt}
         now={now}
         startedAt={(stage.endsAt ?? now) - pacing.podiumMs}
+      />
+    );
+  }
+  if (stage.beat === 'crown' && snapshot.game) {
+    return (
+      <CrownMoment
+        gameId={snapshot.game.id}
+        now={now}
+        startedAt={(stage.endsAt ?? now) - CROWN_MOMENT_MS}
       />
     );
   }

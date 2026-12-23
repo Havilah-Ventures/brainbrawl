@@ -6,6 +6,7 @@ import { tc } from '@/copy/crew';
 import { crewsEnabled } from '@/env';
 import { CrownHistory } from '@/features/crew/history';
 import { crewHistory, loadCrew } from '@/server/commands/crew';
+import { settlePendingCrowns } from '@/server/commands/crown';
 import { adminClient, sessionClient } from '@/server/supabase';
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default async function CrownHistoryPage({ params }: PageProps) {
   const userId = data?.claims.sub;
   const { id } = await params;
   const db = adminClient();
+  if (userId) await settlePendingCrowns(db);
   const crew = userId ? await loadCrew(db, userId, id) : null;
   const reigns = crew && userId ? await crewHistory(db, userId, id) : null;
   if (!crew || !reigns) notFound();

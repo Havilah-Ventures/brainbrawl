@@ -8,6 +8,10 @@ import { createClient } from '@supabase/supabase-js';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Database } from '../database.types';
 import { createAccount } from './account';
+import { createRoom } from './create-room';
+import { crownMoment } from './crown';
+import { startGame, submitAnswer } from './game';
+import { joinRoom } from './join-room';
 import type { CommandContext } from './context';
 import {
   canStartCrew,
@@ -54,6 +58,7 @@ beforeAll(() => {
 
 const users: string[] = [];
 afterAll(async () => {
+  await db.from('rooms').delete().in('created_by', users);
   await db.from('crews').delete().in('owner_id', users);
   await Promise.all(users.map((id) => db.auth.admin.deleteUser(id)));
   vi.unstubAllEnvs();
@@ -333,5 +338,120 @@ describe('crown history', () => {
     const ada = await owner();
     const crew = await crewOf(ada);
     expect(await crewHistory(db, ada.userId, crew.crewId)).toEqual([]);
+  });
+});
+
+const settings = {
+  categories: [
+    'general',
+    'science',
+    'geography',
+    'history',
+    'music',
+    'sports',
+    'movies-tv',
+    'fun-weird',
+  ],
+  difficulty: 'mixed',
+  questionCount: 5,
+  timeLimitMs: 20_000,
+  familyFriendly: true,
+} as const;
+
+/** Moves a round in time, as if its question appeared `agoMs` ago. */
+async function revealed(roundId: string, agoMs: number) {
+  const at = Date.now() - agoMs;
+  await db
+    .from('rounds')
+    .update({
+      intro_at: new Date(at - 3000).toISOString(),
+      revealed_at: new Date(at).toISOString(),
+      ends_at: new Date(at + 20_000).toISOString(),
+    })
+    .eq('id', roundId)
+    .throwOnError();
+}
+
+async function currentRound(gameId: string) {
+  const { data } = await db
+    .from('rounds')
+    .select('id, option_order, questions(correct_index)')
+    .eq('game_id', gameId)
+    .eq('status', 'scheduled')
+    .order('round_no')
+    .limit(1)
+    .single()
+    .throwOnError();
+  const correct = data.option_order.indexOf(data.questions.correct_index);
+  return { id: data.id, correct, wrong: (correct + 1) % 4 };
+}
+
+describe('crown matches (ADR-0033, design guide §20 C7 to C9)', () => {
+  it('opens one crown room per crew, plays for the crown, and settles it when the game ends', async () => {
+    const ada = await owner();
+    const crew = await crewOf(ada);
+    const ben = await player();
+    await joinCrew(ben, { code: crew.inviteCode, nickname: 'Ben', avatar: avatar('hoot') });
+    const room = (ctx: CommandContext, nickname: string) =>
+      createRoom(ctx, { settings, nickname, avatar: avatar('bolt'), crewId: crew.crewId });
+
+    // The pilot switch is off: no crown rooms yet.
+    expect(await room(ada, 'Ada')).toEqual({ ok: false, error: 'crew.error.crownsOff' });
+    await db.from('crews').update({ crowns_on: true }).eq('id', crew.crewId).throwOnError();
+    expect(await room(await player(), 'Eve')).toEqual({ ok: false, error: 'stale' });
+
+    const opened = await room(ada, 'Ada');
+    if (!opened.ok) throw new Error(opened.error);
+    expect(await room(ben, 'Ben')).toEqual({ ok: false, error: 'setup.crown.open' });
+
+    await joinRoom(ben, { code: opened.value.code, nickname: 'Ben', avatar: avatar('hoot') });
+    // A guest who isn't in the crew: may win the game, never the crown.
+    const eve = await player();
+    await joinRoom(eve, { code: opened.value.code, nickname: 'Eve', avatar: avatar('pip') });
+    const started = await startGame(ada, { roomId: opened.value.roomId });
+    if (!started.ok) throw new Error(started.error);
+    const gameId = started.value.gameId;
+    const { data: game } = await db
+      .from('games')
+      .select('crew_id')
+      .eq('id', gameId)
+      .single()
+      .throwOnError();
+    expect(game.crew_id).toBe(crew.crewId);
+
+    // Not settled before the end.
+    expect(await crownMoment(ben, { gameId })).toEqual({ ok: true, value: null });
+
+    for (let no = 1; no <= settings.questionCount; no++) {
+      const round = await currentRound(gameId);
+      await revealed(round.id, 2000);
+      await submitAnswer(eve, { roundId: round.id, choice: round.correct });
+      await submitAnswer(ben, { roundId: round.id, choice: round.correct });
+      await submitAnswer(ada, { roundId: round.id, choice: round.wrong });
+    }
+
+    // Eve won the game; Ben, the best crew member, claims the first crown.
+    const moment = await crownMoment(ada, { gameId });
+    expect(moment).toMatchObject({
+      ok: true,
+      value: {
+        kind: 'claimed',
+        upForGrabs: false,
+        winner: { nickname: 'Ben', avatar: 'hoot' },
+        previous: null,
+      },
+    });
+    const home = await loadCrew(db, ada.userId, crew.crewId);
+    expect(home?.crown).toMatchObject({ kind: 'held', holder: { nickname: 'Ben' }, defences: 0 });
+    expect(home?.members.find((m) => m.nickname === 'Ben')).toMatchObject({
+      crownsWon: 1,
+      gamesPlayed: 1,
+      wins: 1,
+    });
+    expect(await crewHistory(db, ben.userId, crew.crewId)).toEqual([
+      expect.objectContaining({ began: 'first', holding: true }),
+    ]);
+    // Only the game's players see its moment.
+    expect(await crownMoment(await player(), { gameId })).toEqual({ ok: false, error: 'stale' });
   });
 });

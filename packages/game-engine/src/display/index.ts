@@ -13,6 +13,7 @@ export type Beat =
   | 'board'
   | 'next'
   | 'podium'
+  | 'crown'
   | 'awards'
   | 'results';
 
@@ -28,11 +29,12 @@ export interface RoundTimes {
  * Which screen a phone shows at `now` (database time, estimated), and when that beat ends
  * (docs/tech/05#timeline). `next` means this round is done: render the next round's beats.
  * After the last round come the podium, the awards and the final results, which stay; the last
- * round has no leaderboard, so nothing spoils the podium (ADR-0034).
+ * round has no leaderboard, so nothing spoils the podium (ADR-0034). A crown match shows the crown
+ * moment after the podium (design guide §20, C9).
  */
 export function beatAt(
   pacing: Pacing,
-  game: { questionCount: number; awardCount: number },
+  game: { questionCount: number; awardCount: number; crownMoment?: boolean },
   round: RoundTimes,
   now: number,
 ): { beat: Beat; endsAt: number | null } {
@@ -48,6 +50,8 @@ export function beatAt(
     steps.push(['board', pacing.boardMs], ['next', Number.POSITIVE_INFINITY]);
   } else {
     steps.push(['podium', pacing.podiumMs]);
+    // A crown match (ADR-0033): did the crown move? Between the podium and the awards.
+    if (game.crownMoment === true) steps.push(['crown', CROWN_MOMENT_MS]);
     if (game.awardCount > 0) steps.push(['awards', pacing.awardMs * game.awardCount]);
     steps.push(['results', Number.POSITIVE_INFINITY]);
   }
@@ -61,6 +65,9 @@ export function beatAt(
   /* v8 ignore next -- the last step never ends */
   return { beat: 'results', endsAt: null };
 }
+
+/** The crown moment's length (design guide §20, C9): a 1.5 s hold, the flight, then the words. */
+export const CROWN_MOMENT_MS = 8000;
 
 /** Whole seconds left for a countdown, never below 0. */
 export function secondsLeft(endsAt: number, now: number): number {

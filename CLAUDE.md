@@ -37,7 +37,7 @@ Routes:
 - `/solo`: play alone (ADR-0031): Quick game starts at once, `?choose=1` picks topics and length first; the game itself runs in a private room of one at `/r/[code]`;
 - `/account`: your progress on this phone, and moving it to a new phone with a code (ADR-0036); `/move`: the new phone enters the code;
 - `/account/sign-in`, `/account/name`, `/auth/callback`: optional Google sign-in (ADR-0036), off unless `GOOGLE_SIGN_IN=on`;
-- `/c/new`, `/c/join/[code]`, `/c/[id]`, `/c/[id]/history`, `/c/rejoin`: crews (ADR-0033), off unless `CREWS=on`: start one (a signed-in adult), join one (no sign-up), the crew home, owner tools and crown history; crown matches come next;
+- `/c/new`, `/c/join/[code]`, `/c/[id]`, `/c/[id]/history`, `/c/rejoin`: crews (ADR-0033), off unless `CREWS=on`: start one (a signed-in adult), join one (no sign-up), the crew home, owner tools and crown history; a member plays for the crown from the crew page (`/host?crew=…`), the lobby marks guests and the holder, and the crown moment follows the podium; the shared steal, the Home banner and "Keep this group?" come next;
 - `/how-to-play`, `/privacy`, `/terms`; `/sitemap.xml` and `/robots.txt` list public pages only.
 
 Rules today:
