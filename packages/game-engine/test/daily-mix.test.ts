@@ -4,6 +4,7 @@ import {
   calibratedDifficulty,
   dailyOptionOrders,
   dailyV1,
+  dailyV2,
   dateSeed,
   getDailyRuleset,
   NotEnoughQuestionsError,
@@ -55,7 +56,7 @@ describe('daily@v1', () => {
 
   it('is looked up by version', () => {
     expect(getDailyRuleset(1)).toBe(dailyV1);
-    expect(() => getDailyRuleset(2)).toThrow(RangeError);
+    expect(() => getDailyRuleset(99)).toThrow(RangeError);
   });
 });
 
@@ -97,6 +98,23 @@ describe('planDailyMix', () => {
       if (c) perCategory.set(c.categoryId, (perCategory.get(c.categoryId) ?? 0) + 1);
     }
     expect(Math.max(...perCategory.values())).toBeLessThanOrEqual(2);
+  });
+
+  it('takes at most one question from each category in daily@v2 (ADR-0034, ADR-0041)', () => {
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const candidates = pool();
+      const mix = planDailyMix({ rules: dailyV2, candidates, seed });
+      expect(mix).toHaveLength(7);
+      const categories = mix.map((r) => candidates.find((c) => c.id === r.questionId)?.categoryId);
+      expect(new Set(categories).size).toBe(7);
+    }
+  });
+
+  it('daily@v2 changes only the mix rule', () => {
+    expect(DailyRuleset.safeParse(dailyV2).success).toBe(true);
+    expect({ ...dailyV2, version: 1, mixCategoryMax: 2 }).toEqual(dailyV1);
+    expect(getDailyRuleset(2)).toBe(dailyV2);
+    expect(Object.isFrozen(dailyV2.curve)).toBe(true);
   });
 
   it('takes at most one question from a country or its region (ADR-0026)', () => {

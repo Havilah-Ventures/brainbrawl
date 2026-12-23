@@ -651,7 +651,7 @@ isOneToOne: false
 { Args: { "p_attempt_id": string,"p_user_id": string }; Returns: Json
                            },
 "daily_schedule_mix":
-{ Args: { "p_date": string,"p_rounds": Json }; Returns: boolean
+{ Args: { "p_date": string,"p_rounds": Json,"p_ruleset_version": number }; Returns: boolean
                            },
 "daily_shared":
 { Args: { "p_attempt_id": string,"p_method": string,"p_user_id": string }; Returns: undefined

@@ -3,7 +3,7 @@
 -- of rooms, the classic mix, and 30-day retention.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(56);
+select plan(59);
 
 \ir fixtures/game.psql
 
@@ -209,8 +209,8 @@ select ok(not exists (select 1 from jsonb_array_elements(public.daily_mix_candid
 create temp table mix as
   select jsonb_agg(jsonb_build_object('position', n, 'questionId', e ->> 'id', 'optionOrder', '[0,1,2,3]'::jsonb)) as j
   from (select e, row_number() over () as n from jsonb_array_elements(public.daily_mix_candidates()) e limit 7) x;
-select is(public.daily_schedule_mix((select today from d) + 1, (select j from mix)), true, 'A mix fills an empty date');
-select is(public.daily_schedule_mix((select today from d) + 1, (select j from mix)), false,
+select is(public.daily_schedule_mix((select today from d) + 1, (select j from mix), 1::smallint), true, 'A mix fills an empty date');
+select is(public.daily_schedule_mix((select today from d) + 1, (select j from mix), 1::smallint), false,
   'and never replaces a Daily that exists');
 -- Six family-safe questions and one rated adult.
 create temp table adult as
@@ -220,12 +220,35 @@ create temp table adult as
           and id not in (select id from qs) order by ref limit 7) x;
 update public.questions set age_rating = 'adult'
 where id = ((select j from adult) -> 6 ->> 'questionId')::uuid;
-select throws_ok(format($$ select public.daily_schedule_mix(%L, %L) $$, (select today from d) + 3,
+select throws_ok(format($$ select public.daily_schedule_mix(%L, %L, 1::smallint) $$, (select today from d) + 3,
   (select j from adult)), '22023', 'daily.mix.invalid', 'A mix is family-safe');
-select throws_ok(format($$ select public.daily_schedule_mix(%L, null) $$, (select today from d) + 3),
+select throws_ok(format($$ select public.daily_schedule_mix(%L, null, 1::smallint) $$, (select today from d) + 3),
   '22023', 'daily.mix.invalid', 'A mix has exactly 7 questions');
 select ok(not exists (select 1 from public.daily_puzzles where date = (select today from d) + 3),
   'A refused mix leaves no Daily behind');
+
+-- daily@v2 (ADR-0034, ADR-0041): one question per category in a mix, and the version is kept.
+create temp table samecat as
+  select jsonb_agg(jsonb_build_object('position', n, 'questionId', id, 'optionOrder', '[0,1,2,3]'::jsonb)) as j
+  from (select row_number() over (order by ref) as n, id from public.questions
+        where status = 'approved' and age_rating = 'all' and category_id = 'science'
+          and id not in (select id from qs)
+          and not exists (select 1 from public.daily_questions dq where dq.question_id = questions.id)
+        order by ref limit 7) x;
+select throws_ok(format($$ select public.daily_schedule_mix(%L, %L, 2::smallint) $$, (select today from d) + 4,
+  (select j from samecat)), '22023', 'daily.mix.invalid', 'A daily@v2 mix takes one question per category');
+create temp table onecat as
+  select jsonb_agg(jsonb_build_object('position', n, 'questionId', id, 'optionOrder', '[0,1,2,3]'::jsonb)) as j
+  from (select row_number() over (order by category_id) as n, id from (
+          select distinct on (category_id) category_id, id from public.questions
+          where status = 'approved' and age_rating = 'all' and id not in (select id from qs)
+            and not exists (select 1 from public.daily_questions dq where dq.question_id = questions.id)
+          order by category_id, ref) c
+        order by category_id limit 7) x;
+select is(public.daily_schedule_mix((select today from d) + 4, (select j from onecat), 2::smallint), true,
+  'A mix from seven categories is stored');
+select is((select ruleset_version from public.daily_puzzles where date = (select today from d) + 4), 2::smallint,
+  'with the ruleset version it was made with');
 
 -- ── Retention ────────────────────────────────────────────────────────────────
 update auth.users set created_at = now() - interval '40 days', last_sign_in_at = null

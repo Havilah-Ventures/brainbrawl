@@ -41,7 +41,7 @@ const LEVELS: readonly Difficulty[] = ['easy', 'medium', 'hard'];
  * - Calibrated questions first at each level (labels from measured answer rates); the author's
  *   label is used until a question has enough answers.
  * - World-fair: at most 1 in 10 from one country or region, so 1 in a 7-question mix; and at most
- *   2 from one category.
+ *   `rules.mixCategoryMax` from one category (2 in `daily@v1`, 1 in `daily@v2`).
  * - Question 7, the world stumper, is the hard question the fewest people get right.
  * - If a level runs short, the nearest level fills in, so the mix still has 7 questions.
  * - Same candidates and seed, same mix: the server seeds it with the date.
