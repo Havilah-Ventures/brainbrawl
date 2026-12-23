@@ -1,4 +1,5 @@
 import type { AvatarId } from '@quizcrown/contracts';
+import { UserRound } from 'lucide-react';
 import Link from 'next/link';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Logo } from '@/components/brand/logo';
@@ -23,7 +24,19 @@ const CREW: readonly { id: AvatarId; size: number; className: string | undefined
  */
 export function HomeScreen({ daily = false }: { daily?: boolean }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-content flex-col gap-4 px-4 pt-14 pb-6">
+    <main className="relative mx-auto flex min-h-dvh w-full max-w-content flex-col gap-4 px-4 pt-14 pb-6">
+      {/* Design guide §19, A1: the way to Your progress. Home never asks anyone to sign in. */}
+      <Button
+        asChild
+        variant="ghost"
+        size="icon"
+        className="absolute top-3 right-4"
+        aria-label={t('account.open')}
+      >
+        <Link href="/account" prefetch={false}>
+          <UserRound aria-hidden="true" />
+        </Link>
+      </Button>
       <ResumeBanner />
       <div className="mt-4.5 grid justify-items-center gap-2.5">
         <h1 className="text-[clamp(1.375rem,7vw,1.75rem)]">

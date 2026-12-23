@@ -135,8 +135,11 @@ Stored in Postgres, so no new service is needed (ADR-0011). A fixed-window count
 | Nickname rejected by the filter | 10 in 10 minutes | — |
 | Mailing-list sign-up | 5 an hour | 30 an hour |
 | Sign-ups for one email address | 3 a day, keyed by `HMAC(RATE_LIMIT_SECRET, email)`; over it, the reply is still "You're on the list" and nothing is stored | — |
+| Move code shown (ADR-0036) | 3 an hour | — |
+| Move code tried (including wrong codes) | 10 an hour | — |
 | Any other command | 120 a minute | 600 a minute |
 
+- **Move codes can't be guessed or read back.** A code is 10 characters from the same 30 (30¹⁰ ≈ 6 × 10¹⁴), lives 15 minutes, works once, and allows 10 tries an hour per phone. The database keeps only `HMAC(MOVE_CODE_KEY, code)`; the session handed over is sealed with AES-256-GCM under a key derived from the same secret, and deleted once the move is used or taken back.
 - **Code guessing is hopeless.** With 30⁶ ≈ 730 million codes and, say, 100 open rooms, one guess has about a 1 in 7 million chance; 60 guesses per 10 minutes per IP makes finding a room by luck impractical.
 - **IP addresses are never stored.** The key is a keyed hash, `HMAC(RATE_LIMIT_SECRET, ip)`, and rows are deleted when their window ends. The IP comes from Vercel's `x-forwarded-for` header, which Vercel sets itself.
 - Hitting a limit returns `join.error.rateLimited` ("Too many tries. Wait a minute and try again.").

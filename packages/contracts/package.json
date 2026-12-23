@@ -10,7 +10,9 @@
     "./regions": "./src/regions.ts",
     "./bank": "./src/bank.ts",
     "./room-code": "./src/room-code.ts",
-    "./categories": "./src/categories.ts"
+    "./categories": "./src/categories.ts",
+    "./avatars": "./src/avatars.ts",
+    "./move-code": "./src/move-code.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json",

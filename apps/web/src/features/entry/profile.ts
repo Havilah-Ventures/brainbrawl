@@ -1,19 +1,35 @@
-import { AvatarId } from '@quizcrown/contracts';
-import { z } from 'zod';
+import type { AvatarId } from '@quizcrown/contracts';
+import { AVATAR_IDS } from '@quizcrown/contracts/avatars';
 
 // What this device remembers (design guide §13.3): the last name and avatar. Only on the device;
-// validated on the way back in, since storage can hold anything. The last room is in last-room.ts.
+// checked on the way back in, since storage can hold anything. Checked by hand, not with a schema
+// library, so Your progress stays light. The last room is in last-room.ts.
 
 const PROFILE_KEY = 'qc.profile';
 
-const Profile = z.object({ nickname: z.string().max(64), avatar: AvatarId });
-export type Profile = z.infer<typeof Profile>;
+export interface Profile {
+  nickname: string;
+  avatar: AvatarId;
+}
 
-function read<S extends z.ZodType>(key: string, schema: S): z.output<S> | null {
+const AVATAR_SET: ReadonlySet<string> = new Set(AVATAR_IDS);
+
+function isProfile(value: unknown): value is Profile {
+  if (typeof value !== 'object' || value === null) return false;
+  const { nickname, avatar } = value as Record<string, unknown>;
+  return (
+    typeof nickname === 'string' &&
+    nickname.length <= 64 &&
+    typeof avatar === 'string' &&
+    AVATAR_SET.has(avatar)
+  );
+}
+
+function read(key: string): Profile | null {
   try {
     const raw = window.localStorage.getItem(key);
-    const parsed = schema.safeParse(raw === null ? null : JSON.parse(raw));
-    return parsed.success ? parsed.data : null;
+    const value: unknown = raw === null ? null : JSON.parse(raw);
+    return isProfile(value) ? { nickname: value.nickname, avatar: value.avatar } : null;
   } catch {
     return null;
   }
@@ -27,7 +43,7 @@ function write(key: string, value: unknown) {
   }
 }
 
-export const loadProfile = () => read(PROFILE_KEY, Profile);
+export const loadProfile = () => read(PROFILE_KEY);
 export const saveProfile = (profile: Profile) => {
   write(PROFILE_KEY, profile);
 };

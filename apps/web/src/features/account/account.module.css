@@ -1,0 +1,92 @@
+/* Your progress and moving phones (design guide §19, mockups/account.html). Tokens only. */
+
+.card {
+  display: grid;
+  gap: var(--qc-space-3);
+  padding: var(--qc-space-4);
+  border-radius: var(--qc-radius-xl);
+  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
+  border: 1px solid var(--qc-semantic-border-subtle);
+}
+.me {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: var(--qc-space-3);
+  align-items: center;
+}
+.name {
+  font: var(--qc-typography-bodyStrong);
+}
+.muted {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qc-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fact {
+  padding: 4px 10px;
+  border-radius: var(--qc-radius-pill);
+  background: var(--qc-semantic-bg-input);
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+.link {
+  padding: var(--qc-space-2) 0;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+  text-decoration: underline;
+}
+.note {
+  font: var(--qc-typography-label);
+  font-weight: 400;
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+}
+.notice {
+  padding: var(--qc-space-3);
+  border-radius: var(--qc-radius-md);
+  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 35%, transparent);
+  background: color-mix(in srgb, var(--qc-semantic-accent-highlight) 7%, transparent);
+  font: var(--qc-typography-label);
+  font-weight: 400;
+}
+.code {
+  font: var(--qc-typography-displayM);
+  letter-spacing: 0.12em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.qr {
+  justify-self: center;
+  width: 132px;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: var(--qc-radius-md);
+  background: #fff;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.valid {
+  text-align: center;
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-accent-electric);
+  font-variant-numeric: tabular-nums;
+}
+.input {
+  min-height: 56px;
+  font: var(--qc-typography-displayS);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

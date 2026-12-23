@@ -20,6 +20,11 @@ const ServerEnv = ClientEnv.extend({
   SUPABASE_SECRET_KEY: z.string().startsWith('sb_secret_'),
   /** Keys IP addresses for rate limits (an HMAC), so raw IPs are never stored. */
   RATE_LIMIT_SECRET: z.string().min(32),
+  /**
+   * Keys move codes (ADR-0036): HMACs of the code and take-back secret, and the encryption of the
+   * session a move hands over. Optional so the rest of the game runs without it; moving needs it.
+   */
+  MOVE_CODE_KEY: z.string().min(32).optional(),
 });
 
 export type ClientEnv = z.infer<typeof ClientEnv>;

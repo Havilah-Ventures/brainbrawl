@@ -44,6 +44,7 @@ import { readChallenge, signChallenge } from '../challenge';
 import type { Json } from '../database.types';
 import { overLimit } from '../rate-limit';
 import { badInput, badReply, dbFailure, fail, ok, type CommandContext } from './context';
+import type { Db } from '../supabase';
 
 // The Daily's server steps (ADR-0024, docs/tech/04#the-daily). The database keeps the clock, the
 // order and the one attempt; the engine decides the day, the points, the streak and the result
@@ -326,6 +327,20 @@ async function loadPlayer(ctx: CommandContext): Promise<Player | null> {
 /** The player's Daily date now, from their recorded zone and the one the phone reports. */
 function dayOf(player: Player, timeZone: string) {
   return resolveDay({ atMs: Date.now(), timeZone, recorded: player.zone });
+}
+
+/**
+ * A player's streak as it shows outside the Daily (your progress, a move): the engine's view on
+ * their own Daily date, from the zone the server recorded.
+ */
+export async function streakOf(db: Db, userId: string): Promise<{ current: number; best: number }> {
+  const { data, error } = await db.rpc('daily_load_player', { p_user_id: userId });
+  const parsed = Player.safeParse(data);
+  if (error || !parsed.success) return { current: 0, best: 0 };
+  const player = parsed.data;
+  const { date } = dayOf(player, player.zone?.timeZone ?? 'UTC');
+  const view = viewStreak(RULES, player.streak, date);
+  return { current: view.current, best: view.best };
 }
 
 /** Builds the classic mix for a date with no Daily (ADR-0024): never a day without one. */

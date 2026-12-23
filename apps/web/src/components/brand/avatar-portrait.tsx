@@ -1,4 +1,5 @@
-import { AVATARS, type AvatarId } from '@quizcrown/contracts';
+import type { AvatarId } from '@quizcrown/contracts';
+import { AVATARS } from '@quizcrown/contracts/avatars';
 import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import styles from './avatar-portrait.module.css';

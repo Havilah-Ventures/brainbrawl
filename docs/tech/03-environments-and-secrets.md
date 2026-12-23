@@ -42,6 +42,7 @@ Checked again at Phase 0 and before any public launch (ADR-0011).
 | `NEXT_PUBLIC_SITE_URL` | No | Browser: invite links and QR codes | Leave unset (links use the opened address) | Unset | Vercel env: `https://quizcrown.vercel.app` |
 | `SUPABASE_SECRET_KEY` | **Yes** | Server only: `server/supabase.ts` | `.env.local` | Set by the job | Vercel env (sensitive) |
 | `RATE_LIMIT_SECRET` | **Yes** | Server only: keys IP addresses for rate limits so raw IPs are never stored | `.env.local` (any random value) | Set by the job | Vercel env (sensitive) |
+| `MOVE_CODE_KEY` | For moves | Server only: hashes move codes and seals the session a phone hands over (ADR-0036); at least 32 characters. Changing it ends every move under way, nothing else. Without it, moving says it can't start | `.env.local` (`openssl rand -hex 32`) | Set by the job | Vercel env (sensitive), Production and Preview |
 | `DAILY_ENABLED` | No | Server only: `on` turns the Daily (`/daily`) on; off unless set. Read per request, so switching needs no rebuild | `.env.local` (`on` to try it) | `on` for the Daily's e2e test (Playwright config) | Vercel env: Preview `on`; Production unset until launch |
 | `NEXT_PUBLIC_SENTRY_DSN` | No | Browser + server | Unset (Sentry off) | Unset | Vercel env |
 | `SENTRY_AUTH_TOKEN` | **Yes** | Release build only (uploads source maps) | — | — | GitHub secret |
