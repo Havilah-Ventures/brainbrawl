@@ -66,6 +66,9 @@ export default defineConfig([
     '**/test-results/',
     '**/database.types.ts',
     'docs/',
+    // Local, gitignored design kit (ADR-0043): reference code, not ours to lint
+    'new-design/',
+    'new design/',
   ]),
 
   // Baseline for all code
