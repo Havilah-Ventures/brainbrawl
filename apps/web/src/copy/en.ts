@@ -256,6 +256,7 @@ export const en = {
   'sound.style.classic': 'Classic',
   'sound.style.arcade': 'Arcade',
   'sound.style.soft': 'Soft',
+  'screen.look': 'Look at the screen',
   'question.counter': 'Q {n}/{total}',
   'question.meta': 'Question {n} · {difficulty}',
   'question.progress': '{answered} of {total} answered',

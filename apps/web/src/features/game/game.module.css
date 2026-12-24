@@ -120,6 +120,47 @@
   margin-top: auto;
 }
 
+/* P1 (design guide §21): a big screen is paired. Four big tiles, 2 × 2, in the lower two thirds. */
+.answersBig {
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  min-height: 55dvh;
+}
+.answersBig > li {
+  display: grid;
+}
+.answersBig button {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: var(--qc-space-3);
+}
+.answersBig button > span {
+  flex: none;
+}
+/* Buttons only: shape and letter, large and centred; the text is in each button's name. */
+.answersBare button > span:empty {
+  display: none;
+}
+.answersBare button > span:first-child {
+  width: 72px;
+  height: 72px;
+}
+.answersBare button > span:first-child b {
+  font-size: 1.5rem;
+}
+.qcardSmall h2 {
+  font: var(--qc-typography-answer);
+}
+.lookUp {
+  text-align: center;
+}
+.lookUp h2 {
+  font: var(--qc-typography-displayM);
+}
+
 .footer {
   display: flex;
   align-items: center;

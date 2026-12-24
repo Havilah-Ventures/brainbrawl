@@ -31,7 +31,7 @@ import { forgetLastRoom } from '@/features/entry/last-room';
 import { GameScreen } from '@/features/game/game-screen';
 import { HostSetup } from '@/features/host/host-setup';
 import { cn } from '@/lib/cn';
-import { installSoundUnlock } from '@/lib/sound';
+import { endQuiet, installSoundUnlock, quietForScreen } from '@/lib/sound';
 import { useWakeLock } from '@/lib/wake-lock';
 import { RELOAD_AFTER_MS, onlineIds, type Notice, type PresenceView } from '@/room/decide';
 import { useGame } from '@/room/use-game';
@@ -44,6 +44,7 @@ import {
   updateSettingsAction,
 } from './actions';
 import { CodeCard } from './code-card';
+import wide from '@/room/wide.module.css';
 import styles from './lobby.module.css';
 import { PlayerGrid } from './player-grid';
 import { SettingsSummary } from './settings-summary';
@@ -83,6 +84,13 @@ export function RoomScreen({
     [show],
   );
   const { view, presence, connection, refresh, clock, answered } = useRoom(code, onNotice);
+  // A big screen plays the room's sound (design guide §21): phones go quiet while one is paired.
+  const quietRoom = view.at === 'room' && view.snapshot.room.screen ? view.snapshot.room.id : null;
+  useEffect(() => {
+    if (quietRoom) quietForScreen(quietRoom);
+    else endQuiet();
+  }, [quietRoom]);
+  useEffect(() => endQuiet, []);
   const onSendFailed = useCallback(() => {
     show(t('question.sendFailed'), 'error');
   }, [show]);
@@ -313,99 +321,105 @@ function Lobby({
       <div
         className={cn(
           'flex flex-1 flex-col gap-5',
+          wide.wide,
           connection === 'reconnecting' && overlayStyles.frozen,
         )}
       >
-        <ScreenHeader
-          title={
-            isHost && me
-              ? t('lobby.title.host', { name: me.nickname })
-              : t('setup.player.title', { code: snapshot.room.code })
-          }
-          back={() => {
-            setLeaving(true);
-          }}
-          icon={<LogOut aria-hidden="true" />}
-          backLabel={t('lobby.leave.label')}
-          action={<SoundToggle />}
-        />
-
-        {isHost ? (
-          <CodeCard code={snapshot.room.code} onNotice={showToast} />
-        ) : me ? (
-          <>
-            <div className="grid justify-items-center gap-2.5">
-              <AvatarPortrait id={me.avatar.presetId} size={96} you decorative />
-              <h2 className="type-display-m text-center">
-                {t('lobby.title.player', { name: me.nickname })}
-              </h2>
-            </div>
-            {host ? (
-              <p className={styles.waiting} role="status">
-                <span className={styles.dots} aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                {t('lobby.waitingFor', { host: host.nickname })}
-              </p>
-            ) : null}
-          </>
-        ) : null}
-        {isHost && tv && !snapshot.room.solo ? (
-          <ScreenControl snapshot={snapshot} showToast={showToast} scannedCode={scannedScreen} />
-        ) : null}
-
-        {crown ? <CrownStrip crown={crown} me={meId} /> : null}
-
-        <SettingsSummary
-          settings={snapshot.room.settings}
-          onEdit={
-            isHost
-              ? () => {
-                  setEditError(null);
-                  setEditing(snapshot.room.settings);
-                }
-              : undefined
-          }
-        />
-
-        <SoundStylePicker />
-
-        <section className="grid gap-3" aria-labelledby="players-label">
-          <h2 id="players-label" className={formStyles.sectionLabel}>
-            {t('lobby.players', { n: players.length, max: MAX_PLAYERS })}
-          </h2>
-          <PlayerGrid
-            players={players}
-            meId={meId}
-            hostId={snapshot.room.hostPlayerId}
-            online={online}
-            onRemove={isHost ? setRemoving : undefined}
-            crown={crown}
+        <div className={wide.full}>
+          <ScreenHeader
+            title={
+              isHost && me
+                ? t('lobby.title.host', { name: me.nickname })
+                : t('setup.player.title', { code: snapshot.room.code })
+            }
+            back={() => {
+              setLeaving(true);
+            }}
+            icon={<LogOut aria-hidden="true" />}
+            backLabel={t('lobby.leave.label')}
+            action={<SoundToggle />}
           />
-        </section>
+        </div>
+        <div className={wide.main}>
+          {isHost ? (
+            <CodeCard code={snapshot.room.code} onNotice={showToast} />
+          ) : me ? (
+            <>
+              <div className="grid justify-items-center gap-2.5">
+                <AvatarPortrait id={me.avatar.presetId} size={96} you decorative />
+                <h2 className="type-display-m text-center">
+                  {t('lobby.title.player', { name: me.nickname })}
+                </h2>
+              </div>
+              {host ? (
+                <p className={styles.waiting} role="status">
+                  <span className={styles.dots} aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  {t('lobby.waitingFor', { host: host.nickname })}
+                </p>
+              ) : null}
+            </>
+          ) : null}
+          {isHost && tv && !snapshot.room.solo ? (
+            <ScreenControl snapshot={snapshot} showToast={showToast} scannedCode={scannedScreen} />
+          ) : null}
 
-        {isHost ? (
-          <div className="sticky bottom-0 mt-auto pt-3 pb-1">
-            <Button
-              type="button"
-              size="lg"
-              block
-              aria-disabled={!enough}
-              disabled={busy}
-              onClick={() => {
-                if (!enough) {
-                  showToast(t('lobby.needPlayers', { n: MIN_PLAYERS }));
-                  return;
-                }
-                void run(() => startGameAction({ roomId }));
-              }}
-            >
-              {enough ? t('lobby.start') : t('lobby.needPlayers', { n: MIN_PLAYERS })}
-            </Button>
-          </div>
-        ) : null}
+          {crown ? <CrownStrip crown={crown} me={meId} /> : null}
+
+          <SettingsSummary
+            settings={snapshot.room.settings}
+            onEdit={
+              isHost
+                ? () => {
+                    setEditError(null);
+                    setEditing(snapshot.room.settings);
+                  }
+                : undefined
+            }
+          />
+
+          <SoundStylePicker />
+        </div>
+
+        <div className={wide.side}>
+          <section className="grid gap-3" aria-labelledby="players-label">
+            <h2 id="players-label" className={formStyles.sectionLabel}>
+              {t('lobby.players', { n: players.length, max: MAX_PLAYERS })}
+            </h2>
+            <PlayerGrid
+              players={players}
+              meId={meId}
+              hostId={snapshot.room.hostPlayerId}
+              online={online}
+              onRemove={isHost ? setRemoving : undefined}
+              crown={crown}
+            />
+          </section>
+
+          {isHost ? (
+            <div className="sticky bottom-0 mt-auto pt-3 pb-1">
+              <Button
+                type="button"
+                size="lg"
+                block
+                aria-disabled={!enough}
+                disabled={busy}
+                onClick={() => {
+                  if (!enough) {
+                    showToast(t('lobby.needPlayers', { n: MIN_PLAYERS }));
+                    return;
+                  }
+                  void run(() => startGameAction({ roomId }));
+                }}
+              >
+                {enough ? t('lobby.start') : t('lobby.needPlayers', { n: MIN_PLAYERS })}
+              </Button>
+            </div>
+          ) : null}
+        </div>
       </div>
 
       <ConfirmDialog

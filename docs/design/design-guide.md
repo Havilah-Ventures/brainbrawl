@@ -1092,11 +1092,13 @@ A laptop with no TV: W1 two columns
 - **The question text** stays above them, one step smaller, unless the host turned on *Buttons only*: then the phone shows "Look at the screen" and the question number above the four tiles, which show shape and letter only.
 - **Keys 1–4** answer, as everywhere. After answering: "Locked", as now; the reveal and standings still show on the phone, smaller, for anyone who can't see the TV.
 - With no screen, nothing changes.
+- **As built:** the question number stays in the top bar; each tile's name still reads its answer text to screen readers under *Buttons only*, and the question is read out too. The quiet is for this tab and this room only: it never changes the phone's own sound setting, it ends when the screen goes or the player leaves, and a player who turns sound back on keeps it on.
 
 ### W1 · Wide screens without a TV
 
 - **From 1024 px wide,** the room's screens use two columns: the question and answers on the left (max 720 px), and the players, standings or answered count on the right (max 400 px), on the full-width arena backdrop.
 - Lobby, reveal, standings and results follow the same split. Below 1024 px, everything stays the phone column of §13.
+- **As built:** the lobby puts the code, settings and sound style left, the players and Start right; the question puts the timer and answered count right; the reveal puts your points and the explanation right; standings and final standings go right, with the feedback card under them.
 
 ### Accessibility and speed
 

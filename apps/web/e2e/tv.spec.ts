@@ -86,6 +86,16 @@ test('a TV pairs with the host and shows a whole game', async ({ browser }) => {
   await expect(tv.getByText(code, { exact: true })).toBeVisible();
   await host.keyboard.press('Escape');
 
+  // P2: pairing quiets every phone of the room (design guide §21), and the host turns on Buttons
+  // only, so the question shows on the TV alone.
+  await expect(kim.getByRole('button', { name: 'Sound' })).toHaveAttribute('aria-pressed', 'false');
+  await host.getByRole('button', { name: 'Screen connected' }).click();
+  await host.getByRole('switch', { name: 'Show the question only on the big screen' }).click();
+  await expect(
+    host.getByRole('switch', { name: 'Show the question only on the big screen' }),
+  ).toHaveAttribute('aria-checked', 'true');
+  await host.keyboard.press('Escape');
+
   await host.getByRole('button', { name: 'Start game' }).click();
   const phones = [host, sam, kim];
 
@@ -97,6 +107,10 @@ test('a TV pairs with the host and shows a whole game', async ({ browser }) => {
     await expect(tv.getByRole('timer')).toBeVisible({ timeout: 15_000 });
     await expect(tv.getByText('0 of 3 answered')).toBeVisible();
     const right = await correctSlot(sql, code, no);
+    if (no === 1) {
+      // P1: the phones show big buttons and "Look at the screen"; the TV has the question.
+      await expect(kim.getByRole('heading', { name: 'Look at the screen' })).toBeVisible();
+    }
     for (const page of phones) {
       await expect(answer(page, right)).toBeVisible({ timeout: 15_000 });
       await answer(page, right).click();

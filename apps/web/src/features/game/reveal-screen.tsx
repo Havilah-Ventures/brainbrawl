@@ -9,6 +9,7 @@ import soloStyles from '@/features/solo/solo.module.css';
 import { formatPoints } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { play } from '@/lib/sound';
+import wide from '@/room/wide.module.css';
 import styles from './game.module.css';
 import { NextButton, SLOTS, answerLabel, secondsUntil, type NextControl } from './parts';
 import { LeaveButton } from './question-screen';
@@ -64,9 +65,9 @@ export function RevealScreen(props: RevealScreenProps) {
   }, [result.roundId, correct]);
 
   return (
-    <div className={styles.screen}>
+    <div className={cn(styles.screen, wide.wide)}>
       {solo ? (
-        <div className={styles.topbar}>
+        <div className={cn(styles.topbar, wide.full)}>
           <LeaveButton onLeave={solo.onLeave} />
           <span className={`${styles.pill} ${styles.count}`}>
             {t('solo.top', { n: result.no, total: solo.total })}
@@ -79,112 +80,122 @@ export function RevealScreen(props: RevealScreenProps) {
           </span>
         </div>
       ) : null}
-      <section
-        className={cn(styles.result, !correct && (missed ? styles.missed : styles.wrong))}
-        role="status"
-        aria-label={t('reveal.summary', { title, points: formatPoints(points) })}
-      >
-        <div className={styles.resultHead}>
-          <p className={styles.resultTitle}>
-            {correct ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
-            {title}
-          </p>
-          <p className={cn(styles.total, points === 0 && styles.zero)}>
-            {t('reveal.points', { points: formatPoints(points) })}
-          </p>
-        </div>
-        {correct && mine ? (
-          <dl className={styles.breakdown}>
-            <div>
-              <dt>{t('reveal.breakdown.base')}</dt>
-              <dd>{formatPoints(base)}</dd>
-            </div>
-            <div>
-              <dt>{t('reveal.breakdown.speed')}</dt>
-              <dd>{formatPoints(mine.speedPoints)}</dd>
-            </div>
-            <div className={styles.heat}>
-              <dt>{t('reveal.breakdown.streak', { n: mine.streak })}</dt>
-              <dd>{formatPoints(mine.streakPoints)}</dd>
-            </div>
-          </dl>
-        ) : null}
-        {!correct && streakBefore >= 2 ? (
-          <p className={styles.streakLost}>
-            <Flame aria-hidden="true" />
-            {t('reveal.streakLost', { n: streakBefore })}
-          </p>
-        ) : null}
-        {result.explanation ? <p className={styles.explain}>{result.explanation}</p> : null}
-      </section>
-
-      {question ? (
-        <>
-          <div className={`${styles.qcard} ${styles.compact}`}>
-            <h2>{question.text}</h2>
+      <div className={wide.side}>
+        <section
+          className={cn(styles.result, !correct && (missed ? styles.missed : styles.wrong))}
+          role="status"
+          aria-label={t('reveal.summary', { title, points: formatPoints(points) })}
+        >
+          <div className={styles.resultHead}>
+            <p className={styles.resultTitle}>
+              {correct ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
+              {title}
+            </p>
+            <p className={cn(styles.total, points === 0 && styles.zero)}>
+              {t('reveal.points', { points: formatPoints(points) })}
+            </p>
           </div>
-          <ul className={styles.answers}>
-            {question.options.map((text, slot) => {
-              const isCorrect = slot === result.correctChoice;
-              const isMine = slot === myChoice;
-              // Solo shows the world below, not a room of one's counts.
-              const count = solo ? null : String(result.counts[slot] ?? 0);
-              const withCount = (label: string) => (count === null ? label : `${label} · ${count}`);
-              return (
-                <li key={SLOTS[slot]}>
-                  <AnswerTile
-                    slot={SLOTS[slot] ?? 'a'}
-                    text={text}
-                    state={isCorrect ? 'correct' : isMine ? 'wrong' : 'dimmed'}
-                    tag={
-                      isCorrect ? (
-                        <>
-                          <Check aria-hidden="true" />
-                          {withCount(t('reveal.breakdown.base'))}
-                        </>
-                      ) : isMine ? (
-                        <>
-                          <X aria-hidden="true" />
-                          {withCount(t('answer.yours'))}
-                        </>
-                      ) : (
-                        (count ?? undefined)
-                      )
-                    }
-                    label={answerLabel(
-                      slot,
-                      text,
-                      [isCorrect && t('question.correctAnswer'), isMine && t('question.yourAnswer')]
-                        .filter(Boolean)
-                        .join(', ') || undefined,
-                    )}
-                    disabled
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      ) : null}
+          {correct && mine ? (
+            <dl className={styles.breakdown}>
+              <div>
+                <dt>{t('reveal.breakdown.base')}</dt>
+                <dd>{formatPoints(base)}</dd>
+              </div>
+              <div>
+                <dt>{t('reveal.breakdown.speed')}</dt>
+                <dd>{formatPoints(mine.speedPoints)}</dd>
+              </div>
+              <div className={styles.heat}>
+                <dt>{t('reveal.breakdown.streak', { n: mine.streak })}</dt>
+                <dd>{formatPoints(mine.streakPoints)}</dd>
+              </div>
+            </dl>
+          ) : null}
+          {!correct && streakBefore >= 2 ? (
+            <p className={styles.streakLost}>
+              <Flame aria-hidden="true" />
+              {t('reveal.streakLost', { n: streakBefore })}
+            </p>
+          ) : null}
+          {result.explanation ? <p className={styles.explain}>{result.explanation}</p> : null}
+        </section>
+      </div>
 
-      {solo ? (
-        <SoloFooter
-          solo={solo}
-          result={result}
-          question={question}
-          myChoice={myChoice}
-          endsAt={endsAt}
-          now={now}
-        />
-      ) : (
-        <div className={`${styles.footer} mt-auto`}>
-          <span>{t('reveal.gotIt', { count: result.gotIt, total: answeredTotal })}</span>
-          <span className={styles.footerEnd}>
-            {t(last ? 'reveal.finale' : 'reveal.next', { seconds: secondsUntil(endsAt, now) })}
-          </span>
-          {next ? <NextButton next={next} /> : null}
-        </div>
-      )}
+      <div className={wide.main}>
+        {question ? (
+          <>
+            <div className={`${styles.qcard} ${styles.compact}`}>
+              <h2>{question.text}</h2>
+            </div>
+            <ul className={styles.answers}>
+              {question.options.map((text, slot) => {
+                const isCorrect = slot === result.correctChoice;
+                const isMine = slot === myChoice;
+                // Solo shows the world below, not a room of one's counts.
+                const count = solo ? null : String(result.counts[slot] ?? 0);
+                const withCount = (label: string) =>
+                  count === null ? label : `${label} · ${count}`;
+                return (
+                  <li key={SLOTS[slot]}>
+                    <AnswerTile
+                      slot={SLOTS[slot] ?? 'a'}
+                      text={text}
+                      state={isCorrect ? 'correct' : isMine ? 'wrong' : 'dimmed'}
+                      tag={
+                        isCorrect ? (
+                          <>
+                            <Check aria-hidden="true" />
+                            {withCount(t('reveal.breakdown.base'))}
+                          </>
+                        ) : isMine ? (
+                          <>
+                            <X aria-hidden="true" />
+                            {withCount(t('answer.yours'))}
+                          </>
+                        ) : (
+                          (count ?? undefined)
+                        )
+                      }
+                      label={answerLabel(
+                        slot,
+                        text,
+                        [
+                          isCorrect && t('question.correctAnswer'),
+                          isMine && t('question.yourAnswer'),
+                        ]
+                          .filter(Boolean)
+                          .join(', ') || undefined,
+                      )}
+                      disabled
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : null}
+      </div>
+
+      <div className={wide.side}>
+        {solo ? (
+          <SoloFooter
+            solo={solo}
+            result={result}
+            question={question}
+            myChoice={myChoice}
+            endsAt={endsAt}
+            now={now}
+          />
+        ) : (
+          <div className={`${styles.footer} mt-auto`}>
+            <span>{t('reveal.gotIt', { count: result.gotIt, total: answeredTotal })}</span>
+            <span className={styles.footerEnd}>
+              {t(last ? 'reveal.finale' : 'reveal.next', { seconds: secondsUntil(endsAt, now) })}
+            </span>
+            {next ? <NextButton next={next} /> : null}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { CATEGORIES } from '@/features/host/categories';
 import { formatPoints } from '@/lib/format';
 import { buzz, play } from '@/lib/sound';
 import type { MyAnswer } from '@/room/use-game';
+import wide from '@/room/wide.module.css';
 import styles from './game.module.css';
 import { SLOTS, answerLabel } from './parts';
 
@@ -29,6 +30,11 @@ interface QuestionScreenProps {
   onAnswer: (choice: number) => void;
   /** Solo (design guide §17, S3): a Leave button and "Solo · Q 3/10" in the top bar. */
   solo?: { onLeave: () => void };
+  /**
+   * A big screen is paired (design guide §21, P1): big answer buttons; with Buttons only, the
+   * question is on the screen and the phone shows "Look at the screen".
+   */
+  screen?: { buttonsOnly: boolean };
 }
 
 const KEYS: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
@@ -50,7 +56,9 @@ export function QuestionScreen(props: QuestionScreenProps) {
     answered,
     onAnswer,
     solo,
+    screen,
   } = props;
+  const lookUp = screen?.buttonsOnly === true;
   const canAnswer = !timesUp && mine === null && question !== null;
   // Tapping is the lock: the sound and buzz answer the tap at once (design guide §10).
   const pick = useCallback(
@@ -96,8 +104,8 @@ export function QuestionScreen(props: QuestionScreenProps) {
   }
 
   return (
-    <div className={styles.screen}>
-      <div className={styles.topbar}>
+    <div className={`${styles.screen} ${wide.wide}`}>
+      <div className={`${styles.topbar} ${wide.full}`}>
         {solo ? <LeaveButton onLeave={solo.onLeave} /> : null}
         <span className={`${styles.pill} ${styles.count}`}>
           {t(solo ? 'solo.top' : 'question.counter', { n: no, total })}
@@ -117,86 +125,102 @@ export function QuestionScreen(props: QuestionScreenProps) {
         <SoundToggle compact />
       </div>
 
-      <div className={styles.timer}>
-        <TimerRing secondsLeft={left} totalSeconds={timeLimitMs / 1000} />
-      </div>
-      <p className="sr-only" aria-live="polite">
-        {[10, 5].includes(Math.ceil(left)) ? t('timer.label', { seconds: Math.ceil(left) }) : ''}
-      </p>
-
-      <div className={styles.qcard}>
-        <p className={styles.meta}>
-          {question
-            ? t('question.meta', { n: no, difficulty: t(`difficulty.${question.difficulty}`) })
-            : t('common.loading')}
-        </p>
-        <h2>{question?.text ?? ''}</h2>
-      </div>
-
-      {question ? (
-        <ul className={`${styles.answers} ${styles.answersBottom}`}>
-          {question.options.map((text, slot) => {
-            const picked = mine?.choice === slot;
-            const tag = picked ? (
-              mine.state === 'locking' ? (
-                <>
-                  <LoaderCircle aria-hidden="true" />
-                  {t('question.locking')}
-                </>
-              ) : mine.state === 'locked' ? (
-                <>
-                  <Check aria-hidden="true" />
-                  {t('question.locked')}
-                </>
-              ) : (
-                <>
-                  <CircleAlert aria-hidden="true" />
-                  {t('question.tooLate')}
-                </>
-              )
-            ) : undefined;
-            return (
-              <li key={SLOTS[slot]}>
-                <AnswerTile
-                  slot={SLOTS[slot] ?? 'a'}
-                  text={text}
-                  state={picked ? 'picked' : mine || timesUp ? 'dimmed' : 'idle'}
-                  tag={tag}
-                  label={answerLabel(slot, text, picked ? t('question.yourAnswer') : undefined)}
-                  disabled={!canAnswer}
-                  onSelect={() => {
-                    pick(slot);
-                  }}
-                />
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
-
-      {timesUp && mine?.state !== 'locked' ? (
-        <div className={styles.banner} role="status">
-          <Hourglass aria-hidden="true" />
-          <span>
-            {t('question.timeUp')}
-            {now - endsAt > CHECKING_AFTER_MS ? <small>{t('question.checking')}</small> : null}
-          </span>
+      <div className={wide.side}>
+        <div className={styles.timer}>
+          <TimerRing secondsLeft={left} totalSeconds={timeLimitMs / 1000} />
         </div>
-      ) : null}
+        <p className="sr-only" aria-live="polite">
+          {[10, 5].includes(Math.ceil(left)) ? t('timer.label', { seconds: Math.ceil(left) }) : ''}
+        </p>
+      </div>
 
-      {status ? (
-        <p className={styles.status} role="status">
-          {status}
-        </p>
-      ) : answered ? (
-        <p className={styles.footer}>
-          <span className={styles.footerEnd}>
-            <strong>
-              {t('question.progress', { answered: answered.answered, total: answered.eligible })}
-            </strong>
-          </span>
-        </p>
-      ) : null}
+      <div className={wide.main}>
+        {lookUp ? (
+          <div className={`${styles.qcard} ${styles.lookUp}`}>
+            <h2>{t('screen.look')}</h2>
+            {/* The question is still read out to anyone who can't see the screen. */}
+            {question ? <p className="sr-only">{question.text}</p> : null}
+          </div>
+        ) : (
+          <div className={`${styles.qcard} ${screen ? styles.qcardSmall : ''}`}>
+            <p className={styles.meta}>
+              {question
+                ? t('question.meta', { n: no, difficulty: t(`difficulty.${question.difficulty}`) })
+                : t('common.loading')}
+            </p>
+            <h2>{question?.text ?? ''}</h2>
+          </div>
+        )}
+
+        {question ? (
+          <ul
+            className={`${styles.answers} ${styles.answersBottom} ${screen ? styles.answersBig : ''} ${lookUp ? styles.answersBare : ''}`}
+          >
+            {question.options.map((text, slot) => {
+              const picked = mine?.choice === slot;
+              const tag = picked ? (
+                mine.state === 'locking' ? (
+                  <>
+                    <LoaderCircle aria-hidden="true" />
+                    {t('question.locking')}
+                  </>
+                ) : mine.state === 'locked' ? (
+                  <>
+                    <Check aria-hidden="true" />
+                    {t('question.locked')}
+                  </>
+                ) : (
+                  <>
+                    <CircleAlert aria-hidden="true" />
+                    {t('question.tooLate')}
+                  </>
+                )
+              ) : undefined;
+              return (
+                <li key={SLOTS[slot]}>
+                  <AnswerTile
+                    slot={SLOTS[slot] ?? 'a'}
+                    text={lookUp ? '' : text}
+                    state={picked ? 'picked' : mine || timesUp ? 'dimmed' : 'idle'}
+                    tag={tag}
+                    label={answerLabel(slot, text, picked ? t('question.yourAnswer') : undefined)}
+                    disabled={!canAnswer}
+                    onSelect={() => {
+                      pick(slot);
+                    }}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+
+        {timesUp && mine?.state !== 'locked' ? (
+          <div className={styles.banner} role="status">
+            <Hourglass aria-hidden="true" />
+            <span>
+              {t('question.timeUp')}
+              {now - endsAt > CHECKING_AFTER_MS ? <small>{t('question.checking')}</small> : null}
+            </span>
+          </div>
+        ) : null}
+      </div>
+
+      <div className={wide.side}>
+        {status ? (
+          <p className={styles.status} role="status">
+            {status}
+          </p>
+        ) : answered ? (
+          <p className={styles.footer}>
+            <span className={styles.footerEnd}>
+              <strong>
+                {t('question.progress', { answered: answered.answered, total: answered.eligible })}
+              </strong>
+            </span>
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }
