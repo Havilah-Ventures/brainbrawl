@@ -30,11 +30,11 @@ export function currentRuleset(): Readonly<Ruleset> {
 
 /**
  * The settings a game starts with under the current ruleset: what it doesn't offer is left out,
- * so a room set up while ROUNDS was on still starts after it is turned off. Teams wait for B2.
+ * so a room set up while ROUNDS was on still starts after it is turned off.
  */
 export function playableSettings(settings: GameSettings): GameSettings {
   const playable: GameSettings = { ...settings };
-  delete playable.teams;
+  if (!currentRuleset().teams) delete playable.teams;
   if (!currentRuleset().rounds) {
     delete playable.roundTypes;
     delete playable.surprises;
@@ -70,8 +70,6 @@ export function badInput(command: string) {
 
 export function settingsAllowed(settings: GameSettings): boolean {
   try {
-    // Teams are stored with their lobby in B2 (ADR-0037); until then a host can't turn them on.
-    if (settings.teams) return false;
     assertSettings(currentRuleset(), settings);
     return true;
   } catch {

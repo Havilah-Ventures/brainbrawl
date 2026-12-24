@@ -65,6 +65,10 @@ export type RemovePlayerInput = z.infer<typeof RemovePlayerInput>;
 export const RoomInput = z.strictObject({ roomId: RoomId });
 export type RoomInput = z.infer<typeof RoomInput>;
 
+/** Pick a team in the lobby (ADR-0037, design guide §22 R7): its slot in the room's team names. */
+export const PickTeamInput = z.strictObject({ roomId: RoomId, slot: z.int().min(0).max(3) });
+export type PickTeamInput = z.infer<typeof PickTeamInput>;
+
 const RoundId = z.uuid();
 
 /** Tap an answer: the display slot (0–3). The server stamps the time (ADR-0004). */

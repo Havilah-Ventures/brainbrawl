@@ -1,11 +1,16 @@
 import { lockedSettings } from './account';
 import 'server-only';
 import {
+  PickTeamInput,
   RemovePlayerInput,
   RoomInput,
   UpdateSettingsInput,
   type CommandResult,
+  type GameSettings,
+  type TeamName,
 } from '@quizcrown/contracts';
+import { drawTeamNames } from '@quizcrown/game-engine';
+import { randomInt } from 'node:crypto';
 import { overLimit } from '../rate-limit';
 import { badInput, dbFailure, fail, ok, settingsAllowed, type CommandContext } from './context';
 
@@ -24,8 +29,53 @@ export async function updateSettings(
     p_user_id: ctx.userId,
     p_room_id: input.data.roomId,
     p_settings: await lockedSettings(ctx, input.data.settings),
+    // Used only when the room needs names: Teams just turned on, or another number of teams.
+    ...teamNames(input.data.settings),
   });
   return error ? dbFailure('update_settings', error) : ok(null);
+}
+
+/**
+ * Names for a room's teams (ADR-0037, design guide §22 R7): drawn from our own list by the
+ * engine, with a seed of the server's. The room takes the first, as many as it has teams: the
+ * same as a draw of that many. None when Teams is off.
+ */
+export function teamNames(settings: GameSettings): { p_team_names?: TeamName[] } {
+  return settings.teams ? { p_team_names: drawFour() } : {};
+}
+
+function drawFour(): TeamName[] {
+  return drawTeamNames(randomInt(0, 2 ** 32), 4);
+}
+
+/** Host only, in the lobby or the results, with Teams on: "New names" draws again. */
+export async function newTeamNames(
+  ctx: CommandContext,
+  raw: unknown,
+): Promise<CommandResult<null>> {
+  const input = RoomInput.safeParse(raw);
+  if (!input.success) return badInput('newTeamNames');
+  if (await overLimit(ctx.db, 'command', ctx)) return fail('join.error.rateLimited');
+  const { error } = await ctx.db.rpc('set_team_names', {
+    p_user_id: ctx.userId,
+    p_room_id: input.data.roomId,
+    p_names: drawFour(),
+    p_redraw: true,
+  });
+  return error ? dbFailure('set_team_names', error) : ok(null);
+}
+
+/** A player picks a team, in the lobby or the results, when the host lets players pick. */
+export async function pickTeam(ctx: CommandContext, raw: unknown): Promise<CommandResult<null>> {
+  const input = PickTeamInput.safeParse(raw);
+  if (!input.success) return badInput('pickTeam');
+  if (await overLimit(ctx.db, 'command', ctx)) return fail('join.error.rateLimited');
+  const { error } = await ctx.db.rpc('pick_team', {
+    p_user_id: ctx.userId,
+    p_room_id: input.data.roomId,
+    p_slot: input.data.slot,
+  });
+  return error ? dbFailure('pick_team', error) : ok(null);
 }
 
 /** Host only, never themselves. */

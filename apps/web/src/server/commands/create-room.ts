@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { ANALYTICS_HEADERS } from '../analytics';
 import { overLimit } from '../rate-limit';
 import { crownRoomCheck } from './crown';
+import { teamNames } from './lobby';
 import {
   badInput,
   badReply,
@@ -54,5 +55,17 @@ export async function createRoom(
     : create);
   if (error) return dbFailure('create_room', error);
   const reply = Reply.safeParse(data);
-  return reply.success ? ok(reply.data) : badReply('create_room');
+  if (!reply.success) return badReply('create_room');
+  // Teams on from the start (ADR-0037): the room gets its names now.
+  const names = teamNames(input.data.settings);
+  if (names.p_team_names) {
+    const named = await ctx.db.rpc('set_team_names', {
+      p_user_id: ctx.userId,
+      p_room_id: reply.data.roomId,
+      p_names: names.p_team_names,
+      p_redraw: false,
+    });
+    if (named.error) return dbFailure('set_team_names', named.error);
+  }
+  return ok(reply.data);
 }

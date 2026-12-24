@@ -247,6 +247,7 @@ export const en = {
   'state.error.title': 'Something went wrong',
   'state.error.body': "We couldn't load the game. Check your connection and try again.",
   'lobby.needPlayers': 'Need {n} players',
+  'lobby.teamNeedsPlayer': 'Every team needs a player',
   'question.tooLate': 'Too late',
   'question.sendFailed': "Your answer didn't send. Tap it again.",
   'sound.label': 'Sound',

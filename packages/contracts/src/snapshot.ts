@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Avatar } from './avatar.ts';
-import { Award, GameSettings, Moment, RoundType } from './game.ts';
+import { Award, GameSettings, Moment, RoundType, TeamName, TeamSettings } from './game.ts';
 import { RoomCode } from './ids.ts';
 import { CategoryId, Difficulty } from './question.ts';
 import { Pacing } from './ruleset.ts';
@@ -125,6 +125,8 @@ export const RoundView = z.strictObject({
 });
 export type RoundView = z.infer<typeof RoundView>;
 
+const teamSlot = z.int().min(0).max(3);
+
 export const RoomStatus = z.enum(['lobby', 'playing', 'results', 'closed']);
 export const PlayerStatus = z.enum(['active', 'left', 'removed']);
 
@@ -171,6 +173,14 @@ export const RoomSnapshot = z.strictObject({
         buttonsOnly: z.boolean(),
       })
       .optional(),
+    /** Teams are on (ADR-0037, design guide §22 R7): there only then, never solo or for the crown. */
+    teams: z
+      .strictObject({
+        /** In slot order: a player's team is its slot. */
+        names: z.array(TeamName).min(2).max(4),
+        mode: TeamSettings.shape.mode,
+      })
+      .optional(),
   }),
   me: z
     .strictObject({
@@ -187,6 +197,8 @@ export const RoomSnapshot = z.strictObject({
       avatar: Avatar,
       status: PlayerStatus,
       connected: z.boolean(),
+      /** The team this player picked in the lobby: there only then. */
+      team: teamSlot.optional(),
     }),
   ),
   game: z
@@ -221,6 +233,20 @@ export const RoomSnapshot = z.strictObject({
         })
         .nullable(),
       rematchVotes: z.array(id),
+      /** A team game (ADR-0037, design guide §22 R8), best first: there only then. */
+      teams: z
+        .array(
+          z.strictObject({
+            slot: teamSlot,
+            name: TeamName,
+            /** The sum of each round's average of its members' points. */
+            score: z.int().nonnegative(),
+            rank: z.int().positive(),
+            prevRank: z.int().positive().nullable(),
+            players: z.array(id),
+          }),
+        )
+        .optional(),
     })
     .nullable(),
 });

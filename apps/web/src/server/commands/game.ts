@@ -9,18 +9,23 @@ import {
   RoomInput,
   RoundType,
   SubmitAnswerInput,
+  TeamName,
   type CommandResult,
 } from '@quizcrown/contracts';
 import { Regions } from '@quizcrown/contracts/regions';
 import {
   NotEnoughQuestionsError,
+  balanceTeams,
   calibratedDifficulty,
   closeRound as scoreRound,
+  emptyTeams,
   getRuleset,
   multiplierFor,
   pacingFor,
   planGame,
   planSurprises,
+  scoreTeams,
+  teamForLateJoiner,
   timeLimitFor,
   type RoundInput,
   type SubmittedAnswer,
@@ -64,6 +69,14 @@ const GameStart = z.object({
       clipMs: z.int().positive().optional(),
     }),
   ),
+  /** A team room (ADR-0037): its names in slot order, and the players' picks. */
+  teams: z
+    .object({
+      names: z.array(TeamName).min(2).max(4),
+      picks: z.record(z.uuid(), z.int().min(0).max(3)),
+    })
+    .nullable()
+    .default(null),
 });
 
 /** Host only: plan the game with the engine and store it. Round 1's intro starts now. */
@@ -128,6 +141,20 @@ export async function startGameIn(
     enabled: settings.surprises === true,
     crownMatch,
   });
+  // Teams (ADR-0037): never in a crown match, and only when the ruleset offers them.
+  let teams: { names: TeamName[]; teamOf: Record<string, number> } | null = null;
+  if (ruleset.teams && settings.teams && start.data.teams && !crownMatch) {
+    const teamOf = makeTeams({
+      mode: settings.teams.mode,
+      count: start.data.teams.names.length,
+      players: start.data.players,
+      picks: start.data.teams.picks,
+      seed,
+    });
+    if (!teamOf) return fail('lobby.teamNeedsPlayer');
+    teams = { names: start.data.teams.names, teamOf };
+  }
+
   const clipOf = new Map(start.data.candidates.map((c) => [c.id, c.clipMs]));
   const rounds = plan.rounds.map((round) => {
     // classic@v1 and v2 send exactly what they always did.
@@ -160,6 +187,12 @@ export async function startGameIn(
       rounds,
       players: start.data.players,
       ...(crownMatch ? { crownMatch: true } : {}),
+      ...(teams
+        ? {
+            teams: teams.names.map((name, slot) => ({ slot, name })),
+            teamOf: teams.teamOf,
+          }
+        : {}),
     } as unknown as Json,
   });
   if (started.error) return dbFailure('start_game', started.error);
@@ -205,6 +238,43 @@ export async function submitAnswer(
     closed = result.value.status === 'applied';
   }
   return ok({ answered: reply.data.answered, eligible: reply.data.eligible, closed });
+}
+
+/**
+ * Each player's team (ADR-0037, design guide §22 R7), or null when a team would have no one.
+ * Pick mode keeps every pick and sends the rest, in join order, to the smallest team; balance
+ * mode deals everyone out by the engine.
+ */
+function makeTeams(input: {
+  mode: 'pick' | 'balance';
+  count: number;
+  players: readonly string[];
+  picks: Readonly<Record<string, number>>;
+  seed: number;
+}): Record<string, number> | null {
+  const slots = Array.from({ length: input.count }, (_, i) => String(i));
+  const teamOf = new Map<string, string>();
+  if (input.mode === 'balance') {
+    if (input.players.length < input.count) return null;
+    for (const [player, slot] of balanceTeams(input.players, slots, input.seed)) {
+      teamOf.set(player, slot);
+    }
+  } else {
+    const sizes = new Map(slots.map((slot) => [slot, 0]));
+    const add = (player: string, slot: string) => {
+      teamOf.set(player, slot);
+      sizes.set(slot, (sizes.get(slot) ?? 0) + 1);
+    };
+    for (const player of input.players) {
+      const pick = input.picks[player];
+      if (pick !== undefined && pick < input.count) add(player, String(pick));
+    }
+    for (const player of input.players) {
+      if (!teamOf.has(player)) add(player, teamForLateJoiner(sizes));
+    }
+    if (emptyTeams(sizes).length > 0) return null;
+  }
+  return Object.fromEntries([...teamOf].map(([player, slot]) => [player, Number(slot)]));
 }
 
 export type CloseStatus = 'applied' | 'closed' | 'too_early';
@@ -274,6 +344,18 @@ const CloseLoad = z.object({
   eligible: z.array(z.uuid()),
   answerCount: z.int(),
   latestReceivedAt: z.number().nullable(),
+  // A team game (ADR-0037): the teams so far, and each player's team
+  teams: z
+    .array(
+      z.object({
+        teamId: z.string(),
+        score: z.int(),
+        rank: z.int(),
+        prevRank: z.int().nullable(),
+      }),
+    )
+    .optional(),
+  teamOf: z.record(z.uuid(), z.string()).optional(),
 });
 
 /** An answer can slip in between scoring and storing; then the round is scored again. */
@@ -311,7 +393,16 @@ async function closeRoundFor(
       p_answer_count: load.data.answerCount,
       // Null when nobody answered. The generated types can't express a nullable SQL argument.
       p_latest_received_at: load.data.latestReceivedAt as unknown as number,
-      p_outcome: outcome as unknown as Json,
+      p_outcome: (load.data.teams
+        ? {
+            ...outcome,
+            teams: scoreTeams({
+              teams: load.data.teams,
+              teamOf: new Map(Object.entries(load.data.teamOf ?? {})),
+              results: outcome.results,
+            }),
+          }
+        : outcome) as unknown as Json,
     });
     if (applied.error) return dbFailure('apply_round_result', applied.error);
     const status = z

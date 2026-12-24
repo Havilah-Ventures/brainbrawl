@@ -5,7 +5,12 @@ import {
   normaliseRoomCodeInput,
   type CommandResult,
 } from '@quizcrown/contracts';
-import { firstEligibleRound, latePlayerState, type PlayerState } from '@quizcrown/game-engine';
+import {
+  firstEligibleRound,
+  latePlayerState,
+  teamForLateJoiner,
+  type PlayerState,
+} from '@quizcrown/game-engine';
 import { z } from 'zod';
 import { ANALYTICS_HEADERS } from '../analytics';
 import { overLimit } from '../rate-limit';
@@ -95,6 +100,7 @@ const GamePlayerRow = z.object({
   rank: z.int(),
   prev_rank: z.int().nullable(),
   halftime_rank: z.int().nullable(),
+  team_slot: z.int().nullable(),
 });
 
 async function addLatePlayer(
@@ -106,7 +112,7 @@ async function addLatePlayer(
   const { data, error } = await ctx.db
     .from('game_players')
     .select(
-      'player_id, first_round_no, score, streak, best_streak, correct_count, correct_t_ms, rank, prev_rank, halftime_rank',
+      'player_id, first_round_no, score, streak, best_streak, correct_count, correct_t_ms, rank, prev_rank, halftime_rank, team_slot',
     )
     .eq('game_id', gameId);
   if (error) return dbFailure('game_players', error);
@@ -125,15 +131,29 @@ async function addLatePlayer(
     halftimeRank: r.halftime_rank,
   }));
   const { rank } = latePlayerState(players, playerId, firstRoundNo);
+  // A team game (ADR-0037): the smallest team, as the engine decides.
+  const sizes = new Map<string, number>();
+  for (const r of rows.data) {
+    if (r.team_slot !== null)
+      sizes.set(String(r.team_slot), (sizes.get(String(r.team_slot)) ?? 0) + 1);
+  }
+  const team =
+    sizes.size > 0 ? { p_team_slot: Number(teamForLateJoiner(sortedBySlot(sizes))) } : {};
 
   const added = await ctx.db.rpc('add_late_player', {
     p_game_id: gameId,
     p_player_id: playerId,
     p_first_round_no: firstRoundNo,
     p_rank: rank,
+    ...team,
   });
   // The round's intro started while we were working it out: they play from the next game.
   if (added.error?.message === 'state.late.nextGame') return ok('nextGame');
   if (added.error) return dbFailure('add_late_player', added.error);
   return ok({ firstRoundNo });
+}
+
+/** Teams in slot order, so a tie goes to the first team in the room's order. */
+function sortedBySlot(sizes: ReadonlyMap<string, number>): Map<string, number> {
+  return new Map([...sizes].sort(([a], [b]) => Number(a) - Number(b)));
 }

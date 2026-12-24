@@ -111,13 +111,15 @@ Commands are server actions that run the four steps in the [repository structure
 | `createRoom(settings, profile)` | Anyone signed in | — | `create_room` | `rateLimited` |
 | `peekRoom(code)` | Anyone signed in | — | none: reads `rooms` and `room_players` with the admin client, returning only the taken avatars and, for a returning player, their own name; counts against the join limit | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `state.removed.title` |
 | `joinRoom(code, profile)` | Anyone signed in | `firstEligibleRound` when a game is running | `join_room`, then `add_late_player` if needed | `join.error.notFound` · `.full` · `.ended` · `.rateLimited` · `join.nickname.rejected` · `setup.player.nameTaken` · `setup.player.taken` |
-| `updateSettings(settings)` | Host, in lobby or results | — | `update_settings` | — |
+| `updateSettings(settings)` | Host, in lobby or results | `drawTeamNames` when Teams is on | `update_settings` | — |
+| `pickTeam(slot)` | Player, in lobby or results, Teams on in pick mode (ADR-0037) | — | `pick_team` | — |
+| `newTeamNames()` | Host, in lobby or results, Teams on | `drawTeamNames` | `set_team_names` | — |
 | `removePlayer(playerId)` | Host | — | `remove_player` | — |
 | `leaveRoom()` | Player | — | `leave_room` (passes the host on) | — |
 | `checkHost()` | Any member | — | `transfer_host_if_absent` | — |
-| `startGame()` | Host | `planGame`, with a seed from `node:crypto` stored on the game | `load_game_start`, then `start_game` | `lobby.needPlayers` · `setup.host.notEnough` (the categories can't fill the game) |
+| `startGame()` | Host | `planGame`, with a seed from `node:crypto` stored on the game; in a team room, `balanceTeams` or the picks with `teamForLateJoiner` for the rest | `load_game_start`, then `start_game` | `lobby.needPlayers` · `setup.host.notEnough` (the categories can't fill the game) · `lobby.teamNeedsPlayer` |
 | `submitAnswer(roundId, choice)` | Eligible player | `closeRound` if this was the last answer | `submit_answer`, then possibly `apply_round_result` | `question.tooLate` |
-| `closeRound(roundId)` | Any member | `closeRound` | `load_round_for_close`, then `apply_round_result`; on `stale` it loads and scores again, up to 3 times | none: returns `applied`, `closed` (already closed) or `too_early` (the phone waits) |
+| `closeRound(roundId)` | Any member | `closeRound`, then `scoreTeams` in a team game | `load_round_for_close`, then `apply_round_result`; on `stale` it loads and scores again, up to 3 times | none: returns `applied`, `closed` (already closed) or `too_early` (the phone waits) |
 | `voteRematch()` | Game player, in results | — | `vote_rematch` | — |
 | `submitFeedback()` | Game player, after the game finished | — | `submit_feedback` | — |
 | `get_room_snapshot(code)` | Member (direct call) | — | — | not a member |
