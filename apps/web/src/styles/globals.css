@@ -6,7 +6,7 @@
 
 /* Self-hosted fonts from next/font (layout.tsx) replace the family names in the tokens. */
 :root {
-  --qc-font-family-display: var(--font-unbounded), system-ui, sans-serif;
+  --qc-font-family-display: var(--font-bodoni), Georgia, serif;
   --qc-font-family-ui: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -121,10 +121,20 @@
     font: var(--qc-typography-body);
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
+    /* Bodoni Moda's thin strokes vanish at large sizes with optical sizing (ADR-0043). */
+    font-optical-sizing: none;
   }
+  /* Form controls don't inherit it. */
+  button,
+  input,
+  select,
+  textarea {
+    font-optical-sizing: none;
+  }
+  /* The focus ring: 2 px of light gold with a 2 px gap (ADR-0043). */
   :focus-visible {
-    outline: 3px solid var(--qc-semantic-border-focus);
-    outline-offset: 3px;
+    outline: 2px solid var(--qc-semantic-border-focus);
+    outline-offset: 2px;
   }
 }
 

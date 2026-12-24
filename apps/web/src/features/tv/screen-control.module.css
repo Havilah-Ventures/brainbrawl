@@ -7,15 +7,15 @@
   min-height: var(--qc-size-touchMin);
   padding: 0 var(--qc-space-4);
   border-radius: var(--qc-radius-pill);
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-feedback-correct) 45%, transparent);
-  background: color-mix(in srgb, var(--qc-semantic-feedback-correct) 12%, transparent);
+  border: 1px solid var(--qc-semantic-border-subtle);
+  background: transparent;
   font: var(--qc-typography-label);
   color: var(--qc-semantic-text-primary);
 }
 .chip svg {
   width: 18px;
   height: 18px;
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .sheet {
   gap: var(--qc-space-4);
@@ -69,7 +69,7 @@
 .screens svg {
   width: 18px;
   height: 18px;
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .pair {
   display: grid;

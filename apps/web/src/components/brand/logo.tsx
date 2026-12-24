@@ -8,7 +8,7 @@ interface LogoProps {
 }
 
 /**
- * The Quiz Crown lockup: the crown mark plus the wordmark in Unbounded (design guide §2).
+ * The Quiz Crown lockup: the crown mark plus the wordmark in the display font, Bodoni Moda (ADR-0043).
  * The wordmark is live text in the self-hosted font, so it is crisp at any size and needs
  * no outlined SVG (the design guide's lockup.svg remains the reference drawing).
  */

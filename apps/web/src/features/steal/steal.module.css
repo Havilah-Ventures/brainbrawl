@@ -30,7 +30,7 @@
   text-align: center;
 }
 .right {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .explain {
   color: var(--qc-semantic-text-secondary);

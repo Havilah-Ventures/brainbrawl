@@ -290,15 +290,15 @@
   gap: 0.25em;
   font: var(--qc-typography-label);
   font-size: 0.8em;
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .correct svg {
   width: 1em;
   height: 1em;
 }
 .ok {
-  border-color: var(--qc-semantic-feedback-correct);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--qc-semantic-feedback-correct) 40%, transparent);
+  border-color: var(--qc-semantic-text-primary);
+  box-shadow: none;
 }
 .dim {
   opacity: 0.55;
@@ -350,7 +350,7 @@
   border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 60%, transparent);
 }
 .move {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .down {
   color: var(--qc-semantic-text-secondary);

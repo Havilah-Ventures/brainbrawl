@@ -210,10 +210,10 @@
   color: var(--qc-semantic-text-secondary);
 }
 .moment {
-  border-color: color-mix(in srgb, var(--qc-semantic-feedback-correct) 40%, transparent);
+  border-color: var(--qc-semantic-border-subtle);
 }
 .moment svg {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 
 /* Round intro */
@@ -265,12 +265,8 @@
 .result {
   padding: var(--qc-space-4);
   border-radius: var(--qc-radius-xl);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--qc-semantic-feedback-correct) 12%, transparent),
-    color-mix(in srgb, var(--qc-semantic-bg-raised) 90%, transparent) 45%
-  );
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-feedback-correct) 40%, transparent);
+  background: var(--qc-semantic-bg-raised);
+  border: 1px solid var(--qc-semantic-border-subtle);
 }
 .resultHead {
   display: flex;
@@ -279,7 +275,7 @@
 }
 .resultTitle {
   font: var(--qc-typography-displayS);
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -421,7 +417,7 @@
   height: 12px;
 }
 .up {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .down {
   color: var(--qc-semantic-feedback-wrong);
