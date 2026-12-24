@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV and big screen · Quiz Crown mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* The TV stage: a 16:9 box whose sizes follow its width. 1 --px is one pixel at 1920 wide, so
+     every size below is the token size × --tv-scale (2.5 at 1920). Tokens only, but for the glows. */
+  .frames.wide { flex-direction: column; align-items: center; margin-bottom: 64px; }
+  .frames.wide .frame-col { width: 960px; max-width: 100%; }
+  .tv { position: relative; width: 960px; max-width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; border-radius: 12px; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 10px #10131f, 0 0 0 11px #2a2f45, 0 40px 80px -20px #000; background: var(--qc-semantic-bg-base); }
+  .tv.s720 { width: 640px; }
+  .tv .stage { --px: calc(100cqw / 1920); position: absolute; inset: 0; padding: calc(54 * var(--px)) calc(96 * var(--px)); display: flex; flex-direction: column; gap: calc(40 * var(--px)); color: var(--qc-semantic-text-primary); }
+  .tv .t-xl { font-family: var(--qc-font-family-display); font-weight: 800; font-size: calc(100 * var(--px)); line-height: 1.1; }
+  .tv .t-l { font-family: var(--qc-font-family-display); font-weight: 800; font-size: calc(80 * var(--px)); line-height: 1.1; }
+  .tv .t-m { font-family: var(--qc-font-family-display); font-weight: 700; font-size: calc(60 * var(--px)); line-height: 1.2; }
+  .tv .t-q { font-family: var(--qc-font-family-ui); font-weight: 700; font-size: calc(55 * var(--px)); line-height: 1.3; }
+  .tv .t-a { font-family: var(--qc-font-family-ui); font-weight: 600; font-size: calc(45 * var(--px)); line-height: 1.25; }
+  .tv .t-b { font-family: var(--qc-font-family-ui); font-weight: 400; font-size: calc(40 * var(--px)); line-height: 1.4; }
+  .tv .t-lab { font-family: var(--qc-font-family-ui); font-weight: 600; font-size: calc(35 * var(--px)); line-height: 1.3; }
+  .tv .muted { color: var(--qc-semantic-text-secondary); }
+  .tv .gold { color: var(--qc-semantic-accent-highlight); }
+  .tv .corner { position: absolute; top: calc(40 * var(--px)); right: calc(60 * var(--px)); display: flex; gap: calc(16 * var(--px)); }
+  .tv .corner span { width: calc(72 * var(--px)); height: calc(72 * var(--px)); border-radius: 50%; display: grid; place-items: center; background: #131A3Acc; box-shadow: inset 0 0 0 2px var(--qc-semantic-border-strong); }
+  .tv .corner svg { width: 50%; height: 50%; }
+  .tv .qrbox { background: #fff; border-radius: calc(24 * var(--px)); padding: calc(24 * var(--px)); width: calc(430 * var(--px)); aspect-ratio: 1; }
+  .tv .qrbox svg { width: 100%; height: 100%; display: block; }
+  .tv .code { letter-spacing: 0.14em; background: linear-gradient(180deg, #FFFFFF, var(--qc-color-cyan-300)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tv .split { display: grid; grid-template-columns: 1fr 1fr; gap: calc(80 * var(--px)); align-items: center; flex: 1; }
+  .tv .center { display: grid; justify-items: center; align-content: center; text-align: center; gap: calc(36 * var(--px)); flex: 1; }
+  .tv .players { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(28 * var(--px)); }
+  .tv .players figure { margin: 0; display: grid; justify-items: center; gap: calc(8 * var(--px)); }
+  .tv .players img { width: calc(130 * var(--px)); height: calc(130 * var(--px)); border-radius: 50%; }
+  .tv .players figcaption { font-family: var(--qc-font-family-ui); font-weight: 600; font-size: calc(30 * var(--px)); }
+  .tv .players .new img { box-shadow: 0 0 0 calc(5 * var(--px)) var(--qc-semantic-accent-electric); }
+  .tv .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: calc(28 * var(--px)); }
+  .tv .tile { --c: var(--qc-color-answer-a); position: relative; overflow: hidden; display: flex; align-items: center; gap: calc(28 * var(--px)); padding: calc(28 * var(--px)) calc(36 * var(--px)); border-radius: calc(32 * var(--px)); border: calc(4 * var(--px)) solid var(--c); background: color-mix(in srgb, var(--c) 14%, #0B1030); min-height: calc(170 * var(--px)); }
+  .tv .tile[data-key="b"] { --c: var(--qc-color-answer-b); } .tv .tile[data-key="c"] { --c: var(--qc-color-answer-c); } .tv .tile[data-key="d"] { --c: var(--qc-color-answer-d); }
+  .tv .tile .badge { width: calc(100 * var(--px)); height: calc(100 * var(--px)); }
+  .tv .tile .badge b { font-size: calc(36 * var(--px)); }
+  .tv .tile .txt { flex: 1; position: relative; z-index: 1; }
+  .tv .tile .bar { position: absolute; left: 0; bottom: 0; height: calc(14 * var(--px)); background: var(--c); opacity: 0.8; }
+  .tv .tile .world { position: absolute; left: 0; bottom: calc(18 * var(--px)); height: calc(6 * var(--px)); background: #fff; opacity: 0.55; }
+  .tv .tile .n { font-family: var(--qc-font-family-ui); font-weight: 700; font-size: calc(45 * var(--px)); font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+  .tv .tile .tag { display: inline-flex; align-items: center; gap: calc(8 * var(--px)); font-family: var(--qc-font-family-ui); font-weight: 600; font-size: calc(30 * var(--px)); color: var(--qc-semantic-feedback-correct); }
+  .tv .tile .tag svg { width: calc(36 * var(--px)); height: calc(36 * var(--px)); }
+  .tv .tile.dim { opacity: 0.45; }
+  .tv .tile.ok { border-color: var(--qc-semantic-feedback-correct); box-shadow: var(--qc-shadow-glowCorrect, 0 0 24px #2BD46B66); }
+  .tv .tile.ok .bar { background: var(--qc-semantic-feedback-correct); }
+  .tv .qhead { display: grid; grid-template-columns: 1fr auto; gap: calc(48 * var(--px)); align-items: center; }
+  .tv .ring { width: calc(190 * var(--px)); height: calc(190 * var(--px)); border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--qc-semantic-accent-electric) 0 62%, #FFFFFF1a 62% 100%); }
+  .tv .ring.hot { background: conic-gradient(var(--qc-semantic-accent-heat) 0 20%, #FFFFFF1a 20% 100%); }
+  .tv .ring b { width: 82%; height: 82%; border-radius: 50%; display: grid; place-items: center; background: var(--qc-semantic-bg-base); font-family: var(--qc-font-family-display); font-size: calc(70 * var(--px)); }
+  .tv .over.gold { color: var(--qc-semantic-accent-highlight); }
+  .tv .over { font-family: var(--qc-font-family-ui); font-weight: 600; font-size: calc(30 * var(--px)); text-transform: uppercase; letter-spacing: 0.14em; color: var(--qc-semantic-accent-electric); }
+  .tv .band { padding: calc(24 * var(--px)) calc(36 * var(--px)); border-radius: calc(24 * var(--px)); background: #131A3Ae6; border: 1px solid var(--qc-semantic-border-subtle); }
+  .tv .board { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(12 * var(--px)); }
+  .tv .board li { display: grid; grid-template-columns: calc(60 * var(--px)) calc(90 * var(--px)) calc(70 * var(--px)) 1fr auto; gap: calc(20 * var(--px)); align-items: center; padding: calc(10 * var(--px)) calc(28 * var(--px)); border-radius: calc(20 * var(--px)); background: #131A3Ae6; font-family: var(--qc-font-family-ui); font-weight: 600; font-size: calc(38 * var(--px)); }
+  .tv .board li.first { box-shadow: inset 0 0 0 calc(3 * var(--px)) #FFC53D88; }
+  .tv .board img { width: calc(70 * var(--px)); height: calc(70 * var(--px)); border-radius: 50%; }
+  .tv .board .mv { font-size: calc(28 * var(--px)); color: var(--qc-semantic-feedback-correct); }
+  .tv .board .mv.down { color: var(--qc-semantic-text-secondary); }
+  .tv .board .pts { font-variant-numeric: tabular-nums; }
+  .tv .podium { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: calc(40 * var(--px)); flex: 1; }
+  .tv .podium div { display: grid; justify-items: center; gap: calc(14 * var(--px)); }
+  .tv .podium img { width: calc(170 * var(--px)); height: calc(170 * var(--px)); border-radius: 50%; }
+  .tv .podium .step { width: 100%; border-radius: calc(24 * var(--px)) calc(24 * var(--px)) 0 0; background: linear-gradient(180deg, #8B5CF666, #131A3A); display: grid; place-items: center; font-family: var(--qc-font-family-display); font-size: calc(80 * var(--px)); }
+  .tv .crownfly { position: relative; display: flex; align-items: center; gap: calc(70 * var(--px)); }
+  .tv .crownfly img { width: calc(200 * var(--px)); height: calc(200 * var(--px)); border-radius: 50%; }
+  .tv .crownfly .from { opacity: 0.55; }
+  .tv .crownfly .to { position: relative; }
+  .tv .crownfly .to svg { position: absolute; left: 50%; top: calc(-90 * var(--px)); width: calc(130 * var(--px)); transform: translateX(-50%); filter: drop-shadow(0 0 16px #FFC53D99); }
+  .tv .crownfly .arrow { width: calc(80 * var(--px)); height: calc(80 * var(--px)); color: var(--qc-semantic-accent-highlight); }
+  .tv .digits { display: flex; gap: calc(24 * var(--px)); }
+  .tv .digits span { width: calc(150 * var(--px)); height: calc(190 * var(--px)); display: grid; place-items: center; border-radius: calc(28 * var(--px)); background: #131A3Ae6; box-shadow: inset 0 0 0 calc(3 * var(--px)) var(--qc-semantic-border-strong); }
+  .tv .strip { display: inline-flex; align-items: center; gap: calc(14 * var(--px)); padding: calc(10 * var(--px)) calc(28 * var(--px)); border-radius: 999px; background: #FFC53D14; border: 1px solid #FFC53D55; }
+  .tv .strip svg { width: calc(48 * var(--px)); height: calc(32 * var(--px)); }
+  /* Phone pieces */
+  .big4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; flex: 0 0 60%; }
+  .big4 .answer { flex-direction: column; justify-content: center; text-align: center; gap: 10px; min-height: 0; height: 100%; padding: 14px 10px; }
+  .big4 .answer .badge { width: 64px; height: 64px; }
+  .big4 .answer .badge b { font-size: 22px; }
+  .sheet { margin: auto calc(-1 * var(--qc-space-4)) calc(-1 * var(--qc-space-6)); border-top-left-radius: var(--qc-radius-xl); border-top-right-radius: var(--qc-radius-xl); background: var(--qc-semantic-bg-raised); padding: var(--qc-space-4); display: grid; gap: 12px; }
+  .sheet h2 { font: var(--qc-typography-bodyStrong); }
+  .boxes { display: flex; gap: 10px; justify-content: center; }
+  .boxes span { width: 54px; height: 64px; border-radius: var(--qc-radius-md); background: var(--qc-semantic-bg-input); display: grid; place-items: center; font: var(--qc-typography-displayM); box-shadow: inset 0 0 0 2px var(--qc-semantic-border-strong); }
+  .boxes span.on { box-shadow: inset 0 0 0 2px var(--qc-semantic-accent-electric); }
+  .tswitch { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font: var(--qc-typography-label); }
+  .tswitch small { display: block; font-weight: 400; color: var(--qc-semantic-text-secondary); }
+  .tswitch i { width: 48px; height: 28px; border-radius: 999px; background: var(--qc-semantic-bg-input); box-shadow: inset 0 0 0 2px var(--qc-semantic-border-strong); position: relative; }
+  .tswitch i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--qc-semantic-text-secondary); }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #2BD46B1f; border: 1px solid #2BD46B66; font: var(--qc-typography-label); }
+  .chip svg { width: 16px; height: 16px; color: var(--qc-semantic-feedback-correct); }
+  .muted { color: var(--qc-semantic-text-secondary); font: var(--qc-typography-label); font-weight: 400; }
+  .link { background: none; border: 0; padding: 4px 0; font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); text-decoration: underline; text-align: center; }
+  /* W1: a laptop, two columns */
+  .laptop { width: 960px; max-width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 10px #10131f, 0 0 0 11px #2a2f45, 0 40px 80px -20px #000; position: relative; isolation: isolate; background: var(--qc-semantic-bg-base); }
+  .laptop .cols { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 300px); justify-content: center; gap: 40px; padding: 40px; }
+  .laptop .col { display: flex; flex-direction: column; gap: 14px; }
+  .laptop .q { font: var(--qc-typography-question); }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 16"><path d="M2 5l5 4 5-8 5 8 5-4-2 10H4z" fill="#FFC53D" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">TV and big screen</h1>
+      <p class="page-sub">One shared screen for a game night, paired from the host's phone in two taps; phones become big answer buttons and keep the question unless the host chooses Buttons only (ADR-0035). Each TV frame is a 1920 × 1080 stage shown at half size; T3 is also shown at 1280 × 720. Names, questions and numbers are samples. Spec: design guide §21.</p>
+    </div>
+  </header>
+
+  <div class="frames wide">
+
+    <!-- T1 PAIRING -->
+    <section class="frame-col" aria-labelledby="t1">
+      <h2 id="t1" class="frame-label">T1 · Pairing (the TV, at /tv)</h2>
+      <div class="tv arena"><div class="stage">
+        <div class="corner"><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <img src="../assets/logo/lockup.svg" alt="Quiz Crown" style="height:calc(80 * var(--px)); align-self:flex-start">
+        <div class="split">
+          <div style="display:grid; gap:calc(40 * var(--px))">
+            <p class="t-m">Show a game on this screen</p>
+            <div class="digits t-xl"><span>4</span><span>8</span><span>1</span><span>7</span></div>
+            <p class="t-b muted">On the host's phone, tap <b style="color:var(--qc-semantic-text-primary)">Show on a big screen</b>, then type this code or scan it.</p>
+          </div>
+          <div style="justify-self:center"><div class="qrbox" data-qr role="img" aria-label="QR code to pair this screen"></div></div>
+        </div>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>No typing on the TV, ever. The code changes every 10 minutes and after each use.</li>
+        <li>The QR opens the pairing on the host's phone with the code filled in; the host's phone always decides.</li>
+      </ul></div>
+    </section>
+
+    <!-- T2 LOBBY -->
+    <section class="frame-col" aria-labelledby="t2">
+      <h2 id="t2" class="frame-label">T2 · Lobby (the TV), a crown match</h2>
+      <div class="tv arena"><div class="stage">
+        <div class="corner"><span aria-label="Mute"><svg aria-hidden="true"><use href="#i-mute"/></svg></span><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <div class="split">
+          <div style="display:grid; gap:calc(28 * var(--px)); justify-items:start">
+            <p class="t-b muted">Join at <b style="color:var(--qc-semantic-text-primary)">quizcrown.vercel.app</b></p>
+            <p class="t-xl code">K7RX4M</p>
+            <div class="qrbox" data-qr role="img" aria-label="QR code to join room K7RX4M"></div>
+          </div>
+          <div style="display:grid; gap:calc(32 * var(--px))">
+            <span class="strip t-lab"><svg viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg>Crown match · Sunday Quiz Club</span>
+            <div class="players">
+              <figure><img src="../assets/avatars/brick.svg" alt=""><figcaption>Dad</figcaption></figure>
+              <figure><img src="../assets/avatars/fizz.svg" alt=""><figcaption>Maya</figcaption></figure>
+              <figure><img src="../assets/avatars/hoot.svg" alt=""><figcaption>Ben</figcaption></figure>
+              <figure><img src="../assets/avatars/frost.svg" alt=""><figcaption>Ada</figcaption></figure>
+              <figure class="new"><img src="../assets/avatars/pip.svg" alt=""><figcaption>Sam</figcaption></figure>
+            </div>
+            <p class="t-lab">5 players</p>
+            <p class="t-b muted">10 questions · Mixed · 20 seconds<br>Waiting for Dad to start</p>
+          </div>
+        </div>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>Avatars pop in as players join (reduced motion: a fade). The newest has a cyan ring for a moment.</li>
+        <li>A quick game has no crown strip; the holder wears the crown in a crown match (§20 C8).</li>
+      </ul></div>
+    </section>
+
+    <!-- T3 QUESTION 1080 -->
+    <section class="frame-col" aria-labelledby="t3">
+      <h2 id="t3" class="frame-label">T3 · Question (the TV, 1920 × 1080)</h2>
+      <div class="tv arena"><div class="stage">
+        <div class="corner"><span aria-label="Mute"><svg aria-hidden="true"><use href="#i-mute"/></svg></span><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <p class="over">Science · Question 3 of 10</p>
+        <div class="qhead">
+          <p class="t-q">Which planet has the shortest day in our solar system?</p>
+          <div class="ring" role="timer" aria-label="12 seconds left"><b>12</b></div>
+        </div>
+        <div class="grid4" style="margin-top:auto">
+          <div class="tile t-a" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="txt">Mercury</span></div>
+          <div class="tile t-a" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="txt">Jupiter</span></div>
+          <div class="tile t-a" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="txt">Earth</span></div>
+          <div class="tile t-a" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="txt">Mars</span></div>
+        </div>
+        <p class="t-lab muted" style="text-align:right">3 of 5 answered</p>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>The question across the top, the timer ring beside it, the four answers in a 2 × 2 grid with shape, letter and text.</li>
+        <li>The TV never shows who answered what before the reveal; only the count.</li>
+      </ul></div>
+    </section>
+
+    <!-- T3 QUESTION 720 -->
+    <section class="frame-col" aria-labelledby="t3s">
+      <h2 id="t3s" class="frame-label">T3 · Question (1280 × 720), last 5 seconds</h2>
+      <div class="tv s720 arena"><div class="stage">
+        <div class="corner"><span aria-label="Mute"><svg aria-hidden="true"><use href="#i-mute"/></svg></span><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <p class="over">Science · Question 3 of 10</p>
+        <div class="qhead">
+          <p class="t-q">Which planet has the shortest day in our solar system?</p>
+          <div class="ring hot" role="timer" aria-label="4 seconds left"><b>4</b></div>
+        </div>
+        <div class="grid4" style="margin-top:auto">
+          <div class="tile t-a" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="txt">Mercury</span></div>
+          <div class="tile t-a" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="txt">Jupiter</span></div>
+          <div class="tile t-a" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="txt">Earth</span></div>
+          <div class="tile t-a" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="txt">Mars</span></div>
+        </div>
+        <p class="t-lab muted" style="text-align:right">4 of 5 answered</p>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>The same layout at 720p: every size follows the stage's width (<code>--tv-scale</code> 1.67).</li>
+        <li>Under 5 seconds the ring turns heat orange and ticks in the room's sound style.</li>
+      </ul></div>
+    </section>
+
+    <!-- T4 REVEAL -->
+    <section class="frame-col" aria-labelledby="t4">
+      <h2 id="t4" class="frame-label">T4 · Reveal (the TV), with the world's split</h2>
+      <div class="tv arena"><div class="stage">
+        <div class="corner"><span aria-label="Mute"><svg aria-hidden="true"><use href="#i-mute"/></svg></span><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <p class="t-q">Which planet has the shortest day in our solar system?</p>
+        <div class="grid4">
+          <div class="tile t-a dim" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="txt">Mercury<br><span class="t-lab muted">The world: 22%</span></span><span class="n">1</span><span class="bar" style="width:20%"></span><span class="world" style="width:22%"></span></div>
+          <div class="tile t-a ok" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="txt">Jupiter<br><span class="tag"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct</span><br><span class="t-lab muted">The world: 41%</span></span><span class="n">3</span><span class="bar" style="width:60%"></span><span class="world" style="width:41%"></span></div>
+          <div class="tile t-a dim" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="txt">Earth<br><span class="t-lab muted">The world: 25%</span></span><span class="n">1</span><span class="bar" style="width:20%"></span><span class="world" style="width:25%"></span></div>
+          <div class="tile t-a dim" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="txt">Mars<br><span class="t-lab muted">The world: 12%</span></span><span class="n">0</span><span class="world" style="width:12%"></span></div>
+        </div>
+        <div class="band"><p class="t-lab">3 of 5 got it right</p><p class="t-b muted">Jupiter spins once in under 10 hours, the fastest of any planet, despite being the largest.</p></div>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>Correct is a green border, a check and the word; the others dim. The room's bars grow over 600 ms; the thin white line is the world's split, only with 50 or more world answers.</li>
+      </ul></div>
+    </section>
+
+    <!-- T5 STANDINGS -->
+    <section class="frame-col" aria-labelledby="t5">
+      <h2 id="t5" class="frame-label">T5 · Standings (the TV)</h2>
+      <div class="tv arena"><div class="stage">
+        <div class="corner"><span aria-label="Mute"><svg aria-hidden="true"><use href="#i-mute"/></svg></span><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <p class="over">After question 3 of 10</p>
+        <ol class="board">
+          <li class="first"><span>1</span><span class="mv" aria-label="Up 2 places">▲ 2</span><img src="../assets/avatars/fizz.svg" alt=""><span>Maya</span><span class="pts">3,840</span></li>
+          <li><span>2</span><span class="mv down" aria-label="Down 1 place">▼ 1</span><img src="../assets/avatars/brick.svg" alt=""><span>Dad</span><span class="pts">3,610</span></li>
+          <li><span>3</span><span class="mv down" aria-label="Down 1 place">▼ 1</span><img src="../assets/avatars/hoot.svg" alt=""><span>Ben</span><span class="pts">3,200</span></li>
+          <li><span>4</span><span class="mv" aria-label="Up 1 place">▲ 1</span><img src="../assets/avatars/frost.svg" alt=""><span>Ada</span><span class="pts">2,450</span></li>
+          <li><span>5</span><span class="mv down" aria-label="Down 1 place">▼ 1</span><img src="../assets/avatars/pip.svg" alt=""><span>Sam</span><span class="pts">1,980</span></li>
+        </ol>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>The top 10, then "+{n} more players". Rows slide into their new places (reduced motion: no slide). Movement is an arrow and a number, read out in words.</li>
+      </ul></div>
+    </section>
+
+    <!-- T6 CROWN MOMENT -->
+    <section class="frame-col" aria-labelledby="t6">
+      <h2 id="t6" class="frame-label">T6 · Finale (the TV): the podium, then the crown moment</h2>
+      <div class="tv arena"><div class="stage">
+        <div class="corner"><span aria-label="Mute"><svg aria-hidden="true"><use href="#i-mute"/></svg></span><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <div class="center">
+          <p class="over gold" style="margin-bottom:calc(90 * var(--px))">The crown goes to…</p>
+          <div class="crownfly">
+            <img class="from" src="../assets/avatars/brick.svg" alt="">
+            <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <span class="to"><svg viewBox="0 0 24 16" aria-hidden="true"><use href="#crown"/></svg><img src="../assets/avatars/fizz.svg" alt=""></span>
+          </div>
+          <p class="t-xl" role="status">Maya stole the crown!</p>
+          <p class="t-b muted">Dad ruled for 12 days. Won by 230 points.</p>
+        </div>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>The podium of §13 comes first, on the room's clock like every phone; in a crown match this moment follows, then the awards one card at a time.</li>
+        <li>Reduced motion: no flight; the crown fades in on the new holder.</li>
+      </ul></div>
+    </section>
+
+    <!-- T7 RESULTS -->
+    <section class="frame-col" aria-labelledby="t7">
+      <h2 id="t7" class="frame-label">T7 · Results (the TV)</h2>
+      <div class="tv arena"><div class="stage">
+        <div class="corner"><span aria-label="Mute"><svg aria-hidden="true"><use href="#i-mute"/></svg></span><span aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></span></div>
+        <div class="split" style="align-items:start; margin-top:calc(90 * var(--px))">
+          <ol class="board">
+            <li class="first"><span>1</span><span></span><img src="../assets/avatars/fizz.svg" alt=""><span>Maya</span><span class="pts">11,240</span></li>
+            <li><span>2</span><span></span><img src="../assets/avatars/brick.svg" alt=""><span>Dad</span><span class="pts">11,010</span></li>
+            <li><span>3</span><span></span><img src="../assets/avatars/hoot.svg" alt=""><span>Ben</span><span class="pts">9,870</span></li>
+            <li><span>4</span><span></span><img src="../assets/avatars/frost.svg" alt=""><span>Ada</span><span class="pts">8,300</span></li>
+            <li><span>5</span><span></span><img src="../assets/avatars/pip.svg" alt=""><span>Sam</span><span class="pts">6,150</span></li>
+          </ol>
+          <div style="display:grid; gap:calc(32 * var(--px)); justify-items:center; text-align:center">
+            <p class="t-m">4 players want a rematch</p>
+            <p class="t-b muted">Host your own game</p>
+            <div class="qrbox" data-qr role="img" aria-label="QR code to host your own game" style="width:calc(320 * var(--px))"></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>A rematch goes straight to T3. When the room closes, the TV returns to T1 with a new code: "That game has ended. Pair this screen for the next one."</li>
+      </ul></div>
+    </section>
+
+    <!-- W1 LAPTOP -->
+    <section class="frame-col" aria-labelledby="w1">
+      <h2 id="w1" class="frame-label">W1 · A laptop with no TV: two columns</h2>
+      <div class="laptop arena"><div class="cols">
+        <div class="col">
+          <p class="muted">Science · Question 3 of 10 · 12 s</p>
+          <p class="q">Which planet has the shortest day in our solar system?</p>
+          <ul class="answers" style="margin:0">
+            <li><button class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Mercury</span></button></li>
+            <li><button class="answer" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Jupiter</span></button></li>
+            <li><button class="answer" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Earth</span></button></li>
+            <li><button class="answer" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Mars</span></button></li>
+          </ul>
+        </div>
+        <div class="col">
+          <p class="muted"><b style="color:var(--qc-semantic-text-primary)">3 of 5</b> answered</p>
+          <ul class="board compact" data-board='[[1,"up",2,"fizz","Maya","3,840","first",3],[2,"down",1,"brick","Dad","3,610","",0],[3,"down",1,"hoot","Ben","3,200","",0],[4,"up",1,"frost","Ada","2,450","",0],[5,"down",1,"pip","Sam","1,980","",0]]'></ul>
+        </div>
+      </div></div>
+      <div class="frame-note"><ul>
+        <li>From 1024 px wide: the question and answers on the left (max 720 px), players or standings on the right (max 400 px). Below 1024 px, the phone column of §13.</li>
+      </ul></div>
+    </section>
+
+  </div>
+
+  <div class="frames">
+
+    <!-- P2 HOST SHEET -->
+    <section class="frame-col" aria-labelledby="p2">
+      <h2 id="p2" class="frame-label">P2 · Show on a big screen (host)</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <button class="btn btn-secondary btn-block"><svg aria-hidden="true"><use href="#i-tv"/></svg>Show on a big screen</button>
+          <div class="sheet">
+            <h2>Show on a big screen</h2>
+            <p class="muted">On the TV or laptop, open <b style="color:var(--qc-semantic-text-primary)">quizcrown.vercel.app/tv</b></p>
+            <span class="field-label">Enter the code on the screen</span>
+            <div class="boxes"><span>4</span><span>8</span><span class="on">1</span><span></span></div>
+            <button class="link">Copy pairing link</button>
+            <div class="tswitch"><span>Show the question only on the big screen<small>Players who can't see the screen well can still read it on their phone when this is off.</small></span><i aria-hidden="true"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Only the host sees the button. Scanning the TV's QR with the phone's camera opens this sheet with the code filled in.</li>
+        <li>Once paired: "Screen connected" with a tick; <i>Add another screen</i> (up to 2) and <i>Disconnect</i>.</li>
+      </ul></div>
+    </section>
+
+    <!-- P2b CONNECTED -->
+    <section class="frame-col" aria-labelledby="p2b">
+      <h2 id="p2b" class="frame-label">P2 · Screen connected (host)</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <p class="muted">Lobby · K7RX4M</p>
+          <span class="chip" style="align-self:flex-start"><svg aria-hidden="true"><use href="#i-check"/></svg>Screen connected</span>
+          <p class="muted">Phones are quiet while a screen is connected; each player can turn sound back on.</p>
+          <div class="bottom" style="margin-top:auto; display:grid; gap:10px">
+            <button class="btn btn-primary btn-lg btn-block">Start game</button>
+            <button class="link">Add another screen</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The chip opens the sheet again, with <i>Disconnect</i> for each screen.</li>
+      </ul></div>
+    </section>
+
+    <!-- P1 PHONE -->
+    <section class="frame-col" aria-labelledby="p1">
+      <h2 id="p1" class="frame-label">P1 · A player's phone, screen paired</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <p class="muted">Question 3 of 10 · 12 s</p>
+          <p style="font:var(--qc-typography-answer)">Which planet has the shortest day in our solar system?</p>
+          <div class="big4">
+            <button class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Mercury</span></button>
+            <button class="answer" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Jupiter</span></button>
+            <button class="answer" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Earth</span></button>
+            <button class="answer" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Mars</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The default: the question stays, one step smaller, over four large tiles with shape, letter and text. Keys 1–4 answer.</li>
+      </ul></div>
+    </section>
+
+    <!-- P1b BUTTONS ONLY -->
+    <section class="frame-col" aria-labelledby="p1b">
+      <h2 id="p1b" class="frame-label">P1 · Buttons only (the host's choice)</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <p class="muted">Question 3 of 10 · 12 s</p>
+          <p style="font:var(--qc-typography-displayS)">Look at the screen</p>
+          <div class="big4" style="flex-basis:75%">
+            <button class="answer" data-key="a" aria-label="A"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span></button>
+            <button class="answer" data-key="b" aria-label="B"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span></button>
+            <button class="answer" data-key="c" aria-label="C"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span></button>
+            <button class="answer" data-key="d" aria-label="D"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Off by default. Shape and letter only; the reveal and standings still show on the phone afterwards.</li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>
