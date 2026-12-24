@@ -13,7 +13,9 @@ import { PodiumScreen } from '@/features/finale/podium-screen';
 import { ResultsScreen } from '@/features/finale/results-screen';
 import { advanceRoundAction, leaveRoomAction } from '@/features/lobby/actions';
 import { SoloResults } from '@/features/solo/solo-results';
+import { roomJewels } from '@/room/jewels';
 import type { useGame } from '@/room/use-game';
+import { useRoomJewels } from '@/room/use-jewels';
 import type { SettingsOptions } from '@/server/ruleset';
 import { BoardScreen } from './board-screen';
 import { myScore, playerMap } from './parts';
@@ -67,6 +69,8 @@ export function GameScreen({
   const [leaving, setLeaving] = useState(false);
   const [leaveBusy, setLeaveBusy] = useState(false);
   const [nextBusy, setNextBusy] = useState(false);
+  const marks = useRoomJewels(snapshot);
+  const jewelsAt = (current: number | null) => roomJewels(marks, total, current);
   if (stage?.kind === 'round') {
     const { id, myChoice } = stage.round;
     if (seen?.roundId !== id) setSeen({ roundId: id, streak: myStanding?.streak ?? 0, myChoice });
@@ -158,6 +162,7 @@ export function GameScreen({
           revealedAt={round.revealedAt}
           introMs={snapshot.game?.pacing.introMs ?? 3000}
           now={now}
+          jewels={jewelsAt(round.no)}
         />
       );
     }
@@ -171,13 +176,13 @@ export function GameScreen({
       <>
         <QuestionScreen
           no={round.no}
-          total={total}
           question={questions[round.id] ?? null}
           endsAt={round.endsAt}
           timeLimitMs={round.timeLimitMs}
           now={now}
           timesUp={beat === 'timesUp'}
           score={myScore(snapshot)}
+          jewels={jewelsAt(round.no)}
           mine={mine}
           answered={solo ? null : answeredCount}
           onAnswer={submit}
@@ -194,6 +199,19 @@ export function GameScreen({
     const known = seen?.roundId === result.roundId ? seen : null;
     const local = answers[result.roundId];
     const myChoice = local && local.state !== 'tooLate' ? local.choice : (known?.myChoice ?? null);
+    const lockedAtS = local?.state === 'locked' ? local.lockedAtS : null;
+    const told = {
+      result,
+      question: questions[result.roundId] ?? null,
+      meId,
+      myChoice,
+      lockedAtS,
+      missed: myChoice === null && known !== null,
+      streakBefore: known?.streak ?? 0,
+      jewels: jewelsAt(null),
+      score: myScore(snapshot),
+      now,
+    };
     const pacing = snapshot.game?.pacing;
     const last = stage.nextNo === null;
     if (solo && pacing) {
@@ -205,20 +223,11 @@ export function GameScreen({
         <>
           <RevealScreen
             key={result.roundId}
-            result={result}
-            question={questions[result.roundId] ?? null}
-            meId={meId}
-            myChoice={myChoice}
-            missed={myChoice === null && known !== null}
-            streakBefore={known?.streak ?? 0}
+            {...told}
             endsAt={endsAt}
-            now={now}
             solo={{
               world: result.world ? worldSplit(options.world, result.world) : { kind: 'first' },
-              total,
-              score: myScore(snapshot),
               nextNo: stage.nextNo,
-              spanMs: pacing.revealMs + boardMs,
               onLeave: askLeave,
               ...(next && !last ? { next } : {}),
             }}
@@ -230,15 +239,11 @@ export function GameScreen({
     if (stage.beat === 'reveal') {
       return (
         <RevealScreen
-          result={result}
-          question={questions[result.roundId] ?? null}
-          meId={meId}
-          myChoice={myChoice}
-          missed={myChoice === null && known !== null}
-          streakBefore={known?.streak ?? 0}
+          key={result.roundId}
+          {...told}
           endsAt={stage.endsAt}
-          now={now}
           last={last}
+          crown={snapshot.room.crown?.counts === true}
           {...(next && !last ? { next } : {})}
         />
       );
@@ -284,6 +289,7 @@ export function GameScreen({
         gameId={snapshot.game.id}
         now={now}
         startedAt={(stage.endsAt ?? now) - CROWN_MOMENT_MS}
+        crewName={snapshot.room.crown?.crewName}
       />
     );
   }

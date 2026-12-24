@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { t } from '@/copy';
+import { td } from '@/copy/daily';
 import { installSoundUnlock } from '@/lib/sound';
 import { ServerClock } from '@/room/clock';
 import type {
@@ -234,7 +235,7 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
       await open(
         {
           attemptId: attempt.attemptId,
-          theme: attempt.theme ?? t('daily.home.mix'),
+          theme: attempt.theme ?? td('daily.home.mix'),
           squares: attempt.squares,
           points: attempt.points,
         },
@@ -319,12 +320,12 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
           await navigator.share({ text });
         } else {
           await navigator.clipboard.writeText(text);
-          show(t('daily.share.copied'));
+          show(td('daily.share.copied'));
         }
       } catch (error) {
         // Closing the share sheet isn't an error.
         if (error instanceof DOMException && error.name === 'AbortError') return;
-        show(t('daily.share.failed'), 'error');
+        show(td('daily.share.failed'), 'error');
         return;
       }
       void shareDailyAction({ attemptId, method });
@@ -395,10 +396,10 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
           />
           <ConfirmDialog
             open={leaving}
-            title={t('daily.leave.title')}
-            body={t('daily.leave.body')}
-            cancelLabel={t('daily.leave.stay')}
-            confirmLabel={t('daily.leave.go')}
+            title={td('daily.leave.title')}
+            body={td('daily.leave.body')}
+            cancelLabel={td('daily.leave.stay')}
+            confirmLabel={td('daily.leave.go')}
             onCancel={() => {
               setLeaving(false);
             }}

@@ -1,38 +1,41 @@
 'use client';
 
 import type { QuestionView } from '@quizcrown/contracts';
-import { Check, CircleAlert, Hourglass, LoaderCircle, LogOut } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
-import { AnswerTile } from '@/components/brand/answer-tile';
-import { TimerRing } from '@/components/brand/timer-ring';
-import { Button } from '@/components/ui/button';
+import { AnswerRow } from '@/components/room/answer-row';
+import { JewelRow, type JewelState } from '@/components/room/jewel';
+import { questionLength } from '@/components/room/play';
+import { PlayBar } from '@/components/room/play-bar';
+import play from '@/components/room/play.module.css';
+import { TimerLine } from '@/components/room/timer-line';
 import { SoundToggle } from '@/components/ui/sound-toggle';
 import { t } from '@/copy';
+import { tr } from '@/copy/room';
 import { CATEGORIES } from '@/features/host/categories';
+import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
-import { buzz, play } from '@/lib/sound';
+import { buzz, play as playSound } from '@/lib/sound';
 import type { MyAnswer } from '@/room/use-game';
-import wide from '@/room/wide.module.css';
-import styles from './game.module.css';
 import { SLOTS, answerLabel } from './parts';
 
 interface QuestionScreenProps {
   no: number;
-  total: number;
   question: QuestionView | null;
   endsAt: number;
   timeLimitMs: number;
   now: number;
   timesUp: boolean;
   score: number;
+  /** This phone's jewels, the question on screen as `current`. */
+  jewels: readonly JewelState[];
   mine: MyAnswer | null;
   answered: { answered: number; eligible: number } | null;
   onAnswer: (choice: number) => void;
-  /** Solo (design guide §17, S3): a Leave button and "Solo · Q 3/10" in the top bar. */
+  /** Solo (design guide §17): Leave, which asks first. */
   solo?: { onLeave: () => void };
   /**
-   * A big screen is paired (design guide §21, P1): big answer buttons; with Buttons only, the
-   * question is on the screen and the phone shows "Look at the screen".
+   * A big screen is paired (design guide §21, P1): with Buttons only, the question is on the
+   * screen and the phone shows "Look at the screen" over four lettered rows.
    */
   screen?: { buttonsOnly: boolean };
 }
@@ -41,17 +44,21 @@ const KEYS: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 
 /** "Checking answers…" only if the close takes longer than this (design guide §10). */
 const CHECKING_AFTER_MS = 600;
 
-/** Screens 7–8: answer fast, see that it's locked, or that time ran out. */
+/**
+ * A room's question in the crown room (ADR-0043), as the Daily's: the jewels, the timer line,
+ * the question, and lettered rows near the thumb. A tap says "Locked" and dims the rest; nothing
+ * turns colour until the server replies. Below, how many have answered.
+ */
 export function QuestionScreen(props: QuestionScreenProps) {
   const {
     no,
-    total,
     question,
     endsAt,
     timeLimitMs,
     now,
     timesUp,
     score,
+    jewels,
     mine,
     answered,
     onAnswer,
@@ -63,14 +70,13 @@ export function QuestionScreen(props: QuestionScreenProps) {
   // Tapping is the lock: the sound and buzz answer the tap at once (design guide §10).
   const pick = useCallback(
     (choice: number) => {
-      play('lock');
+      playSound('lock');
       buzz();
       onAnswer(choice);
     },
     [onAnswer],
   );
   const category = question ? CATEGORIES.find((c) => c.id === question.categoryId) : undefined;
-  const CategoryIcon = category?.icon;
 
   // Keys 1–4 and A–D answer on laptops (design guide §10).
   useEffect(() => {
@@ -91,8 +97,9 @@ export function QuestionScreen(props: QuestionScreenProps) {
 
   // A tick each second of the last five, sharper in the last three.
   useEffect(() => {
-    if (!timesUp && whole >= 1 && whole <= 5) play(whole <= 3 ? 'tickUrgent' : 'tick');
+    if (!timesUp && whole >= 1 && whole <= 5) playSound(whole <= 3 ? 'tickUrgent' : 'tick');
   }, [whole, timesUp]);
+
   const waitingFor = answered ? Math.max(0, answered.eligible - answered.answered) : 0;
   let status: string | null = null;
   if (mine?.state === 'locked') {
@@ -102,140 +109,90 @@ export function QuestionScreen(props: QuestionScreenProps) {
         : ''
     }`;
   }
+  const missedIt = timesUp && mine?.state !== 'locked';
 
   return (
-    <div className={`${styles.screen} ${wide.wide}`}>
-      <div className={`${styles.topbar} ${wide.full}`}>
-        {solo ? <LeaveButton onLeave={solo.onLeave} /> : null}
-        <span className={`${styles.pill} ${styles.count}`}>
-          {t(solo ? 'solo.top' : 'question.counter', { n: no, total })}
-        </span>
-        {category && CategoryIcon ? (
-          <span className={styles.pill}>
-            <CategoryIcon aria-hidden="true" />
-            {t(category.label)}
-          </span>
-        ) : null}
-        <span
-          className={styles.pill}
-          aria-label={t('question.score', { score: formatPoints(score) })}
-        >
-          <span className={styles.score}>{formatPoints(score)}</span>
-        </span>
-        <SoundToggle compact />
-      </div>
+    <div className={cn(play.screen, play.ask)}>
+      <PlayBar
+        title={tr('play.question', { n: no })}
+        points={formatPoints(score)}
+        extra={<SoundToggle compact />}
+        {...(solo ? { onLeave: solo.onLeave, leaveLabel: t('solo.leave') } : {})}
+      />
+      <JewelRow states={jewels} className={play.jewels} />
+      <TimerLine secondsLeft={left} totalSeconds={timeLimitMs / 1000} split />
+      <p className="sr-only" aria-live="polite">
+        {[10, 5].includes(whole) ? tr('timer.urgent', { seconds: whole }) : ''}
+      </p>
 
-      <div className={wide.side}>
-        <div className={styles.timer}>
-          <TimerRing secondsLeft={left} totalSeconds={timeLimitMs / 1000} />
-        </div>
-        <p className="sr-only" aria-live="polite">
-          {[10, 5].includes(Math.ceil(left)) ? t('timer.label', { seconds: Math.ceil(left) }) : ''}
-        </p>
-      </div>
-
-      <div className={wide.main}>
+      <div className={play.prompt}>
         {lookUp ? (
-          <div className={`${styles.qcard} ${styles.lookUp}`}>
-            <h2>{t('screen.look')}</h2>
+          <>
+            <h1 className={play.question}>{t('screen.look')}</h1>
             {/* The question is still read out to anyone who can't see the screen. */}
             {question ? <p className="sr-only">{question.text}</p> : null}
-          </div>
+          </>
         ) : (
-          <div className={`${styles.qcard} ${screen ? styles.qcardSmall : ''}`}>
-            <p className={styles.meta}>
-              {question
-                ? t('question.meta', { n: no, difficulty: t(`difficulty.${question.difficulty}`) })
-                : t('common.loading')}
-            </p>
-            <h2>{question?.text ?? ''}</h2>
-          </div>
+          <>
+            <p className={play.kicker}>{category ? t(category.label) : t('common.loading')}</p>
+            <h1
+              className={play.question}
+              data-length={question ? questionLength(question.text) : undefined}
+            >
+              {question?.text ?? ''}
+            </h1>
+          </>
         )}
-
-        {question ? (
-          <ul
-            className={`${styles.answers} ${styles.answersBottom} ${screen ? styles.answersBig : ''} ${lookUp ? styles.answersBare : ''}`}
-          >
-            {question.options.map((text, slot) => {
-              const picked = mine?.choice === slot;
-              const tag = picked ? (
-                mine.state === 'locking' ? (
-                  <>
-                    <LoaderCircle aria-hidden="true" />
-                    {t('question.locking')}
-                  </>
-                ) : mine.state === 'locked' ? (
-                  <>
-                    <Check aria-hidden="true" />
-                    {t('question.locked')}
-                  </>
-                ) : (
-                  <>
-                    <CircleAlert aria-hidden="true" />
-                    {t('question.tooLate')}
-                  </>
-                )
-              ) : undefined;
-              return (
-                <li key={SLOTS[slot]}>
-                  <AnswerTile
-                    slot={SLOTS[slot] ?? 'a'}
-                    text={lookUp ? '' : text}
-                    state={picked ? 'picked' : mine || timesUp ? 'dimmed' : 'idle'}
-                    tag={tag}
-                    label={answerLabel(slot, text, picked ? t('question.yourAnswer') : undefined)}
-                    disabled={!canAnswer}
-                    onSelect={() => {
-                      pick(slot);
-                    }}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        ) : null}
-
-        {timesUp && mine?.state !== 'locked' ? (
-          <div className={styles.banner} role="status">
-            <Hourglass aria-hidden="true" />
-            <span>
-              {t('question.timeUp')}
-              {now - endsAt > CHECKING_AFTER_MS ? <small>{t('question.checking')}</small> : null}
-            </span>
-          </div>
-        ) : null}
       </div>
 
-      <div className={wide.side}>
-        {status ? (
-          <p className={styles.status} role="status">
-            {status}
-          </p>
-        ) : answered ? (
-          <p className={styles.footer}>
-            <span className={styles.footerEnd}>
-              <strong>
-                {t('question.progress', { answered: answered.answered, total: answered.eligible })}
-              </strong>
-            </span>
-          </p>
-        ) : null}
-      </div>
+      {question ? (
+        <ul className={play.answers}>
+          {question.options.map((text, slot) => {
+            const picked = mine?.choice === slot;
+            const tag = picked
+              ? mine.state === 'locking'
+                ? t('question.locking')
+                : mine.state === 'locked'
+                  ? tr('row.locked')
+                  : t('question.tooLate')
+              : undefined;
+            return (
+              <li key={SLOTS[slot]}>
+                <AnswerRow
+                  letter={SLOTS[slot] ?? 'a'}
+                  text={lookUp ? '' : text}
+                  state={picked ? 'locked' : mine || timesUp ? 'dim' : 'idle'}
+                  tag={tag}
+                  label={answerLabel(slot, text, picked ? t('question.yourAnswer') : undefined)}
+                  disabled={!canAnswer}
+                  onSelect={() => {
+                    pick(slot);
+                  }}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <ul className={play.answers} />
+      )}
+
+      {missedIt ? (
+        <p className={play.hint} role="status">
+          {tr('reveal.timeUp')}
+          {now - endsAt > CHECKING_AFTER_MS ? ` ${t('question.checking')}` : null}
+        </p>
+      ) : status ? (
+        <p className={play.hint} role="status">
+          {status}
+        </p>
+      ) : (
+        <p className={play.hint}>
+          {answered
+            ? t('question.progress', { answered: answered.answered, total: answered.eligible })
+            : tr('play.hint')}
+        </p>
+      )}
     </div>
-  );
-}
-
-/** Solo's way out, at the start of the top bar; it asks first (design guide §17). */
-export function LeaveButton({ onLeave }: { onLeave: () => void }) {
-  return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      aria-label={t('solo.leave')}
-      onClick={onLeave}
-    >
-      <LogOut aria-hidden="true" />
-    </Button>
   );
 }

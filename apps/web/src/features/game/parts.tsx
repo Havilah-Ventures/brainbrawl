@@ -1,35 +1,7 @@
 import type { RoomSnapshot } from '@quizcrown/contracts';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
-import { cn } from '@/lib/cn';
-import styles from './game.module.css';
 
 export type Player = RoomSnapshot['players'][number];
-
-/** One pip per question: done, now, to come (design guide §13.6). */
-export function Pips({
-  total,
-  done,
-  now,
-  label,
-}: {
-  total: number;
-  done: number;
-  now?: number;
-  label: string;
-}) {
-  return (
-    <div className={styles.pips} role="img" aria-label={label}>
-      {Array.from({ length: total }, (_, i) => (
-        <i
-          key={`pip-${String(i)}`}
-          className={cn(i < done && styles.done, i + 1 === now && styles.now)}
-        />
-      ))}
-    </div>
-  );
-}
 
 /** Players by id, for names and avatars on every screen. */
 export function playerMap(snapshot: RoomSnapshot): Map<string, Player> {
@@ -56,20 +28,4 @@ export function answerLabel(slot: number, text: string, extra?: string): string 
 export interface NextControl {
   onNext: () => void;
   busy: boolean;
-}
-
-export function NextButton({ next, solo = false }: { next: NextControl; solo?: boolean }) {
-  return (
-    <Button
-      type="button"
-      variant="ghost"
-      onClick={next.onNext}
-      disabled={next.busy}
-      aria-busy={next.busy}
-      aria-label={solo ? t('game.next.solo') : t('game.next.label')}
-    >
-      {t('game.next')}
-      <ArrowRight aria-hidden="true" />
-    </Button>
-  );
 }

@@ -1,21 +1,22 @@
 'use client';
 
 import type { CommandResult } from '@quizcrown/contracts';
-import { ArrowRight } from 'lucide-react';
 import { type CSSProperties, useEffect, useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
+import { PlaqueName } from '@/components/room/plaque';
 import { tc } from '@/copy/crew';
-import { CrownIcon } from '@/features/crew/parts';
+import { tr } from '@/copy/room';
 import { defencesText, reignText } from '@/features/crew/time';
 import { crownMomentAction } from '@/features/lobby/actions';
+import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
 import { play } from '@/lib/sound';
 import type { CrownMoment as Moment } from '@/server/commands/crown';
 import styles from './crown-moment.module.css';
 
-/** The hold on "The crown goes to…" before the crown moves (design guide §20, C9). */
+/** The hold on "The crown goes to…" before the name changes (design guide §20, C9). */
 const HOLD_MS = 1500;
-const FLIGHT_MS = 900;
+/** The old name out (400 ms), then the new one in (600 ms), as ADR-0043 sets. */
+const CHANGE_MS = 1000;
 
 interface Words {
   title: string;
@@ -27,15 +28,17 @@ interface Words {
 function wordsFor(moment: Moment): Words {
   const winner = moment.winner?.nickname ?? '';
   const holder = moment.previous?.nickname ?? '';
+  const margin = moment.margin === null ? '' : formatPoints(moment.margin);
   switch (moment.kind) {
     case 'stolen': {
       const title = tc('crown.stole', { winner });
       return {
         title,
         body: tc('crown.stole.body', {
+          winner,
           holder,
           length: reignText(moment.endedReignMs ?? 0),
-          margin: formatPoints(moment.margin ?? 0),
+          margin,
         }),
         announce: tc('crown.announce.stole', { winner, holder }),
       };
@@ -44,7 +47,12 @@ function wordsFor(moment: Moment): Words {
       const title = tc('crown.kept', { winner });
       return {
         title,
-        body: tc('crown.kept.body', { defences: defencesText(moment.defences) }),
+        body: [
+          margin ? tc('crown.margin', { margin }) : '',
+          tc('crown.kept.body', { defences: defencesText(moment.defences) }),
+        ]
+          .filter(Boolean)
+          .join(' '),
         announce: title,
       };
     }
@@ -58,12 +66,10 @@ function wordsFor(moment: Moment): Words {
         announce: title,
       };
     }
-    case 'absent':
-      return {
-        title: tc('crown.absent'),
-        body: tc('crown.absent.body'),
-        announce: tc('crown.absent'),
-      };
+    case 'absent': {
+      const title = holder ? tc('crown.stays', { holder }) : tc('crown.absent');
+      return { title, body: tc('crown.absent.body'), announce: title };
+    }
     case 'void':
       return {
         title: tc('crown.void'),
@@ -73,21 +79,41 @@ function wordsFor(moment: Moment): Words {
   }
 }
 
+/** The name on the brass before the match and after it. */
+function plaqueNames(moment: Moment): { before: string | null; after: string | null } {
+  const winner = moment.winner?.nickname ?? null;
+  const previous = moment.previous?.nickname ?? null;
+  switch (moment.kind) {
+    case 'stolen':
+    case 'claimed':
+      return { before: previous, after: winner };
+    case 'defended':
+      return { before: winner, after: winner };
+    case 'absent':
+    case 'void':
+      return { before: previous, after: previous };
+  }
+}
+
 /**
- * C9 · The crown moment (design guide §20): after the podium, before the awards, on every phone in
- * the room. A hold on "The crown goes to…", then the crown flies from the old holder to the new
- * (it appears with a fade under reduced motion), then the words. Nothing is shown as lost.
+ * The crown changes hands (ADR-0043, crown-moment.png; design guide §20, C9): on every phone of a
+ * crown match. The crown on its stand; after a hold on "The crown goes to…", the old name leaves
+ * the plaque and the new one arrives, then one headline and the margin. A match that didn't
+ * count has no crown scene, only the reason.
  */
 export function CrownMoment({
   gameId,
   startedAt,
   now,
+  crewName,
   load = crownMomentAction,
 }: {
   gameId: string;
   /** When this beat began (database time): a phone arriving late joins part-way. */
   startedAt: number;
   now: number;
+  /** The crew's name above the crown, for those in the room. */
+  crewName?: string | undefined;
   /** How to ask for the moment: a player's phone, or a big screen with no seat (ADR-0035). */
   load?: (input: { gameId: string }) => Promise<CommandResult<Moment | null>>;
 }) {
@@ -126,54 +152,72 @@ export function CrownMoment({
     };
   }, [moved, elapsedMs]);
 
-  if (moment === 'loading' || moment === null) {
+  const crew = crewName ? <p className={styles.crew}>{crewName}</p> : null;
+
+  if (moment === 'loading' || moment === null || moment.kind === 'void') {
+    const words = moment !== 'loading' && moment !== null ? wordsFor(moment) : null;
     return (
-      <div className={styles.moment}>
-        <p className={styles.overline}>{tc('crown.goesTo')}</p>
-        <CrownIcon className="w-16" />
-        <p className={styles.fine} role="status">
-          {moment === 'loading' ? tc('crown.loading') : tc('crown.void.other')}
-        </p>
+      <div className={cn(styles.moment, styles.plain)}>
+        {crew}
+        <div className={styles.told}>
+          <h1 className={styles.title}>{words ? words.title : tc('crown.goesTo')}</h1>
+          <p className={styles.body} role="status">
+            {words
+              ? words.body
+              : moment === 'loading'
+                ? tc('crown.loading')
+                : tc('crown.void.other')}
+          </p>
+        </div>
       </div>
     );
   }
 
   const words = wordsFor(moment);
+  const { before, after } = plaqueNames(moment);
   const timing = {
-    ['--hold' as string]: `${String(HOLD_MS - elapsedMs)}ms`,
-    ['--words' as string]: `${String(HOLD_MS + FLIGHT_MS - elapsedMs)}ms`,
-    ['--distance' as string]: '96px',
+    '--hold': `${String(HOLD_MS - elapsedMs)}ms`,
+    '--words': `${String(HOLD_MS + CHANGE_MS - elapsedMs)}ms`,
   } as CSSProperties;
-  const steal = moment.kind === 'stolen' && moment.previous !== null;
+  const name = (value: string | null) => (
+    <PlaqueName name={value} caption={tr('plaque.belongsTo')} blank={tr('plaque.blank')} />
+  );
 
   return (
     <div className={styles.moment} style={timing}>
-      <p className={styles.overline}>{tc('crown.goesTo')}</p>
-      {moment.winner ? (
-        <div className={styles.pair}>
-          {steal && moment.previous ? (
+      {crew}
+      <div className={styles.scene}>
+        {/* The page's one picture; the name is never in it (ADR-0043). */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- a plain picture keeps the room's bundle small */}
+        <img
+          src="/brand/crown-room/scene-phone.webp"
+          alt=""
+          width={780}
+          height={1160}
+          className={styles.sceneImage}
+          decoding="async"
+        />
+        <div className={styles.plaque}>
+          {before === after ? (
+            <div>{name(after)}</div>
+          ) : (
             <>
-              <span className={`${styles.seat} ${styles.from}`}>
-                <AvatarPortrait id={moment.previous.avatar} size={64} decorative />
-                {moment.previous.nickname}
-              </span>
-              <ArrowRight className={styles.arrow} aria-hidden="true" />
+              <div className={styles.leaves} aria-hidden="true">
+                {name(before)}
+              </div>
+              <div className={styles.arrives}>{name(after)}</div>
             </>
-          ) : null}
-          <span className={styles.seat}>
-            {moved ? (
-              <CrownIcon className={`${styles.crown} ${steal ? styles.flies : styles.lands}`} />
-            ) : null}
-            <AvatarPortrait id={moment.winner.avatar} size={96} decorative />
-            {moment.winner.nickname}
-          </span>
+          )}
         </div>
-      ) : (
-        <CrownIcon className="w-16" />
-      )}
+      </div>
       <div className={styles.words}>
-        <h2>{words.title}</h2>
-        <p>{words.body}</p>
+        <p className={styles.goesTo} aria-hidden="true">
+          {tc('crown.goesTo')}
+        </p>
+        <div className={styles.told}>
+          <h1 className={styles.title}>{words.title}</h1>
+          <p className={styles.body}>{words.body}</p>
+        </div>
       </div>
       <p className="sr-only" role="status">
         {words.announce}

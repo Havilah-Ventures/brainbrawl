@@ -332,6 +332,7 @@ Time's up and wrong are mocked in [`mockups/flow-round.html`](mockups/flow-round
 - **Haptics:** a short vibration on lock where supported (Android). Never required.
 
 ### Copy keys
+Since the crown room (ADR-0043, step 5) the question and reveal use the shared words in `copy/room.ts` (`play.*`, `row.*`, `reveal.*`, `count.*`; §13, 7–9). Kept from the list below: `question.progress`, `question.lockedAt`, `question.waitingFor…`, `question.checking`, `question.tooLate`, `question.locking`. The rest is the record of Phase 1:
 `question.counter` "Q {n}/{total}" · `question.meta` "Question {n} · {difficulty}" · `question.progress` "{answered} of {total} answered" · `question.locked` "Locked" · `question.lockedAt` "Locked in at {seconds} s" · `question.waitingFor` "Waiting for {count} more player…/players…" · `question.timeUp` "Time's up!" · `question.tooLate` "Too late" · `reveal.correct` "Correct!" · `reveal.wrong` "Not this time" · `reveal.missed` "Missed it" · `reveal.breakdown.base` "Correct" · `reveal.breakdown.speed` "Speed" · `reveal.breakdown.streak` "Streak ×{n}" · `reveal.gotIt` "{count} of {total} got it right" · `reveal.next` "Leaderboard in {seconds}…"
 
 ## 11. Preset avatars: the avatars
@@ -423,6 +424,7 @@ Home ─┬─ Create ─► Player setup (host) ─► Host setup ─► Lobby 
                                          after the last question
                                                     ▼
                      Podium ─► Awards ─► Final results ─► Rematch (back to Round intro)
+                     (a crown match: the crown moment first, then the podium)
 ```
 
 **Pacing** (display time per beat, set by the server, so every phone moves together): round intro ≈ 3 s · question = the time limit · reveal ≈ 5 s · leaderboard ≈ 5 s · podium ≈ 6 s · awards ≈ 1.5 s each. A 10-question, 20 s game runs ≈ 6 minutes. The exact values belong in the ruleset and are settled in the technical plan.
@@ -509,27 +511,30 @@ Mockup: [`flow-host.html`](mockups/flow-host.html)
 - **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}!" · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / 12" · `lobby.start` "Start game" · `lobby.edit` "Edit" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
 
 ### 6. Round intro
-Mockup: [`flow-round.html`](mockups/flow-round.html)
+Reference: the crown room (ADR-0043, step 5). The neon mockup `flow-round.html` is retired for this screen.
 
 - **Purpose:** a beat of anticipation, and a fair start: everyone's question opens at the same server time.
-- **Layout:** progress pips → "Question" → huge number → "of 10" → category in a glowing hexagon → "Get ready… 3".
+- **Layout:** this phone's jewels → "Question" (gold overline) → the number, large in Bodoni → "of 10" → "Get ready… 3". Nothing else.
 - **Behaviour:** about 3 s, then the question. `revealed_at` is set after the intro, so it never uses answer time. The last round reads "Final question" with a gold number.
 - **Copy:** `intro.kicker` "Question" · `intro.final` "Final question" · `intro.of` "of {total}" · `intro.ready` "Get ready… {n}"
 
-### 8–9. Time's up and reveal variants
-Mockup: [`flow-round.html`](mockups/flow-round.html) (and section 10)
+### 7–9. A room's question and reveal (the crown room)
+Reference: `question.png`, `question-desktop.png`, `answer-right.png`, `answer-wrong.png` (ADR-0043, step 5). They follow the Daily's (§16, D2 and D3), with the room's differences:
 
-- **Time's up:** tiles lock and dim, the timer greys out, and "Time's up!" shows (plus "Checking answers…" after 600 ms).
-- **Wrong:** "Not this time", +0, "Your {n}-answer streak ended. Shake it off!" (only when a streak of 2+ ended), the explanation, your tile red with ✕ "Your answer", and the correct tile green with ✓.
-- **Missed:** same as wrong, titled "Missed it".
+- **Question:** the play bar is "Question 3", the score and the sound switch (solo adds *Leave*, which asks first); the category is the gold overline. Under the answers: "2 of 3 answered", then "Locked in at 2.1 s · Waiting for 1 more player…" once locked. With a big screen on *Buttons only*, the question reads "Look at the screen" over four lettered rows.
+- **Time's up:** the rows dim and "Time's up." shows (plus "Checking answers…" after 600 ms).
+- **Reveal:** "That's right." with "1,454 points in 2.1 seconds" (the time this phone locked; "1,454 points" after a reload), the breakdown line, the explanation, then "2 of 3 got it right." Each row says how many chose it ("2 chose this"); solo shows the world's share instead, with the world's headline. A missed answer is titled "Time's up.", a wrong one "Not this time." with "It was {answer}".
+- **Moving on:** the room moves by the clock: "Standings in 3 s", or "The podium in 3 s" after the last question. The host's *Next* is the gold button; solo's is *Next question*, with "Question 4 in 6 s".
+- **Jewels:** this phone notes each round's jewel as its result arrives (right, right and fast by the Daily's 5-second rule, or crossed out), kept for the tab in `qc.jewels`, since the room's snapshot holds only the latest round. A round it never saw closed stays empty rather than guess.
 
 ### 10. Leaderboard
-Mockup: [`flow-round.html`](mockups/flow-round.html)
+Reference: the crown room (ADR-0043, step 5): hairline rows, names left, scores right.
 
 - **Purpose:** the social payoff of each round: who's up, who's down.
-- **Layout:** progress pips → "Standings · after Q{n} of {total}" → one *moment* banner → rows (rank, movement, avatar, name and streak, score) → "Question {n} in {s}…".
+- **Layout:** "After question 2 of 5" (gold overline) → "Standings" → one *moment* line in gold → hairline rows (rank, movement as an arrow and a number, the name with "You" and its streak, the score); the leader gets a small jewel, not a crown, labelled "In the lead"; names only, no avatars → the host's gold *Next question* → "Question 3 in 5 s". From 1024 px, the words on the left and the rows on the right.
+- **Never after the last question:** the podium follows the last reveal, so no standings spoil it (ADR-0034).
 - **Behaviour:** rows slide to their new order over 700 ms (instant under reduced motion). With more than 8 players: top 5, a gap marker, then your row with one neighbour above and below. The engine picks one moment per round, in priority: everyone correct → biggest climb (≥ 2 places) → longest active streak (≥ 3) → none.
-- **Copy:** `board.title` "Standings" · `board.after` "after Q{n} of {total}" · `board.next` "Question {n} in {s}…" · `board.last` "Final results in {s}…" · `moment.climb` "{name} climbs {n} places!" · `moment.streak` "{name} is on a {n}-answer streak!" · `moment.allCorrect` "Everyone got it!"
+- **Copy:** `board.title` "Standings", and in `copy/room.ts`: `board.afterOf`, `board.leader`, `board.youMark`, `count.*`, `moment.climbs` "{name} climbs {n} places.", `moment.onStreak` "{name} is on a streak of {n}.", `moment.everyone` "Everyone got it right."
 
 ### 11. Podium
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
@@ -1005,7 +1010,7 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
 
 ### C9 · The crown moment
 
-- **Where:** after the podium, before awards, on every phone in the room. The podium names the game's winner; this answers the crew's question: did the crown move?
+- **Where:** right after the last reveal, before the podium, on every phone in the room (moved first in the crown room, ADR-0043, so no podium spoils it). It answers the crew's question, did the crown move?, then the podium names the game's winner. The last reveal says "The crown in 3 s".
 - **The beat:** a hold of about 1.5 s on "The crown goes to…" (overline, gold), then the crown flies from the old holder's avatar to the new one (about 900 ms, ease-out, a gold trail) with its own sound in the room's sound style. Reduced motion: no flight; the crown appears on the new holder with a fade.
 - **Headlines** (`displayM`, announced with `role="status"`):
   - steal: "{winner} stole the crown!" / "{holder} ruled for {days} days. Won by {margin} points.";
@@ -1014,6 +1019,7 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
   - up for grabs, taken: "{winner} takes the crown!";
   - void: "This one doesn't count for the crown." / "It needs 2 crew members from the first question." Nothing is shown as lost.
 - **Then:** a *Show names* tick (off by default) → *Share the steal* (gold) → "{holder} wants it back: rematch" (purple) after a steal, or *Rematch* otherwise. *Continue* goes to awards.
+- **The crown room (ADR-0043, step 5, `crown-moment.png`):** the crew's name, then the crown on its stand (`scene-phone.webp`, edge to edge up to 30rem) with the holder's name on the plaque. After the hold, the old name fades out (400 ms) and the new one in (600 ms); then the headline in Bodoni and one line: "Maya takes the crown." / "Maya won by 40 points. Dad held it for 12 days."; "Maya claims the crown." / "Now it has to be defended."; "Dad keeps the crown." / "Won by 40 points. 3 defenses now."; "The crown stays with Dad." when the holder sat out. A void match has no crown scene, only "This one doesn't count for the crown." and why. No exclamation marks, no pronouns; US spelling ("defenses").
 - **As built:** the moment runs on the room's clock like the podium (about 8 s on every phone, then the awards), so the share sits on the results, under Rematch: *Show names* and *Share the steal* (or *Share the crown* for a claim). After a steal the rematch reads "{holder} wants it back: rematch" on every phone (the host's adds "({n} ready)"), and "Take it back: rematch" on the phone that lost the crown.
 
 ### C10 · A shared steal, and crown history

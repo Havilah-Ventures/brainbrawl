@@ -80,9 +80,10 @@ describe('beatAt: the last round has no leaderboard (ADR-0034)', () => {
 describe('beatAt: a crown match (ADR-0033, design guide §20 C9)', () => {
   const last = { ...open, roundNo: 10, closedAt: 23_000 };
   const crown = { questionCount: 10, awardCount: 3, crownMoment: true };
+  // The crown first, so no podium names the winner before it (ADR-0043).
   it.each([
-    [28_000, 'podium', 34_000],
-    [34_000, 'crown', 34_000 + CROWN_MOMENT_MS],
+    [28_000, 'crown', 28_000 + CROWN_MOMENT_MS],
+    [28_000 + CROWN_MOMENT_MS, 'podium', 34_000 + CROWN_MOMENT_MS],
     [34_000 + CROWN_MOMENT_MS, 'awards', 38_500 + CROWN_MOMENT_MS],
     [38_500 + CROWN_MOMENT_MS, 'results', null],
   ] as const)('at %i: %s until %s', (now, name, endsAt) => {
@@ -91,7 +92,7 @@ describe('beatAt: a crown match (ADR-0033, design guide §20 C9)', () => {
 
   it('shows the crown moment even with no awards, and never in a game that does not count', () => {
     const noAwards = { questionCount: 10, awardCount: 0, crownMoment: true };
-    expect(beat(last, 34_000, noAwards).beat).toBe('crown');
+    expect(beat(last, 28_000, noAwards).beat).toBe('crown');
     expect(beat(last, 34_000 + CROWN_MOMENT_MS, noAwards).beat).toBe('results');
     expect(beat(last, 34_000, { ...crown, crownMoment: false }).beat).toBe('awards');
   });

@@ -43,7 +43,7 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
 
   for (let no = 1; no <= QUESTIONS; no++) {
     for (const page of [host, guest]) {
-      await expect(page.getByText(`Q ${String(no)}/${String(QUESTIONS)}`)).toBeVisible({
+      await expect(page.getByText(`Question ${String(no)}`, { exact: true })).toBeVisible({
         timeout: 15_000,
       });
     }

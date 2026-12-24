@@ -10,9 +10,8 @@ import {
   standingText,
   toggleFact,
   versusLine,
-  worldAnnouncement,
-  worldHeadline,
 } from './view';
+import { worldAnnouncement, worldHeadline } from '@/room/world-words';
 
 describe('formatDuration', () => {
   it('shows hours and minutes, then minutes only under an hour', () => {

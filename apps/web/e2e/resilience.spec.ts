@@ -17,7 +17,7 @@ test.afterAll(async () => {
 
 async function seeQuestion(pages: Page[], no: number) {
   for (const page of pages) {
-    await expect(page.getByText(`Q ${String(no)}/${String(QUESTIONS)}`)).toBeVisible({
+    await expect(page.getByText(`Question ${String(no)}`, { exact: true })).toBeVisible({
       timeout: 15_000,
     });
   }
@@ -57,7 +57,7 @@ test('players drop out, come back and join late, and the game still finishes', a
   await sam.unrouteAll();
   await answer(sam, first).click();
   await expect(revealedAnswer(sam, first)).toBeVisible();
-  await expect(sam.getByText('Correct!')).toBeVisible();
+  await expect(sam.getByRole('heading', { name: "That's right." })).toBeVisible();
 
   // Round 2: Sam's page closes mid-question.
   await seeQuestion([host, sam], 2);

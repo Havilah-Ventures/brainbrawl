@@ -9,8 +9,10 @@ import { PlayBar } from '@/components/room/play-bar';
 import play from '@/components/room/play.module.css';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
+import { td } from '@/copy/daily';
 import { tr } from '@/copy/room';
-import { dailyJewels, worldAnnouncement, worldHeadline } from '@/daily/view';
+import { dailyJewels } from '@/daily/view';
+import { worldAnnouncement, worldHeadline } from '@/room/world-words';
 import { SLOTS, answerLabel } from '@/features/game/parts';
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
@@ -60,9 +62,9 @@ export function DailyReveal(props: RevealProps) {
   ].join(' · ');
   const nextLabel =
     reveal.position === 7
-      ? tr('reveal.result')
+      ? td('reveal.result')
       : reveal.position === 6
-        ? tr('reveal.last')
+        ? td('reveal.last')
         : tr('reveal.nextQuestion');
   const [deeper, setDeeper] = useState(false);
   const deeperId = useId();
@@ -98,7 +100,7 @@ export function DailyReveal(props: RevealProps) {
       <PlayBar
         title={tr('play.question', { n: reveal.position })}
         points={formatPoints(points)}
-        leaveLabel={t('daily.q.leave')}
+        leaveLabel={td('daily.q.leave')}
         onLeave={onLeave}
       />
       <JewelRow states={dailyJewels(squares)} className={play.jewels} />
@@ -126,7 +128,7 @@ export function DailyReveal(props: RevealProps) {
                 setDeeper(!deeper);
               }}
             >
-              {tr('reveal.deeper')}
+              {td('reveal.deeper')}
               <ChevronDown aria-hidden="true" />
             </button>
             <p id={deeperId} className={play.body} hidden={!deeper}>
@@ -136,7 +138,7 @@ export function DailyReveal(props: RevealProps) {
         ) : null}
       </section>
       <p className="sr-only" aria-live="polite">
-        {t('daily.reveal.announce', {
+        {td('daily.reveal.announce', {
           title,
           points: formatPoints(reveal.points),
           world: worldAnnouncement(world),
@@ -176,7 +178,7 @@ export function DailyReveal(props: RevealProps) {
         <Button size="lg" block disabled={busy} aria-busy={busy} onClick={onNext}>
           {nextLabel}
         </Button>
-        <p className={play.hint}>{tr('reveal.waits')}</p>
+        <p className={play.hint}>{td('reveal.waits')}</p>
       </div>
     </div>
   );

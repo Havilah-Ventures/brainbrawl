@@ -52,7 +52,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
   for (let no = 1; no <= QUESTIONS; no++) {
     // Everyone gets the same question number, after the intro.
     for (const page of phones) {
-      await expect(page.getByText(`Q ${String(no)}/${String(QUESTIONS)}`)).toBeVisible({
+      await expect(page.getByText(`Question ${String(no)}`, { exact: true })).toBeVisible({
         timeout: 15_000,
       });
     }
@@ -72,7 +72,9 @@ test('a host and two players play a whole game', async ({ browser }) => {
     for (const page of phones) {
       await expect(revealedAnswer(page, right)).toBeVisible();
     }
-    await expect(kim.getByText(no === 2 ? 'Not this time' : 'Correct!')).toBeVisible();
+    await expect(
+      kim.getByRole('heading', { name: no === 2 ? 'Not this time.' : "That's right." }),
+    ).toBeVisible();
     if (no === 2) await expect(kim.getByText('2 of 3 got it right')).toBeVisible();
 
     if (no === 1) {
@@ -205,7 +207,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
   await host.getByRole('button', { name: 'Start rematch (2 ready)' }).click();
 
   for (const page of phones) {
-    await expect(page.getByText(`Q 1/${String(QUESTIONS)}`)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Question 1', { exact: true })).toBeVisible({ timeout: 15_000 });
   }
   const [fresh] = await sql<{ repeats: number }[]>`
     select count(*)::int as repeats
