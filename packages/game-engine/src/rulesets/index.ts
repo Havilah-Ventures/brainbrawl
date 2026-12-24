@@ -1,13 +1,14 @@
 import type { CrownRuleset, DailyRuleset, Ruleset, RulesetRef } from '@quizcrown/contracts';
 import { classicV1 } from './classic-v1';
 import { classicV2 } from './classic-v2';
+import { classicV3 } from './classic-v3';
 import { crownV1 } from './crown-v1';
 import { dailyV1 } from './daily-v1';
 import { dailyV2 } from './daily-v2';
 
-export { classicV1, classicV2, crownV1, dailyV1, dailyV2 };
+export { classicV1, classicV2, classicV3, crownV1, dailyV1, dailyV2 };
 
-const published: readonly Readonly<Ruleset>[] = [classicV1, classicV2];
+const published: readonly Readonly<Ruleset>[] = [classicV1, classicV2, classicV3];
 
 /** Looks up a published ruleset by id and version. Throws for an unknown one: that is a bug, not a user error. */
 export function getRuleset(ref: RulesetRef): Readonly<Ruleset> {

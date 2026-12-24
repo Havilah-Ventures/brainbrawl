@@ -55,10 +55,61 @@ export const Ruleset = RulesetRef.extend({
     speedDemonMinCorrect: positiveInt,
     comebackMinGain: positiveInt,
     unluckyMinPlayers: positiveInt,
+    /**
+     * From `classic@v3` (ADR-0037): at least this many awards in a game of 2 or more, each to a
+     * different player where possible, up to `maxAwards`. Absent before: every award whose rule
+     * is met is given.
+     */
+    minAwards: positiveInt.optional(),
+    maxAwards: positiveInt.optional(),
+    /** Photo Finish: second place, at most this many points behind first. */
+    photoFinishMaxGap: positiveInt.optional(),
+    /** Bold Guess counts rounds with at least this many players in them. */
+    boldMinPlayers: positiveInt.optional(),
   }),
   moments: z.object({
     climbMinPlaces: positiveInt,
     streakMin: positiveInt,
   }),
+  /**
+   * The round types a game may mix in, and how many per 10 questions (ADR-0037). Absent before
+   * `classic@v3`: four answers only. Four-answer questions fill the rest.
+   */
+  rounds: z
+    .object({
+      perTen: z.object({
+        trueFalse: nonNegativeInt,
+        closest: nonNegativeInt,
+        picture: nonNegativeInt,
+        sound: nonNegativeInt,
+      }),
+      /** Added to a picture question's time limit, so a slow network never costs the answer. */
+      pictureExtraMs: nonNegativeInt,
+    })
+    .optional(),
+  /**
+   * `closest@v1` (ADR-0037), for closest-number rounds. The closest players earn `basePoints`;
+   * the others earn less the further they are, reaching 0 at `zeroAtPercent` off the answer;
+   * an exact answer adds `exactBonus`. No speed bonus: typing a number takes longer than a tap.
+   */
+  closest: z
+    .object({
+      basePoints: positiveInt,
+      exactBonus: nonNegativeInt,
+      zeroAtPercent: positiveInt,
+    })
+    .optional(),
+  /**
+   * Surprises (ADR-0037): `doubles` questions in a game of up to `maxQuestions` play for
+   * `multiplier` times the points, and the last question is the Crown Round, also multiplied.
+   */
+  surprises: z
+    .object({
+      multiplier: positiveInt,
+      doubles: z.array(z.object({ maxQuestions: positiveInt, count: nonNegativeInt })).nonempty(),
+    })
+    .optional(),
+  /** Team play (ADR-0037): how many teams a host may choose. */
+  teams: z.object({ min: positiveInt, max: positiveInt }).optional(),
 });
 export type Ruleset = z.infer<typeof Ruleset>;

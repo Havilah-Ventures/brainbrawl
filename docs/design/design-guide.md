@@ -1157,6 +1157,7 @@ Host setup (R5): round types, Surprises, Teams
 - **Reveal:** a number line from the lowest to the highest guess, with the right answer as a gold marker; your guess is a marker with your avatar and its distance: "95 m off". The points: "Closest! +1,000", or the points for your distance, or "Spot on!" with the exact bonus as its own breakdown row. Where a second unit matters, the answer shows both: "5,895 m (19,341 ft)". Then the explanation, and "The world's middle guess: 5,000 m" when 50 answers are in.
 - **The TV** shows the question and "Type your answer on your phone" with the answered count; at the reveal, the number line with every player's guess as an avatar dot, closest first in a list beside it.
 - **Scoring** is `closest@v1` (ADR-0037). The phone never compares numbers: it shows what the server sends.
+- **As built (engine, `classic@v3`):** the closest guesses earn 1,000 and keep the streak; the others earn less the further they are, reaching 0 at 50% off the answer (measured against 1 when the answer is 0), with outcome `near`; exactly right adds 500. No speed bonus: typing takes longer than a tap. Late guesses never set the closest.
 
 ### R3 · Picture
 
@@ -1178,7 +1179,7 @@ Host setup (R5): round types, Surprises, Teams
 
 A new section in Host setup (§13, 4), under the questions and time:
 - **Round types:** a row of toggle chips: *Four answers* (always on, can't be turned off), *True or false*, *Closest number*, *Picture*, *Sound*. A quick game starts with the first four on.
-- **The mix:** per 10 questions, at most 2 true or false, 1 closest number, 1 picture and 1 sound; four answers fill the rest, and fewer appear if the bank can't fill them for the chosen categories (never a question outside them).
+- **The mix:** per 10 questions, at most 2 true or false, 1 closest number, 1 picture and 1 sound (scaled down and rounded down, so a 5-question game mixes in at most 1 true or false); four answers fill the rest, and fewer appear if the bank can't fill them for the chosen categories (never a question outside them).
 - **Surprises:** a switch, on by default: "Double points and the Crown Round". In a crown match ([ADR-0033](../adr/0033-crews-and-the-traveling-crown.md)) it's off and can't be turned on: "Crown matches play on standard points".
 - **Teams:** a switch, off by default. When on: *2*, *3* or *4* teams (segmented), and *Players pick* or *Balance for me*.
 - The lobby's settings summary (§13, 5) adds a tag for each: "True or false", "Surprises", "3 teams".
@@ -1232,6 +1233,7 @@ A new section in Host setup (§13, 4), under the questions and time:
 | **Bold Guess** | "{n} right that most of the room missed" | the most correct answers on questions most of the room got wrong |
 
 - **Comeback King** becomes **Comeback**: the old name is gendered, and our copy never is.
+- **As built (engine, `classic@v3`):** in priority order Brainiac, Speed Demon, Comeback, Photo Finish, Lightning, Bold Guess, Late Bloomer, Unlucky Genius, Steady Hand. A first pass gives each award to a player without one; only if that leaves fewer than 3 does a second pass repeat a winner. Photo Finish needs second place within 1,000 points of first; Bold Guess counts rounds of 3 or more players where fewer than half got it right; Lightning times taps only, not typed numbers; Steady Hand counts the questions a late joiner played.
 - **Near misses** on results, under your place: "You were {n} points from {place}. Rematch?" when the gap to the next place up is 500 points or less (half a right answer). With teams: "The Owls were {n} points from the Foxes." Never shown to first place, and never mocking.
 
 ### Accessibility and speed

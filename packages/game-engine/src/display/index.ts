@@ -3,6 +3,7 @@
 
 import type { Pacing } from '@quizcrown/contracts';
 export { type WorldSplit, worldSplit } from './world';
+export { leadChanged, leaderOf, nearMiss, type NearMiss, type StandingRow } from './standings';
 
 export type Beat =
   | 'waiting'

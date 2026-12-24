@@ -14,8 +14,19 @@ export interface PlayerState {
   rank: number;
   /** Rank before the last closed round; null until a round has closed for this player. */
   prevRank: number | null;
-  /** Rank after round ⌊n/2⌋, for Comeback King; null until then, or for a later joiner. */
+  /** Rank after round ⌊n/2⌋, for Comeback; null until then, or for a later joiner. */
   halftimeRank: number | null;
+  // The award measures of `classic@v3` (ADR-0037). Absent in games stored before it, and read as
+  // their starting values, so older games score exactly as they did.
+  /** Rounds answered in time. Steady Hand: every round the player was in. */
+  answeredCount?: number;
+  /** Score after round ⌊n/2⌋, for Late Bloomer; null until then, or for a later joiner. */
+  halftimeScore?: number | null;
+  /** The fastest correct answer's `t` and its round, for Lightning; null until there is one. */
+  fastestTMs?: number | null;
+  fastestRoundNo?: number | null;
+  /** Correct answers on questions most of the room got wrong, for Bold Guess. */
+  boldCount?: number;
 }
 
 /** A player at the start of a game. */
@@ -31,6 +42,11 @@ export function newPlayerState(playerId: string, firstRoundNo = 1, rank = 1): Pl
     rank,
     prevRank: null,
     halftimeRank: null,
+    answeredCount: 0,
+    halftimeScore: null,
+    fastestTMs: null,
+    fastestRoundNo: null,
+    boldCount: 0,
   };
 }
 

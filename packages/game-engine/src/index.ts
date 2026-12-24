@@ -3,6 +3,7 @@
 export {
   classicV1,
   classicV2,
+  classicV3,
   crownV1,
   dailyV1,
   dailyV2,
@@ -12,7 +13,15 @@ export {
 } from './rulesets';
 export { calibratedDifficulty, calibrationV1 } from './calibration';
 export * from './daily';
-export { scoreAnswer, type AnswerOutcome, type ScoreInput, type ScoredAnswer } from './scoring';
+export {
+  scoreAnswer,
+  scoreClosest,
+  type AnswerOutcome,
+  type ClosestInput,
+  type ScoreInput,
+  type ScoredAnswer,
+  type ScoredGuess,
+} from './scoring';
 export { rankPlayers, type RankInput, type Standing } from './ranking';
 export { newPlayerState, latePlayerState, type PlayerState } from './player-state';
 export {
@@ -33,7 +42,18 @@ export {
 export { pickMoment } from './moments';
 export { computeAwards } from './awards';
 export { firstEligibleRound } from './late-join';
-export { assertSettings, pacingFor } from './settings';
+export { assertSettings, pacingFor, timeLimitFor } from './settings';
+export { multiplierFor, planSurprises, type SurprisePlan } from './surprises';
+export {
+  assertTeams,
+  balanceTeams,
+  drawTeamNames,
+  emptyTeams,
+  rankTeams,
+  scoreTeams,
+  teamForLateJoiner,
+  type TeamState,
+} from './teams';
 export {
   canStartCrownMatch,
   crownAfterLeaving,
