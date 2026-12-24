@@ -377,14 +377,14 @@ isOneToOne: false
                   ]
                 },"game_players": {
                   Row: {
-                    "answered_count": number,"best_streak": number,"bold_count": number,"correct_count": number,"correct_t_ms": number,"fastest_round_no": number | null,"fastest_t_ms": number | null,"first_round_no": number,"game_id": string,"halftime_rank": number | null,"halftime_score": number | null,"player_id": string,"prev_rank": number | null,"rank": number,"score": number,"streak": number
+                    "answered_count": number,"best_streak": number,"bold_count": number,"correct_count": number,"correct_t_ms": number,"fastest_round_no": number | null,"fastest_t_ms": number | null,"first_round_no": number,"game_id": string,"halftime_rank": number | null,"halftime_score": number | null,"player_id": string,"prev_rank": number | null,"rank": number,"score": number,"streak": number,"team_slot": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "answered_count"?: number,"best_streak"?: number,"bold_count"?: number,"correct_count"?: number,"correct_t_ms"?: number,"fastest_round_no"?: number | null,"fastest_t_ms"?: number | null,"first_round_no"?: number,"game_id": string,"halftime_rank"?: number | null,"halftime_score"?: number | null,"player_id": string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
+                    "answered_count"?: number,"best_streak"?: number,"bold_count"?: number,"correct_count"?: number,"correct_t_ms"?: number,"fastest_round_no"?: number | null,"fastest_t_ms"?: number | null,"first_round_no"?: number,"game_id": string,"halftime_rank"?: number | null,"halftime_score"?: number | null,"player_id": string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number,"team_slot"?: number | null
                   }
                   Update: {
-                    "answered_count"?: number,"best_streak"?: number,"bold_count"?: number,"correct_count"?: number,"correct_t_ms"?: number,"fastest_round_no"?: number | null,"fastest_t_ms"?: number | null,"first_round_no"?: number,"game_id"?: string,"halftime_rank"?: number | null,"halftime_score"?: number | null,"player_id"?: string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
+                    "answered_count"?: number,"best_streak"?: number,"bold_count"?: number,"correct_count"?: number,"correct_t_ms"?: number,"fastest_round_no"?: number | null,"fastest_t_ms"?: number | null,"first_round_no"?: number,"game_id"?: string,"halftime_rank"?: number | null,"halftime_score"?: number | null,"player_id"?: string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number,"team_slot"?: number | null
                   }
                   Relationships: [
                     {
@@ -398,6 +398,32 @@ isOneToOne: false
       columns: ["player_id"]
 isOneToOne: false
       referencedRelation: "room_players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "game_players_team"
+      columns: ["game_id","team_slot"]
+isOneToOne: false
+      referencedRelation: "game_teams"
+      referencedColumns: ["game_id","slot"]
+    }
+                  ]
+                },"game_teams": {
+                  Row: {
+                    "game_id": string,"name": string,"prev_rank": number | null,"rank": number,"score": number,"slot": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "game_id": string,"name": string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"slot": number
+                  }
+                  Update: {
+                    "game_id"?: string,"name"?: string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"slot"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_teams_game_id_fkey"
+      columns: ["game_id"]
+isOneToOne: false
+      referencedRelation: "games"
       referencedColumns: ["id"]
     }
                   ]
@@ -707,14 +733,14 @@ isOneToOne: false
                   ]
                 },"room_players": {
                   Row: {
-                    "avatar": NonNullable<Json>,"avatar_preset_id": string | null,"id": string,"joined_at": string,"last_seen_at": string,"left_at": string | null,"nickname": string,"nickname_key": string,"removed_at": string | null,"room_id": string,"status": string,"user_id": string
+                    "avatar": NonNullable<Json>,"avatar_preset_id": string | null,"id": string,"joined_at": string,"last_seen_at": string,"left_at": string | null,"nickname": string,"nickname_key": string,"removed_at": string | null,"room_id": string,"status": string,"team_slot": number | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar": NonNullable<Json>,"avatar_preset_id"?: never,"id"?: string,"joined_at"?: string,"last_seen_at"?: string,"left_at"?: string | null,"nickname": string,"nickname_key": string,"removed_at"?: string | null,"room_id": string,"status"?: string,"user_id": string
+                    "avatar": NonNullable<Json>,"avatar_preset_id"?: never,"id"?: string,"joined_at"?: string,"last_seen_at"?: string,"left_at"?: string | null,"nickname": string,"nickname_key": string,"removed_at"?: string | null,"room_id": string,"status"?: string,"team_slot"?: number | null,"user_id": string
                   }
                   Update: {
-                    "avatar"?: NonNullable<Json>,"avatar_preset_id"?: never,"id"?: string,"joined_at"?: string,"last_seen_at"?: string,"left_at"?: string | null,"nickname"?: string,"nickname_key"?: string,"removed_at"?: string | null,"room_id"?: string,"status"?: string,"user_id"?: string
+                    "avatar"?: NonNullable<Json>,"avatar_preset_id"?: never,"id"?: string,"joined_at"?: string,"last_seen_at"?: string,"left_at"?: string | null,"nickname"?: string,"nickname_key"?: string,"removed_at"?: string | null,"room_id"?: string,"status"?: string,"team_slot"?: number | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -747,14 +773,14 @@ isOneToOne: false
                   ]
                 },"rooms": {
                   Row: {
-                    "buttons_only": boolean,"closed_at": string | null,"code": string,"created_at": string,"created_by": string,"crew_id": string | null,"crown_match": boolean,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"solo": boolean,"state_version": number,"status": string
+                    "buttons_only": boolean,"closed_at": string | null,"code": string,"created_at": string,"created_by": string,"crew_id": string | null,"crown_match": boolean,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"solo": boolean,"state_version": number,"status": string,"team_names": (string)[] | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "buttons_only"?: boolean,"closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
+                    "buttons_only"?: boolean,"closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string,"team_names"?: (string)[] | null
                   }
                   Update: {
-                    "buttons_only"?: boolean,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
+                    "buttons_only"?: boolean,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string,"team_names"?: (string)[] | null
                   }
                   Relationships: [
                     {
@@ -856,7 +882,7 @@ isOneToOne: false
 { Args: { "p_display_name": string,"p_user_id": string }; Returns: undefined
                            },
 "add_late_player":
-{ Args: { "p_first_round_no": number,"p_game_id": string,"p_player_id": string,"p_rank": number }; Returns: undefined
+{ Args: { "p_first_round_no": number,"p_game_id": string,"p_player_id": string,"p_rank": number,"p_team_slot"?: number }; Returns: undefined
                            },
 "advance_round":
 { Args: { "p_room_id": string,"p_user_id": string }; Returns: Json
@@ -1035,6 +1061,9 @@ isOneToOne: false
 "move_take_back":
 { Args: { "p_take_back_hash": string }; Returns: Json
                            },
+"pick_team":
+{ Args: { "p_room_id": string,"p_slot": number,"p_user_id": string }; Returns: number
+                           },
 "remove_player":
 { Args: { "p_player_id": string,"p_room_id": string,"p_user_id": string }; Returns: undefined
                            },
@@ -1065,6 +1094,9 @@ isOneToOne: false
 "screen_unpair":
 { Args: { "p_room_id": string,"p_screen_id": string,"p_user_id": string }; Returns: undefined
                            },
+"set_team_names":
+{ Args: { "p_names": (string)[],"p_redraw": boolean,"p_room_id": string,"p_user_id": string }; Returns: number
+                           },
 "start_game":
 { Args: { "p_plan": Json,"p_room_id": string,"p_user_id": string }; Returns: Json
                            },
@@ -1078,7 +1110,7 @@ isOneToOne: false
 { Args: { "p_room_id": string,"p_user_id": string }; Returns: boolean
                            },
 "update_settings":
-{ Args: { "p_room_id": string,"p_settings": Json,"p_user_id": string }; Returns: number
+{ Args: { "p_room_id": string,"p_settings": Json,"p_team_names"?: (string)[],"p_user_id": string }; Returns: number
                            },
 "vote_rematch":
 { Args: { "p_room_id": string,"p_user_id": string }; Returns: number

@@ -5,6 +5,8 @@ import { advanceRound, closeRound, startGame, submitAnswer } from '@/server/comm
 import {
   checkHost,
   leaveRoom,
+  newTeamNames,
+  pickTeam,
   removePlayer,
   updateSettings,
   voteRematch,
@@ -17,6 +19,15 @@ import { runCommand } from '@/server/request';
 
 export async function updateSettingsAction(input: unknown) {
   return runCommand(updateSettings, input);
+}
+
+/** Teams (ADR-0037, design guide §22 R7): a player picks a team; the host draws new names. */
+export async function pickTeamAction(input: unknown) {
+  return runCommand(pickTeam, input);
+}
+
+export async function newTeamNamesAction(input: unknown) {
+  return runCommand(newTeamNames, input);
 }
 
 export async function removePlayerAction(input: unknown) {

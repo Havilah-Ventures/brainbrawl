@@ -15,6 +15,8 @@ export const COMMAND_ERRORS = [
   'setup.player.taken',
   'state.removed.title',
   'lobby.needPlayers',
+  // Teams (ADR-0037): Start needs a player on every team.
+  'lobby.teamNeedsPlayer',
   'setup.host.notEnough',
   'question.tooLate',
   'state.error.title',

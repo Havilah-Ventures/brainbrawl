@@ -1,10 +1,11 @@
-// The new rounds (ADR-0037, PR B1) through the server's own commands and the real engine, against
-// the local database (pnpm db:start): the ROUNDS switch, a classic@v3 game with true or false, a
-// closest number and surprises, played to the finish. Run by `pnpm db:test`.
+// The new rounds (ADR-0037, PRs B1 and B2) through the server's own commands and the real engine,
+// against the local database (pnpm db:start): the ROUNDS switch, a classic@v3 game with true or
+// false, a closest number and surprises, played to the finish, and team games. Run by
+// `pnpm db:test`.
 
 import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import type { Avatar, GameSettings } from '@quizcrown/contracts';
+import { TeamName, type Avatar, type GameSettings } from '@quizcrown/contracts';
 import { createClient } from '@supabase/supabase-js';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Database } from '../database.types';
@@ -12,6 +13,7 @@ import type { CommandContext } from './context';
 import { createRoom } from './create-room';
 import { startGame, submitAnswer } from './game';
 import { joinRoom } from './join-room';
+import { newTeamNames, pickTeam } from './lobby';
 
 const status = Object.fromEntries(
   execSync('pnpm exec supabase status -o env', {
@@ -103,13 +105,35 @@ const mixed: GameSettings = {
   surprises: true,
 };
 
-async function roomOf(settings: GameSettings) {
+async function roomOf(settings: GameSettings, more: string[] = []) {
   const host = await player();
   const created = await createRoom(host, { settings, nickname: 'Ada', avatar: avatar('bolt') });
   if (!created.ok) throw new Error(created.error);
   const sam = await player();
   await joinRoom(sam, { code: created.value.code, nickname: 'Sam', avatar: avatar('hoot') });
-  return { host, sam, roomId: created.value.roomId };
+  const others: CommandContext[] = [];
+  for (const [i, nickname] of more.entries()) {
+    const other = await player();
+    const joined = await joinRoom(other, {
+      code: created.value.code,
+      nickname,
+      avatar: avatar(PRESETS[i] ?? 'nova'),
+    });
+    if (!joined.ok) throw new Error(joined.error);
+    others.push(other);
+  }
+  return { host, sam, others, roomId: created.value.roomId, code: created.value.code };
+}
+const PRESETS = ['ember', 'mochi', 'pip', 'fizz'];
+
+/** Each game player's team, by user. */
+async function teamsOf(gameId: string) {
+  const { data } = await db
+    .from('game_players')
+    .select('team_slot, room_players!inner(user_id)')
+    .eq('game_id', gameId)
+    .throwOnError();
+  return new Map(data.map((r) => [r.room_players.user_id, r.team_slot]));
 }
 
 /** The current round with its key, read as the server does (never sent to phones). */
@@ -155,8 +179,8 @@ describe('the ROUNDS switch (ADR-0037)', () => {
     expect(on.ok).toBe(true);
   });
 
-  it('keeps teams off until their lobby lands', async () => {
-    vi.stubEnv('ROUNDS', 'on');
+  it('offers teams only when on', async () => {
+    vi.stubEnv('ROUNDS', 'off');
     expect(
       await createRoom(await player(), {
         settings: { ...base, teams: { count: 2, mode: 'balance' } },
@@ -269,5 +293,130 @@ describe('a classic@v3 game (ADR-0037)', () => {
     expect(totals[0]).toMatchObject({ rank: 1, answered_count: 10 });
     expect(totals[0]?.halftime_score).toBeGreaterThan(0);
     expect(totals[0]?.fastest_t_ms).toBeGreaterThan(0);
+  });
+});
+
+describe('team games (ADR-0037, design guide §22 R7, R8)', () => {
+  const teams = (count: number, mode: 'pick' | 'balance'): GameSettings => ({
+    ...base,
+    questionCount: 5,
+    teams: { count, mode },
+  });
+  const names = async (roomId: string) => {
+    const { data } = await db
+      .from('rooms')
+      .select('team_names')
+      .eq('id', roomId)
+      .single()
+      .throwOnError();
+    return data.team_names ?? [];
+  };
+
+  it('names a room opened with Teams on from our own list, and draws again on New names', async () => {
+    vi.stubEnv('ROUNDS', 'on');
+    const { host, sam, roomId } = await roomOf(teams(3, 'pick'));
+    const first = await names(roomId);
+    expect(first).toHaveLength(3);
+    expect(new Set(first).size).toBe(3);
+    expect(first.every((n) => TeamName.safeParse(n).success)).toBe(true);
+
+    expect(await pickTeam(sam, { roomId, slot: 2 })).toEqual({ ok: true, value: null });
+    expect(await newTeamNames(sam, { roomId })).toEqual({ ok: false, error: 'stale' });
+    expect(await newTeamNames(host, { roomId })).toEqual({ ok: true, value: null });
+    expect(await names(roomId)).toHaveLength(3);
+    const { data } = await db
+      .from('room_players')
+      .select('team_slot')
+      .eq('user_id', sam.userId)
+      .single()
+      .throwOnError();
+    expect(data.team_slot).toBe(2);
+  });
+
+  it('has no team to pick in a room without teams', async () => {
+    vi.stubEnv('ROUNDS', 'on');
+    const { sam, roomId } = await roomOf({ ...base, questionCount: 5 });
+    expect(await pickTeam(sam, { roomId, slot: 0 })).toEqual({ ok: false, error: 'stale' });
+  });
+
+  it('needs a player on every team', async () => {
+    vi.stubEnv('ROUNDS', 'on');
+    const { host, sam, roomId } = await roomOf(teams(2, 'pick'));
+    await pickTeam(host, { roomId, slot: 0 });
+    await pickTeam(sam, { roomId, slot: 0 });
+    expect(await startGame(host, { roomId })).toEqual({
+      ok: false,
+      error: 'lobby.teamNeedsPlayer',
+    });
+  });
+
+  it('keeps the picks, fills the smallest teams and scores each team the average', async () => {
+    vi.stubEnv('ROUNDS', 'on');
+    const { host, sam, others, roomId } = await roomOf(teams(2, 'pick'), ['Bo', 'Cy']);
+    const [bo, cy] = others as [CommandContext, CommandContext];
+    await pickTeam(sam, { roomId, slot: 1 });
+    const started = await startGame(host, { roomId });
+    if (!started.ok) throw new Error(started.error);
+    const gameId = started.value.gameId;
+
+    // Sam's pick kept; then in join order to the smallest team, the first on a tie.
+    const teamOf = await teamsOf(gameId);
+    expect([host, sam, bo, cy].map((p) => teamOf.get(p.userId))).toEqual([0, 1, 0, 1]);
+
+    // Ada and Bo always right, Sam and Cy always wrong.
+    for (let no = 1; no <= 5; no++) {
+      const round = await current(gameId);
+      const right = round.option_order.indexOf(Number(round.questions.correct_index));
+      for (const p of [sam, cy])
+        await submitAnswer(p, { roundId: round.id, choice: (right + 1) % 4 });
+      for (const p of [bo, host]) await submitAnswer(p, { roundId: round.id, choice: right });
+    }
+
+    const { data: answers } = await db
+      .from('answers')
+      .select('points, room_players!inner(user_id), rounds!inner(round_no, game_id)')
+      .eq('rounds.game_id', gameId)
+      .throwOnError();
+    const expected = [1, 2, 3, 4, 5].reduce((sum, no) => {
+      const points = answers
+        .filter((a) => a.rounds.round_no === no && teamOf.get(a.room_players.user_id) === 0)
+        .map((a) => a.points ?? 0);
+      return sum + Math.round(points.reduce((a, b) => a + b, 0) / points.length);
+    }, 0);
+    const { data: totals } = await db
+      .from('game_teams')
+      .select('slot, score, rank')
+      .eq('game_id', gameId)
+      .order('slot')
+      .throwOnError();
+    expect(totals).toEqual([
+      { slot: 0, score: expected, rank: 1 },
+      { slot: 1, score: 0, rank: 2 },
+    ]);
+    expect(expected).toBeGreaterThan(5000);
+  });
+
+  it('balances by number when the server makes the teams, and a late joiner joins the smallest', async () => {
+    vi.stubEnv('ROUNDS', 'on');
+    const { host, sam, others, roomId, code } = await roomOf(teams(2, 'balance'), [
+      'Bo',
+      'Cy',
+      'Di',
+    ]);
+    const started = await startGame(host, { roomId });
+    if (!started.ok) throw new Error(started.error);
+    const gameId = started.value.gameId;
+    const sizes = (map: Map<string, number | null>) =>
+      [0, 1].map((slot) => [...map.values()].filter((t) => t === slot).length);
+    expect(sizes(await teamsOf(gameId)).sort()).toEqual([2, 3]);
+
+    // Round 1 is under way: Eve plays from round 2, on the smaller team.
+    const before = await teamsOf(gameId);
+    const smaller = sizes(before).indexOf(Math.min(...sizes(before)));
+    const eve = await player();
+    const joined = await joinRoom(eve, { code, nickname: 'Eve', avatar: avatar('gizmo') });
+    expect(joined.ok).toBe(true);
+    expect((await teamsOf(gameId)).get(eve.userId)).toBe(smaller);
+    expect([host, sam, ...others].every((p) => before.get(p.userId) !== null)).toBe(true);
   });
 });

@@ -225,4 +225,28 @@ describe('get_room_snapshot matches contracts RoomSnapshot', () => {
       expect(snap.game?.result?.players[0]?.distance).toBe(878);
     });
   });
+
+  it('with teams in the lobby and in a game (ADR-0037)', async () => {
+    await scenario(async (tx) => {
+      const { hostId, playerUserId, roomId, playerId } = await setUp(tx);
+      await tx`update public.rooms set team_names = '{owls,foxes}',
+               settings = settings || '{"teams": {"count": 2, "mode": "pick"}}' where id = ${roomId}`;
+      await tx`update public.room_players set team_slot = 1 where id = ${playerId}`;
+      let snap = expectValid(await snapshotAs(tx, playerUserId, 'K7RX4M'));
+      expect(snap.room.teams).toEqual({ names: ['owls', 'foxes'], mode: 'pick' });
+      expect(snap.players.map((p) => p.team)).toEqual([undefined, 1]);
+
+      const [g] = await tx`select pg_temp.start_game(${roomId}) as id`;
+      const gameId = String(g?.['id']);
+      await tx`insert into public.game_teams (game_id, slot, name, score, rank, prev_rank)
+               values (${gameId}, 0, 'owls', 700, 2, 1), (${gameId}, 1, 'foxes', 950, 1, 1)`;
+      await tx`update public.game_players set team_slot = case when player_id = ${playerId} then 1 else 0 end
+               where game_id = ${gameId}`;
+      snap = expectValid(await snapshotAs(tx, hostId, 'K7RX4M'));
+      expect(snap.game?.teams?.map((t) => [t.name, t.score, t.rank, t.players.length])).toEqual([
+        ['foxes', 950, 1, 1],
+        ['owls', 700, 2, 1],
+      ]);
+    });
+  });
 });

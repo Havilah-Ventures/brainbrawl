@@ -45,6 +45,7 @@ erDiagram
 | `room_players` | Person in a room | Join, leave, remove, heartbeat |
 | `games` | Game in a room (the first, then each rematch) | Start and result functions |
 | `game_players` | Player in a game: score, streak, rank | Result functions only (engine output) |
+| `game_teams` | Team in a game: name, score, rank (ADR-0037) | Start and result functions (engine output) |
 | `rounds` | Question in a game | Start and result functions |
 | `answers` | Answer to a round | `submit_answer`; result columns by the result function |
 | `rematch_votes` | "I want a rematch" tap | Vote function |
@@ -194,6 +195,7 @@ create index rooms_idle on rooms (last_activity_at) where status <> 'closed';
 - **Codes are unique only among open rooms,** so a closed room's code can come back later. 30⁶ ≈ 730 million codes keeps collisions rare; `create_room` retries on a clash.
 - `settings` is JSON because it is validated as a whole by one `contracts` schema and copied whole into each game. Its shape is contracts `GameSettings`: `{ categories: string[1..8], difficulty: 'easy'|'mixed'|'hard', questionCount: 5|10|15|20, timeLimitMs: 10000|15000|20000|30000, familyFriendly: boolean }`, with a `check` on the keys as a second line of defence. Times are milliseconds everywhere, as in the engine.
 - **Status:** `lobby` (before the first game) → `playing` → `results` (final screen, rematch vote) → `playing` again on a rematch. `closed` is final.
+- **`team_names text[]`** (ADR-0037, design guide §22 R7): 2–4 names from our own list (`TeamName` in contracts), in slot order, while `settings.teams` is on; null otherwise and always in a solo room. The server draws them with the engine's `drawTeamNames` and `update_settings` or `set_team_names` stores the first, as many as there are teams, when the room has none, the count changed, or the host taps *New names*.
 
 ### `room_players`
 
@@ -224,6 +226,7 @@ alter table rooms add foreign key (host_player_id) references room_players defer
 - **Nicknames:** 2–16 characters of letters (any language), digits, spaces and `.'_-`, checked against the filter on the server (ADR-0009, step 3). No emoji in Phase 1.
 - `last_seen_at` is refreshed by a heartbeat every 15 s while the page is visible. It is the server's view of who is connected; Realtime Presence is the client's view and drives the UI only ([game flow](05-game-flow.md#presence-and-connection)).
 - **Removed players** can't rejoin until the room starts a later game: `join_room` refuses while `removed_at` is newer than the current game's start.
+- **`team_slot smallint`** (0–3, ADR-0037): the team this player picked, a slot in `rooms.team_names`, so new names keep every pick. Set by `pick_team` in pick mode only; cleared when Teams turns off, the server balances, or the room has fewer teams.
 
 ## Games
 
@@ -275,9 +278,30 @@ create table game_players (
   fastest_t_ms     integer,                      -- Lightning
   fastest_round_no smallint,
   bold_count       smallint not null default 0,  -- Bold Guess
+  team_slot        smallint,                     -- a team game (ADR-0037): fk (game_id, team_slot) to game_teams
   primary key (game_id, player_id)
 );
 ```
+
+### `game_teams`
+
+A team game's teams (ADR-0037, design guide §22 R8). Every column except the keys and the name is engine output.
+
+```sql
+create table game_teams (
+  game_id    uuid not null references games on delete cascade,
+  slot       smallint not null check (slot between 0 and 3),   -- its slot in rooms.team_names
+  name       text not null,
+  score      integer not null default 0,   -- the sum of each round's average of its members' points
+  rank       smallint not null default 1,
+  prev_rank  smallint,
+  primary key (game_id, slot)
+);
+```
+
+- **`start_game`** stores the teams and each player's team from the plan, after checking them against the room: a team room only (never solo or a crown room), its names in order, every player on a team, every team with a player, and in pick mode every pick kept.
+- **`apply_round_result`** stores the engine's `scoreTeams` output with the round; a team game's round must come with its teams.
+- **Late joiners** join the smallest team (`teamForLateJoiner`), sent by the server to `add_late_player`.
 
 ### `rounds`
 
