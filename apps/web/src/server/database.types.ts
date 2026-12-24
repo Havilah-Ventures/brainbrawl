@@ -725,16 +725,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"rooms": {
+                },"room_screens": {
                   Row: {
-                    "closed_at": string | null,"code": string,"created_at": string,"created_by": string,"crew_id": string | null,"crown_match": boolean,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"solo": boolean,"state_version": number,"status": string
+                    "how": string,"id": string,"paired_at": string,"removed_at": string | null,"room_id": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
+                    "how": string,"id"?: string,"paired_at"?: string,"removed_at"?: string | null,"room_id": string,"user_id": string
                   }
                   Update: {
-                    "closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
+                    "how"?: string,"id"?: string,"paired_at"?: string,"removed_at"?: string | null,"room_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "room_screens_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"rooms": {
+                  Row: {
+                    "buttons_only": boolean,"closed_at": string | null,"code": string,"created_at": string,"created_by": string,"crew_id": string | null,"crown_match": boolean,"current_game_id": string | null,"host_player_id": string | null,"id": string,"last_activity_at": string,"settings": NonNullable<Json>,"solo": boolean,"state_version": number,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "buttons_only"?: boolean,"closed_at"?: string | null,"code": string,"created_at"?: string,"created_by": string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings": NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
+                  }
+                  Update: {
+                    "buttons_only"?: boolean,"closed_at"?: string | null,"code"?: string,"created_at"?: string,"created_by"?: string,"crew_id"?: string | null,"crown_match"?: boolean,"current_game_id"?: string | null,"host_player_id"?: string | null,"id"?: string,"last_activity_at"?: string,"settings"?: NonNullable<Json>,"solo"?: boolean,"state_version"?: number,"status"?: string
                   }
                   Relationships: [
                     {
@@ -783,6 +803,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"screen_codes": {
+                  Row: {
+                    "code": string,"expires_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"expires_at": string,"user_id": string
+                  }
+                  Update: {
+                    "code"?: string,"expires_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"screen_links": {
+                  Row: {
+                    "expires_at": string,"room_id": string,"token_hash": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "expires_at": string,"room_id": string,"token_hash": string
+                  }
+                  Update: {
+                    "expires_at"?: string,"room_id"?: string,"token_hash"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "screen_links_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "rooms"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -809,6 +863,9 @@ isOneToOne: false
                            },
 "apply_round_result":
 { Args: { "p_answer_count": number,"p_latest_received_at": number,"p_outcome": Json,"p_round_id": string,"p_user_id": string }; Returns: Json
+                           },
+"can_watch_room":
+{ Args: { "p_room_id": string }; Returns: boolean
                            },
 "create_room":
 { Args: { "p_avatar": Json,"p_crew_id"?: string,"p_nickname": string,"p_nickname_key": string,"p_settings": Json,"p_solo"?: boolean,"p_user_id": string }; Returns: Json
@@ -939,6 +996,9 @@ isOneToOne: false
 "get_round_question":
 { Args: { "p_round_id": string }; Returns: Json
                            },
+"get_screen_snapshot":
+{ Args: { "p_code": string }; Returns: Json
+                           },
 "heartbeat":
 { Args: { "p_room_id": string }; Returns: number
                            },
@@ -980,6 +1040,30 @@ isOneToOne: false
                            },
 "report_question":
 { Args: { "p_attempt_id"?: string,"p_position"?: number,"p_reason": string,"p_round_id"?: string,"p_user_id": string }; Returns: undefined
+                           },
+"screen_buttons_only":
+{ Args: { "p_on": boolean,"p_room_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"screen_code":
+{ Args: { "p_user_id": string }; Returns: Json
+                           },
+"screen_leave":
+{ Args: { "p_user_id": string }; Returns: undefined
+                           },
+"screen_link_create":
+{ Args: { "p_room_id": string,"p_token_hash": string,"p_user_id": string }; Returns: undefined
+                           },
+"screen_link_redeem":
+{ Args: { "p_token_hash": string,"p_user_id": string }; Returns: Json
+                           },
+"screen_pair":
+{ Args: { "p_code": string,"p_room_id": string,"p_user_id": string }; Returns: Json
+                           },
+"screen_status":
+{ Args: { "p_user_id": string }; Returns: Json
+                           },
+"screen_unpair":
+{ Args: { "p_room_id": string,"p_screen_id": string,"p_user_id": string }; Returns: undefined
                            },
 "start_game":
 { Args: { "p_plan": Json,"p_room_id": string,"p_user_id": string }; Returns: Json

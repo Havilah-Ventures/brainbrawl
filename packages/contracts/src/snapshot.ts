@@ -119,6 +119,15 @@ export const RoomSnapshot = z.strictObject({
         joined: z.boolean(),
       })
       .optional(),
+    /** A big screen is paired (ADR-0035, design guide §21): there only then. */
+    screen: z
+      .strictObject({
+        /** The paired screens, at most 2, for the host to disconnect. */
+        ids: z.array(id).min(1).max(2),
+        /** The host chose Buttons only: the question shows only on the big screen. */
+        buttonsOnly: z.boolean(),
+      })
+      .optional(),
   }),
   me: z
     .strictObject({

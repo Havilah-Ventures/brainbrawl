@@ -10,8 +10,9 @@ select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
         where n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'execute')
         order by p.proname),
-  array['get_room_snapshot', 'get_round_question', 'heartbeat', 'is_room_member'],
-  'Players can execute exactly the three read functions and is_room_member'
+  array['can_watch_room', 'get_room_snapshot', 'get_round_question', 'get_screen_snapshot',
+        'heartbeat', 'is_room_member'],
+  'Phones and screens can execute exactly the read functions and the channel checks'
 );
 select is_empty(
   $$ select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace

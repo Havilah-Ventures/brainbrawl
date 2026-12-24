@@ -651,7 +651,30 @@ Migration `20261227090000_crews_and_crowns.sql` ([ADR-0033](../adr/0033-crews-an
 ### Retention
 A crew 12 months after its last game, or at once when its owner deletes it or their account. Expired shares and used or expired rejoin links go daily. The 30-day clean-up keeps guests with an active seat in a crew used in the last 12 months.
 
-## Reading the question history
+## TV and big screen
+
+Migration `20261230090000_tv_screens.sql` ([ADR-0035](../adr/0035-tv-mode.md), design guide §21). A screen is a viewer: it holds no seat, never answers and is never counted as a player.
+
+### Tables
+- **`screen_codes`:** the 4-digit code a screen shows, one per screen, for 10 minutes. Expired codes are deleted whenever a screen asks for one.
+- **`screen_links`:** a one-time pairing link the host's phone makes, stored as a hash, for 10 minutes.
+- **`room_screens`:** which anonymous session watches which room, how it was paired (`code` or `link`) and when it was removed. A screen watches one room at a time; a room has at most 2. Rows stay after unpairing, so games played with a screen can be counted against the rooms' games.
+- **`rooms.buttons_only`:** the host's *Buttons only*: the question shows only on the big screen.
+
+### How a screen watches
+1. The screen signs in anonymously, like a phone, and asks for its code (`screen_code`). That session is its viewer token: pairing ties it to one open room, and it ends when the room closes or the host disconnects it.
+2. The host types the code (`screen_pair`, 10 tries in 10 minutes) or makes a one-time link (`screen_link_create`) that the screen opens (`screen_link_redeem`). Either way, the host decides. A phone that plays in the room can't be its screen.
+3. The pairing screen asks `screen_status` until it has a room, then reads `get_screen_snapshot(code)`: the room's snapshot with no `me`, so no answer of its own and never a key before the round closes. The room's snapshot is built by one function, `internal.room_snapshot(room, me)`, for players and screens alike.
+4. The Realtime read policy now asks `can_watch_room`: a member or a paired screen reads the room's channel. Only members send presence, so a screen never shows as connected.
+5. The snapshot carries `room.screen` (the screens' ids and *Buttons only*) only while a screen is paired, since older phones refuse unknown keys.
+6. Analytics: `screen_paired` (how, and how many screens), `screen_unpaired`, `buttons_only_set`.
+
+### Functions (server only)
+`screen_code`, `screen_pair`, `screen_link_create`, `screen_link_redeem`, `screen_status`, `screen_unpair`, `screen_leave`, `screen_buttons_only`. Screens call `get_screen_snapshot` and `can_watch_room` themselves, as phones call `get_room_snapshot` and `is_room_member`.
+
+### Retention
+Screen rows go with their room, or with the anonymous user under the 30-day clean-up.
+
 
 Rematches use questions nobody in the room has seen (design guide §13). The start command builds the candidate list in one query: approved questions matching the settings, each with the last time any current player saw it (through `rounds → game_players → room_players.user_id`, across all rooms that user played in). The engine then prefers unseen questions and falls back to the least recently seen. It never fails for lack of fresh questions; it only repeats sooner.
 
