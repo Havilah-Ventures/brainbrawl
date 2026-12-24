@@ -38,6 +38,7 @@
   --qc-color-jewel-missedFill: #1a1424;
   --qc-color-jewel-missedRing: #a8864a;
   --qc-color-jewel-missedMark: var(--qc-color-ink-400);
+  --qc-color-scene-top: #1a1532;
   --qc-semantic-bg-base: var(--qc-color-navy-950);
   --qc-semantic-bg-surface: var(--qc-color-navy-900);
   --qc-semantic-bg-raised: var(--qc-color-navy-800);

@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
-import { tr } from '@/copy/room';
 import { cn } from '@/lib/cn';
 import styles from './plaque.module.css';
 
@@ -48,19 +47,29 @@ export function PlaqueText({
 
 /**
  * Whose crown it is: "This crown belongs to" above a name, or a blank line when no one holds it.
- * A name of up to 16 characters shrinks to fit one line and is never cut off.
+ * A name of up to 16 characters shrinks to fit one line and is never cut off. The words come in
+ * as props (`tr('plaque.belongsTo')`, `tr('plaque.blank')`), so a static page can pass them.
  */
-export function PlaqueName({ name, caption }: { name: string | null; caption?: string }) {
+export function PlaqueName({
+  name,
+  caption,
+  blank,
+}: {
+  name: string | null;
+  caption: string;
+  /** Read out in place of the blank line. */
+  blank: string;
+}) {
   return (
     <div className={styles.inscription}>
-      <p className={styles.caption}>{caption ?? tr('plaque.belongsTo')}</p>
+      <p className={styles.caption}>{caption}</p>
       {name ? (
         <p className={styles.name} style={{ '--chars': Math.max(name.length, 6) } as CSSProperties}>
           {name}
         </p>
       ) : (
         <p className={styles.blank}>
-          <span className="sr-only">{tr('plaque.blank')}</span>
+          <span className="sr-only">{blank}</span>
         </p>
       )}
     </div>

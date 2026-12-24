@@ -128,11 +128,7 @@ export const crewCopy = {
   'crew.time.defences': '{n} defences',
   'crew.time.defence': '1 defence',
   // C1 · Home, for crew members.
-  'crew.banner.holds': '{holder} holds the crown',
-  'crew.banner.left': '{time} left · {crew}',
-  'crew.banner.you': 'You hold the crown · defend within {time}',
-  'crew.banner.grabs': 'The crown is up for grabs · {crew}',
-  'crew.banner.none': 'No crown yet · {crew}',
+  'crew.plaque.grabs': 'Up for grabs',
   // C3 · Keep this group? (results).
   'crew.keep.title': 'Keep this group?',
   'crew.keep.body':

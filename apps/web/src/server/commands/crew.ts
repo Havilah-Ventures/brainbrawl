@@ -21,7 +21,6 @@ import { viewCrown } from '@quizcrown/game-engine';
 import { z } from 'zod';
 import { tc } from '@/copy/crew';
 import { serverEnv } from '@/env';
-import { clockText } from '@/features/crew/time';
 import { log } from '../log';
 import { hashForDb, moveKeys } from '../move-crypto';
 import { checkCrewName } from '../nickname/filter';
@@ -266,50 +265,35 @@ export async function crewBanner(
 }
 
 /**
- * C1's words, written here so Home carries no crew copy (its budget is 15 KB): who holds the
- * crown, and the clock in words, never a ring alone.
+ * What Home's plaque says (ADR-0043): the most urgent crew's holder, "Up for grabs" once the
+ * defense deadline has passed, or nothing (a blank line) before the first crown. Sent only to a
+ * member of that crew, so a nickname never reaches anyone outside it (ADR-0033). The words are
+ * written here, so Home carries no crew copy (its budget is 15 KB).
  */
 export interface CrewBanner {
   crewId: string;
-  title: string;
-  sub: string | null;
-  /** The holder's avatar, crowned while they hold it; none before the first crown. */
-  avatar: AvatarId | null;
-  crowned: boolean;
+  plaque: string | null;
 }
 
 export function bannerFor(crew: CrewSummary): CrewBanner {
-  const { crown, name, crewId } = crew;
+  const { crown, crewId } = crew;
   switch (crown.kind) {
     case 'held':
-      return {
-        crewId,
-        avatar: crown.holder.avatar,
-        crowned: true,
-        ...(crown.holder.isMe
-          ? { title: tc('crew.banner.you', { time: clockText(crown.msLeft) }), sub: name }
-          : {
-              title: tc('crew.banner.holds', { holder: crown.holder.nickname }),
-              sub: tc('crew.banner.left', { time: clockText(crown.msLeft), crew: name }),
-            }),
-      };
+      return { crewId, plaque: crown.holder.nickname };
     case 'upForGrabs':
-      return {
-        crewId,
-        avatar: crown.holder.avatar,
-        crowned: false,
-        title: tc('crew.banner.grabs', { crew: name }),
-        sub: null,
-      };
+      return { crewId, plaque: tc('crew.plaque.grabs') };
     case 'none':
-      return {
-        crewId,
-        avatar: null,
-        crowned: false,
-        title: tc('crew.banner.none', { crew: name }),
-        sub: null,
-      };
+      return { crewId, plaque: null };
   }
+}
+
+/** The crew "Your crews" opens on Home: the most urgent, as on the plaque; null with none. */
+export async function firstCrew(
+  ctx: CommandContext,
+  _raw: unknown,
+): Promise<CommandResult<string | null>> {
+  const [first] = await listCrews(ctx.db, ctx.userId);
+  return ok(first?.crewId ?? null);
 }
 
 export async function listCrews(db: Db, userId: string): Promise<CrewSummary[]> {

@@ -20,10 +20,8 @@ test('one phone plays a whole solo game, then plays again', async ({ browser }) 
   test.setTimeout(180_000);
   const me = await phone(browser);
 
-  // S1 → S2: Home's solo card, then Choose.
-  await me.goto('/');
-  await expect(me.getByRole('heading', { name: 'Play solo' })).toBeVisible();
-  await me.getByRole('link', { name: 'Choose topics and length' }).click();
+  // S2: Choose, as the Daily screen's solo card opens it (Home's Play solo is the Quick game).
+  await me.goto('/solo?choose=1');
   await expect(me.getByRole('heading', { name: 'Your solo game' })).toBeVisible();
   await me.getByText('5', { exact: true }).click();
   await me.getByText('10 s', { exact: true }).click();
@@ -97,7 +95,7 @@ test('one phone plays a whole solo game, then plays again', async ({ browser }) 
 test('Quick game starts at once, and Leave asks first', async ({ browser }) => {
   const me = await phone(browser);
   await me.goto('/');
-  await me.getByRole('link', { name: 'Quick game' }).click();
+  await me.getByRole('link', { name: 'Play solo' }).click();
   await expect(me.getByText('Solo · Q 1/10')).toBeVisible({ timeout: 15_000 });
 
   await me.getByRole('button', { name: 'Leave the game' }).click();

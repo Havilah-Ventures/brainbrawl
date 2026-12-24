@@ -17,6 +17,7 @@ import {
   canStartCrew,
   createCrew,
   crewBanner,
+  firstCrew,
   crewHistory,
   deleteCrew,
   joinCrew,
@@ -458,12 +459,14 @@ describe('crown matches (ADR-0033, design guide §20 C7 to C9)', () => {
     // Only the game's players see its moment.
     expect(await crownMoment(await player(), { gameId })).toEqual({ ok: false, error: 'stale' });
 
-    // Home's banner (C1): Ben's crew, Ben wearing the crown.
-    expect(await crewBanner(ben, null)).toMatchObject({
+    // Home's plaque (ADR-0043): Ben's crew, Ben's name. Outside the crew, nothing.
+    expect(await crewBanner(ben, null)).toEqual({
       ok: true,
-      value: { sub: 'Sunday Quiz Club', avatar: 'hoot', crowned: true },
+      value: { crewId: crew.crewId, plaque: 'Ben' },
     });
     expect(await crewBanner(await player(), null)).toEqual({ ok: true, value: null });
+    expect(await firstCrew(ben, null)).toEqual({ ok: true, value: crew.crewId });
+    expect(await firstCrew(await player(), null)).toEqual({ ok: true, value: null });
 
     // Share it (C9): without names, then with them. Only the game's players can.
     expect(await shareSteal(await player(), { gameId, showNames: true })).toEqual({

@@ -83,6 +83,27 @@ export const pages = {
   'terms.ask.title': 'Questions',
   'terms.ask.body': 'Email us about anything in these terms.',
   'terms.ask.link': 'info@havilahtec.com',
+  // Home (ADR-0043): rendered on the server, and handed to Home's islands as templates.
+  'home.headline': 'Seven questions. One crown.',
+  'home.note': 'About 2 minutes. New at midnight.',
+  'home.lead': 'The same seven for everyone, every day. It takes about 2 minutes.',
+  'home.played.named': '{score} of seven, {name}.',
+  'home.played.plain': '{score} of seven.',
+  'home.played.note': '{points} points. Next set at midnight.',
+  'home.played.challenge': 'Challenge a friend',
+  'home.streak': '{n} day streak',
+  'home.links.host': 'Host a game',
+  'home.links.join': 'Join with a code',
+  'home.links.crews': 'Your crews',
+  'home.links.solo': 'Play solo',
+  'home.number.zero': 'Zero',
+  'home.number.one': 'One',
+  'home.number.two': 'Two',
+  'home.number.three': 'Three',
+  'home.number.four': 'Four',
+  'home.number.five': 'Five',
+  'home.number.six': 'Six',
+  'home.number.seven': 'Seven',
 } as const;
 
 export type PageKey = keyof typeof pages;

@@ -21,7 +21,8 @@ async function playTheDaily(page: Page) {
 /** Opens Your progress from Home and shows a move code; returns it. */
 async function showMoveCode(page: Page): Promise<string> {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Your progress' }).click();
+  // Home's top link reads as the streak once today's Daily is in (ADR-0043).
+  await page.getByRole('link', { name: /^(Your progress|\d+ day streak)$/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Your progress' })).toBeVisible();
   await page.getByRole('button', { name: 'Move to a new phone' }).click();
   await expect(page.getByRole('dialog', { name: 'Move to a new phone?' })).toBeVisible();

@@ -44,10 +44,10 @@ export function ResumeBanner() {
   return (
     <Link
       href={`/r/${code}`}
-      className="flex min-h-touch items-center justify-between gap-3 rounded-md border border-accent-electric/40 bg-bg-raised px-4 font-bold text-text-primary no-underline"
+      className="flex min-h-touch items-center justify-between gap-3 border-y border-border-subtle font-display text-lg text-text-primary no-underline"
     >
       {t('home.resume', { code })}
-      <ArrowRight className="size-5 text-accent-electric" aria-hidden="true" />
+      <ArrowRight className="size-5" aria-hidden="true" />
     </Link>
   );
 }

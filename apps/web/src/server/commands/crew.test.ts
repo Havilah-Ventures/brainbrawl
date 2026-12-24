@@ -93,7 +93,7 @@ describe('reignsFrom', () => {
   });
 });
 
-describe('bannerFor (design guide §20, C1)', () => {
+describe('bannerFor (ADR-0043, the plaque on Home)', () => {
   const holder = (isMe: boolean) => ({
     memberId: null,
     nickname: 'Maya',
@@ -107,40 +107,20 @@ describe('bannerFor (design guide §20, C1)', () => {
     crown,
   });
 
-  it('names the holder and the clock, in words', () => {
-    expect(
-      bannerFor(
-        crew({
-          kind: 'held',
-          holder: holder(false),
-          reignMs: 0,
-          defences: 0,
-          msLeft: 2 * DAY + 4 * 3_600_000,
-        }),
-      ),
-    ).toEqual({
-      crewId: 'c1',
-      avatar: 'fizz',
-      crowned: true,
-      title: 'Maya holds the crown',
-      sub: '2 days 4 hours left · Sunday Quiz Club',
-    });
+  it("names the holder, the player's own name included", () => {
+    for (const isMe of [false, true]) {
+      expect(
+        bannerFor(
+          crew({ kind: 'held', holder: holder(isMe), reignMs: 0, defences: 0, msLeft: DAY }),
+        ),
+      ).toEqual({ crewId: 'c1', plaque: 'Maya' });
+    }
   });
 
-  it('tells the holder to defend it', () => {
-    expect(
-      bannerFor(crew({ kind: 'held', holder: holder(true), reignMs: 0, defences: 0, msLeft: DAY }))
-        .title,
-    ).toBe('You hold the crown · defend within 1 day');
-  });
-
-  it('says when the crown is up for grabs, or not won yet', () => {
+  it('says when the crown is up for grabs, and leaves the line blank before the first crown', () => {
     expect(
       bannerFor(crew({ kind: 'upForGrabs', holder: holder(false), reignMs: 0, defences: 0 })),
-    ).toMatchObject({ title: 'The crown is up for grabs · Sunday Quiz Club', crowned: false });
-    expect(bannerFor(crew({ kind: 'none' }))).toMatchObject({
-      title: 'No crown yet · Sunday Quiz Club',
-      avatar: null,
-    });
+    ).toEqual({ crewId: 'c1', plaque: 'Up for grabs' });
+    expect(bannerFor(crew({ kind: 'none' }))).toEqual({ crewId: 'c1', plaque: null });
   });
 });

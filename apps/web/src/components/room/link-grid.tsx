@@ -13,13 +13,16 @@ export interface LinkGridItem {
  */
 export function LinkGrid({
   items,
+  layout = 'grid',
   className,
 }: {
   items: readonly LinkGridItem[];
+  /** `auto`: the grid on phones, one row of words from 1024 px (Home on a desk). */
+  layout?: 'grid' | 'auto';
   className?: string;
 }) {
   return (
-    <ul className={cn(styles.grid, className)}>
+    <ul className={cn(styles.grid, layout === 'auto' && styles.auto, className)}>
       {items.map((item) => (
         <li key={item.href}>
           <Link href={item.href} className={styles.link}>
