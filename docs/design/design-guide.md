@@ -386,6 +386,20 @@ Sheet: [`mockups/components.html`](mockups/components.html). Styles live in [`mo
 | **Toast** | Info, success, error, reconnecting | Polite live region; errors use `role="alert"`. Never the only copy of important information |
 | **Dialog** | Remove player | Only for hard-to-undo actions. The safe choice comes first and gets focus; Escape cancels |
 
+### The crown room's shared parts (ADR-0043, step 2)
+
+In `apps/web/src/components/room/`. The table above describes the neon components; screens move to these parts in steps 3–6, and step 7 removes what's left.
+
+| Part | Rules |
+|---|---|
+| **Button** (`ui/button.tsx`) | Primary: the gold fill, Bodoni 600, 21 px on phones and 24 px from 1024 px; **one per screen**. Secondary: a text link in the display font, underlined on hover. Ghost: a 1 px outline. Danger: a cream outline, never red; its words say what happens. 4 px corners; no glows or press-scaling |
+| **Link grid** (`LinkGrid`) | Secondary choices as words in the display font, two to a row, hairlines between. An odd last item takes the row |
+| **Field** (`form.module.css`) | 1 px outline (`border.strong`), 4 px corners, the focus ring 2 px with a 2 px gap. Segments: a cream fill with dark text when chosen. Switches: square, ON/OFF in the track. Switch rows are hairline rows, not cards |
+| **Hairline list** (`HairlineList`, `HairlineRow`, `StatRow`) | Rows divided by 1 px lines: names left in Inter, numbers right in Bodoni with tabular figures. Stats stand side by side with a line between |
+| **Jewels** (`Jewel`, `JewelRow`, `JewelKey`) | One jewel a question: right (purple), right and fast (teal), missed (a cross), current (a gold ring), not reached (a faint ring); the shapes tell them apart without colour. Up to 10 on a row, more split over two. The row is one image with one label: "Question 6 of 7. 4 right, 1 missed so far." A jewel sets in 300 ms; nothing loops. Colours: `color.jewel.*` |
+| **Plaque** (`Plaque`, `PlaqueText`, `PlaqueName`) | Words on the brass are live HTML in plaque ink, placed in percentages of the image box (`SCENE_PLAQUE`) and sized in container units. A name up to 16 characters shrinks to one line and is never cut off; no holder shows a blank line, read out as "No one yet" |
+| **Top bar** (`TopBar`, `TopBarLink`) | "Quiz Crown" in words, no crown icon (the scene or the jewels carry the one crown), and one quiet link at the right |
+
 **Icons:** generic UI icons come from **Lucide** (ISC licence, free, the shadcn/ui default). The brand mark, answer shapes and the category icons stay custom SVG (today the app uses Lucide icons for every category; ADR-0017's are BookOpen, Scale and Cpu).
 
 **Copy keys** introduced here: `lobby.code.label` "Room code" · `lobby.copy` "Copy" · `lobby.share` "Share invite" · `lobby.waiting` "Waiting for players…" · `lobby.ready` "Ready" · `lobby.reconnecting` "Reconnecting…" · `lobby.needPlayers` "Need {n} players" · `join.code.notFound` "No room with that code. Check it with your host." · `join.nickname.label` "Your name" · `join.nickname.hint` "This is what everyone sees. No real names needed." · `join.nickname.rejected` "Let's pick a different name." · `setup.familyFriendly.on` "Questions suitable for all ages" · `setup.familyFriendly.off` "Off: questions may suit adults only" · `host.remove.title` "Remove {name}?" · `host.remove.body` "They'll leave the room and can't rejoin this game." · `host.remove.cancel` "Keep" · `host.remove.confirm` "Remove" · `toast.reconnecting` "Reconnecting…" / "Hang tight. Your score is safe." · `toast.copied` "Code copied"

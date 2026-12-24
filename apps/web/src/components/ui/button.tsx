@@ -4,32 +4,30 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
 /**
- * shadcn/ui-style button, restyled with Quiz Crown tokens (design guide §12).
- * Gold is the one primary action per screen; purple is the secondary path.
+ * The crown room's buttons (ADR-0043, design guide §12). Gold fill means "do this next": one
+ * primary per screen at most. Secondary is a text link in the display font; ghost is a 1 px
+ * outline; danger is a cream outline (no red anywhere), and its words say what happens.
  */
 const buttonVariants = cva(
   [
-    'inline-flex items-center justify-center gap-2 rounded-pill border-0',
-    'font-display font-bold leading-[1.2] tracking-[0.04em] no-underline cursor-pointer select-none',
-    'transition-[background-color,transform] duration-150 ease-standard active:scale-[0.97]',
-    'disabled:cursor-not-allowed disabled:bg-bg-input disabled:text-text-secondary disabled:shadow-none',
-    'aria-disabled:cursor-not-allowed aria-disabled:bg-bg-input aria-disabled:text-text-secondary aria-disabled:shadow-none',
-    'motion-reduce:active:scale-100 [&_svg]:size-5',
+    'inline-flex items-center justify-center gap-2 rounded-sm border border-transparent',
+    'font-display font-semibold leading-[1.2] no-underline cursor-pointer select-none',
+    'transition-colors [&_svg]:size-5',
+    'off:cursor-not-allowed off:border-border-subtle off:bg-transparent off:text-text-muted',
   ],
   {
     variants: {
       variant: {
-        primary:
-          'bg-action-primary text-text-on-accent shadow-glow-gold hover:bg-action-primary-hover',
-        secondary: 'bg-action-secondary text-text-on-purple hover:bg-action-secondary-hover',
-        ghost:
-          'bg-transparent text-text-primary shadow-[inset_0_0_0_2px_var(--qc-semantic-border-strong)]',
-        danger: 'bg-feedback-wrong text-text-on-accent',
+        primary: 'bg-action-primary text-text-on-accent hover:bg-action-primary-hover',
+        secondary:
+          'bg-transparent text-text-primary underline-offset-[0.2em] decoration-1 hover:underline',
+        ghost: 'bg-transparent text-text-primary border-border-strong hover:border-text-primary',
+        danger: 'bg-transparent text-text-primary border-text-primary hover:bg-bg-input',
       },
       size: {
-        md: 'min-h-touch px-6 text-[0.9375rem]',
-        lg: 'min-h-15 px-9 text-lg',
-        icon: 'size-touch p-0 rounded-full',
+        md: 'min-h-touch px-5 text-[1.125rem]',
+        lg: 'min-h-15 px-8 text-[1.3125rem] lg:text-[1.5rem]',
+        icon: 'size-touch p-0',
       },
       block: { true: 'w-full' },
     },

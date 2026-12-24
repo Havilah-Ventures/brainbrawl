@@ -27,6 +27,17 @@
   --qc-color-answer-d: #2BD46B;
   --qc-color-text-dim: #a79bb8;
   --qc-color-plaque-ink: #2a1a08;
+  --qc-color-jewel-rightMid: #8a4df0;
+  --qc-color-jewel-rightLight: #b48bff;
+  --qc-color-jewel-rightDeep: #5a22b8;
+  --qc-color-jewel-fastMid: #1f9fae;
+  --qc-color-jewel-fastLight: #6fe0e6;
+  --qc-color-jewel-fastDeep: #0f6470;
+  --qc-color-jewel-setting: var(--qc-color-gold-400);
+  --qc-color-jewel-emptyRing: #7d6a45;
+  --qc-color-jewel-missedFill: #1a1424;
+  --qc-color-jewel-missedRing: #a8864a;
+  --qc-color-jewel-missedMark: var(--qc-color-ink-400);
   --qc-semantic-bg-base: var(--qc-color-navy-950);
   --qc-semantic-bg-surface: var(--qc-color-navy-900);
   --qc-semantic-bg-raised: var(--qc-color-navy-800);

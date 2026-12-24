@@ -62,6 +62,11 @@ add("semantic.text.onAccent", "semantic.feedback.wrong", TEXT, "danger button");
 // The crown room (ADR-0043): purple fills the correct answer; cream text on it. Never text itself.
 add("semantic.text.onPurple", "semantic.feedback.correct", TEXT, "correct answer fill");
 add("semantic.text.primary", "semantic.feedback.correct", TEXT, "text on the correct fill");
+// Jewels (ADR-0043): the rings that tell an empty or missed question apart, against the page.
+add("color.jewel.emptyRing", "semantic.bg.base", UI, "jewel not reached");
+add("color.jewel.missedRing", "semantic.bg.base", UI, "missed jewel");
+add("color.jewel.setting", "semantic.bg.base", UI, "current jewel ring");
+add("color.jewel.missedMark", "color.jewel.missedFill", UI, "missed jewel cross");
 add("semantic.text.onAccent", "semantic.text.primary", TEXT, "selected segment");
 add("semantic.text.onPurple", "semantic.action.secondary", TEXT, "secondary button");
 add("semantic.text.onPurple", "semantic.action.secondaryHover", TEXT, "secondary button hover");

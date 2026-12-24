@@ -1,0 +1,37 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+.grid li {
+  display: flex;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+}
+/* The line between the two columns. */
+.grid li:nth-child(odd) {
+  border-right: 1px solid var(--qc-semantic-border-subtle);
+}
+/* An odd last item takes the whole row. */
+.grid li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+.link {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 3.5rem;
+  padding: var(--qc-space-3) var(--qc-space-2);
+  font: 400 clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem) / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-align: center;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  text-decoration-line: underline;
+}

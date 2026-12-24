@@ -1,0 +1,30 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-4);
+  min-height: 3.5rem;
+}
+.home {
+  color: inherit;
+  text-decoration: none;
+}
+.wordmark {
+  font: 400 clamp(1.5625rem, 1.3rem + 1vw, 2rem) / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  white-space: nowrap;
+}
+.link {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--qc-size-touchMin);
+  padding-inline: var(--qc-space-1);
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  color: var(--qc-semantic-text-primary);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.link:hover {
+  text-decoration-line: underline;
+}

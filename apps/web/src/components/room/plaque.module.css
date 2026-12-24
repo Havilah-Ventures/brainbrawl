@@ -1,0 +1,50 @@
+/* The brass plaque (ADR-0043): live text on the image, in plaque ink, sized with container units. */
+.box {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  color: var(--qc-color-plaque-ink);
+  text-align: center;
+}
+
+.inscription {
+  display: grid;
+  justify-items: center;
+  gap: 6cqh;
+  width: 100%;
+}
+.caption {
+  margin: 0;
+  font: 500 min(15cqh, 5.4cqw) / 1 var(--qc-font-family-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* The name: 500 italic, as large as the brass allows, and smaller for longer names, so 16
+   characters still fit on one line. Bodoni italic runs about half an em a character. */
+.name {
+  margin: 0;
+  max-width: 92cqw;
+  font: italic 500 min(40cqh, calc(176cqw / var(--chars))) / 1.05 var(--qc-font-family-display);
+  white-space: nowrap;
+}
+.blank {
+  width: 70cqw;
+  height: 40cqh;
+  margin: 0;
+  border-bottom: max(1px, 1.2cqh) solid currentColor;
+}
+
+.plaque {
+  position: relative;
+}
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.engraved {
+  margin: 0;
+  font: italic 500 min(52cqh, 13cqw) / 1 var(--qc-font-family-display);
+  white-space: nowrap;
+}

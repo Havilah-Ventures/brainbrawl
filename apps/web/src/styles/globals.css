@@ -68,6 +68,9 @@
   --ease-pop: var(--qc-motion-easing-pop);
 }
 
+/* `off:` styles a control that's disabled, natively or with aria-disabled. */
+@custom-variant off (&:disabled, &[aria-disabled='true']);
+
 /* Type scale from the tokens: one class per style, including its tracking. */
 @utility type-display-xl {
   font: var(--qc-typography-displayXl);
