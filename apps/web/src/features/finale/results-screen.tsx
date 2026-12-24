@@ -22,6 +22,7 @@ import { formatPlace, formatPoints } from '@/lib/format';
 import { RESULTS_TOP, reactionFor } from '@/room/finale-view';
 import { type ShareCardContent, shareCardContent } from '@/room/share-card';
 import type { SettingsOptions } from '@/server/ruleset';
+import { useCrownMoment } from '@/features/crown/use-crown-moment';
 import { FeedbackCard } from './feedback-card';
 import styles from './finale.module.css';
 import { drawShareCard, shareCard } from './share-card-canvas';
@@ -72,6 +73,9 @@ export function ResultsScreen({
   const host = players.get(snapshot.room.hostPlayerId ?? '');
   const shown = showAll ? standings : standings.slice(0, RESULTS_TOP);
   const card = useMemo(() => shareCardContent(snapshot), [snapshot]);
+  // After a steal, the rematch names who lost the crown (design guide §20, C9).
+  const moment = useCrownMoment(snapshot.room.crown?.counts && game ? game.id : null);
+  const robbed = moment?.kind === 'stolen' ? moment : null;
 
   // Draw the card ahead of the tap: the share sheet must open soon after it.
   useEffect(() => {
@@ -204,7 +208,14 @@ export function ResultsScreen({
                 void run(() => startGameAction({ roomId }));
               }}
             >
-              {t('final.rematch.start', { n: votes.length })}
+              {robbed?.previousIsMe
+                ? t('final.rematch.takeBackStart', { n: votes.length })
+                : robbed?.previous
+                  ? t('final.rematch.wantsBackStart', {
+                      holder: robbed.previous.nickname,
+                      n: votes.length,
+                    })
+                  : t('final.rematch.start', { n: votes.length })}
             </Button>
             <Button
               type="button"
@@ -239,7 +250,11 @@ export function ResultsScreen({
               }}
             >
               <Hand aria-hidden="true" />
-              {t('final.rematch.vote')}
+              {robbed?.previousIsMe
+                ? t('final.rematch.takeBack')
+                : robbed?.previous
+                  ? t('final.rematch.wantsBack', { holder: robbed.previous.nickname })
+                  : t('final.rematch.vote')}
             </Button>
           )
         ) : null}

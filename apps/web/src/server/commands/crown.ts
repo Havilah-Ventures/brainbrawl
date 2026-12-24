@@ -225,6 +225,8 @@ export interface CrownMoment {
   defences: number;
   winner: CrownPerson | null;
   previous: CrownPerson | null;
+  /** This phone held the crown before the match: its rematch reads "Take it back". */
+  previousIsMe: boolean;
 }
 
 /** Did the crown move? For every phone of the game, after the podium. Null until settled. */
@@ -246,6 +248,16 @@ export async function crownMoment(
   if (moment.data === null) return ok(null);
   const person = (m: z.infer<typeof MomentMember> | null) =>
     m ? { nickname: m.nickname, avatar: m.avatar.presetId } : null;
+  let previousIsMe = false;
+  if (moment.data.previous) {
+    const { data: seat, error: seatError } = await ctx.db
+      .from('crew_members')
+      .select('user_id')
+      .eq('id', moment.data.previous.memberId)
+      .maybeSingle();
+    if (seatError) return dbFailure('crew_members', seatError);
+    previousIsMe = seat?.user_id === ctx.userId;
+  }
   return ok({
     kind: moment.data.kind,
     voidReason: moment.data.voidReason,
@@ -255,6 +267,7 @@ export async function crownMoment(
     defences: moment.data.defences ?? 0,
     winner: person(moment.data.winner),
     previous: person(moment.data.previous),
+    previousIsMe,
   });
 }
 
