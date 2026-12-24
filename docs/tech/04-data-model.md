@@ -85,8 +85,8 @@ create table questions (
   ref                  text not null unique check (ref ~ '^[a-z]+-[0-9]{4}$'),  -- 'gk-0001', stable in seed files
   category_id          text not null references categories,
   text                 text not null check (char_length(text) between 10 and 140),
-  options              text[] not null check (cardinality(options) = 4),
-  correct_index        smallint not null check (correct_index between 0 and 3),
+  options              text[] not null,       -- 4, or 2 for true or false, or none for closest number
+  correct_index        smallint,             -- null for closest number
   explanation          text not null check (char_length(explanation) <= 200),
   source_url           text not null check (source_url ~ '^https://'),
   source_quote         text not null,
@@ -106,7 +106,19 @@ create table questions (
   status               text not null default 'draft' check (status in ('draft', 'approved', 'retired')),
   created_at           timestamptz not null default now(),
   approved_at          timestamptz,
+  -- ADR-0037: the type, a closest-number answer, a picture or sound
+  type                 text not null default 'choice'
+                       check (type in ('choice', 'trueFalse', 'closest', 'picture', 'sound')),
+  answer_value         numeric,              -- closest number: the answer
+  unit                 text,                 -- closest number: 'm', 'km', 'years'
+  decimals             smallint,             -- closest number: places a guess may have, 0–3
+  alt_answer           text,                 -- closest number: '19,341 ft', shown at the reveal
+  asset_path           text,                 -- 'pictures/<32 hex>.webp' or 'sounds/<32 hex>.mp3'
+  asset_alt            text,                 -- alt text, or the sound described
+  asset_licence        text,
+  clip_ms              integer,              -- sound: 1–10 s, added to the clock
   check (status <> 'approved' or approved_at is not null)
+  -- plus a check per type: options and key, the number answer, the file (migration 20270101090000)
 );
 create index questions_pick on questions (category_id, difficulty_declared) where status = 'approved';
 ```
@@ -115,6 +127,8 @@ create index questions_pick on questions (category_id, difficulty_declared) wher
 - **Family-friendly on** draws only `age_rating = 'all'`. Off draws both.
 - The host's **Mixed** difficulty draws from all three levels; **Easy** draws easy; **Hard** draws hard, topped up with medium if needed.
 - Options are stored in authored order with the right one at `correct_index`. Each round shuffles them ([`rounds.option_order`](#rounds)), so the right answer isn't always A.
+- **Types** ([ADR-0037](../adr/0037-rounds-teams-and-reactions.md)): `choice` is four answers, every question until ADR-0037 and still the default. `trueFalse` has the options `{True,False}` in that order, never shuffled. `closest` has no options and no key: its answer is `answer_value`, in `unit`, which the question names, and like `correct_index` it never reaches a phone before the round closes. `picture` and `sound` are four answers under a file in the public `question-assets` Storage bucket, named at random so the name never gives the answer away, with alt text or a description that is read with the question. A check per type keeps each row whole.
+- **The Daily stays four answers** (ADR-0024): `daily_mix_candidates` draws `choice` only, and a trigger on `daily_questions` refuses any other type. Rooms and solo draw `choice` only until the game plays the others ([ADR-0037](../adr/0037-rounds-teams-and-reactions.md), behind `ROUNDS`).
 
 ### Question bank files
 
@@ -137,7 +151,21 @@ Curated questions live in the repo as `supabase/seed/questions/{category}.json`,
 
 `regions` ([ADR-0026](../adr/0026-content-standard.md)) is `["global"]`, or the ISO country codes (`["NG"]`, `["NG", "GH"]`) or world regions (`["africa"]`) a question needs knowledge of. A question is tagged with a country only when it needs knowledge specific to that country; things known around the world stay `global`, wherever they come from. The ten world regions and the country-to-region table are in `packages/contracts/src/regions.ts` (UN M49, with Iran in the Middle East and the Caribbean in Latin America). The `questions.regions` column checks the shape and defaults to `{global}`. Single-country questions over the cap go to an opt-in regional pack: `status: "retired"` with a `pack-<name>` tag (`pack-africa`, `pack-gb`, `pack-us`), kept in the bank until packs can be switched on.
 
-`pnpm seed:build` validates every file against the `contracts` question schema (lengths, exactly four distinct options, an `https` source and a quote) and regenerates `seed.sql`, which upserts by `ref`. It also fails the build if any country is over about 2% of a category's live questions (rounded up), or if a category on its own can't fill a 20-question family-friendly game within the per-game region cap, or if the correct answer sits in any one slot (A–D) for fewer than 20% or more than 30% of a category's live questions (ADR-0026 rule 8); it prints each category's share by world region. A question is retired by setting `"status": "retired"`, never by deleting it, so past games can still be replayed.
+A question without `type` is four answers. The other types replace `options` and `correct`:
+
+```json
+{ "type": "trueFalse", "text": "Mount Kilimanjaro is the highest mountain in Africa.", "answer": true }
+{ "type": "closest", "text": "How tall is Mount Kilimanjaro, in metres?", "answer": 5895, "unit": "m",
+  "decimals": 0, "altAnswer": "19,341 ft" }
+{ "type": "picture", "options": [...], "correct": 2,
+  "picture": { "file": "pictures/<32 hex>.webp", "alt": "…", "licence": "…" } }
+{ "type": "sound", "options": [...], "correct": 0,
+  "sound": { "file": "sounds/<32 hex>.mp3", "alt": "…", "licence": "…", "clipMs": 6000 } }
+```
+
+Each also carries the shared fields above (`ref`, `explanation`, `source`, `difficulty`, `ageRating`, `regions`, `tags`). Picture and sound files live in `supabase/seed/assets/`, at most 60 KB for a picture and 80 KB for a sound. A Daily's questions are four answers only.
+
+`pnpm seed:build` validates every file against the `contracts` question schema (lengths, exactly four distinct options, an `https` source and a quote) and regenerates `seed.sql`, which upserts by `ref`. It also fails the build if any country is over about 2% of a category's live questions (rounded up), or if a category on its own can't fill a 20-question family-friendly game within the per-game region cap, or if the correct answer sits in any one slot (A–D) for fewer than 20% or more than 30% of a category's live questions (ADR-0026 rule 8), counted over four-answer, picture and sound questions; if a category's true-or-false questions (from 10) are true less than 40% or more than 60% of the time; or if a picture or sound file is missing or over its size. It prints each category's share by world region. A question is retired by setting `"status": "retired"`, never by deleting it, so past games can still be replayed.
 
 ## Rooms and players
 

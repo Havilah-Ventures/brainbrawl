@@ -321,6 +321,7 @@ async function currentRound(gameId: string) {
     .limit(1)
     .single();
   if (error) throw error;
+  if (data.questions.correct_index === null) throw new Error('Four-answer rounds only');
   const correct = data.option_order.indexOf(data.questions.correct_index);
   return { id: data.id, no: data.round_no, correct, wrong: (correct + 1) % 4 };
 }

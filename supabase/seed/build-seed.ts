@@ -3,11 +3,13 @@
 // Run with `pnpm seed:build`. Node runs this TypeScript directly; no build step.
 // Hand-written questions are approved by the PR that adds them, so each row is loaded as approved.
 
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
+  ASSET_MAX_BYTES,
   SeedDaily,
   answerPositionBalance,
+  trueFalseBalance,
   seedQuestionFile,
   type SeedQuestion,
 } from '../../packages/contracts/src/bank.ts';
@@ -25,13 +27,47 @@ const lit = (value: string) => `'${value.replaceAll("'", "''")}'`;
 const arr = (values: readonly string[]) =>
   values.length === 0 ? `'{}'::text[]` : `array[${values.map(lit).join(', ')}]::text[]`;
 
-const row = (category: string, q: SeedQuestion, deeper: string | null = null) =>
-  `  (${[
+const num = (value: number | null) => (value === null ? 'null' : String(value));
+const opt = (value: string | null | undefined) => (value == null ? 'null' : lit(value));
+
+/** The type's own columns: options, key, number answer and file (ADR-0037). */
+function typeColumns(q: SeedQuestion) {
+  const none = { answer: null, unit: null, decimals: null, alt: null, asset: null };
+  switch (q.type) {
+    case 'trueFalse':
+      return { ...none, options: ['True', 'False'], correct: q.answer ? 0 : 1 };
+    case 'closest':
+      return {
+        ...none,
+        options: [],
+        correct: null,
+        answer: q.answer,
+        unit: q.unit,
+        decimals: q.decimals,
+        alt: q.altAnswer ?? null,
+      };
+    case 'picture':
+      return {
+        ...none,
+        options: q.options,
+        correct: q.correct,
+        asset: { ...q.picture, clipMs: null },
+      };
+    case 'sound':
+      return { ...none, options: q.options, correct: q.correct, asset: q.sound };
+    case 'choice':
+      return { ...none, options: q.options, correct: q.correct };
+  }
+}
+
+const row = (category: string, q: SeedQuestion, deeper: string | null = null) => {
+  const t = typeColumns(q);
+  return `  (${[
     lit(q.ref),
     lit(category),
     lit(q.text),
-    arr(q.options),
-    String(q.correct),
+    arr(t.options),
+    num(t.correct),
     lit(q.explanation),
     lit(q.source.url),
     lit(q.source.quote),
@@ -42,7 +78,17 @@ const row = (category: string, q: SeedQuestion, deeper: string | null = null) =>
     lit(q.status),
     'now()',
     deeper === null ? 'null' : lit(deeper),
+    lit(q.type),
+    num(t.answer),
+    opt(t.unit),
+    num(t.decimals),
+    opt(t.alt),
+    opt(t.asset?.file),
+    opt(t.asset?.alt),
+    opt(t.asset?.licence),
+    num(t.asset?.clipMs ?? null),
   ].join(', ')})`;
+};
 
 const problems: string[] = [];
 const rows: string[] = [];
@@ -50,7 +96,7 @@ const rows: string[] = [];
 // ── Written Dailies (ADR-0024) ──────────────────────────────────────────────
 // One file per date. Their questions join their categories: held out of rooms until their day
 // has passed everywhere, then part of the pool, so they count in each category's balance too.
-type Live = Pick<SeedQuestion, 'ref' | 'regions' | 'ageRating' | 'correct'>;
+type Live = Pick<SeedQuestion, 'ref' | 'regions' | 'ageRating'> & { correct?: number };
 const dailyLive = new Map<string, Live[]>();
 const dailies: SeedDaily[] = [];
 for (const name of (await readdir(join(here, 'dailies')))
@@ -75,7 +121,7 @@ for (const name of (await readdir(join(here, 'dailies')))
   }
   dailies.push(parsed.data);
   for (const q of parsed.data.questions) {
-    rows.push(row(q.category, { ...q, status: 'approved' }, q.deeper));
+    rows.push(row(q.category, { ...q, type: 'choice', status: 'approved' }, q.deeper));
     dailyLive.set(q.category, [...(dailyLive.get(q.category) ?? []), q]);
   }
 }
@@ -117,12 +163,45 @@ for (const category of CATEGORY_IDS) {
   );
   problems.push(...balance.problems);
   // Answer positions (ADR-0026 rule 8): each of A–D holds 20–30% of the answers.
+  // Over four-answer questions only: true or false keeps its own balance, closest has no slot.
+  const slotted = [
+    ...parsed.data.filter(
+      (q) =>
+        q.status === 'approved' &&
+        (q.type === 'choice' || q.type === 'picture' || q.type === 'sound'),
+    ),
+    ...(dailyLive.get(category) ?? []),
+  ];
   problems.push(
     ...answerPositionBalance(
       category,
-      live.map((q) => q.correct),
+      slotted.flatMap((q) => ('correct' in q && q.correct !== undefined ? [q.correct] : [])),
     ).problems,
   );
+  problems.push(
+    ...trueFalseBalance(
+      category,
+      parsed.data.flatMap((q) =>
+        q.status === 'approved' && q.type === 'trueFalse' ? [q.answer] : [],
+      ),
+    ),
+  );
+  // Every picture and sound is in supabase/seed/assets/, small enough for a cheap phone.
+  for (const q of parsed.data) {
+    const asset = q.type === 'picture' ? q.picture : q.type === 'sound' ? q.sound : null;
+    if (asset === null) continue;
+    const kind = q.type === 'picture' ? 'pictures' : 'sounds';
+    try {
+      const size = (await stat(join(here, 'assets', asset.file))).size;
+      if (size > ASSET_MAX_BYTES[kind]) {
+        problems.push(
+          `${category}.json: ${q.ref}'s file is ${String(Math.ceil(size / 1024))} KB (${kind} at most ${String(ASSET_MAX_BYTES[kind] / 1024)} KB)`,
+        );
+      }
+    } catch {
+      problems.push(`${category}.json: ${q.ref}'s file assets/${asset.file} is missing`);
+    }
+  }
   const shares = WORLD_REGIONS.flatMap((region) => {
     const n = balance.byRegion[region] ?? 0;
     return n > 0 ? [`${region} ${String(Math.round((100 * n) / live.length))}%`] : [];
@@ -196,7 +275,8 @@ on conflict (id) do update set sort = excluded.sort;
 -- Upsert by ref: editing a question in its JSON file updates it; retiring keeps the row.
 insert into public.questions
   (ref, category_id, text, options, correct_index, explanation, source_url, source_quote,
-   difficulty_declared, age_rating, regions, tags, status, approved_at, deeper)
+   difficulty_declared, age_rating, regions, tags, status, approved_at, deeper,
+   type, answer_value, unit, decimals, alt_answer, asset_path, asset_alt, asset_licence, clip_ms)
 values
 ${rows.join(',\n')}
 on conflict (ref) do update set
@@ -213,7 +293,16 @@ on conflict (ref) do update set
   tags = excluded.tags,
   status = excluded.status,
   approved_at = coalesce(questions.approved_at, excluded.approved_at),
-  deeper = excluded.deeper;
+  deeper = excluded.deeper,
+  type = excluded.type,
+  answer_value = excluded.answer_value,
+  unit = excluded.unit,
+  decimals = excluded.decimals,
+  alt_answer = excluded.alt_answer,
+  asset_path = excluded.asset_path,
+  asset_alt = excluded.asset_alt,
+  asset_licence = excluded.asset_licence,
+  clip_ms = excluded.clip_ms;
 ${dailySql}`;
 
 await writeFile(out, sql);
