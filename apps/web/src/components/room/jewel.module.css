@@ -1,0 +1,103 @@
+/* Jewels (ADR-0043). Colours come from color.jewel.* in tokens.json. */
+.jewel {
+  display: block;
+  width: 100%;
+  max-width: 3rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.emptyRing {
+  fill: none;
+  stroke: var(--qc-color-jewel-emptyRing);
+  stroke-width: 2;
+}
+.currentRing {
+  fill: none;
+  stroke: var(--qc-color-jewel-setting);
+  stroke-width: 3.4;
+}
+.missed {
+  fill: var(--qc-color-jewel-missedFill);
+  stroke: var(--qc-color-jewel-missedRing);
+  stroke-width: 2;
+}
+.cross {
+  fill: none;
+  stroke: var(--qc-color-jewel-missedMark);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.setting {
+  fill: var(--qc-color-jewel-setting);
+}
+.right .mid {
+  fill: var(--qc-color-jewel-rightMid);
+}
+.right .light {
+  fill: var(--qc-color-jewel-rightLight);
+}
+.right .deep {
+  fill: var(--qc-color-jewel-rightDeep);
+}
+.fast .mid {
+  fill: var(--qc-color-jewel-fastMid);
+}
+.fast .light {
+  fill: var(--qc-color-jewel-fastLight);
+}
+.fast .deep {
+  fill: var(--qc-color-jewel-fastDeep);
+}
+
+/* A jewel setting: 300 ms, a small scale up and settle. Nothing loops. */
+.jewel[data-state='right'],
+.jewel[data-state='fast'] {
+  animation: set 300ms var(--qc-motion-easing-standard);
+}
+@keyframes set {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--jewel-columns), minmax(0, 1fr));
+  gap: var(--qc-space-3) var(--qc-space-2);
+  align-items: center;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--qc-space-2) var(--qc-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-secondary);
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: var(--qc-space-2);
+}
+.key .keyJewel {
+  width: 1.125rem;
+  margin: 0;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jewel {
+    animation: none;
+  }
+}

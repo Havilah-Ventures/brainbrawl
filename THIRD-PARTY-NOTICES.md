@@ -14,3 +14,9 @@ Quiz Crown includes the following third-party material in its source. npm depend
 - **Used for:** the link-preview image (`apps/web/assets/fonts/unbounded-latin-800-normal.woff`, the Latin subset of the 800 weight). The pages load the same font through `next/font`, served from our own domain.
 - **Source:** <https://github.com/googlefonts/unbounded>, via the Fontsource package `@fontsource/unbounded`. Copyright 2022 The Unbounded Project Authors.
 - **Licence:** [SIL Open Font License 1.1](https://openfontlicense.org/). Unchanged.
+
+## The crown room scene (images)
+
+- **Used for:** the crown, cushion, stand and plaque in `apps/web/public/brand/crown-room/` (`scene-phone.webp`, `scene-desk.webp`, `plaque.webp`; sources in `docs/design/assets/crown-room/`), ADR-0043.
+- **Source:** made for Quiz Crown by its owner, Havilah Technologies LLC, with Claude (Anthropic). Not third-party artwork; recorded here because ADR-0043 asks that the tool be named.
+- **Rights:** the owner confirmed on 24 December 2026 that the images may be used commercially.

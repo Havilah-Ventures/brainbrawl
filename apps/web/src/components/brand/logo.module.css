@@ -3,9 +3,8 @@
   align-items: center;
   gap: 0.6em;
   font-family: var(--qc-font-family-display);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
@@ -19,8 +18,7 @@
   color: var(--qc-semantic-text-primary);
 }
 
+/* No gradients (ADR-0043): a flat gold. */
 .crown {
-  background: linear-gradient(180deg, var(--qc-color-gold-300), var(--qc-color-gold-400));
-  background-clip: text;
-  color: transparent;
+  color: var(--qc-semantic-accent-highlight);
 }
