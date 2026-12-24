@@ -141,4 +141,88 @@ describe('get_room_snapshot matches contracts RoomSnapshot', () => {
       expect(snap.game?.categories).toEqual(['general']);
     });
   });
+
+  it('through true or false and a closest number at double points (ADR-0037)', async () => {
+    await scenario(async (tx) => {
+      const { playerUserId, roomId, playerId } = await setUp(tx);
+      const [g] = await tx`select pg_temp.start_game(${roomId}) as id`;
+      const gameId = String(g?.['id']);
+      const [tf] =
+        await tx`insert into public.questions (ref, category_id, text, options, correct_index,
+          explanation, source_url, source_quote, difficulty_declared, age_rating, status, approved_at, type)
+        values ('gen-9201', 'general', 'Mount Kilimanjaro is in Africa.', '{True,False}', 0, 'It is.',
+          'https://example.org', 'Quote.', 'easy', 'all', 'approved', now(), 'trueFalse') returning id`;
+      const [cn] =
+        await tx`insert into public.questions (ref, category_id, text, options, correct_index,
+          explanation, source_url, source_quote, difficulty_declared, age_rating, status, approved_at, type,
+          answer_value, unit, decimals, alt_answer)
+        values ('gen-9202', 'general', 'How tall is Mount Kilimanjaro, in metres?', '{}', null, 'It rises 5,895 m.',
+          'https://example.org', 'Quote.', 'medium', 'all', 'approved', now(), 'closest', 5895, 'm', 0, '19,341 ft')
+        returning id`;
+      await tx`update public.rounds set question_id = ${String(tf?.['id'])}, type = 'trueFalse', option_order = '{0,1}'
+               where game_id = ${gameId} and round_no = 1`;
+      await tx`update public.rounds set question_id = ${String(cn?.['id'])}, type = 'closest', option_order = '{}',
+               multiplier = 2 where game_id = ${gameId} and round_no = 2`;
+
+      // True or false, answered True
+      const [r1] = await tx`select pg_temp.schedule(${gameId}, 1, interval '-1 second') as id`;
+      const round1 = String(r1?.['id']);
+      await tx`insert into public.answers (round_id, player_id, choice) values (${round1}, ${playerId}, 0)`;
+      let snap = expectValid(await snapshotAs(tx, playerUserId, 'K7RX4M'));
+      expect(snap.game?.round?.type).toBe('trueFalse');
+      expect(snap.game?.round?.question?.options).toEqual(['True', 'False']);
+      expect(snap.game?.round?.myChoice).toBe(0);
+      await tx`update public.rounds set status = 'closed', closed_at = now(), correct_choice = 0,
+               summary = ${tx.json({ counts: [1, 0, 0, 0], gotIt: 1, moment: null, players: [] })}
+               where id = ${round1}`;
+
+      // Closest number: announced at double points, then asked, then a guess
+      const [r2] = await tx`select pg_temp.schedule(${gameId}, 2, interval '2 seconds') as id`;
+      const round2 = String(r2?.['id']);
+      snap = expectValid(await snapshotAs(tx, playerUserId, 'K7RX4M'));
+      expect(snap.game?.round?.multiplier).toBe(2);
+      expect(snap.game?.round?.question).toBeNull();
+      await tx`update public.rounds set intro_at = now() - interval '4 s', revealed_at = now() - interval '1 s',
+               ends_at = now() + interval '19 s' where id = ${round2}`;
+      await tx`insert into public.answers (round_id, player_id, value) values (${round2}, ${playerId}, 5017)`;
+      snap = expectValid(await snapshotAs(tx, playerUserId, 'K7RX4M'));
+      expect(snap.game?.round?.question).toMatchObject({
+        type: 'closest',
+        unit: 'm',
+        decimals: 0,
+        options: [],
+      });
+      expect(snap.game?.round?.myValue).toBe(5017);
+      expect(snap.game?.round?.myChoice).toBeNull();
+
+      // Closed: the answer in both units, and how far the guess was
+      const players = [
+        {
+          playerId,
+          correct: true,
+          points: 2400,
+          speedPoints: 0,
+          streakPoints: 200,
+          streak: 2,
+          distance: 878,
+          exactPoints: 0,
+          multiplier: 2,
+        },
+      ];
+      await tx`update public.rounds set status = 'closed', closed_at = now(), answer_value = 5895,
+               summary = ${tx.json({ counts: [0, 0, 0, 0], gotIt: 1, moment: null, players })} where id = ${round2}`;
+      // A close schedules the next round in the same transaction.
+      await tx`select pg_temp.schedule(${gameId}, 3, interval '10 seconds')`;
+      snap = expectValid(await snapshotAs(tx, playerUserId, 'K7RX4M'));
+      expect(snap.game?.result).toMatchObject({
+        type: 'closest',
+        correctChoice: null,
+        answer: 5895,
+        unit: 'm',
+        altAnswer: '19,341 ft',
+        multiplier: 2,
+      });
+      expect(snap.game?.result?.players[0]?.distance).toBe(878);
+    });
+  });
 });

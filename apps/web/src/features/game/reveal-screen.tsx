@@ -225,7 +225,7 @@ function SoloFooter({
   const left = Math.min(1, Math.max(0, (endsAt - now) / solo.spanMs));
   return (
     <>
-      {solo.world && question ? (
+      {solo.world && question && result.correctChoice !== null ? (
         <WorldCard
           world={solo.world}
           options={question.options}

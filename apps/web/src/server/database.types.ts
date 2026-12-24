@@ -21,14 +21,14 @@ export type Database = {
                   ]
                 },"answers": {
                   Row: {
-                    "choice": number,"correct": boolean | null,"id": string,"player_id": string,"points": number | null,"received_at": string,"round_id": string,"speed_points": number | null,"streak_points": number | null,"t_ms": number | null
+                    "choice": number | null,"correct": boolean | null,"distance": number | null,"exact_points": number | null,"id": string,"player_id": string,"points": number | null,"received_at": string,"round_id": string,"speed_points": number | null,"streak_points": number | null,"t_ms": number | null,"value": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "choice": number,"correct"?: boolean | null,"id"?: string,"player_id": string,"points"?: number | null,"received_at"?: string,"round_id": string,"speed_points"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null
+                    "choice"?: number | null,"correct"?: boolean | null,"distance"?: number | null,"exact_points"?: number | null,"id"?: string,"player_id": string,"points"?: number | null,"received_at"?: string,"round_id": string,"speed_points"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null,"value"?: number | null
                   }
                   Update: {
-                    "choice"?: number,"correct"?: boolean | null,"id"?: string,"player_id"?: string,"points"?: number | null,"received_at"?: string,"round_id"?: string,"speed_points"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null
+                    "choice"?: number | null,"correct"?: boolean | null,"distance"?: number | null,"exact_points"?: number | null,"id"?: string,"player_id"?: string,"points"?: number | null,"received_at"?: string,"round_id"?: string,"speed_points"?: number | null,"streak_points"?: number | null,"t_ms"?: number | null,"value"?: number | null
                   }
                   Relationships: [
                     {
@@ -377,14 +377,14 @@ isOneToOne: false
                   ]
                 },"game_players": {
                   Row: {
-                    "best_streak": number,"correct_count": number,"correct_t_ms": number,"first_round_no": number,"game_id": string,"halftime_rank": number | null,"player_id": string,"prev_rank": number | null,"rank": number,"score": number,"streak": number
+                    "answered_count": number,"best_streak": number,"bold_count": number,"correct_count": number,"correct_t_ms": number,"fastest_round_no": number | null,"fastest_t_ms": number | null,"first_round_no": number,"game_id": string,"halftime_rank": number | null,"halftime_score": number | null,"player_id": string,"prev_rank": number | null,"rank": number,"score": number,"streak": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "best_streak"?: number,"correct_count"?: number,"correct_t_ms"?: number,"first_round_no"?: number,"game_id": string,"halftime_rank"?: number | null,"player_id": string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
+                    "answered_count"?: number,"best_streak"?: number,"bold_count"?: number,"correct_count"?: number,"correct_t_ms"?: number,"fastest_round_no"?: number | null,"fastest_t_ms"?: number | null,"first_round_no"?: number,"game_id": string,"halftime_rank"?: number | null,"halftime_score"?: number | null,"player_id": string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
                   }
                   Update: {
-                    "best_streak"?: number,"correct_count"?: number,"correct_t_ms"?: number,"first_round_no"?: number,"game_id"?: string,"halftime_rank"?: number | null,"player_id"?: string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
+                    "answered_count"?: number,"best_streak"?: number,"bold_count"?: number,"correct_count"?: number,"correct_t_ms"?: number,"fastest_round_no"?: number | null,"fastest_t_ms"?: number | null,"first_round_no"?: number,"game_id"?: string,"halftime_rank"?: number | null,"halftime_score"?: number | null,"player_id"?: string,"prev_rank"?: number | null,"rank"?: number,"score"?: number,"streak"?: number
                   }
                   Relationships: [
                     {
@@ -779,14 +779,14 @@ isOneToOne: false
                   ]
                 },"rounds": {
                   Row: {
-                    "closed_at": string | null,"correct_choice": number | null,"ends_at": string | null,"game_id": string,"id": string,"intro_at": string | null,"option_order": (number)[],"question_id": string,"revealed_at": string | null,"round_no": number,"status": string,"summary": Json | null,"time_limit_ms": number
+                    "answer_value": number | null,"closed_at": string | null,"correct_choice": number | null,"ends_at": string | null,"game_id": string,"id": string,"intro_at": string | null,"multiplier": number,"option_order": (number)[],"question_id": string,"revealed_at": string | null,"round_no": number,"status": string,"summary": Json | null,"time_limit_ms": number,"type": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "closed_at"?: string | null,"correct_choice"?: number | null,"ends_at"?: string | null,"game_id": string,"id"?: string,"intro_at"?: string | null,"option_order": (number)[],"question_id": string,"revealed_at"?: string | null,"round_no": number,"status"?: string,"summary"?: Json | null,"time_limit_ms": number
+                    "answer_value"?: number | null,"closed_at"?: string | null,"correct_choice"?: number | null,"ends_at"?: string | null,"game_id": string,"id"?: string,"intro_at"?: string | null,"multiplier"?: number,"option_order": (number)[],"question_id": string,"revealed_at"?: string | null,"round_no": number,"status"?: string,"summary"?: Json | null,"time_limit_ms": number,"type"?: string
                   }
                   Update: {
-                    "closed_at"?: string | null,"correct_choice"?: number | null,"ends_at"?: string | null,"game_id"?: string,"id"?: string,"intro_at"?: string | null,"option_order"?: (number)[],"question_id"?: string,"revealed_at"?: string | null,"round_no"?: number,"status"?: string,"summary"?: Json | null,"time_limit_ms"?: number
+                    "answer_value"?: number | null,"closed_at"?: string | null,"correct_choice"?: number | null,"ends_at"?: string | null,"game_id"?: string,"id"?: string,"intro_at"?: string | null,"multiplier"?: number,"option_order"?: (number)[],"question_id"?: string,"revealed_at"?: string | null,"round_no"?: number,"status"?: string,"summary"?: Json | null,"time_limit_ms"?: number,"type"?: string
                   }
                   Relationships: [
                     {
@@ -1069,7 +1069,7 @@ isOneToOne: false
 { Args: { "p_plan": Json,"p_room_id": string,"p_user_id": string }; Returns: Json
                            },
 "submit_answer":
-{ Args: { "p_choice": number,"p_round_id": string,"p_user_id": string }; Returns: Json
+{ Args: { "p_choice": number,"p_round_id": string,"p_user_id": string,"p_value"?: number }; Returns: Json
                            },
 "submit_feedback":
 { Args: { "p_fun": number,"p_game_id": string,"p_moment": string,"p_play_again": boolean,"p_user_id": string }; Returns: undefined

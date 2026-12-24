@@ -1,7 +1,8 @@
 import 'server-only';
-import type { CommandError, CommandResult, GameSettings } from '@quizcrown/contracts';
-import { assertSettings, classicV2 } from '@quizcrown/game-engine';
+import type { CommandError, CommandResult, GameSettings, Ruleset } from '@quizcrown/contracts';
+import { assertSettings, classicV2, classicV3 } from '@quizcrown/game-engine';
 import type { PostgrestError } from '@supabase/supabase-js';
+import { roundsEnabled } from '@/env';
 import { commandErrorFrom } from '../db-errors';
 import { log } from '../log';
 import { checkNickname, type CheckedNickname } from '../nickname/filter';
@@ -19,8 +20,27 @@ export interface CommandContext {
   hash: (value: string) => string;
 }
 
-/** The ruleset new games use. Published rulesets never change (ADR-0005). */
-export const CURRENT_RULESET = classicV2;
+/**
+ * The ruleset new games use. Published rulesets never change (ADR-0005): `classic@v3` brings the
+ * new rounds (ADR-0037) and plays only with the ROUNDS switch on.
+ */
+export function currentRuleset(): Readonly<Ruleset> {
+  return roundsEnabled() ? classicV3 : classicV2;
+}
+
+/**
+ * The settings a game starts with under the current ruleset: what it doesn't offer is left out,
+ * so a room set up while ROUNDS was on still starts after it is turned off. Teams wait for B2.
+ */
+export function playableSettings(settings: GameSettings): GameSettings {
+  const playable: GameSettings = { ...settings };
+  delete playable.teams;
+  if (!currentRuleset().rounds) {
+    delete playable.roundTypes;
+    delete playable.surprises;
+  }
+  return playable;
+}
 
 export const ok = <T>(value: T): CommandResult<T> => ({ ok: true, value });
 export const fail = (error: CommandError): { ok: false; error: CommandError } => ({
@@ -50,7 +70,9 @@ export function badInput(command: string) {
 
 export function settingsAllowed(settings: GameSettings): boolean {
   try {
-    assertSettings(CURRENT_RULESET, settings);
+    // Teams are stored with their lobby in B2 (ADR-0037); until then a host can't turn them on.
+    if (settings.teams) return false;
+    assertSettings(currentRuleset(), settings);
     return true;
   } catch {
     return false;

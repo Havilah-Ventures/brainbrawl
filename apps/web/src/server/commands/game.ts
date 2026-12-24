@@ -7,6 +7,7 @@ import {
   GameSettings,
   Pacing,
   RoomInput,
+  RoundType,
   SubmitAnswerInput,
   type CommandResult,
 } from '@quizcrown/contracts';
@@ -16,8 +17,13 @@ import {
   calibratedDifficulty,
   closeRound as scoreRound,
   getRuleset,
+  multiplierFor,
   pacingFor,
   planGame,
+  planSurprises,
+  timeLimitFor,
+  type RoundInput,
+  type SubmittedAnswer,
 } from '@quizcrown/game-engine';
 import { randomInt } from 'node:crypto';
 import { z } from 'zod';
@@ -26,12 +32,13 @@ import { log } from '../log';
 import { overLimit } from '../rate-limit';
 import { crownMatchStarts, settleCrownMatch } from './crown';
 import {
-  CURRENT_RULESET,
   badInput,
   badReply,
   dbFailure,
+  currentRuleset,
   fail,
   ok,
+  playableSettings,
   type CommandContext,
 } from './context';
 
@@ -52,6 +59,9 @@ const GameStart = z.object({
       /** First answers and right ones so far, all modes (ADR-0025). */
       answered: z.number().int().nonnegative(),
       correct: z.number().int().nonnegative(),
+      /** ADR-0037: present when the question isn't four answers, and a sound's length. */
+      type: RoundType.optional(),
+      clipMs: z.int().positive().optional(),
     }),
   ),
 });
@@ -80,15 +90,17 @@ export async function startGameIn(
   const start = GameStart.safeParse(loaded.data);
   if (!start.success) return badReply('load_game_start');
 
-  const ruleset = CURRENT_RULESET;
-  const pacing = pacingFor(ruleset, start.data.settings.pace);
+  const ruleset = currentRuleset();
+  // What this ruleset offers of the room's settings (ROUNDS may have been turned off since).
+  const settings = playableSettings(start.data.settings);
+  const pacing = pacingFor(ruleset, settings.pace);
   // Chosen on the server, stored with the game: the same seed replays the same game.
   const seed = randomInt(0, 2 ** 32);
   let plan;
   try {
     plan = planGame({
       ruleset,
-      settings: start.data.settings,
+      settings,
       seed,
       // Measured difficulty replaces the author's label once a question has enough answers.
       candidates: start.data.candidates.map((c) => ({
@@ -106,6 +118,35 @@ export async function startGameIn(
     throw error;
   }
 
+  // A crown room's game plays for the crown while the day's limit allows (ADR-0033), on standard
+  // points: no surprises in a crown match.
+  const crownMatch = await crownMatchStarts(ctx.db, roomId);
+  const surprises = planSurprises({
+    ruleset,
+    questionCount: plan.rounds.length,
+    seed,
+    enabled: settings.surprises === true,
+    crownMatch,
+  });
+  const clipOf = new Map(start.data.candidates.map((c) => [c.id, c.clipMs]));
+  const rounds = plan.rounds.map((round) => {
+    // classic@v1 and v2 send exactly what they always did.
+    if (!ruleset.rounds) return round;
+    const type = round.type ?? 'choice';
+    const clipMs = clipOf.get(round.questionId);
+    return {
+      ...round,
+      type,
+      // True or false is shown True then False; closest number has no options.
+      optionOrder: type === 'trueFalse' ? [0, 1] : type === 'closest' ? [] : round.optionOrder,
+      multiplier: multiplierFor(surprises, round.roundNo),
+      timeLimitMs: timeLimitFor(ruleset, settings.timeLimitMs, {
+        type,
+        ...(clipMs === undefined ? {} : { clipMs }),
+      }),
+    };
+  });
+
   const started = await ctx.db.rpc('start_game', {
     p_user_id: ctx.userId,
     p_room_id: roomId,
@@ -116,10 +157,9 @@ export async function startGameIn(
       answerGraceMs: ruleset.scoring.acceptanceGraceMs,
       seed,
       introMs: pacing.introMs,
-      rounds: plan.rounds,
+      rounds,
       players: start.data.players,
-      // A crown room's game plays for the crown while the day's limit allows (ADR-0033).
-      ...((await crownMatchStarts(ctx.db, roomId)) ? { crownMatch: true } : {}),
+      ...(crownMatch ? { crownMatch: true } : {}),
     } as unknown as Json,
   });
   if (started.error) return dbFailure('start_game', started.error);
@@ -144,10 +184,13 @@ export async function submitAnswer(
   if (!input.success) return badInput('submitAnswer');
   if (await overLimit(ctx.db, 'command', ctx)) return fail('join.error.rateLimited');
 
+  // A tap or, in a closest-number round, a number (ADR-0037); the database checks which fits.
   const { data, error } = await ctx.db.rpc('submit_answer', {
     p_user_id: ctx.userId,
     p_round_id: input.data.roundId,
-    p_choice: input.data.choice,
+    // The generated types can't express a nullable SQL argument.
+    p_choice: (input.data.choice ?? null) as unknown as number,
+    ...(input.data.value === undefined ? {} : { p_value: input.data.value }),
   });
   if (error) return dbFailure('submit_answer', error);
   const reply = z
@@ -192,8 +235,14 @@ const CloseLoad = z.object({
     revealedAt: z.number(),
     endsAt: z.number(),
     timeLimitMs: z.int(),
-    correctChoice: z.int(),
+    correctChoice: z.int().optional(),
+    // ADR-0037
+    type: RoundType.default('choice'),
+    multiplier: z.int().positive().default(1),
+    optionCount: z.union([z.literal(2), z.literal(4)]).optional(),
+    answer: z.number().optional(),
   }),
+  nextTimeLimitMs: z.int().positive().nullable().default(null),
   players: z.array(
     z.object({
       playerId: z.uuid(),
@@ -206,9 +255,22 @@ const CloseLoad = z.object({
       rank: z.int(),
       prevRank: z.int().nullable(),
       halftimeRank: z.int().nullable(),
+      // The new awards' running totals (classic@v3)
+      answeredCount: z.int(),
+      halftimeScore: z.int().nullable(),
+      fastestTMs: z.int().nullable(),
+      fastestRoundNo: z.int().nullable(),
+      boldCount: z.int(),
     }),
   ),
-  answers: z.array(z.object({ playerId: z.uuid(), choice: z.int(), receivedAt: z.number() })),
+  answers: z.array(
+    z.object({
+      playerId: z.uuid(),
+      choice: z.int().optional(),
+      value: z.number().optional(),
+      receivedAt: z.number(),
+    }),
+  ),
   eligible: z.array(z.uuid()),
   answerCount: z.int(),
   latestReceivedAt: z.number().nullable(),
@@ -235,11 +297,12 @@ async function closeRoundFor(
     const outcome = scoreRound({
       ruleset: getRuleset({ id: load.data.rulesetId, version: load.data.rulesetVersion }),
       questionCount: load.data.questionCount,
-      round: load.data.round,
+      round: roundInput(load.data.round),
       players: load.data.players,
-      answers: load.data.answers,
+      answers: load.data.answers.map(submitted),
       eligible: load.data.eligible,
       pacing: load.data.pacing,
+      ...(load.data.nextTimeLimitMs === null ? {} : { nextTimeLimitMs: load.data.nextTimeLimitMs }),
     });
 
     const applied = await ctx.db.rpc('apply_round_result', {
@@ -264,6 +327,24 @@ async function closeRoundFor(
   }
   log.warn('closeRound.stale', { roundId });
   return fail('stale');
+}
+
+/** The engine's round: a slot to match, or a closest number's answer (ADR-0037). */
+function roundInput(round: z.infer<typeof CloseLoad>['round']): RoundInput {
+  const { type, multiplier, optionCount, answer, correctChoice, ...timing } = round;
+  const multiplied = multiplier > 1 ? { multiplier } : {};
+  if (type === 'closest') return { ...timing, answer: Number(answer), ...multiplied };
+  const options: 2 | 4 = optionCount === 2 ? 2 : 4;
+  return { ...timing, correctChoice: Number(correctChoice), optionCount: options, ...multiplied };
+}
+
+function submitted(a: z.infer<typeof CloseLoad>['answers'][number]): SubmittedAnswer {
+  return {
+    playerId: a.playerId,
+    receivedAt: a.receivedAt,
+    ...(a.choice === undefined ? {} : { choice: a.choice }),
+    ...(a.value === undefined ? {} : { value: a.value }),
+  };
 }
 
 async function settleFinishedGame(ctx: CommandContext, roundId: string): Promise<void> {

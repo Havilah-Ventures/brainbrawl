@@ -49,7 +49,8 @@ Rules today:
 - sound styles: classic, arcade, soft;
 - `classic@v2` (ADR-0034): `classic@v1`'s points (1,000 for correct, up to 500 for speed, up to 500 for a streak; never lost), a Quick or Relaxed pace, a host Next button, and no standings after the last question;
 - the reveal fires as soon as everyone has answered, with a points breakdown and an explanation;
-- awards: Brainiac, Speed Demon, Comeback King, Unlucky Genius; a rematch vote at the end.
+- awards: Brainiac, Speed Demon, Comeback, Unlucky Genius; a rematch vote at the end;
+- `classic@v3` (ADR-0037), off unless `ROUNDS=on`: true or false, closest number, picture and sound rounds, double points and the Crown Round, and five more awards; screens and teams come next.
 
 **Strengths to protect; never regress them:**
 - joining with no sign-up, and the fast pace;

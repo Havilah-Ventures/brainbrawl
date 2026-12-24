@@ -68,10 +68,19 @@ export type RoomInput = z.infer<typeof RoomInput>;
 const RoundId = z.uuid();
 
 /** Tap an answer: the display slot (0–3). The server stamps the time (ADR-0004). */
-export const SubmitAnswerInput = z.strictObject({
-  roundId: RoundId,
-  choice: z.int().min(0).max(3),
-});
+/**
+ * Lock in an answer: a display slot, or in a closest-number round a number (ADR-0037). Exactly
+ * one of them; the database checks it fits the round.
+ */
+export const SubmitAnswerInput = z
+  .strictObject({
+    roundId: RoundId,
+    choice: z.int().min(0).max(3).optional(),
+    value: z.number().min(-1e12).max(1e12).optional(),
+  })
+  .refine((a) => (a.choice === undefined) !== (a.value === undefined), {
+    error: 'A choice or a number',
+  });
 export type SubmitAnswerInput = z.infer<typeof SubmitAnswerInput>;
 
 /** Ask the server to close a round whose time is up. */

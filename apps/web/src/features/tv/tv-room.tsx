@@ -356,7 +356,8 @@ function Tiles({
 /** T4: the right answer, how the room split, and why. */
 function Reveal(props: {
   question: QuestionView | null;
-  correct: number;
+  /** The right slot; null in a closest-number round (ADR-0037), which has none. */
+  correct: number | null;
   counts: readonly number[];
   gotIt: number;
   explanation: string;

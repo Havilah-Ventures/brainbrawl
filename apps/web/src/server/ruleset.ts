@@ -1,7 +1,7 @@
 import 'server-only';
 import type { GamePace, GameSettings, Pacing } from '@quizcrown/contracts';
 import { dailyV1 } from '@quizcrown/game-engine';
-import { CURRENT_RULESET } from './commands/context';
+import { currentRuleset } from './commands/context';
 
 /** What Host setup may offer, from the current ruleset (presets only, ADR-0005). */
 export interface SettingsOptions {
@@ -20,7 +20,7 @@ export interface SettingsOptions {
  * design guide §13.4: General Knowledge, Mixed, the ruleset's count and time, family-friendly on.
  */
 export function settingsOptions(): SettingsOptions {
-  const { game, pacing, paces } = CURRENT_RULESET;
+  const { game, pacing, paces } = currentRuleset();
   return {
     questionCounts: [...game.questionCounts],
     timeLimitsMs: [...game.timeLimitsMs],

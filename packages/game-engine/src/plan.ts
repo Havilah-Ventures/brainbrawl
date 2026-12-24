@@ -66,6 +66,9 @@ const PREFERENCE: Record<GameSettings['difficulty'], Difficulty[][]> = {
  * - At most 1 in 10 questions from any one country or world region (ADR-0026).
  * - Questions the room has never seen come first, spread across the chosen categories; then
  *   the least recently seen. So a game always starts while the bank has enough questions.
+ * - `classic@v3` with other round types on (ADR-0037): each type fills its share first, while the
+ *   bank has them, so a host who turns one on sees it; four answers fill the rest, and the rounds
+ *   are then shuffled so the formats spread through the game.
  * - Same input and seed → same plan, so a game can be replayed exactly.
  */
 export function planGame(input: {
@@ -111,26 +114,35 @@ export function planGame(input: {
     return (typeUsed.get(type) ?? 0) < typeCap(type);
   };
 
+  // The other types' shares come first; with none on, one pass draws as every ruleset always has.
+  const mixing = (settings.roundTypes ?? []).some((type) => type !== 'choice' && typeCap(type) > 0);
+  const passes: ((q: CandidateQuestion) => boolean)[] = mixing
+    ? [(q) => (q.type ?? 'choice') !== 'choice', (q) => (q.type ?? 'choice') === 'choice']
+    : [() => true];
+
   const picked: CandidateQuestion[] = [];
   for (const levels of PREFERENCE[settings.difficulty]) {
-    if (picked.length >= settings.questionCount) break;
-    const group = pool.filter(
-      (c) => levels.includes(c.difficulty) && typeCap(c.type ?? 'choice') > 0,
-    );
-    for (const q of order(group, random)) {
+    for (const pass of passes) {
       if (picked.length >= settings.questionCount) break;
-      if (!fits(q) || !typeFits(q)) continue;
-      picked.push(q);
-      for (const key of capKeys(q.regions)) used.set(key, (used.get(key) ?? 0) + 1);
-      typeUsed.set(q.type ?? 'choice', (typeUsed.get(q.type ?? 'choice') ?? 0) + 1);
+      const group = pool.filter(
+        (c) => levels.includes(c.difficulty) && typeCap(c.type ?? 'choice') > 0 && pass(c),
+      );
+      for (const q of order(group, random)) {
+        if (picked.length >= settings.questionCount) break;
+        if (!fits(q) || !typeFits(q)) continue;
+        picked.push(q);
+        for (const key of capKeys(q.regions)) used.set(key, (used.get(key) ?? 0) + 1);
+        typeUsed.set(q.type ?? 'choice', (typeUsed.get(q.type ?? 'choice') ?? 0) + 1);
+      }
     }
   }
   if (picked.length < settings.questionCount) {
     throw new NotEnoughQuestionsError(picked.length, settings.questionCount);
   }
+  const played = mixing ? shuffle(picked, random) : picked;
 
   return {
-    rounds: picked.map((q, i) => {
+    rounds: played.map((q, i) => {
       const type = q.type ?? 'choice';
       // True or false keeps True as A and False as B; a number has no options to shuffle.
       const optionOrder =
