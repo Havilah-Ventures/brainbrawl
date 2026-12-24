@@ -268,7 +268,13 @@ create table game_players (
   correct_t_ms    integer  not null default 0,   -- sum of t on correct answers: the tie-break
   rank            smallint,
   prev_rank       smallint,                      -- for the movement arrows
-  halftime_rank   smallint,                      -- for Comeback King
+  halftime_rank   smallint,                      -- for Comeback
+  -- classic@v3's new awards (ADR-0037); left at their defaults by older rulesets
+  answered_count   smallint not null default 0,  -- Steady Hand
+  halftime_score   integer,                      -- Late Bloomer
+  fastest_t_ms     integer,                      -- Lightning
+  fastest_round_no smallint,
+  bold_count       smallint not null default 0,  -- Bold Guess
   primary key (game_id, player_id)
 );
 ```
@@ -281,24 +287,28 @@ create table rounds (
   game_id         uuid not null references games on delete cascade,
   round_no        smallint not null,
   question_id     uuid not null references questions,
-  option_order    smallint[] not null check (cardinality(option_order) = 4),  -- display slot → authored option
-  time_limit_ms   integer not null,
+  option_order    smallint[] not null,  -- display slot → authored option: 4 shuffled, {0,1} for true or false, {} for closest
+  time_limit_ms   integer not null,     -- the room's, plus a sound's clip or a picture's extra (ADR-0037)
+  type            text not null default 'choice',  -- the question's type (ADR-0037)
+  multiplier      smallint not null default 1 check (multiplier in (1, 2)),  -- double points, the Crown Round
+  answer_value    numeric,              -- closest number: the answer, copied at close
   status          text not null default 'pending' check (status in ('pending', 'scheduled', 'closed')),
   intro_at        timestamptz,     -- "Question 3 of 10" appears
   revealed_at     timestamptz,     -- question and answers appear; answer time starts
   ends_at         timestamptz,     -- revealed_at + time limit
   closed_at       timestamptz,
-  correct_choice  smallint,        -- display slot of the right answer; null until closed
-  summary         jsonb,           -- engine output: { counts, gotIt, moment, players: [{ playerId, correct, points, speedPoints, streakPoints, streak }] }
+  correct_choice  smallint,        -- display slot of the right answer; null until closed, and for closest number
+  summary         jsonb,           -- engine output: { counts, gotIt, moment, players: [{ playerId, correct, points, speedPoints, streakPoints, streak, distance?, exactPoints?, multiplier? }] }
   unique (game_id, round_no),
   check (status = 'pending' or (intro_at is not null and revealed_at > intro_at and ends_at > revealed_at)),
-  check ((status = 'closed') = (closed_at is not null and correct_choice is not null))
+  check ((status = 'closed') = (closed_at is not null and summary is not null and <its key: correct_choice, or answer_value for closest>))
 );
 ```
 
 - **All rounds are created when the game starts,** with their question and shuffle, as `pending`. A round becomes `scheduled` when its times are set (at game start for round 1, at the close of the previous round for the rest), and `closed` when its results are written.
 - **"Open" is not stored.** A scheduled round is open when `revealed_at ≤ now() ≤ ends_at + grace`. Nothing has to flip a flag at the right moment, so nothing can be late doing it ([game flow](05-game-flow.md#who-moves-the-game-forward)).
-- `correct_choice` stays null until `apply_round_result` writes it in the same transaction that closes the round. That, plus no access to `questions`, is how the answer key stays off phones (ADR-0004).
+- `correct_choice` stays null until `apply_round_result` writes it in the same transaction that closes the round. That, plus no access to `questions`, is how the answer key stays off phones (ADR-0004). A closest number's `answer_value` follows the same rule.
+- **The new rounds** ([ADR-0037](../adr/0037-rounds-teams-and-reactions.md), `classic@v3`, behind `ROUNDS`): `start_game` checks each planned round against its question and the room: the type is the question's and one the room allows, double points only with Surprises on and never in a crown match, and the clock is the room's plus a sound's clip (or up to 10 s for a picture). Snapshots add `type`, `multiplier` and the player's own `myValue` only when a round has them, so phones on an older release, whose schema is strict, never see a key they don't know.
 
 ### `answers`
 
@@ -307,7 +317,8 @@ create table answers (
   id             uuid primary key default gen_random_uuid(),
   round_id       uuid not null references rounds on delete cascade,
   player_id      uuid not null references room_players on delete cascade,
-  choice         smallint not null check (choice between 0 and 3),   -- display slot
+  choice         smallint check (choice between 0 and 3),   -- display slot: 0–1 for true or false
+  value          numeric,         -- a closest number's guess; exactly one of choice and value
   received_at    timestamptz not null default now(),
   -- written when the round closes (engine output):
   correct        boolean,
@@ -315,6 +326,8 @@ create table answers (
   speed_points   smallint,
   streak_points  smallint,
   points         smallint,
+  distance       numeric,         -- closest number: how far the guess was
+  exact_points   smallint,        -- closest number: the bonus for an exact guess
   unique (round_id, player_id)
 );
 ```
@@ -322,6 +335,7 @@ create table answers (
 - `unique (round_id, player_id)`: one answer per player per round, enforced by the database (ADR-0004). A second tap is rejected, not overwritten.
 - A player who doesn't answer has **no row**; the engine scores them as missed.
 - Answers that arrive after `ends_at` + 500 ms are refused by `submit_answer` and never stored.
+- `submit_answer` takes a slot the round has, or in a closest-number round a number below 10¹² with no more decimal places than the question allows.
 
 ### `rematch_votes`
 

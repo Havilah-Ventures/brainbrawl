@@ -132,6 +132,15 @@ export function tvEnabled(): boolean {
   return process.env.TV_MODE === 'on';
 }
 
+/**
+ * The new rounds' switch (ADR-0037). Off unless ROUNDS is `on`: new games then play `classic@v3`
+ * (true or false, closest number, picture and sound rounds, surprises and the new awards); off,
+ * they play `classic@v2` as before. Games already started keep their own ruleset. Read per request.
+ */
+export function roundsEnabled(): boolean {
+  return process.env.ROUNDS === 'on';
+}
+
 /** How the app is running, for the content security policy (ADR-0034). */
 export function runtimeMode(): { dev: boolean; preview: boolean } {
   return {

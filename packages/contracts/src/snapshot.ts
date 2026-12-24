@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Avatar } from './avatar.ts';
-import { Award, GameSettings, Moment } from './game.ts';
+import { Award, GameSettings, Moment, RoundType } from './game.ts';
 import { RoomCode } from './ids.ts';
 import { CategoryId, Difficulty } from './question.ts';
 import { Pacing } from './ruleset.ts';
@@ -12,13 +12,37 @@ const id = z.uuid();
 const epochMs = z.int().nonnegative();
 const count = z.int().nonnegative();
 const slot = z.int().min(0).max(3);
+/** A round that isn't four answers says its type (ADR-0037); four answers has no key. */
+const otherType = RoundType.exclude(['choice']).optional();
+const multiplier = z.int().min(2).optional();
 
-/** A question as a player sees it: options in display order, never the key. */
+/**
+ * A picture or sound question's file (ADR-0037): its path in the public `question-assets` bucket,
+ * named at random, with the alt text or the sound described, read with the question.
+ */
+export const QuestionAsset = z.strictObject({
+  /** Checked by the database: `pictures/` or `sounds/` and a random name. */
+  path: z.string(),
+  alt: z.string().min(1),
+  clipMs: z.int().positive().optional(),
+});
+export type QuestionAsset = z.infer<typeof QuestionAsset>;
+
+/**
+ * A question as a player sees it: options in display order, never the key. A four-answer
+ * question has no `type`; the others (ADR-0037) say theirs: true or false has two options,
+ * closest number none but its unit and the decimal places a guess may have.
+ */
 export const QuestionView = z.strictObject({
   text: z.string().min(1),
-  options: z.tuple([z.string(), z.string(), z.string(), z.string()]),
+  /** Four, two for true or false, none for closest number: the database keeps each type's. */
+  options: z.array(z.string()).max(4),
   categoryId: CategoryId,
   difficulty: Difficulty,
+  type: otherType,
+  unit: z.string().optional(),
+  decimals: z.int().min(0).max(3).optional(),
+  asset: QuestionAsset.optional(),
 });
 export type QuestionView = z.infer<typeof QuestionView>;
 
@@ -35,11 +59,14 @@ export const StandingEntry = z.strictObject({
 });
 export type StandingEntry = z.infer<typeof StandingEntry>;
 
-/** A closed round. Each player's own result, and never anyone else's choice. */
+/**
+ * A closed round. Each player's own result, and never anyone else's choice. A closest-number
+ * round (ADR-0037) has no right slot but the answer, its unit, and how far each guess was.
+ */
 export const RoundResult = z.strictObject({
   roundId: id,
   no: z.int().positive(),
-  correctChoice: slot,
+  correctChoice: slot.nullable(),
   explanation: z.string(),
   counts: z.tuple([count, count, count, count]),
   gotIt: count,
@@ -51,6 +78,11 @@ export const RoundResult = z.strictObject({
       speedPoints: count,
       streakPoints: count,
       streak: count,
+      /** Closest number: how far the guess was, and the bonus for an exact one. */
+      distance: z.number().nonnegative().optional(),
+      exactPoints: count.optional(),
+      /** Double points or the Crown Round: every point above was multiplied by this. */
+      multiplier,
     }),
   ),
   moment: Moment.nullable(),
@@ -63,6 +95,12 @@ export const RoundResult = z.strictObject({
     .strictObject({ picks: z.tuple([count, count, count, count]), missed: count, correct: slot })
     .nullable()
     .optional(),
+  // ADR-0037, present only when the round has them
+  type: otherType,
+  multiplier,
+  answer: z.number().optional(),
+  unit: z.string().optional(),
+  altAnswer: z.string().optional(),
 });
 export type RoundResult = z.infer<typeof RoundResult>;
 
@@ -79,6 +117,11 @@ export const RoundView = z.strictObject({
   answered: count,
   eligible: count,
   myChoice: slot.nullable(),
+  // ADR-0037, present only when the round has them: its type and multiplier from the intro, so a
+  // surprise is announced before the question; and the number this player locked in.
+  type: otherType,
+  multiplier,
+  myValue: z.number().optional(),
 });
 export type RoundView = z.infer<typeof RoundView>;
 

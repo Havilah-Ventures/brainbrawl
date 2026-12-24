@@ -287,6 +287,46 @@ describe('planGame mixes round types (classic@v3)', () => {
     }
   });
 
+  it('fills each type share first while the bank has them, spread through the game', () => {
+    const firsts = new Set<string>();
+    for (let seed = 0; seed < 30; seed++) {
+      const plan = planGame({
+        ruleset: classicV3,
+        settings: settings({ roundTypes: ['choice', 'trueFalse', 'closest'] }),
+        seed,
+        candidates: bank,
+        players: ['p1'],
+      });
+      const count = (t: string) => plan.rounds.filter((r) => r.type === t).length;
+      expect([count('trueFalse'), count('closest'), count('choice')]).toEqual([2, 1, 7]);
+      firsts.add(plan.rounds[0]?.type ?? '');
+      // The same seed plans the same game.
+      expect(
+        planGame({
+          ruleset: classicV3,
+          settings: settings({ roundTypes: ['choice', 'trueFalse', 'closest'] }),
+          seed,
+          candidates: bank,
+          players: ['p1'],
+        }),
+      ).toEqual(plan);
+    }
+    // Shuffled: the first round isn't always one of the other types.
+    expect(firsts.has('choice')).toBe(true);
+    expect(firsts.size).toBeGreaterThan(1);
+  });
+
+  it('plays four answers in place of a type the bank has too few of', () => {
+    const plan = planGame({
+      ruleset: classicV3,
+      settings: settings({ roundTypes: ['choice', 'picture'] }),
+      seed: 3,
+      candidates: bank,
+      players: ['p1'],
+    });
+    expect(plan.rounds.every((r) => r.type === 'choice')).toBe(true);
+  });
+
   it('draws four answers only without round types, and adds no type under classic@v2', () => {
     const v3 = planGame({
       ruleset: classicV3,
