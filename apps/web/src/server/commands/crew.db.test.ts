@@ -496,6 +496,31 @@ describe('crown matches (ADR-0033, design guide §20 C7 to C9)', () => {
       .eq('game_id', gameId)
       .throwOnError();
     expect(await loadSteal(db, anon.value.token)).toBeNull();
+
+    // The rematch: Ada steals the crown from Ben, whose rematch then reads "Take it back".
+    const rematch = await startGame(ada, { roomId: opened.value.roomId });
+    if (!rematch.ok) throw new Error(rematch.error);
+    for (let no = 1; no <= settings.questionCount; no++) {
+      const round = await currentRound(rematch.value.gameId);
+      await revealed(round.id, 2000);
+      await submitAnswer(ada, { roundId: round.id, choice: round.correct });
+      await submitAnswer(ben, { roundId: round.id, choice: round.wrong });
+      await submitAnswer(eve, { roundId: round.id, choice: round.wrong });
+    }
+    const stolen = { gameId: rematch.value.gameId };
+    expect(await crownMoment(eve, stolen)).toMatchObject({
+      ok: true,
+      value: {
+        kind: 'stolen',
+        winner: { nickname: 'Ada' },
+        previous: { nickname: 'Ben' },
+        previousIsMe: false,
+      },
+    });
+    expect(await crownMoment(ben, stolen)).toMatchObject({
+      ok: true,
+      value: { kind: 'stolen', previousIsMe: true },
+    });
   });
 });
 

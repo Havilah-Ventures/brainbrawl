@@ -3,15 +3,16 @@
 import type { RoomSnapshot } from '@quizcrown/contracts';
 import { Share2 } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { tc } from '@/copy/crew';
 import { joinFromRoomAction } from '@/features/crew/actions';
 import { rememberCrews } from '@/features/crew/crew-flag';
 import { CrownIcon } from '@/features/crew/parts';
 import { errorText } from '@/features/entry/error-text';
-import { crownMomentAction, shareStealAction } from '@/features/lobby/actions';
+import { shareStealAction } from '@/features/lobby/actions';
 import styles from './results-crew.module.css';
+import { useCrownMoment } from './use-crown-moment';
 
 interface ResultsCrewProps {
   snapshot: RoomSnapshot;
@@ -156,26 +157,11 @@ function ShareSteal({
   showToast: ResultsCrewProps['showToast'];
 }) {
   const tickId = useId();
-  const [kind, setKind] = useState<'claimed' | 'stolen' | null>(null);
+  const moment = useCrownMoment(gameId);
   const [showNames, setShowNames] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    let current = true;
-    crownMomentAction({ gameId })
-      .then((result) => {
-        if (!current || !result.ok || !result.value) return;
-        const moved = result.value.kind;
-        if (moved === 'claimed' || moved === 'stolen') setKind(moved);
-      })
-      .catch(() => {
-        // No share offer this time.
-      });
-    return () => {
-      current = false;
-    };
-  }, [gameId]);
-
+  const kind = moment?.kind === 'claimed' || moment?.kind === 'stolen' ? moment.kind : null;
   if (!kind) return null;
 
   async function share() {

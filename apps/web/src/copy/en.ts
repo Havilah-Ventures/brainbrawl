@@ -370,6 +370,11 @@ export const en = {
   'final.rematch.start': 'Start rematch ({n} ready)',
   'final.rematch.settings': 'Change settings',
   'final.rematch.waiting': 'Waiting for {host} to start the rematch',
+  // After a steal in a crown match (design guide §20, C9): the rematch names who lost the crown.
+  'final.rematch.wantsBack': '{holder} wants it back: rematch',
+  'final.rematch.wantsBackStart': '{holder} wants it back: rematch ({n} ready)',
+  'final.rematch.takeBack': 'Take it back: rematch',
+  'final.rematch.takeBackStart': 'Take it back: rematch ({n} ready)',
   'final.hostOwn': 'Host your own game',
   'final.leave': 'Leave',
   'final.news': 'Get Quiz Crown news by email',
