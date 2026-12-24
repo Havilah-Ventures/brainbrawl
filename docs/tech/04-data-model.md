@@ -628,7 +628,7 @@ Account events use mode `account` and carry no room, email, name or code.
 Migration `20261227090000_crews_and_crowns.sql` ([ADR-0033](../adr/0033-crews-and-the-traveling-crown.md), design guide §20). The rules are the engine's `crown@v1`; the database stores them and settles each match once.
 
 ### Tables
-- **`crews`:** name, owner (an account holder; deleting the account deletes their crews), an 8-symbol invite code, the deadline for the next reign (7 or 14 days), the pilot switch `crowns_on`, and when it last played.
+- **`crews`:** name, owner (an account holder; deleting the account deletes their crews), an 8-symbol invite code, the deadline for the next reign (7 or 14 days), `crowns_on` (on for every crew, [ADR-0042](../adr/0042-crowns-on-for-every-crew.md); the team can turn it off for one crew), and when it last played.
 - **`crew_members`:** a seat: nickname, avatar, status and the anonymous id holding it (null once that user is gone: "Former member"), plus the running record (games, wins, points, crowns, steals, defences, longest reign). Names unique among active seats; 200 at most.
 - **`crowns`:** one per crew: holder, held since, defend by, defences, the reign's own deadline, and a version that moves on every change. "Up for grabs" is never stored.
 - **`crown_history`:** one row per settled crown match, keyed by the game id without a reference, so old rooms can be deleted and the history stays.

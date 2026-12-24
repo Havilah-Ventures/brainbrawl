@@ -397,7 +397,8 @@ describe('crown matches (ADR-0033, design guide §20 C7 to C9)', () => {
     const room = (ctx: CommandContext, nickname: string) =>
       createRoom(ctx, { settings, nickname, avatar: avatar('bolt'), crewId: crew.crewId });
 
-    // The pilot switch is off: no crown rooms yet.
+    // Every crew has the crown (ADR-0042); turned off for one crew, it has no crown rooms.
+    await db.from('crews').update({ crowns_on: false }).eq('id', crew.crewId).throwOnError();
     expect(await room(ada, 'Ada')).toEqual({ ok: false, error: 'crew.error.crownsOff' });
     await db.from('crews').update({ crowns_on: true }).eq('id', crew.crewId).throwOnError();
     expect(await room(await player(), 'Eve')).toEqual({ ok: false, error: 'stale' });

@@ -47,6 +47,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0039](0039-host-pass.md) | The host pass, built now and switched on later | Accepted |
 | [0040](0040-moving-to-aws.md) | Moving the backend to AWS, when and how | Accepted as a plan; the move is confirmed by a later ADR |
 | [0041](0041-one-category-rule-for-mixes.md) | One question per category applies to classic mixes, not themed Dailies | Accepted |
+| [0042](0042-crowns-on-for-every-crew.md) | The crown is on for every crew | Accepted |
 
 ## Template
 
