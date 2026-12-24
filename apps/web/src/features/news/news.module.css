@@ -57,7 +57,7 @@
 .done svg {
   width: 48px;
   height: 48px;
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .done p {
   color: var(--qc-semantic-text-secondary);

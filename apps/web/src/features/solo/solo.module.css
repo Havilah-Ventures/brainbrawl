@@ -141,7 +141,7 @@
   margin-top: 2px;
 }
 .right > svg {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .wrong > svg {
   color: var(--qc-semantic-text-secondary);
@@ -155,7 +155,7 @@
   color: var(--qc-semantic-text-primary);
 }
 .answer .a {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .answer .why {
   color: var(--qc-semantic-text-secondary);

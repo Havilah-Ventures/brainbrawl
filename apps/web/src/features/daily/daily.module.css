@@ -140,7 +140,7 @@
 .fast {
   background: var(--qc-semantic-feedback-correct);
   border-color: var(--qc-semantic-feedback-correct);
-  color: var(--qc-semantic-text-onAccent);
+  color: var(--qc-semantic-text-onPurple);
 }
 .wrong {
   background: var(--qc-semantic-bg-raised);
@@ -232,7 +232,7 @@
   flex: none;
 }
 .isCorrect .name {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .you {
   color: var(--qc-semantic-text-secondary);

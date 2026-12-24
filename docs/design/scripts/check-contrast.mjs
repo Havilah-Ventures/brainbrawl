@@ -39,18 +39,18 @@ for (const bg of [...surfaces, "semantic.bg.input"]) {
 }
 for (const bg of surfaces) {
   add("semantic.text.muted", bg, TEXT, "captions");
-  add("semantic.accent.electric", bg, TEXT, "cyan text (timer, links)");
+  add("semantic.accent.electric", bg, TEXT, "light gold text (timer, links)");
   add("semantic.accent.highlight", bg, TEXT, "gold text (scores)");
   add("color.purple.400", bg, TEXT, "purple text");
   add("semantic.accent.heat", bg, TEXT, "streak text");
-  add("semantic.feedback.correct", bg, TEXT, "correct label");
-  add("semantic.feedback.wrong", bg, TEXT, "wrong label, urgent timer");
+  add("semantic.text.dim", bg, TEXT, "answer out of play");
+  add("semantic.feedback.wrong", bg, TEXT, "wrong label");
+  add("semantic.feedback.timerUrgent", bg, TEXT, "last 5 seconds");
 }
 for (const fill of [
   "semantic.action.primary",
   "semantic.action.primaryHover",
   "semantic.accent.electric",
-  "semantic.feedback.correct",
   "color.answer.a",
   "color.answer.b",
   "color.answer.c",
@@ -59,6 +59,9 @@ for (const fill of [
   add("semantic.text.onAccent", fill, TEXT, "dark text on fill");
 }
 add("semantic.text.onAccent", "semantic.feedback.wrong", TEXT, "danger button");
+// The crown room (ADR-0043): purple fills the correct answer; cream text on it. Never text itself.
+add("semantic.text.onPurple", "semantic.feedback.correct", TEXT, "correct answer fill");
+add("semantic.text.primary", "semantic.feedback.correct", TEXT, "text on the correct fill");
 add("semantic.text.onAccent", "semantic.text.primary", TEXT, "selected segment");
 add("semantic.text.onPurple", "semantic.action.secondary", TEXT, "secondary button");
 add("semantic.text.onPurple", "semantic.action.secondaryHover", TEXT, "secondary button hover");

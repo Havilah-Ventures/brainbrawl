@@ -99,19 +99,14 @@
     0 0 0 3px color-mix(in srgb, var(--qc-semantic-feedback-locked) 20%, transparent),
     var(--qc-shadow-card);
 }
+/* The crown room (ADR-0043): purple fills the correct answer, and only it. */
 .correct {
   border-color: var(--qc-semantic-feedback-correct);
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--qc-semantic-feedback-correct) 22%, transparent),
-      color-mix(in srgb, var(--qc-semantic-feedback-correct) 8%, transparent)
-    ),
-    var(--qc-color-navy-800);
-  box-shadow: var(--qc-shadow-glowCorrect);
+  background: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-onPurple);
 }
 .correct .tag {
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .wrong {
   border-color: var(--qc-semantic-feedback-wrong);

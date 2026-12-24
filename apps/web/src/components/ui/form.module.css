@@ -153,13 +153,14 @@
   background: var(--qc-semantic-text-secondary);
   transition: transform var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
 }
+/* On: a cream track (purple fills only the correct answer, ADR-0043). */
 .switch[aria-checked='true'] {
-  background: var(--qc-semantic-feedback-correct);
-  border-color: var(--qc-semantic-feedback-correct);
+  background: var(--qc-semantic-text-primary);
+  border-color: var(--qc-semantic-text-primary);
 }
 .switch[aria-checked='true']::after {
   transform: translateX(34px);
-  background: var(--qc-semantic-text-onAccent);
+  background: var(--qc-semantic-bg-base);
 }
 .switchState {
   position: absolute;

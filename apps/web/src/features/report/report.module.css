@@ -72,7 +72,7 @@
   align-items: center;
   gap: 4px;
   font: var(--qc-typography-label);
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 .sent svg {
   width: 14px;

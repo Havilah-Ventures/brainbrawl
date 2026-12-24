@@ -452,7 +452,7 @@ li.finalRow {
 .thanks svg {
   width: 18px;
   height: 18px;
-  color: var(--qc-semantic-feedback-correct);
+  color: var(--qc-semantic-text-primary);
 }
 
 /* The champion's celebration (design guide §13.11): confetti on every phone as the winner rises,
