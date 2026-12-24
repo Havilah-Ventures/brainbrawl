@@ -124,6 +124,14 @@ export function crewsEnabled(): boolean {
   return process.env.CREWS === 'on';
 }
 
+/**
+ * TV mode's switch (ADR-0035). Off unless TV_MODE is `on`: `/tv` and the host's Show on a big
+ * screen appear only then. Read per request.
+ */
+export function tvEnabled(): boolean {
+  return process.env.TV_MODE === 'on';
+}
+
 /** How the app is running, for the content security policy (ADR-0034). */
 export function runtimeMode(): { dev: boolean; preview: boolean } {
   return {

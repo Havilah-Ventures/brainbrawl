@@ -11,4 +11,5 @@ export * from './account.ts';
 export * from './move.ts';
 export * from './question.ts';
 export * from './ruleset.ts';
+export * from './screen.ts';
 export * from './snapshot.ts';

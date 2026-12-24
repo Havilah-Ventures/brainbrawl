@@ -7,7 +7,7 @@ import { siteBaseUrl } from '@/env';
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/r/', '/join/', '/og/', '/c/', '/s/'] },
+    rules: { userAgent: '*', allow: '/', disallow: ['/r/', '/join/', '/og/', '/c/', '/s/', '/tv'] },
     sitemap: new URL('/sitemap.xml', siteBaseUrl()).toString(),
   };
 }

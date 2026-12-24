@@ -1104,7 +1104,7 @@ A laptop with no TV: W1 two columns
 - **Motion:** every animation has the reduced-motion path; nothing flashes more than three times a second (§6).
 - **Remote control:** every control on the TV is a real button, in a sensible arrow-key order with a visible focus ring sized by the scale.
 - **Sound:** on the TV in the room's sound style; mute is always one press away, and the TV starts muted until the first press if the browser blocks sound.
-- **Speed:** `/tv` loads no host or player code: a budget of its own in `pnpm size` (about 90 KB, set when built). It uses one realtime connection, like a phone.
+- **Speed:** `/tv` loads no host or player code: a budget of its own in `pnpm size`: 131 KB as built, of which 99 KB is the Supabase client and Zod that sign it in like a phone; the game's screens load once it's paired, the podium and awards when they come. It uses one realtime connection, like a phone.
 
 ### Analytics (ADR-0025, ADR-0035)
 

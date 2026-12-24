@@ -144,6 +144,7 @@ jobs:
           # static, so it reads both switches at build time.
           DAILY_ENABLED: 'on'
           CREWS: 'on'
+          TV_MODE: 'on'
 
       - name: Install Chromium for Playwright
         run: pnpm --filter @quizcrown/web exec playwright install --with-deps chromium

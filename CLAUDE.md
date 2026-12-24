@@ -39,6 +39,7 @@ Routes:
 - `/account/sign-in`, `/account/name`, `/auth/callback`: optional Google sign-in (ADR-0036), off unless `GOOGLE_SIGN_IN=on`;
 - `/c/new`, `/c/join/[code]`, `/c/[id]`, `/c/[id]/history`, `/c/rejoin`: crews (ADR-0033), off unless `CREWS=on`: start one (a signed-in adult), join one (no sign-up), the crew home, owner tools and crown history; a member plays for the crown from the crew page (`/host?crew=…`), the lobby marks guests and the holder, and the crown moment follows the podium; Home shows crew members their crown, and a quick game's host can keep the group as a crew;
 - `/s/[token]`: a shared steal (ADR-0033), off unless `CREWS=on`: public for 30 days, not indexed, one question from the match to play at once;
+- `/tv`, `/tv/pair/[code]`: TV and big screen (ADR-0035), off unless `TV_MODE=on`: a TV shows a 4-digit code, the host types it (or scans the TV's QR) under *Show on a big screen* in the lobby, and the TV follows the game with no seat; at most 2 screens a room;
 - `/how-to-play`, `/privacy`, `/terms`; `/sitemap.xml` and `/robots.txt` list public pages only.
 
 Rules today:

@@ -20,6 +20,8 @@
     "/c/[id]": 33,
     "/c/[id]/history": 6,
     "/c/rejoin": 28,
-    "/s/[token]": 35
+    "/s/[token]": 35,
+    "/tv": 131,
+    "/tv/pair/[code]": 27
   }
 }

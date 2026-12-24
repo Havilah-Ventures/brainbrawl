@@ -23,6 +23,8 @@ describe('content security policy (ADR-0034)', () => {
       '/c/join/K7RX4MZP',
       '/c/2d1c9a3e-0000-4000-8000-000000000000/history',
       '/s/AbCdEfGhIjKlMnOpQrStUvWxYz012345',
+      '/tv',
+      '/tv/pair/4827',
     ])
       expect(usesNonce(path), path).toBe(true);
     for (const path of [

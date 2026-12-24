@@ -1,0 +1,421 @@
+/*
+ * TV and big screen (design guide §21, ADR-0035). A 16:9 stage, letterboxed on the arena backdrop.
+ * Its font-size is 1rem × --tv-scale, so every size below is a type token × scale, written in em.
+ */
+.tv {
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+.stage {
+  --tv-scale: 2.5;
+  position: relative;
+  display: grid;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  padding: 2.5em 3em;
+  font-size: calc(1rem * var(--tv-scale));
+  color: var(--qc-semantic-text-primary);
+  overflow: hidden;
+}
+.stage button:focus-visible {
+  outline: calc(3px * var(--tv-scale)) solid var(--qc-semantic-border-focus);
+  outline-offset: 0.15em;
+}
+
+/* Type: the tokens of design-guide §3, multiplied. Nothing below label (0.875em). */
+.xl {
+  font: var(--qc-typography-displayXl);
+  font-size: 2.5em;
+  letter-spacing: var(--qc-typography-displayXl-tracking);
+}
+.m {
+  font: var(--qc-typography-displayM);
+  font-size: 1.5em;
+  text-wrap: balance;
+}
+.q {
+  font: var(--qc-typography-question);
+  font-size: 1.375em;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.b {
+  font: var(--qc-typography-body);
+  font-size: 1em;
+}
+.lab,
+.muted,
+.over {
+  font: var(--qc-typography-label);
+  font-size: 0.875em;
+}
+.muted {
+  color: var(--qc-semantic-text-secondary);
+}
+.over {
+  color: var(--qc-semantic-accent-highlight);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.end {
+  justify-self: end;
+}
+
+.center {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75em;
+  text-align: center;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3em;
+}
+.top {
+  align-items: start;
+}
+
+/* T1 */
+.pairText {
+  display: grid;
+  gap: 0.75em;
+  justify-items: start;
+}
+.logo {
+  font-size: 1.5em;
+}
+.digits {
+  display: flex;
+  gap: 0.4em;
+  font: var(--qc-typography-displayXl);
+  font-size: 2.5em;
+}
+.digits span {
+  display: grid;
+  place-items: center;
+  width: 1.3em;
+  height: 1.5em;
+  border-radius: var(--qc-radius-lg);
+  background: var(--qc-semantic-bg-raised);
+  border: 1px solid var(--qc-semantic-border-strong);
+}
+.qr,
+.qrSmall {
+  justify-self: center;
+  padding: 0.5em;
+  border-radius: var(--qc-radius-lg);
+  background: #fff;
+}
+.qr {
+  width: min(40%, 11em);
+  min-width: 8em;
+  aspect-ratio: 1;
+}
+.qrSmall {
+  width: 6em;
+  aspect-ratio: 1;
+}
+.qr svg,
+.qrSmall svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* T2 */
+.joinSide {
+  display: grid;
+  justify-items: center;
+  gap: 0.6em;
+  text-align: center;
+}
+.code {
+  letter-spacing: 0.15em;
+}
+.playersSide {
+  display: grid;
+  gap: 0.6em;
+  align-content: center;
+}
+.strip {
+  font: var(--qc-typography-label);
+  font-size: 0.875em;
+  color: var(--qc-semantic-accent-highlight);
+}
+.players {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5em, 1fr));
+  gap: 0.6em;
+  max-height: 11em;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.players li {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  font: var(--qc-typography-label);
+  font-size: 0.875em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.players li > :first-child {
+  width: 2.5em !important;
+  height: 2.5em !important;
+}
+.arrive {
+  animation: pop 300ms var(--qc-motion-easing-emphasized, ease-out) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* T3, T4 */
+.round {
+  display: grid;
+  align-content: center;
+  gap: 0.75em;
+}
+.qhead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1em;
+}
+.ring {
+  --left: 100%;
+  display: grid;
+  place-items: center;
+  width: 3.5em;
+  height: 3.5em;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--qc-semantic-bg-surface) 80%, transparent 81%),
+    conic-gradient(var(--qc-semantic-accent-highlight) var(--left), var(--qc-semantic-bg-raised) 0);
+  font: var(--qc-typography-displayL);
+  font-size: 1.5em;
+}
+.hot {
+  background:
+    radial-gradient(closest-side, var(--qc-semantic-bg-surface) 80%, transparent 81%),
+    conic-gradient(var(--qc-semantic-feedback-wrong) var(--left), var(--qc-semantic-bg-raised) 0);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tile {
+  --c: var(--qc-color-answer-a);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.6em;
+  padding: 0.35em 0.6em;
+  border-radius: var(--qc-radius-lg);
+  border: 2px solid color-mix(in srgb, var(--c) 70%, transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c) 22%, var(--qc-color-navy-800)),
+    color-mix(in srgb, var(--c) 8%, var(--qc-color-navy-800))
+  );
+  font: var(--qc-typography-answer);
+  font-size: 1.125em;
+  overflow: hidden;
+  transition: opacity var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
+}
+.b .tile,
+.tile.b {
+  --c: var(--qc-color-answer-b);
+}
+.tile.c {
+  --c: var(--qc-color-answer-c);
+}
+.tile.d {
+  --c: var(--qc-color-answer-d);
+}
+.tile.a {
+  --c: var(--qc-color-answer-a);
+}
+.badge {
+  position: relative;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  color: var(--c);
+}
+.badge svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  overflow: visible;
+}
+.badge b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--qc-color-navy-900, #060918);
+  font: var(--qc-typography-label);
+  font-size: 0.75em;
+}
+.text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  gap: 0.1em;
+}
+.correct {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font: var(--qc-typography-label);
+  font-size: 0.8em;
+  color: var(--qc-semantic-feedback-correct);
+}
+.correct svg {
+  width: 1em;
+  height: 1em;
+}
+.ok {
+  border-color: var(--qc-semantic-feedback-correct);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--qc-semantic-feedback-correct) 40%, transparent);
+}
+.dim {
+  opacity: 0.55;
+}
+.count {
+  position: relative;
+  z-index: 1;
+  font: var(--qc-typography-displayM);
+  font-size: 1em;
+}
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--c) 25%, transparent);
+  transition: width var(--qc-motion-duration-slow, 500ms) var(--qc-motion-easing-standard);
+}
+.band {
+  display: grid;
+  gap: 0.3em;
+  padding: 0.6em 0.8em;
+  border-radius: var(--qc-radius-lg);
+  background: var(--qc-semantic-bg-raised);
+}
+
+/* T5, T7 */
+.board {
+  display: grid;
+  gap: 0.25em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.board li {
+  display: grid;
+  grid-template-columns: 1.5em 2.5em 1.6em 1fr auto;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.15em 0.5em;
+  border-radius: var(--qc-radius-md);
+  background: var(--qc-semantic-bg-raised);
+  font: var(--qc-typography-label);
+  font-size: 0.875em;
+}
+.board li > :nth-child(3) {
+  width: 1.6em !important;
+  height: 1.6em !important;
+}
+.first {
+  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 60%, transparent);
+}
+.move {
+  color: var(--qc-semantic-feedback-correct);
+}
+.down {
+  color: var(--qc-semantic-text-secondary);
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pts {
+  font-variant-numeric: tabular-nums;
+}
+
+/* T6: the phone's podium, awards and crown moment, drawn at the TV's scale. */
+.zoomed {
+  display: grid;
+  place-items: center;
+  zoom: calc(var(--tv-scale) * 0.8);
+}
+.zoomed > * {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Mute, full screen, Disconnect: top right, always reachable from a remote. */
+.corner {
+  position: absolute;
+  top: 0.5em;
+  right: 0.75em;
+  z-index: 2;
+  display: flex;
+  gap: 0.3em;
+}
+.corner button {
+  display: grid;
+  place-items: center;
+  min-width: 2em;
+  height: 2em;
+  padding: 0 0.4em;
+  border-radius: var(--qc-radius-pill);
+  color: var(--qc-semantic-text-secondary);
+  font: var(--qc-typography-label);
+  font-size: 0.875em;
+}
+.corner button svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.corner .text {
+  flex: none;
+  display: block;
+  padding: 0 0.6em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrive {
+    animation: fade 300ms ease both;
+  }
+  .bar,
+  .tile {
+    transition: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

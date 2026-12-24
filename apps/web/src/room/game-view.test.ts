@@ -217,6 +217,11 @@ describe('stageAt', () => {
     );
     expect(stageAt(s, 14_000)).toEqual({ kind: 'nextGame' });
   });
+
+  it('shows a big screen, which has no seat, every round of the game (ADR-0035)', () => {
+    const s = { ...snapshot({ round: round(R1, 1, 10_000), result: null }), me: null };
+    expect(stageAt(s, 14_000)).toMatchObject({ kind: 'round', beat: 'question' });
+  });
 });
 
 describe('boardRows', () => {

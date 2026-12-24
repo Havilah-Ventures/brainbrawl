@@ -32,6 +32,8 @@ const STATE_MISMATCH = new Set([
   'crew.error.noMember',
   'crew.error.ownerLeaves',
   'crew.error.invalid',
+  // TV: a screen whose room ended, or that the host disconnected.
+  'not_a_viewer',
 ]);
 
 /** Maps a raised message to what the phone receives; null for anything unexpected. */
