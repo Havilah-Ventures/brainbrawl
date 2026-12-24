@@ -34,6 +34,7 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 19. [Your progress, moving phones and sign-in (ADR-0036)](#19-your-progress-moving-phones-and-sign-in-adr-0036)
 20. [Crews and the traveling crown (ADR-0033)](#20-crews-and-the-traveling-crown-adr-0033)
 21. [TV and big screen (ADR-0035)](#21-tv-and-big-screen-adr-0035)
+22. [Rounds, surprises, teams and reactions (ADR-0037)](#22-rounds-surprises-teams-and-reactions-adr-0037)
 
 ---
 
@@ -522,7 +523,7 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 
 - **Layout:** "Awards" / "The stories behind the scores" → up to four cards (hexagon badge with icon, name, reason with a number, winner).
 - **Rules** (ADR-0005; final thresholds in section 14): Brainiac = highest score · Speed Demon = lowest average `t` on correct answers, needs ≥ 3 correct · Comeback King = biggest rank gain from halftime to the end, ≥ 2 places · Unlucky Genius = most correct answers outside the top 3, needs ≥ 4 players. An award whose rule isn't met is left out. One player can win several.
-- **Copy:** `award.brainiac` "Brainiac" / "Highest score · {score}" · `award.speed` "Speed Demon" / "Fastest correct answers · avg {s} s" · `award.comeback` "Comeback King" / "{from} at halftime → {to}" · `award.unlucky` "Unlucky Genius" / "{n} right, still {place}. Too careful!"
+- **Copy:** `award.brainiac` "Brainiac" / "Highest score · {score}" · `award.speed` "Speed Demon" / "Fastest correct answers · avg {s} s" · `award.comeback` "Comeback" (renamed from Comeback King, §22) / "{from} at halftime → {to}" · `award.unlucky` "Unlucky Genius" / "{n} right, still {place}. Too careful!"
 
 ### 13. Final results and share card
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
@@ -1115,3 +1116,135 @@ A laptop with no TV: W1 two columns
 ### Copy keys
 
 `tv.pair.title` "Show a game on this screen" · `tv.pair.how` "On the host's phone, tap Show on a big screen, then type this code or scan it." · `tv.pair.done` "Connected to {host}'s room" · `tv.pair.ended` "That game has ended. Pair this screen for the next one." · `tv.lobby.join` "Join at {site}" · `tv.lobby.players` "{n} players" · `tv.lobby.waiting` "Waiting for {host} to start" · `tv.question.answered` "{n} of {total} answered" · `tv.reveal.right` "{n} of {total} got it right" · `tv.reveal.world` "The world: {pct}%" · `tv.standings.more` "+{n} more players" · `tv.mute` "Mute" · `tv.unmute` "Unmute" · `tv.fullscreen` "Full screen" · `tv.exitFullscreen` "Leave full screen" · `screen.show` "Show on a big screen" · `screen.open` "On the TV or laptop, open {site}" · `screen.copy` "Copy pairing link" · `screen.enter` "Enter the code on the screen" · `screen.scan` "Scan the screen's code" · `screen.wrong` "That code didn't match. Check the code on the TV." · `screen.connected` "Screen connected" · `screen.add` "Add another screen" · `screen.disconnect` "Disconnect" · `screen.full` "This room already has 2 screens." · `screen.buttonsOnly` "Show the question only on the big screen" · `screen.buttonsOnlyNote` "Players who can't see the screen well can still read it on their phone when this is off." · `screen.look` "Look at the screen"
+
+## 22. Rounds, surprises, teams and reactions (ADR-0037)
+
+Mockup: [`mockups/rounds.html`](mockups/rounds.html). The rules are binding in [ADR-0037](../adr/0037-rounds-teams-and-reactions.md); this section is how they look and read. Names, questions and numbers in the mockup are samples.
+
+**Benchmark:** Trivia Crack varies the question but not the moment; Jackbox brings surprise but needs a paid pack; a pub quiz has the picture round, the closest-number tie-breaker and teams, but no world to compare with. Quiz Crown brings all of them to a room joined in ten seconds, and every new round keeps what makes ours fair: the surprise is announced before the question, the server decides, and the reveal still explains the answer and shows how the world did.
+
+**Rules that hold for every new piece:**
+- **Never colour alone:** formats keep shapes and letters (§7); teams have a name and an icon; reactions have a label.
+- **Keys work:** 1–4 (and A–D) answer four answers; 1–2 (and A–B, T–F) answer true or false; digits, Backspace and Enter work the number pad.
+- **The TV shows all of it** at its scale (§21), and phones keep working without one.
+- **The Daily stays four answers** for now ([ADR-0024](../adr/0024-daily-challenge.md)). Solo gets the new formats and surprises; teams and reactions need a room of two or more.
+- **Speed:** each format, teams and reactions load only when a game uses them; the room page stays within its budget (§21).
+
+### Flow
+
+```
+Host setup (R5): round types, Surprises, Teams
+  ─► Lobby (R7: team cards when Teams is on)
+  ─► Round intro (R6: "Double points!" or "The Crown Round" when one is due)
+  ─► Question: four answers, R1 true or false, R2 closest number, R3 picture or R4 sound
+  ─► Reveal (reactions, R9) ─► Standings (live crown R6, team bar R8, reactions R9)
+  ─► … ─► Finale: team podium (R8), podium, awards (R10) ─► Results with a near miss (R10)
+```
+
+### R1 · True or false
+
+- **Two tiles,** full width and twice the usual height: **True** (A, hexagon) and **False** (B, star), in the answer colours of A and B. The statement is the question card, phrased as a claim: "The Great Wall of China is visible from the Moon with the naked eye."
+- **Keys** 1–2, A–B or T–F. Timer, Locked and the waiting line as for four answers.
+- **Reveal:** the right tile glows with "Correct · {n}", the other dims with its count; the explanation follows. "The world: 71% said True" when 50 answers are in ([ADR-0025](../adr/0025-answer-stats-and-analytics.md)).
+- **Scoring** as `classic@v2`: the breakdown is unchanged.
+
+### R2 · Closest number
+
+- **The question** names its unit: "How tall is Mount Kilimanjaro, in metres?" The unit shows again beside the entry.
+- **Entry:** a large display of the number being typed, grouped in thousands (5,895), with the unit after it; under it a **number pad** of real buttons: 1–9, 0, Backspace and, only when the question allows decimals, a decimal point. At most 9 digits. **Lock in** under the pad, disabled until a digit is typed. On a laptop, digits, Backspace and Enter work, and the display is a real text field (numeric keyboard on phones).
+- **Keys 1–4 type digits here,** not answers; the pad says so to screen readers ("Type a number").
+- **After Lock in:** "Locked · 5,800 m", then the waiting line.
+- **Reveal:** a number line from the lowest to the highest guess, with the right answer as a gold marker; your guess is a marker with your avatar and its distance: "95 m off". The points: "Closest! +1,000", or the points for your distance, or "Spot on!" with the exact bonus as its own breakdown row. Where a second unit matters, the answer shows both: "5,895 m (19,341 ft)". Then the explanation, and "The world's middle guess: 5,000 m" when 50 answers are in.
+- **The TV** shows the question and "Type your answer on your phone" with the answered count; at the reveal, the number line with every player's guess as an avatar dot, closest first in a list beside it.
+- **Scoring** is `closest@v1` (ADR-0037). The phone never compares numbers: it shows what the server sends.
+
+### R3 · Picture
+
+- **Layout:** the picture between the question card and the answers, at most 38% of the screen's height, rounded like a card; four answers below as usual. A small *Enlarge* button opens it full screen; tap or Escape closes it.
+- **Alt text** is read out with the question, and written so a player who can't see the picture can still answer fairly. The file name never gives the answer away.
+- **Loading on a slow phone:** pictures are at most 60 KB (WebP, 800 px wide) and fetched when the question appears; until it lands, a shimmer holds its place with the alt text under it. Picture questions get 5 extra seconds on the clock, the same for everyone, so a slow network never costs the answer.
+- **The TV** shows the picture large on the left and the four answers on the right.
+
+### R4 · Sound
+
+- **Layout:** a large round **Play** button in the question card, with "Sound question" written under it and the clip's length ("8 s"); *Play again* after it ends; four answers below as usual.
+- **Starts** by itself when the phone's sound is on and the browser allows it; otherwise it waits for Play. While it plays, a waveform moves (reduced motion: a still waveform and "Playing").
+- **For deaf and hard-of-hearing players,** *Read the sound* shows the clip's text description in the card ("A low horn, then waves on a beach"). It's always one tap away, never hidden in a menu.
+- **With a TV paired** (§21), the sound plays on the TV and the phones show "Listen to the screen" with *Play on this phone* for anyone who can't hear it.
+- **The clock:** sound questions add the clip's length to the time limit, so listening never costs time. Clips are at most 10 s and 80 KB.
+- Sound stays opt-in in host setup (R5): many phones are muted.
+
+### R5 · Host setup: rounds, surprises and teams
+
+A new section in Host setup (§13, 4), under the questions and time:
+- **Round types:** a row of toggle chips: *Four answers* (always on, can't be turned off), *True or false*, *Closest number*, *Picture*, *Sound*. A quick game starts with the first four on.
+- **The mix:** per 10 questions, at most 2 true or false, 1 closest number, 1 picture and 1 sound; four answers fill the rest, and fewer appear if the bank can't fill them for the chosen categories (never a question outside them).
+- **Surprises:** a switch, on by default: "Double points and the Crown Round". In a crown match ([ADR-0033](../adr/0033-crews-and-the-traveling-crown.md)) it's off and can't be turned on: "Crown matches play on standard points".
+- **Teams:** a switch, off by default. When on: *2*, *3* or *4* teams (segmented), and *Players pick* or *Balance for me*.
+- The lobby's settings summary (§13, 5) adds a tag for each: "True or false", "Surprises", "3 teams".
+
+### R6 · Surprises: the intro, the reveal and the live crown
+
+- **Double points:** the round intro (§13, 6) adds a gold **×2** badge above the number and the kicker reads "Double points!"; the TV shows the same, large. The server picks one question in a game of 5–10 and two in 15–20, never the first, from the game's stored seed.
+- **The Crown Round:** the last question's intro reads "The Crown Round" with the crown mark and "Worth double". It replaces "Final question" when Surprises is on.
+- **The reveal** adds a breakdown row: "Double points · ×2", and the total shows the doubled points.
+- **The live crown:** on the standings, the TV and the podium, the leader's avatar wears a small gold crown. When someone passes them, the crown hops from one avatar to the other (400 ms; reduced motion: it fades across). Screen readers hear "{name} takes the lead" once per change. In a crown match the live crown is off: the traveling crown is the only crown on screen.
+
+### R7 · Teams in the lobby
+
+- **Team cards** replace the single player grid: one card per team with its **name and icon**, its players' avatars, and a count. Names come from a preset list of our own, easy to translate: **Comets, Owls, Foxes, Lanterns, Rockets, Waves, Pines, Sparks**, each with its own icon. A room gets 2–4 of them at random; the host can tap *New names* for another draw.
+- **Players pick:** each player taps *Join* on a card; their avatar moves there. They can switch until the game starts.
+- **Balance for me:** cards show "Teams are made when the game starts"; the server balances them by number at Start.
+- **Start** needs a player on every team: "The Owls need a player" otherwise. Late joiners go to the smallest team, as the server decides.
+- Each team also gets one of the accent colours (violet, cyan, orange, gold) as an edge, never as its only sign.
+
+### R8 · Teams on the standings and in the finale
+
+- **Standings:** a team bar above the players: each team's icon, name and score, best first, with its movement. A team's score is its members' average points per question (ADR-0037), so it reads as "avg" in small type: "Owls · 4,210 avg".
+- **Your phone** marks your team with "Your team".
+- **Finale:** the team podium comes first: "The Owls win!" with their icon and every member's avatar on the step; then the players' podium and the awards as usual.
+- **Results:** your card adds "Your team: Owls · 1st of 3".
+
+### R9 · Reactions
+
+- **Where:** on the reveal and the standings only, never during a question. Not in solo.
+- **The tray:** six round buttons at the bottom of the screen, each our own icon with a label for screen readers: **Clap, Laugh, Wow, Fire, Heart, Crown**.
+- **Sending:** a tap sends it and floats it up from the button. The tray then rests for 2 seconds (a ring fills around the buttons); taps in that time do nothing.
+- **Receiving:** other players' reactions float up from the bottom edge with the sender's avatar, a few at a time; when many arrive together, they bunch into one icon with a count ("Fire · 6"). The TV shows them larger along its bottom edge.
+- **Motion:** reduced motion shows each reaction in place for a moment, then fades it. Reactions are never announced to screen readers; your own tap says "Sent".
+- **Nothing is stored** but a count per game (ADR-0037).
+
+### R10 · New awards and near misses
+
+- **Every game of 2 or more shows at least 3 awards,** each to a different player where possible, up to 5. The cards and timing are §13, 12.
+- **The awards:**
+
+| Award | Reason line | Rule (the engine decides) |
+|---|---|---|
+| Brainiac | "Highest score · {score}" | as now |
+| Speed Demon | "Fastest correct answers · avg {s} s" | as now |
+| **Comeback** (renamed from Comeback King) | "{from} at halftime → {to}" | as now |
+| Unlucky Genius | "{n} right, still {place}. Too careful!" | as now |
+| **Photo Finish** | "2nd by just {n} points" | the closest second place |
+| **Lightning** | "{s} s on question {n}" | the fastest single correct answer |
+| **Steady Hand** | "Answered all {n} questions" | no missed question |
+| **Late Bloomer** | "Best second half · {points}" | the most points after halftime |
+| **Bold Guess** | "{n} right that most of the room missed" | the most correct answers on questions most of the room got wrong |
+
+- **Comeback King** becomes **Comeback**: the old name is gendered, and our copy never is.
+- **Near misses** on results, under your place: "You were {n} points from {place}. Rematch?" when the gap to the next place up is 500 points or less (half a right answer). With teams: "The Owls were {n} points from the Foxes." Never shown to first place, and never mocking.
+
+### Accessibility and speed
+
+- **Every control is a real button** with a visible focus ring; the number pad, the reaction tray and team cards included.
+- **Screen readers:** the picture's alt text and the sound's description are read with the question; the number pad reads the number as it's typed; a lead change and a surprise intro are announced once.
+- **Motion:** every float, hop and pop has its reduced-motion path; nothing flashes.
+- **Speed:** pictures ≤ 60 KB, sounds ≤ 10 s and ≤ 80 KB, from a public bucket; each format's code loads only when its first question comes; the room page keeps its budget.
+
+### Analytics (ADR-0025, ADR-0037)
+
+`game_started` adds the round types, Surprises and Teams (with the number of teams) · `answer_submitted` adds the question type · `reactions_counted` once per game, with the total and the count per reaction, never who sent them · `rematch_voted` as now, so games with teams and surprises can be compared on rematches.
+
+### Copy keys
+
+`round.trueFalse` "True or false" · `round.true` "True" · `round.false` "False" · `round.closest` "Closest number" · `round.pad.label` "Type a number" · `round.pad.lock` "Lock in" · `round.pad.locked` "Locked · {value}" · `round.closest.off` "{n} off" · `round.closest.best` "Closest!" · `round.closest.exact` "Spot on!" · `round.closest.world` "The world's middle guess: {value}" · `round.picture` "Picture" · `round.picture.enlarge` "Enlarge picture" · `round.sound` "Sound question" · `round.sound.play` "Play" · `round.sound.again` "Play again" · `round.sound.read` "Read the sound" · `round.sound.screen` "Listen to the screen" · `round.sound.here` "Play on this phone" · `round.tv.typeOnPhone` "Type your answer on your phone" · `setup.rounds` "Round types" · `setup.rounds.classic` "Four answers" · `setup.surprises` "Surprises" · `setup.surprises.note` "Double points and the Crown Round" · `setup.surprises.crown` "Crown matches play on standard points" · `setup.teams` "Teams" · `setup.teams.pick` "Players pick" · `setup.teams.balance` "Balance for me" · `intro.double` "Double points!" · `intro.crownRound` "The Crown Round" · `intro.worthDouble` "Worth double" · `reveal.breakdown.double` "Double points · ×2" · `board.lead` "{name} takes the lead" · `team.comets` "Comets" · `team.owls` "Owls" · `team.foxes` "Foxes" · `team.lanterns` "Lanterns" · `team.rockets` "Rockets" · `team.waves` "Waves" · `team.pines` "Pines" · `team.sparks` "Sparks" · `team.join` "Join" · `team.yours` "Your team" · `team.newNames` "New names" · `team.balanced` "Teams are made when the game starts" · `team.needsPlayer` "The {team} need a player" · `team.avg` "{points} avg" · `team.wins` "The {team} win!" · `team.result` "Your team: {team} · {place} of {n}" · `react.clap` "Clap" · `react.laugh` "Laugh" · `react.wow` "Wow" · `react.fire` "Fire" · `react.heart` "Heart" · `react.crown` "Crown" · `react.sent` "Sent" · `award.comeback` "Comeback" · `award.photo` "Photo Finish" / "2nd by just {n} points" · `award.lightning` "Lightning" / "{s} s on question {n}" · `award.steady` "Steady Hand" / "Answered all {n} questions" · `award.bloomer` "Late Bloomer" / "Best second half · {points}" · `award.bold` "Bold Guess" / "{n} right that most of the room missed" · `final.nearMiss` "You were {n} points from {place}. Rematch?" · `final.nearMissTeam` "The {team} were {n} points from the {other}."

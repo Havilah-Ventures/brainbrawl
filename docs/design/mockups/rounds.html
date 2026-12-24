@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounds, surprises, teams and reactions · Quiz Crown mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* ADR-0037. Tokens only; the few translucent fills follow mockup.css. */
+  .ico-btn svg, .rx svg, .team-ico svg, .tf .big svg { width: 100%; height: 100%; }
+  /* R1 true or false */
+  .tf { display: grid; gap: var(--qc-space-3); margin-top: auto; }
+  .tf .answer { min-height: 112px; }
+  .tf .answer .answer-text { font: var(--qc-typography-displayS); font-size: 24px; }
+  /* R2 closest number */
+  .numdisplay { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 14px 16px; border-radius: var(--qc-radius-lg); background: #131A3A; box-shadow: inset 0 0 0 2px var(--qc-semantic-accent-electric); }
+  .numdisplay b { font: var(--qc-typography-displayL); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .numdisplay span { font: var(--qc-typography-label); color: var(--qc-semantic-text-secondary); }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+  .pad button { height: 54px; border-radius: var(--qc-radius-md); border: 1px solid var(--qc-semantic-border-strong); background: #131A3A; color: var(--qc-semantic-text-primary); font: var(--qc-typography-displayS); font-size: 22px; display: grid; place-items: center; }
+  .pad button svg { width: 24px; height: 24px; }
+  .pad .blank { visibility: hidden; }
+  .line { position: relative; height: 96px; margin: 8px 6px 0; }
+  .line::before { content: ""; position: absolute; left: 0; right: 0; top: 58px; height: 4px; border-radius: 2px; background: var(--qc-semantic-border-strong); }
+  .line .mk { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; font: var(--qc-typography-label); font-size: 12px; white-space: nowrap; }
+  .line .mk img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px var(--qc-semantic-bg-base); }
+  .line .mk i { width: 4px; height: 16px; border-radius: 2px; background: var(--qc-semantic-text-secondary); }
+  .line .mk.gold { color: var(--qc-semantic-accent-highlight); }
+  .line .mk.gold i { background: var(--qc-semantic-accent-highlight); height: 26px; box-shadow: 0 0 10px #FFC53D88; }
+  .line .mk.gold svg { width: 30px; height: 20px; }
+  .line .ends { position: absolute; top: 72px; left: 0; right: 0; display: flex; justify-content: space-between; font: var(--qc-typography-label); font-size: 12px; color: var(--qc-semantic-text-muted); }
+  /* R3 picture */
+  .pic { position: relative; border-radius: var(--qc-radius-lg); overflow: hidden; max-height: 38%; aspect-ratio: 16 / 10; background: #131A3A; box-shadow: inset 0 0 0 1px var(--qc-semantic-border-subtle); }
+  .pic svg.art { width: 100%; height: 100%; display: block; }
+  .pic .enl { position: absolute; right: 8px; bottom: 8px; }
+  /* R4 sound */
+  .sound { display: grid; justify-items: center; gap: 10px; padding: 8px 0 4px; }
+  .playbtn { width: 88px; height: 88px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--qc-semantic-accent-electric); color: var(--qc-semantic-bg-base); box-shadow: 0 0 28px #22D3EE66; }
+  .playbtn svg { width: 38px; height: 38px; }
+  .wave { display: flex; align-items: center; gap: 3px; height: 28px; }
+  .wave i { width: 4px; border-radius: 2px; background: var(--qc-semantic-accent-electric); }
+  .soundrow { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .described { font: var(--qc-typography-label); font-weight: 400; color: var(--qc-semantic-text-secondary); text-align: center; padding: 8px 12px; border-radius: var(--qc-radius-md); background: #0B1030; }
+  /* R5 setup */
+  .rchips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .rchips .chip[aria-disabled="true"] { opacity: 0.8; }
+  /* R6 intro */
+  .x2 { display: inline-grid; place-items: center; min-width: 72px; height: 44px; padding: 0 14px; border-radius: 999px; font: var(--qc-typography-displayS); font-size: 22px; color: var(--qc-semantic-bg-base); background: var(--qc-semantic-accent-highlight); box-shadow: 0 0 24px #FFC53D88; }
+  .intro .intro-kicker.gold, .gold { color: var(--qc-semantic-accent-highlight); }
+  .bigcrown { width: 96px; height: 64px; filter: drop-shadow(0 0 18px #FFC53D99); }
+  .Avatar.crowned { position: relative; overflow: visible; }
+  .Avatar.crowned::after { content: ""; position: absolute; left: 50%; top: -12px; width: 22px; height: 15px; transform: translateX(-50%) rotate(-8deg); background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M2 5l5 4 5-8 5 8 5-4-2 10H4z' fill='%23FFC53D' stroke='%23060918' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  /* R7 R8 teams */
+  .teams { display: grid; gap: 10px; }
+  .team { --e: var(--qc-semantic-accent-electric); display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--qc-radius-lg); background: #131A3A; border: 1px solid var(--qc-semantic-border-subtle); border-left: 5px solid var(--e); }
+  .team.violet { --e: var(--qc-color-violet-500, #8B5CF6); } .team.orange { --e: var(--qc-semantic-accent-heat); } .team.gold { --e: var(--qc-semantic-accent-highlight); }
+  .team.mine { box-shadow: inset 0 0 0 2px var(--e); }
+  .team-ico { width: 44px; height: 44px; border-radius: 12px; padding: 8px; background: #0B1030; color: var(--e); }
+  .team b { font: var(--qc-typography-label); font-size: 16px; }
+  .team small { display: block; color: var(--qc-semantic-text-secondary); font: var(--qc-typography-label); font-weight: 400; font-size: 12px; }
+  .team .avs { display: flex; margin-top: 4px; }
+  .team .avs img { width: 24px; height: 24px; border-radius: 50%; margin-right: -6px; box-shadow: 0 0 0 2px #131A3A; }
+  .teambar { display: grid; gap: 6px; }
+  .teambar .team { grid-template-columns: 22px 36px 1fr auto; padding: 8px 10px; }
+  .teambar .team-ico { width: 36px; height: 36px; padding: 6px; }
+  .teambar .rank { font: var(--qc-typography-displayS); font-size: 16px; }
+  .teambar .avg { font: var(--qc-typography-displayS); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .teambar .avg small { display: inline; margin-left: 4px; }
+  .tpod { display: grid; justify-items: center; gap: 10px; text-align: center; }
+  .tpod .team-ico { width: 96px; height: 96px; padding: 18px; border-radius: 28px; box-shadow: 0 0 0 3px var(--qc-semantic-accent-highlight), 0 0 30px #FFC53D55; color: var(--qc-semantic-accent-highlight); }
+  .tpod .avs { display: flex; gap: 6px; }
+  .tpod .avs img { width: 44px; height: 44px; border-radius: 50%; }
+  /* R9 reactions */
+  .tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 8px; border-radius: 999px; background: #0B1030e6; border: 1px solid var(--qc-semantic-border-subtle); }
+  .tray.resting { box-shadow: 0 0 0 2px #22D3EE33; }
+  .tray.resting .rx { opacity: 0.5; }
+  .rx { aspect-ratio: 1; border-radius: 50%; border: 0; padding: 9px; display: grid; place-items: center; background: #131A3A; color: var(--qc-semantic-text-primary); }
+  .floaters { position: absolute; right: 18px; bottom: 120px; display: grid; gap: 10px; justify-items: end; pointer-events: none; }
+  .fl { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: #131A3Ae6; font: var(--qc-typography-label); font-size: 13px; }
+  .fl img { width: 26px; height: 26px; border-radius: 50%; }
+  .fl svg { width: 22px; height: 22px; }
+  .fl.o2 { opacity: 0.75; transform: translateX(-24px); } .fl.o3 { opacity: 0.5; transform: translateX(-8px); }
+  /* R10 near miss */
+  .near { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: var(--qc-radius-lg); background: #131A3A; border: 1px solid #FFC53D55; font: var(--qc-typography-label); }
+  .near svg { width: 22px; height: 22px; color: var(--qc-semantic-accent-highlight); flex: none; }
+  /* A small TV for R2 */
+  .tvmini { width: 640px; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 8px #10131f, 0 0 0 9px #2a2f45; background: var(--qc-semantic-bg-base); display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; padding: 26px 34px; color: var(--qc-semantic-text-primary); }
+  .tvmini h3 { font: var(--qc-typography-answer); font-size: 20px; margin: 0 0 6px; }
+  .tvmini .line { margin-top: 28px; }
+  .tvmini ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; align-content: start; }
+  .tvmini li { display: grid; grid-template-columns: 20px 28px 1fr auto; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 12px; background: #131A3A; font: var(--qc-typography-label); font-size: 13px; }
+  .tvmini li img { width: 28px; height: 28px; border-radius: 50%; }
+  .tvmini .gold-row { box-shadow: inset 0 0 0 2px #FFC53D88; }
+  .board .Avatar, .award-who .Avatar { width: 36px; height: 36px; flex: none; display: inline-block; border-radius: 50%; }
+  .board .Avatar img, .award-who .Avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+  .award-who { display: grid; justify-items: center; gap: 2px; font: var(--qc-typography-label); font-size: 12px; }
+  .pickhead { display: flex; justify-content: space-between; align-items: center; }
+  .frames.wide { flex-direction: column; align-items: center; }
+  .frames.wide .frame-col { width: 640px; max-width: 100%; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Our own icons, drawn for this mockup. Stroke icons use currentColor. -->
+  <symbol id="crown" viewBox="0 0 24 16"><path d="M2 5l5 4 5-8 5 8 5-4-2 10H4z" fill="#FFC53D" stroke="#060918" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
+  <symbol id="i-bksp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></symbol>
+  <symbol id="i-enlarge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <!-- Reactions -->
+  <symbol id="r-clap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13l-2.5-2.5a1.6 1.6 0 0 1 2.3-2.3L11 11.4M9.2 8.8L7.5 7.1a1.6 1.6 0 0 1 2.3-2.3l4.6 4.6M12 7.4l-.5-.5a1.6 1.6 0 0 1 2.3-2.3l4.3 4.3a6 6 0 0 1-8.5 8.5L5.8 13.6a1.6 1.6 0 0 1 2.3-2.3"/><path d="M17 2.5l.5 1.5M20.5 4.5l-1.3.9M21.5 8.5H20"/></symbol>
+  <symbol id="r-laugh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 9.5l2 1-2 1M16.5 9.5l-2 1 2 1"/><path d="M7 14h10a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity=".25"/></symbol>
+  <symbol id="r-wow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="9.5" r="1.1" fill="currentColor"/><circle cx="15.2" cy="9.5" r="1.1" fill="currentColor"/><ellipse cx="12" cy="15.5" rx="2.2" ry="2.8"/></symbol>
+  <symbol id="r-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-6.8 0-4.4-3.6-6.2-4.4-10.7-2.6 1.6-3.6 4.2-3.1 6.4-1.3-.6-2.1-1.9-2.3-3.3C7.1 9.7 5 12.3 5 15.2 5 19.2 8 22 12 22z"/><path d="M12 22c-1.7 0-3-1.2-3-3 0-1.9 1.6-2.7 2-4.6 1.6 1 4 2.4 4 4.6 0 1.8-1.3 3-3 3z" fill="currentColor" fill-opacity=".35"/></symbol>
+  <symbol id="r-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8.5 1.9c0 6.1-8.5 11.2-8.5 11.2z"/></symbol>
+  <symbol id="r-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5l4.5 4L12 5l4.5 7.5 4.5-4-2 10H5z"/><path d="M6 21h12" stroke-linecap="round"/></symbol>
+  <!-- Teams -->
+  <symbol id="t-comets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="8.5" r="4"/><path d="M12.6 11.4L3 21M10 9l-6 4M15 14l-3.5 6"/></symbol>
+  <symbol id="t-owls" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l3 3h8l3-3v9a7 7 0 0 1-14 0z"/><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/><path d="M11 14.5l1 1.2 1-1.2"/></symbol>
+  <symbol id="t-foxes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 5h8l5-5-1 9-8 9-8-9z"/><path d="M9 12.5h.01M15 12.5h.01M12 17l-1.5-1.5h3z"/></symbol>
+  <symbol id="t-lanterns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M12 2v3M8 5h8l1 3v9l-1 3H8l-1-3V8z"/><path d="M12 10c1.2 1.3 1.6 2.4 0 4-1.6-1.6-1.2-2.7 0-4z"/></symbol>
+  <!-- New awards -->
+  <symbol id="a-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M4 4h4v4H4M8 8h4v4H8M12 4h4v4h-4M16 8h4v4h-4M4 12h4v4H4M12 12h4v4h-4"/></symbol>
+  <symbol id="a-lightning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="a-steady" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8"/></symbol>
+  <symbol id="a-bloomer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M12 5V3M15 8h2M12 11v10M9 8H7M12 16c-3 0-5-2-5-4 3 0 5 2 5 4zM12 18c3 0 5-2 5-4-3 0-5 2-5 4z"/></symbol>
+  <symbol id="a-bold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M20 4l-6.5 6.5"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="page-head">
+    <img src="../assets/logo/lockup.svg" alt="Quiz Crown">
+    <div>
+      <a class="back" href="index.html">← All screens</a>
+      <h1 class="page-title">Rounds, surprises, teams and reactions</h1>
+      <p class="page-sub">New round types, announced surprises, team play, reactions and more awards (ADR-0037). Every surprise is announced before the question and decided by the server; every format keeps shapes, letters and keys. Names, questions, pictures and numbers are samples. Spec: design guide §22.</p>
+    </div>
+  </header>
+
+  <div class="frames">
+
+    <!-- R1 TRUE OR FALSE -->
+    <section class="frame-col" aria-labelledby="r1">
+      <h2 id="r1" class="frame-label">R1 · True or false</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 3<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#c-geo"/></svg>Geography</span>
+            <span class="pill"><span class="score">2,840</span></span>
+          </div>
+          <div class="timer" role="timer" aria-label="14 seconds left">
+            <svg viewBox="0 0 104 104" aria-hidden="true"><circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="8"/><circle class="fill" cx="52" cy="52" r="46" fill="none" stroke-width="8" stroke-dasharray="289.03" stroke-dashoffset="96"/></svg>
+            <div class="timer-num">14<small>sec</small></div>
+          </div>
+          <div class="qcard"><p class="qcard-meta">True or false</p><h2>The Great Wall of China is visible from the Moon with the naked eye.</h2></div>
+          <div class="tf">
+            <button class="answer" data-key="a" aria-label="A, True"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">True</span></button>
+            <button class="answer" data-key="b" aria-label="B, False"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">False</span></button>
+          </div>
+          <div class="footer"><span></span><p class="answered"><strong>3 of 8</strong> answered</p></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Two tiles, twice the usual height, in A's and B's colour and shape. Keys 1–2, A–B or T–F.</li>
+        <li>The statement is the question card. Scoring and the reveal are as for four answers.</li>
+      </ul></div>
+    </section>
+
+    <!-- R2 CLOSEST NUMBER, ENTRY -->
+    <section class="frame-col" aria-labelledby="r2">
+      <h2 id="r2" class="frame-label">R2 · Closest number, typing</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 6<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#c-geo"/></svg>Geography</span>
+            <span class="pill"><svg aria-hidden="true"><use href="#i-clock"/></svg>17 s</span>
+          </div>
+          <div class="qcard"><p class="qcard-meta">Closest number</p><h2>How tall is Mount Kilimanjaro, in metres?</h2></div>
+          <label class="numdisplay" aria-label="Type a number, in metres"><b>5,800</b><span>m</span></label>
+          <div class="pad" role="group" aria-label="Type a number">
+            <button>1</button><button>2</button><button>3</button>
+            <button>4</button><button>5</button><button>6</button>
+            <button>7</button><button>8</button><button>9</button>
+            <span class="blank"></span><button>0</button><button aria-label="Delete a digit"><svg aria-hidden="true"><use href="#i-bksp"/></svg></button>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block">Lock in</button>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The unit is in the question and beside the number. Grouped in thousands as it's typed; at most 9 digits.</li>
+        <li>A decimal point appears only when the question allows one. On a laptop: digits, Backspace, Enter.</li>
+        <li>The timer moves to a compact pill so the pad stays in thumb reach.</li>
+      </ul></div>
+    </section>
+
+    <!-- R2 CLOSEST NUMBER, REVEAL -->
+    <section class="frame-col" aria-labelledby="r2b">
+      <h2 id="r2b" class="frame-label">R2 · Closest number, reveal</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 6<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#c-geo"/></svg>Geography</span>
+            <span class="pill"><span class="score">6,680</span></span>
+          </div>
+          <section class="result" role="status" aria-label="Closest! 95 metres off, 1,000 points">
+            <div class="result-head">
+              <p class="result-title"><svg aria-hidden="true"><use href="#i-check"/></svg>Closest!</p>
+              <p class="result-total">+1,000</p>
+            </div>
+            <p class="explain" style="margin-top:4px">You said 5,800 m · 95 m off</p>
+          </section>
+          <div class="line" role="img" aria-label="The answer is 5,895 metres. Guesses from 3,000 to 8,848 metres. You were 95 metres off.">
+            <div class="mk" style="left:44%"><img src="../assets/avatars/hoot.svg" alt=""><i></i></div>
+            <div class="mk gold" style="left:50%"><svg aria-hidden="true"><use href="#crown"/></svg><i></i></div>
+            <div class="mk" style="left:12%"><img src="../assets/avatars/mango.svg" alt=""><i></i></div>
+            <div class="mk" style="left:28%"><img src="../assets/avatars/taro.svg" alt=""><i></i></div>
+            <div class="mk" style="left:92%"><img src="../assets/avatars/fizz.svg" alt=""><i></i></div>
+            <div class="ends"><span>3,000</span><span class="gold" style="font-weight:700">5,895 m</span><span>8,848</span></div>
+          </div>
+          <div class="qcard" style="padding:14px 18px 16px">
+            <p class="qcard-meta">5,895 m (19,341 ft)</p>
+            <p class="explain" style="margin-top:6px">Kilimanjaro in Tanzania is Africa's highest mountain, and the tallest in the world that stands alone rather than in a range.</p>
+            <p class="explain">The world's middle guess: 5,000 m</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>A number line from the lowest to the highest guess; the answer is the gold marker, your guess has your avatar.</li>
+        <li>Away from the top: "1,240 m off · +480". Exactly right: "Spot on!" with the bonus as its own row.</li>
+        <li>The phone compares nothing: it shows what the server sends (<code>closest@v1</code>).</li>
+      </ul></div>
+    </section>
+
+    <!-- R3 PICTURE -->
+    <section class="frame-col" aria-labelledby="r3">
+      <h2 id="r3" class="frame-label">R3 · Picture</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 4<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#c-science"/></svg>Nature</span>
+            <span class="pill"><span class="score">3,920</span></span>
+          </div>
+          <div class="qcard" style="padding:14px 18px 16px"><p class="qcard-meta">Picture · 21 s</p><h2 style="font-size:20px">Which animal's pattern is this?</h2></div>
+          <figure class="pic" style="margin:0">
+            <svg class="art" viewBox="0 0 320 200" role="img" aria-label="A close-up of a coat: irregular brown patches separated by thin cream lines, like a net.">
+              <rect width="320" height="200" fill="#F3E3C1"/>
+              <g fill="#8A4B22"><path d="M10 10h70l8 40-30 22-48-12z"/><path d="M98 8h80l-4 46-58 10-14-36z"/><path d="M192 6h70l10 50-62 6-20-30z"/><path d="M280 10h36v70l-30-6-12-42z"/><path d="M8 82l46 6 16 52-40 24-22-28z"/><path d="M78 80l66-6 18 58-56 20-26-40z"/><path d="M174 74l60-4 22 60-64 10-18-36z"/><path d="M250 92l62 4v72l-48-10-20-40z"/><path d="M12 184l40-16 50 4 8 28H10z"/><path d="M122 172l60-12 34 16 4 24h-100z"/><path d="M230 176l46-4 40 8v20h-90z"/></g>
+            </svg>
+            <button class="btn btn-secondary btn-icon enl" aria-label="Enlarge picture"><svg aria-hidden="true"><use href="#i-enlarge"/></svg></button>
+          </figure>
+          <ul class="answers">
+            <li><button class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Leopard</span></button></li>
+            <li><button class="answer" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Giraffe</span></button></li>
+            <li><button class="answer" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Cheetah</span></button></li>
+            <li><button class="answer" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Zebra</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>At most 38% of the screen's height; <i>Enlarge</i> opens it full screen. The alt text is read with the question.</li>
+        <li>At most 60 KB (WebP, 800 px). A shimmer and the alt text hold its place while it loads; picture questions get 5 extra seconds.</li>
+        <li>The sample is our own drawing; real pictures are ours, public domain or CC0, with the licence recorded.</li>
+      </ul></div>
+    </section>
+
+    <!-- R4 SOUND -->
+    <section class="frame-col" aria-labelledby="r4">
+      <h2 id="r4" class="frame-label">R4 · Sound</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="topbar">
+            <span class="pill pill-count">Q 7<span>/10</span></span>
+            <span class="pill"><svg aria-hidden="true"><use href="#c-music"/></svg>Music</span>
+            <span class="pill"><span class="score">6,210</span></span>
+          </div>
+          <div class="qcard" style="padding:14px 18px 16px">
+            <p class="qcard-meta">Sound question · 8 s clip</p>
+            <h2 style="font-size:20px">Which instrument is playing?</h2>
+            <div class="sound">
+              <button class="playbtn" aria-label="Play again"><svg aria-hidden="true"><use href="#i-again"/></svg></button>
+              <div class="wave" aria-hidden="true"><i style="height:30%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:90%"></i><i style="height:30%"></i></div>
+              <div class="soundrow"><button class="btn btn-ghost" aria-pressed="true"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#i-text"/></svg>Read the sound</button></div>
+              <p class="described">A plucked string instrument with a bright, buzzing tone, playing a fast rising tune over a steady low note.</p>
+            </div>
+          </div>
+          <ul class="answers">
+            <li><button class="answer" data-key="a"><span class="badge" data-shape="a"><svg aria-hidden="true"><use href="#shape-a"/></svg><b>A</b></span><span class="answer-text">Sitar</span></button></li>
+            <li><button class="answer" data-key="b"><span class="badge" data-shape="b"><svg aria-hidden="true"><use href="#shape-b"/></svg><b>B</b></span><span class="answer-text">Cello</span></button></li>
+            <li><button class="answer" data-key="c"><span class="badge" data-shape="c"><svg aria-hidden="true"><use href="#shape-c"/></svg><b>C</b></span><span class="answer-text">Flute</span></button></li>
+            <li><button class="answer" data-key="d"><span class="badge" data-shape="d"><svg aria-hidden="true"><use href="#shape-d"/></svg><b>D</b></span><span class="answer-text">Trumpet</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>"Sound question" is written on screen. <i>Play</i> before it starts, <i>Play again</i> after; it starts by itself only when sound is on and the browser allows it.</li>
+        <li><i>Read the sound</i> is always one tap away (shown open here). The clip's length is added to the clock.</li>
+        <li>With a TV paired, the TV plays it and phones say "Listen to the screen", with <i>Play on this phone</i>.</li>
+      </ul></div>
+    </section>
+
+    <!-- R5 HOST SETUP -->
+    <section class="frame-col" aria-labelledby="r5">
+      <h2 id="r5" class="frame-label">R5 · Host setup: rounds, surprises, teams</h2>
+      <div class="phone arena tall">
+        <div class="screen">
+          <div class="head"><a class="btn btn-ghost btn-icon" href="#" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><h1>Game settings</h1></div>
+          <p class="fine">…categories, difficulty, questions and time, as §13, 4…</p>
+          <p class="section-label">Round types</p>
+          <ul class="rchips">
+            <li><button class="chip" aria-pressed="true" aria-disabled="true">Four answers<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true">True or false<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true">Closest number<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="true">Picture<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+            <li><button class="chip" aria-pressed="false">Sound<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></li>
+          </ul>
+          <p class="fine" style="font-size:13px">In 10 questions: up to 2 true or false, 1 closest number, 1 picture and 1 sound.</p>
+          <div class="switch-row"><div><b>Surprises</b><small>Double points and the Crown Round</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Surprises"></button></div>
+          <div class="switch-row"><div><b>Teams</b><small>Play in 2 to 4 teams</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Teams"></button></div>
+          <p class="section-label">Number of teams</p>
+          <div class="segmented" role="radiogroup" aria-label="Number of teams"><button role="radio" aria-checked="false">2</button><button role="radio" aria-checked="true">3</button><button role="radio" aria-checked="false">4</button></div>
+          <div class="segmented" role="radiogroup" aria-label="How teams are made"><button role="radio" aria-checked="true">Players pick</button><button role="radio" aria-checked="false">Balance for me</button></div>
+          <div class="bottom"><button class="btn btn-primary btn-lg btn-block">Create room</button></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Four answers can't be turned off. Sound is off by default: many phones are muted.</li>
+        <li>In a crown match, Surprises is off and locked: "Crown matches play on standard points".</li>
+      </ul></div>
+    </section>
+
+    <!-- R6 DOUBLE POINTS INTRO -->
+    <section class="frame-col" aria-labelledby="r6">
+      <h2 id="r6" class="frame-label">R6 · Round intro, double points</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="pips" role="img" aria-label="Question 5 of 10"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="intro" role="status">
+            <span class="x2" aria-hidden="true">×2</span>
+            <p class="intro-kicker gold" style="margin-top:12px">Double points!</p>
+            <p class="intro-num">5</p>
+            <p class="intro-of">of 10</p>
+            <div class="cat-hex" style="margin-top:18px">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75" fill="#131A3A" stroke="#FFC53D" stroke-width="0.8" stroke-linejoin="round"/></svg>
+              <svg class="ico" aria-hidden="true"><use href="#c-history"/></svg>
+            </div>
+            <p class="cat-name">History</p>
+            <p class="go">Get ready… 3</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>One in a game of 5–10, two in 15–20, never the first; picked from the game's stored seed.</li>
+        <li>The reveal adds a row: "Double points · ×2". Announced once to screen readers.</li>
+      </ul></div>
+    </section>
+
+    <!-- R6 CROWN ROUND INTRO -->
+    <section class="frame-col" aria-labelledby="r6b">
+      <h2 id="r6b" class="frame-label">R6 · The Crown Round</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="pips" role="img" aria-label="Question 10 of 10"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i></div>
+          <div class="intro" role="status">
+            <svg class="bigcrown" aria-hidden="true"><use href="#crown"/></svg>
+            <p class="intro-kicker gold" style="margin-top:10px">The Crown Round</p>
+            <p class="intro-num gold">10</p>
+            <p class="intro-of">Worth double</p>
+            <p class="go" style="margin-top:22px">Get ready… 3</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The last question, when Surprises is on. It replaces "Final question" and gives a trailing player a real chance.</li>
+      </ul></div>
+    </section>
+
+    <!-- R6 REVEAL + LIVE CROWN -->
+    <section class="frame-col" aria-labelledby="r6c">
+      <h2 id="r6c" class="frame-label">R6 · Standings, the live crown</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <section class="result" role="status" aria-label="Correct, 2,560 points, double points">
+            <div class="result-head">
+              <p class="result-title"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct</p>
+              <p class="result-total">+2,560</p>
+            </div>
+            <div class="breakdown">
+              <div><b>1,000</b>Correct</div>
+              <div><b>+180</b>Speed</div>
+              <div><b>+100</b>Streak ×2</div>
+              <div class="heat"><b>×2</b>Double points</div>
+            </div>
+          </section>
+          <p class="board-title">Standings</p>
+          <ul class="board">
+            <li class="row is-first"><span class="row-rank">1</span><span class="row-move up" aria-label="up 1"><svg aria-hidden="true"><use href="#i-up"/></svg>1</span><span class="Avatar crowned"><img src="../assets/avatars/hoot.svg" alt=""></span><span class="row-name">You (Ama)<small>Takes the lead</small></span><span class="row-score">7,310</span></li>
+            <li class="row"><span class="row-rank">2</span><span class="row-move down" aria-label="down 1"><svg aria-hidden="true"><use href="#i-down"/></svg>1</span><span class="Avatar"><img src="../assets/avatars/mango.svg" alt=""></span><span class="row-name">Zara</span><span class="row-score">6,940</span></li>
+            <li class="row"><span class="row-rank">3</span><span class="row-move same" aria-label="no change"><svg aria-hidden="true"><use href="#i-same"/></svg></span><span class="Avatar"><img src="../assets/avatars/taro.svg" alt=""></span><span class="row-name">Dad</span><span class="row-score">5,102</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>The leader wears a small crown; passing them, it hops across (400 ms; reduced motion: a fade). "Ama takes the lead" is read once.</li>
+        <li>Off in crown matches: there, the traveling crown is the only crown on screen.</li>
+      </ul></div>
+    </section>
+
+    <!-- R7 TEAM LOBBY -->
+    <section class="frame-col" aria-labelledby="r7">
+      <h2 id="r7" class="frame-label">R7 · Lobby, players pick teams</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="room-code"><span class="room-code-label">Room code</span><span class="room-code-value">K7P2QX</span></div>
+          <div class="pickhead"><p class="section-label" style="margin:0">Pick a team</p><button class="btn btn-ghost"><svg aria-hidden="true" style="width:16px;height:16px"><use href="#i-refresh"/></svg>New names</button></div>
+          <div class="teams">
+            <div class="team violet mine"><span class="team-ico"><svg aria-hidden="true"><use href="#t-owls"/></svg></span><div><b>Owls</b><small>Your team · 3 players</small><div class="avs"><img src="../assets/avatars/hoot.svg" alt=""><img src="../assets/avatars/taro.svg" alt=""><img src="../assets/avatars/bolt.svg" alt=""></div></div><span class="tag-chip">Joined</span></div>
+            <div class="team"><span class="team-ico"><svg aria-hidden="true"><use href="#t-comets"/></svg></span><div><b>Comets</b><small>2 players</small><div class="avs"><img src="../assets/avatars/mango.svg" alt=""><img src="../assets/avatars/fizz.svg" alt=""></div></div><button class="btn btn-secondary">Join</button></div>
+            <div class="team orange"><span class="team-ico"><svg aria-hidden="true"><use href="#t-foxes"/></svg></span><div><b>Foxes</b><small>No players yet</small></div><button class="btn btn-secondary">Join</button></div>
+          </div>
+          <div class="bottom">
+            <p class="fine" role="status">The Foxes need a player</p>
+            <button class="btn btn-primary btn-lg btn-block" aria-disabled="true">Start game</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Names from our own list: Comets, Owls, Foxes, Lanterns, Rockets, Waves, Pines, Sparks; each with its own icon. Never typed, so nothing to filter.</li>
+        <li>A colour edge too, never as the only sign. Late joiners go to the smallest team.</li>
+        <li><i>Balance for me</i>: "Teams are made when the game starts".</li>
+      </ul></div>
+    </section>
+
+    <!-- R8 TEAM STANDINGS -->
+    <section class="frame-col" aria-labelledby="r8">
+      <h2 id="r8" class="frame-label">R8 · Standings with teams</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <p class="board-title">Teams</p>
+          <div class="teambar">
+            <div class="team violet mine"><span class="rank">1</span><span class="team-ico"><svg aria-hidden="true"><use href="#t-owls"/></svg></span><div><b>Owls</b><small>Your team</small></div><span class="avg">4,210<small>avg</small></span></div>
+            <div class="team"><span class="rank">2</span><span class="team-ico"><svg aria-hidden="true"><use href="#t-comets"/></svg></span><div><b>Comets</b></div><span class="avg">3,980<small>avg</small></span></div>
+            <div class="team orange"><span class="rank">3</span><span class="team-ico"><svg aria-hidden="true"><use href="#t-foxes"/></svg></span><div><b>Foxes</b></div><span class="avg">3,120<small>avg</small></span></div>
+          </div>
+          <p class="board-title">Players</p>
+          <ul class="board">
+            <li class="row is-first"><span class="row-rank">1</span><span class="row-move same" aria-label="no change"><svg aria-hidden="true"><use href="#i-same"/></svg></span><span class="Avatar crowned"><img src="../assets/avatars/mango.svg" alt=""></span><span class="row-name">Zara<small>Comets</small></span><span class="row-score">5,940</span></li>
+            <li class="row is-you"><span class="row-rank">2</span><span class="row-move up" aria-label="up 1"><svg aria-hidden="true"><use href="#i-up"/></svg>1</span><span class="Avatar"><img src="../assets/avatars/hoot.svg" alt=""></span><span class="row-name">You (Ama)<small>Owls</small></span><span class="row-score">5,474</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>A team's score is its members' average points per question, so a team of 3 can beat a team of 5. It reads "avg".</li>
+        <li>Each player row names their team in words.</li>
+      </ul></div>
+    </section>
+
+    <!-- R8 TEAM PODIUM -->
+    <section class="frame-col" aria-labelledby="r8b">
+      <h2 id="r8b" class="frame-label">R8 · Finale, the team podium</h2>
+      <div class="phone arena">
+        <div class="screen" style="justify-content:center">
+          <div class="tpod" role="status">
+            <p class="intro-kicker gold">Team winner</p>
+            <span class="team-ico"><svg aria-hidden="true"><use href="#t-owls"/></svg></span>
+            <h1 class="title">The Owls win!</h1>
+            <p class="fine">4,820 avg · 3 players</p>
+            <div class="avs"><img src="../assets/avatars/hoot.svg" alt="Ama"><img src="../assets/avatars/taro.svg" alt="Dad"><img src="../assets/avatars/bolt.svg" alt="Kofi"></div>
+            <p class="fine">2nd Comets · 4,610 avg &nbsp;·&nbsp; 3rd Foxes · 3,300 avg</p>
+          </div>
+          <div class="bottom"><button class="btn btn-secondary btn-lg btn-block">See the top players</button></div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>First in the finale, then the players' podium and the awards as usual. Results add "Your team: Owls · 1st of 3".</li>
+      </ul></div>
+    </section>
+
+    <!-- R9 REACTIONS -->
+    <section class="frame-col" aria-labelledby="r9">
+      <h2 id="r9" class="frame-label">R9 · Reactions on the reveal</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <section class="result wrong" role="status" aria-label="Not this time, 0 points.">
+            <div class="result-head">
+              <p class="result-title"><svg aria-hidden="true"><use href="#i-x"/></svg>Not this time</p>
+              <p class="result-total zero">+0</p>
+            </div>
+            <p class="explain">The answer was <b>Canberra</b>. It was chosen as a compromise between Sydney and Melbourne.</p>
+          </section>
+          <p class="fine" style="margin-top:4px">5 of 8 got it right · The world: 61%</p>
+          <div class="floaters" aria-hidden="true">
+            <span class="fl"><img src="../assets/avatars/mango.svg" alt=""><svg><use href="#r-laugh"/></svg></span>
+            <span class="fl o2"><svg style="color:var(--qc-semantic-accent-heat)"><use href="#r-fire"/></svg>Fire · 6</span>
+            <span class="fl o3"><img src="../assets/avatars/taro.svg" alt=""><svg><use href="#r-clap"/></svg></span>
+          </div>
+          <div class="bottom">
+            <div class="tray resting" role="group" aria-label="Send a reaction">
+              <button class="rx" aria-label="Clap"><svg aria-hidden="true"><use href="#r-clap"/></svg></button>
+              <button class="rx" aria-label="Laugh"><svg aria-hidden="true"><use href="#r-laugh"/></svg></button>
+              <button class="rx" aria-label="Wow"><svg aria-hidden="true"><use href="#r-wow"/></svg></button>
+              <button class="rx" aria-label="Fire"><svg aria-hidden="true"><use href="#r-fire"/></svg></button>
+              <button class="rx" aria-label="Heart"><svg aria-hidden="true"><use href="#r-heart"/></svg></button>
+              <button class="rx" aria-label="Crown"><svg aria-hidden="true"><use href="#r-crown"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Six of our own icons; no emoji, no text, no chat. On the reveal and standings only, never during a question.</li>
+        <li>After a tap the tray rests for 2 s (shown dimmed here). Many at once bunch into one: "Fire · 6".</li>
+        <li>Never stored, only a count per game. Not announced to screen readers; your own tap says "Sent".</li>
+      </ul></div>
+    </section>
+
+    <!-- R10 AWARDS -->
+    <section class="frame-col" aria-labelledby="r10">
+      <h2 id="r10" class="frame-label">R10 · Awards, at least three</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div><h1 class="title">Awards</h1><p class="fine">The stories behind the scores</p></div>
+          <ul class="awards">
+            <li class="award">
+              <span class="award-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75"/></svg><svg class="ico" aria-hidden="true"><use href="#a-photo"/></svg></span>
+              <div><p class="award-name">Photo Finish</p><p class="award-why">2nd by just 40 points</p></div>
+              <span class="award-who"><span class="Avatar"><img src="../assets/avatars/hoot.svg" alt=""></span>Ama</span>
+            </li>
+            <li class="award speed">
+              <span class="award-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75"/></svg><svg class="ico" aria-hidden="true"><use href="#a-lightning"/></svg></span>
+              <div><p class="award-name">Lightning</p><p class="award-why">1.2 s on question 4</p></div>
+              <span class="award-who"><span class="Avatar"><img src="../assets/avatars/fizz.svg" alt=""></span>Kwesi</span>
+            </li>
+            <li class="award">
+              <span class="award-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75"/></svg><svg class="ico" aria-hidden="true"><use href="#a-bold"/></svg></span>
+              <div><p class="award-name">Bold Guess</p><p class="award-why">3 right that most of the room missed</p></div>
+              <span class="award-who"><span class="Avatar"><img src="../assets/avatars/taro.svg" alt=""></span>Dad</span>
+            </li>
+            <li class="award">
+              <span class="award-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75"/></svg><svg class="ico" aria-hidden="true"><use href="#a-comeback"/></svg></span>
+              <div><p class="award-name">Comeback</p><p class="award-why">4th at halftime → 1st</p></div>
+              <span class="award-who"><span class="Avatar"><img src="../assets/avatars/mango.svg" alt=""></span>Zara</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>At least 3 in every game of 2 or more, to different players where possible, up to 5.</li>
+        <li>Also new: Steady Hand ("Answered all 10 questions") and Late Bloomer ("Best second half · 6,120"). Comeback King is renamed Comeback.</li>
+      </ul></div>
+    </section>
+
+    <!-- R10 NEAR MISS -->
+    <section class="frame-col" aria-labelledby="r10b">
+      <h2 id="r10b" class="frame-label">R10 · Results, a near miss</h2>
+      <div class="phone arena">
+        <div class="screen">
+          <div class="you-card" style="padding:16px;border-radius:var(--qc-radius-lg);background:#131A3A">
+            <p class="fine">You finished</p>
+            <p class="title" style="font-size:32px">2nd of 8</p>
+            <p class="fine">10,480 points · 8 of 10 right</p>
+          </div>
+          <div class="near" role="status"><svg aria-hidden="true"><use href="#i-crown"/></svg><span>You were 40 points from 1st. Rematch?</span></div>
+          <div class="near"><svg aria-hidden="true"><use href="#t-owls"/></svg><span>Your team: Owls · 1st of 3</span></div>
+          <div class="bottom">
+            <button class="btn btn-primary btn-lg btn-block">I want a rematch!</button>
+            <button class="btn btn-secondary btn-block">Host your own game</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame-note"><ul>
+        <li>Shown when the gap to the next place up is 500 points or less. Never to first place, never mocking.</li>
+        <li>With teams: "The Comets were 210 points from the Owls."</li>
+      </ul></div>
+    </section>
+
+  </div>
+
+  <div class="frames wide">
+    <!-- R2 ON THE TV -->
+    <section class="frame-col" aria-labelledby="r2tv">
+      <h2 id="r2tv" class="frame-label">R2 · Closest number on the TV (§21)</h2>
+      <div class="tvmini">
+        <div>
+          <p class="over" style="font:var(--qc-typography-label);color:var(--qc-semantic-accent-electric);text-transform:uppercase;letter-spacing:.14em;font-size:11px;margin:0">Closest number · Q 6</p>
+          <h3>How tall is Mount Kilimanjaro, in metres?</h3>
+          <p class="gold" style="font:var(--qc-typography-displayS);margin:0">5,895 m <span class="fine">(19,341 ft)</span></p>
+          <div class="line" role="img" aria-label="Every player's guess on a line from 3,000 to 8,848 metres, with the answer at 5,895.">
+            <div class="mk" style="left:12%"><img src="../assets/avatars/mango.svg" alt=""><i></i></div>
+            <div class="mk" style="left:28%"><img src="../assets/avatars/taro.svg" alt=""><i></i></div>
+            <div class="mk" style="left:44%"><img src="../assets/avatars/hoot.svg" alt=""><i></i></div>
+            <div class="mk gold" style="left:50%"><svg aria-hidden="true"><use href="#crown"/></svg><i></i></div>
+            <div class="mk" style="left:58%"><img src="../assets/avatars/bolt.svg" alt=""><i></i></div>
+            <div class="mk" style="left:92%"><img src="../assets/avatars/fizz.svg" alt=""><i></i></div>
+            <div class="ends"><span>3,000</span><span>8,848</span></div>
+          </div>
+        </div>
+        <ol aria-label="Closest first">
+          <li class="gold-row"><span>1</span><img src="../assets/avatars/hoot.svg" alt=""><span>Ama</span><span>95 m</span></li>
+          <li><span>2</span><img src="../assets/avatars/bolt.svg" alt=""><span>Kofi</span><span>405 m</span></li>
+          <li><span>3</span><img src="../assets/avatars/taro.svg" alt=""><span>Dad</span><span>1,495 m</span></li>
+          <li><span>4</span><img src="../assets/avatars/mango.svg" alt=""><span>Zara</span><span>2,295 m</span></li>
+          <li><span>5</span><img src="../assets/avatars/fizz.svg" alt=""><span>Kwesi</span><span>2,953 m</span></li>
+        </ol>
+      </div>
+      <div class="frame-note"><ul>
+        <li>During the question the TV shows "Type your answer on your phone" and the answered count; at the reveal, every guess as an avatar dot, closest first beside it.</li>
+        <li>Reactions float along the TV's bottom edge, larger, at its scale.</li>
+      </ul></div>
+    </section>
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>
