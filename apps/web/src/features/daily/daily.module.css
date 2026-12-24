@@ -1,450 +1,179 @@
-/* The Daily (design guide §16), ported from mockups/daily.html. Tokens only. */
+/* The Daily's landing and the world's answers, in the crown room (ADR-0043). Tokens only. */
 
 .screen {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--qc-space-4);
+  width: 100%;
+  max-width: var(--qc-size-contentMax);
+  margin-inline: auto;
+  gap: var(--qc-space-6);
 }
 
 .overline {
   font: var(--qc-typography-caption);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--qc-semantic-accent-electric);
-}
-.stumper {
   color: var(--qc-semantic-accent-highlight);
 }
 .muted {
-  font: var(--qc-typography-label);
-  font-weight: 400;
+  font: var(--qc-typography-body);
+  font-size: 1rem;
+  color: var(--qc-semantic-text-secondary);
+}
+.body {
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   color: var(--qc-semantic-text-secondary);
 }
 .h1 {
-  font: var(--qc-typography-displayL);
+  font: 400 clamp(2.5rem, 2rem + 2vw, 3.5rem) / 1.08 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-wrap: balance;
+}
+.theme {
+  font: 400 clamp(1.75rem, 1.5rem + 1vw, 2.25rem) / 1.15 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
 }
 
-.card {
+/* The theme or a friend's challenge, at the top. */
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-2);
+}
+.play {
   display: flex;
   flex-direction: column;
   gap: var(--qc-space-3);
-  padding: var(--qc-space-4);
-  border-radius: var(--qc-radius-xl);
-  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
-  border: 1px solid var(--qc-semantic-border-subtle);
-}
-.feature {
-  border-color: color-mix(in srgb, var(--qc-semantic-accent-brand) 50%, transparent);
-  box-shadow: var(--qc-shadow-glowPurple);
-}
-.rowBetween {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--qc-space-2);
-}
-.theme {
-  font: var(--qc-typography-displayM);
-}
-.homeTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--qc-space-2);
-}
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--qc-space-3);
-}
-.pair > * {
-  padding-inline: 12px;
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
-.link {
-  font: var(--qc-typography-label);
-  color: var(--qc-color-purple-400);
-  text-decoration: underline;
-  background: none;
-  border: 0;
-  padding: 12px 0;
-  min-height: var(--qc-size-touchMin, 48px);
-  cursor: pointer;
-  text-align: left;
-}
-.warn {
-  font: var(--qc-typography-label);
-  color: var(--qc-semantic-accent-heat);
-}
-
-/* Streak chip */
-.streak {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: var(--qc-radius-pill);
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-heat) 40%, transparent);
-  background: color-mix(in srgb, var(--qc-semantic-accent-heat) 8%, transparent);
-  font: var(--qc-typography-label);
-  white-space: nowrap;
-}
-.streak svg {
-  width: 16px;
-  height: 16px;
-  color: var(--qc-semantic-accent-heat);
-}
-.streak b {
-  color: var(--qc-semantic-accent-heat);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Result squares: never colour alone, each state has its own glyph. */
-.grid7 {
-  display: flex;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.center {
-  justify-content: center;
-}
-.sq {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  display: grid;
-  place-content: center;
-  border-radius: 9px;
-  background: var(--qc-semantic-bg-input);
-  border: 2px solid var(--qc-semantic-border-subtle);
-}
-.sq svg {
-  width: 20px;
-  height: 20px;
-}
-.small .sq {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-}
-.small .sq svg {
-  width: 15px;
-  height: 15px;
-}
-.right,
-.fast {
-  background: var(--qc-semantic-feedback-correct);
-  border-color: var(--qc-semantic-feedback-correct);
-  color: var(--qc-semantic-text-onPurple);
-}
-.wrong {
-  background: var(--qc-semantic-bg-raised);
-  border-color: var(--qc-semantic-feedback-wrong);
-  color: var(--qc-semantic-feedback-wrong);
-}
-.missed {
-  border-style: dashed;
-  border-color: var(--qc-semantic-border-strong);
-  color: var(--qc-semantic-text-secondary);
-}
-.now {
-  border-color: var(--qc-semantic-accent-electric);
-  box-shadow: var(--qc-shadow-glowCyan);
-}
-
-/* Question */
-.top {
-  display: grid;
-  grid-template-columns: 48px 1fr auto;
-  align-items: center;
-  gap: var(--qc-space-2);
-}
-.topLabel {
-  text-align: center;
-  font: var(--qc-typography-label);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.points {
-  font: var(--qc-typography-displayS);
-  color: var(--qc-semantic-accent-highlight);
-  font-variant-numeric: tabular-nums;
-}
-.hint {
   text-align: center;
 }
-
-/* World card */
-.worldHead {
-  font: var(--qc-typography-bodyStrong);
-}
-.split {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 8px;
-}
-.split li {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 7rem) 1fr 40px;
-  align-items: center;
-  gap: 8px;
-  font: var(--qc-typography-label);
-}
-.mini {
-  width: 22px;
-  height: 22px;
-  /* Outlines, like the tiles: the sprite's circle has no stroke of its own. */
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-.mini[data-k='a'] {
-  color: var(--qc-color-answer-a);
-}
-.mini[data-k='b'] {
-  color: var(--qc-color-answer-b);
-}
-.mini[data-k='c'] {
-  color: var(--qc-color-answer-c);
-}
-.mini[data-k='d'] {
-  color: var(--qc-color-answer-d);
-}
-.name {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.name svg {
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-.isCorrect .name {
+.status {
+  font: 400 1.375rem / 1.3 var(--qc-font-family-display);
   color: var(--qc-semantic-text-primary);
 }
-.you {
-  color: var(--qc-semantic-text-secondary);
-  font-weight: 400;
-}
-.track {
-  height: 12px;
-  border-radius: 6px;
-  background: var(--qc-semantic-bg-input);
-  overflow: hidden;
-}
-.fill {
-  height: 100%;
-  border-radius: 6px;
-  background: var(--qc-semantic-border-strong);
-}
-.isCorrect .fill {
-  background: var(--qc-semantic-feedback-correct);
-}
-.pct {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  color: var(--qc-semantic-text-secondary);
+.link {
+  min-height: var(--qc-size-touchMin);
+  padding: var(--qc-space-3) 0;
+  border: 0;
+  border-block: 1px solid var(--qc-semantic-border-subtle);
+  background: none;
+  font: var(--qc-typography-body);
+  font-size: 1rem;
+  color: var(--qc-semantic-text-primary);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
-/* Go deeper */
-.deeperButton {
+/* A part of the page under a hairline, never a box. */
+.section {
   display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-3);
+  padding-top: var(--qc-space-5);
+  border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+.stumperText {
+  font: 400 1.375rem / 1.3 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-wrap: balance;
+}
+.stumperWhy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-4);
+}
+.stumperWhy[hidden] {
+  display: none;
+}
+.deeperButton {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 48px;
+  gap: var(--qc-space-1);
+  align-self: flex-start;
+  min-height: var(--qc-size-touchMin);
   padding: 0;
-  background: none;
   border: 0;
+  background: none;
+  font: 500 1.25rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
   cursor: pointer;
-  font: var(--qc-typography-label);
-  color: var(--qc-color-purple-400);
 }
 .deeperButton svg {
-  width: 18px;
-  height: 18px;
-  transition: transform 150ms;
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
 }
 .deeperButton[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-.deeperText {
-  font: var(--qc-typography-label);
-  font-weight: 400;
-}
 
-.pinned {
-  margin-top: auto;
+/* How the world answered: a letter, the answer, its share, and a thin line under it. */
+.world {
   display: flex;
   flex-direction: column;
-  gap: var(--qc-space-2);
+  gap: var(--qc-space-3);
 }
-
-/* Result */
-.scoreBig {
-  font: var(--qc-typography-displayXl);
-  font-size: 56px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+.worldHead {
+  font: 400 1.375rem / 1.3 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
 }
-.scoreSub {
-  text-align: center;
-  font: var(--qc-typography-label);
-  color: var(--qc-semantic-text-secondary);
-}
-.scoreSub b {
-  color: var(--qc-semantic-accent-electric);
-  font-weight: 700;
-}
-.centerRow {
-  display: flex;
-  justify-content: center;
-}
-.learned {
-  list-style: none;
-  padding: 0;
+.split {
+  display: grid;
+  gap: var(--qc-space-3);
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.split li {
   display: grid;
-  gap: 12px;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--qc-space-2);
+  row-gap: 6px;
 }
-.learned li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  align-items: start;
-  font: var(--qc-typography-label);
-  font-weight: 400;
-}
-.learned strong {
-  display: block;
-  font-weight: 700;
-}
-.save {
-  min-width: 48px;
-  min-height: 48px;
-  margin: -12px -8px -12px 0;
-  display: grid;
-  place-content: center;
-  background: none;
-  border: 0;
-  color: var(--qc-color-purple-400);
-  cursor: pointer;
-}
-.save svg {
-  width: 20px;
-  height: 20px;
-}
-.save[aria-pressed='true'] {
+.letter {
+  font: italic 500 1.25rem / 1 var(--qc-font-family-display);
   color: var(--qc-semantic-accent-highlight);
 }
-.save[aria-pressed='true'] svg {
-  fill: currentColor;
+.name {
+  font: var(--qc-typography-body);
+  font-size: 1rem;
+  color: var(--qc-color-text-dim);
+  overflow-wrap: anywhere;
+}
+.isCorrect .name {
+  color: var(--qc-semantic-text-primary);
+}
+.mark,
+.you {
+  color: var(--qc-semantic-text-secondary);
+}
+.pct {
+  font: 400 1.25rem / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.track {
+  grid-column: 2 / -1;
+  height: 3px;
+  background: var(--qc-semantic-border-subtle);
+}
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--qc-semantic-border-strong);
+}
+/* The one purple: the right answer's line. */
+.isCorrect .fill {
+  background: var(--qc-color-jewel-rightMid);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .deeperButton svg {
     transition: none;
   }
-}
-
-/* Sharing and challenges (D5) */
-.stack {
-  display: grid;
-  gap: var(--qc-space-3);
-}
-.challenge {
-  text-align: center;
-  border-color: color-mix(in srgb, var(--qc-semantic-accent-highlight) 40%, transparent);
-  box-shadow: var(--qc-shadow-glowGold);
-}
-.challengeTitle {
-  font: var(--qc-typography-displayM);
-  color: var(--qc-semantic-accent-highlight);
-}
-.versus {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--qc-space-3);
-  text-align: center;
-}
-.who {
-  font: var(--qc-typography-label);
-  color: var(--qc-semantic-text-secondary);
-}
-.num {
-  font: var(--qc-typography-displayL);
-  font-variant-numeric: tabular-nums;
-}
-.win {
-  color: var(--qc-semantic-accent-highlight);
-}
-.mid {
-  font: var(--qc-typography-caption);
-  color: var(--qc-semantic-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-/* D1: the player count under Play, and yesterday's stumper. */
-.count {
-  font: var(--qc-typography-label);
-  font-weight: 400;
-  text-align: center;
-  color: var(--qc-semantic-text-secondary);
-}
-.stumperCard {
-  flex-direction: row;
-  align-items: flex-start;
-}
-.stumperIcon {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  color: var(--qc-color-purple-400);
-}
-.stumperCard .overline {
-  color: var(--qc-color-purple-400);
-}
-.stumperBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qc-space-2);
-  min-width: 0;
-  flex: 1;
-}
-.stumperText {
-  font: var(--qc-typography-label);
-  color: var(--qc-semantic-text-primary);
-}
-.stumperWhy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qc-space-3);
-}
-.stumperWhy[hidden] {
-  display: none;
-}
-
-/* Design guide §19, A1: Keep your streak safe on a new phone. */
-.quietLink {
-  justify-self: center;
-  padding: var(--qc-space-2) 0;
-  font: var(--qc-typography-label);
-  font-weight: 400;
-  color: var(--qc-semantic-text-secondary);
-  text-align: center;
-  text-decoration: underline;
 }

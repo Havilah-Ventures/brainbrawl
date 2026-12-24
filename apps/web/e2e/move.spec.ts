@@ -9,13 +9,18 @@ async function playTheDaily(page: Page) {
   await page.goto('/daily');
   await page.getByRole('button', { name: "Play today's Daily" }).click();
   for (let i = 1; i <= 7; i++) {
-    if (i > 1) await page.getByRole('button', { name: 'Next question' }).click();
-    await expect(page.getByRole('button', { name: 'Leave the Daily' })).toBeVisible();
+    if (i > 1) {
+      await page.getByRole('button', { name: i === 7 ? 'Last question' : 'Next question' }).click();
+    }
+    // Only a question has the timer: the reveal before it also has Leave.
+    await expect(page.getByRole('timer')).toBeVisible();
     await page.keyboard.press(String(((i + 1) % 4) + 1));
-    await expect(page.getByRole('button', { name: /Next question|See my result/ })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Next question|Last question|See my result/ }),
+    ).toBeVisible();
   }
   await page.getByRole('button', { name: 'See my result' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: /^[0-7]\/7$/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: / of seven$/ })).toBeVisible();
 }
 
 /** Opens Your progress from Home and shows a move code; returns it. */

@@ -49,7 +49,8 @@ export default async function DailyPage({ searchParams }: PageProps) {
   // Only its shape is checked here; each command checks the signature.
   const challenge = await challengeToken(searchParams);
   return (
-    <PageShell>
+    // Wide from 1024 px for the question's two columns; the other Daily screens keep a phone column.
+    <PageShell wide>
       <DailyScreen challenge={challenge} />
     </PageShell>
   );

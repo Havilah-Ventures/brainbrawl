@@ -1,5 +1,6 @@
 import type { DailySquare } from '@quizcrown/contracts';
 import type { WorldSplit, WorldStanding } from '@quizcrown/game-engine';
+import type { JewelState } from '@/components/room/jewel-label';
 import { t } from '@/copy';
 
 // What the Daily's screens say (design guide §16), kept apart from the components so it's tested.
@@ -12,22 +13,16 @@ export function formatDuration(ms: number): string {
   return h > 0 ? t('daily.time.hoursMinutes', { h, m }) : t('daily.time.minutes', { m });
 }
 
-function squareWords(squares: readonly (DailySquare | null)[]): string {
-  return squares
-    .filter((s): s is DailySquare => s !== null)
-    .map((s) => t(`daily.square.${s}`))
-    .join(', ');
-}
-
-/** The progress row as a sentence: "Question 5 of 7. So far: right and fast, right, …". */
-export function progressLabel(squares: readonly (DailySquare | null)[], now: number): string {
-  const list = squareWords(squares.slice(0, now - 1));
-  return list ? t('daily.q.progress', { n: now, list }) : t('daily.q.progressStart');
-}
-
-/** The result grid as a sentence. */
-export function gridLabel(squares: readonly DailySquare[]): string {
-  return t('daily.result.grid', { list: squareWords(squares) });
+/**
+ * The Daily's seven jewels (ADR-0043): a right answer sets a purple jewel, a right and fast one a
+ * blue one, and a wrong or missed one is crossed out. `now`, 1–7, rings the question on screen.
+ */
+export function dailyJewels(squares: readonly (DailySquare | null)[], now?: number): JewelState[] {
+  return squares.map((square, i) => {
+    if (square === 'right' || square === 'fast') return square;
+    if (square) return 'wrong';
+    return i + 1 === now ? 'current' : 'empty';
+  });
 }
 
 /** The world card's headline (design guide §16): first, "Only 18%…", or "62%…". */
@@ -104,14 +99,15 @@ export function toggleFact(
 }
 
 /**
- * The shared grid (design guide §16, D5). Emoji appear only here, never in the interface: the
- * share text is read in chat apps, where they are the grid.
+ * The shared jewels (design guide §16, D5; ADR-0043). Emoji appear only here, never in the
+ * interface: the share text is read in chat apps, where they stand in for the jewels. Purple is
+ * right, blue right and fast, white not this time or missed, as on the screen.
  */
 const SHARE_SQUARES: Record<DailySquare, string> = {
-  right: '\u{1F7E9}',
-  fast: '\u26A1',
-  wrong: '\u{1F7E5}',
-  missed: '\u2B1B',
+  right: '\u{1F7E3}',
+  fast: '\u{1F535}',
+  wrong: '\u26AA',
+  missed: '\u26AA',
 };
 
 export function gridShareText(input: {

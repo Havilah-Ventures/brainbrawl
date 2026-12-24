@@ -1,0 +1,89 @@
+/* One answer (ADR-0043): a hairline row, an italic letter, the answer in Bodoni. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--qc-space-4);
+  width: 100%;
+  min-height: 4rem;
+  padding: var(--qc-space-2) 0;
+  font-optical-sizing: none;
+  border: 0;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  border-radius: 0;
+  background: none;
+  color: var(--qc-semantic-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
+}
+.row:disabled {
+  cursor: default;
+}
+@media (hover: hover) {
+  .row:hover:not(:disabled) .text {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+}
+/* The purple row covers the line above it too. */
+li:has(+ li > .correct) > .row {
+  border-bottom-color: transparent;
+}
+.letter {
+  flex: none;
+  width: 1.75rem;
+  font: italic 500 clamp(1.4375rem, 1.2rem + 1vw, 2.25rem) / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-accent-highlight);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  font: 400 clamp(1.4375rem, 1.2rem + 1vw, 2.25rem) / 1.2 var(--qc-font-family-display);
+  overflow-wrap: anywhere;
+}
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  max-width: 40%;
+  text-align: right;
+}
+.tag {
+  font: var(--qc-typography-body);
+  font-size: 1rem;
+  color: var(--qc-semantic-text-primary);
+}
+.note {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dim .letter,
+.dim .text {
+  color: var(--qc-color-text-dim);
+}
+/* The one purple fill: it reaches a little past the text column, like a highlight in a book. */
+.correct {
+  margin-inline: calc(-1 * var(--qc-space-3));
+  padding-inline: var(--qc-space-3);
+  width: calc(100% + 2 * var(--qc-space-3));
+  border-bottom-color: transparent;
+  border-radius: var(--qc-radius-md);
+  background: var(--qc-semantic-feedback-correct);
+}
+.correct .letter,
+.correct .text,
+.correct .tag,
+.correct .note {
+  color: var(--qc-semantic-text-onPurple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}

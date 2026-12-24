@@ -6,9 +6,20 @@ import { phone } from './phones';
 // pace is the player's: each reveal waits for Next. Leaving keeps the attempt for later today.
 
 async function answerNext(page: Page, key: string) {
-  await expect(page.getByRole('button', { name: 'Leave the Daily' })).toBeVisible();
+  // Only a question has the timer: the reveal before it also has Leave.
+  await expect(page.getByRole('timer')).toBeVisible();
   await page.keyboard.press(key);
-  await expect(page.getByRole('button', { name: /Next question|See my result/ })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: /Next question|Last question|See my result/ }),
+  ).toBeVisible();
+}
+
+/** The result's plaque, "Six of seven", as the score the share text and challenge use. */
+const WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
+const PLAQUE = /^(None|One|Two|Three|Four|Five|Six|Seven) of seven$/;
+async function plaqueScore(page: Page): Promise<string> {
+  const text = (await page.getByRole('heading', { level: 1, name: PLAQUE }).textContent()) ?? '';
+  return `${String(WORDS.indexOf(text.split(' ')[0] ?? ''))}/7`;
 }
 
 test('a player plays the Daily, leaves halfway, carries on and sees one result', async ({
@@ -16,15 +27,15 @@ test('a player plays the Daily, leaves halfway, carries on and sees one result',
 }) => {
   const page = await phone(browser);
   await page.goto('/daily');
-  await expect(page.getByRole('heading', { level: 1, name: "Today's Daily" })).toBeVisible();
+  await expect(page.getByText("Today's theme", { exact: false }).first()).toBeVisible();
   await page.getByRole('button', { name: "Play today's Daily" }).click();
 
   // Question 1: keys answer, the reveal shows the right answer and the world card, and waits.
-  await expect(page.getByText(/Question 1 of 7/)).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Question 1 of 7\./ })).toBeVisible();
   await answerNext(page, '1');
   await expect(page.getByRole('button', { name: /correct answer/ })).toBeVisible();
-  await expect(page.getByText('The world so far today')).toBeVisible();
-  await expect(page.getByText('The timer waits while you read')).toBeVisible();
+  await expect(page.getByText(/got this\.|one of the first to answer/).first()).toBeVisible();
+  await expect(page.getByText('The clock waits while you read.')).toBeVisible();
 
   // The reveal stays clean: reports come after the game (ADR-0030).
   await expect(page.getByRole('button', { name: /wrong or unclear|Report/ })).toHaveCount(0);
@@ -34,28 +45,34 @@ test('a player plays the Daily, leaves halfway, carries on and sees one result',
 
   // Leave from question 3, then come back to it from Home.
   await page.getByRole('button', { name: 'Next question' }).click();
+  await expect(page.getByRole('timer')).toBeVisible();
   await page.getByRole('button', { name: 'Leave the Daily' }).click();
   await expect(page.getByRole('dialog', { name: 'Leave the Daily?' })).toBeVisible();
   await page.getByRole('button', { name: 'Leave', exact: true }).click();
   await expect(page.getByText('Question 3 of 7 next')).toBeVisible();
   await page.reload();
   await page.getByRole('button', { name: 'Carry on' }).click();
-  await expect(page.getByText(/Question 3 of 7/)).toBeVisible();
-  await expect(page.getByRole('list', { name: /^Question 3 of 7\. So far: / })).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: /^Question 3 of 7\. \d right, \d missed so far\.$/ }),
+  ).toBeVisible();
 
   await answerNext(page, '3');
   for (const key of ['4', '1', '2', '3']) {
-    await page.getByRole('button', { name: 'Next question' }).click();
-    if (key === '3') await expect(page.getByText(/Question 7 of 7 · World stumper/i)).toBeVisible();
+    await page
+      .getByRole('button', { name: key === '3' ? 'Last question' : 'Next question' })
+      .click();
+    if (key === '3') await expect(page.getByText('World stumper')).toBeVisible();
     await answerNext(page, key);
   }
   await page.getByRole('button', { name: 'See my result' }).click();
 
-  // The result: the score, the grid read as a sentence, the streak and three facts.
-  await expect(page.getByRole('heading', { level: 1, name: /^[0-7]\/7$/ })).toBeVisible();
-  await expect(page.getByRole('list', { name: /^Your Daily: / })).toBeVisible();
-  await expect(page.getByText('1 day streak', { exact: true }).first()).toBeAttached();
-  await expect(page.getByText('3 things you learned today')).toBeVisible();
+  // The result: the score on the plaque, the jewels read as a sentence, the streak and the facts.
+  await expect(page.getByRole('heading', { level: 1, name: PLAQUE })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^[0-7] of 7 right\.$/ })).toBeVisible();
+  await expect(page.getByText('1 day', { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /^(The one you missed|One you missed|From today)$/ }),
+  ).toBeVisible();
   const save = page.getByRole('button', { name: 'Save to your facts' }).first();
   await save.click();
   await expect(page.getByRole('button', { name: 'Saved to your facts' })).toHaveCount(1);
@@ -72,21 +89,23 @@ test('a player plays the Daily, leaves halfway, carries on and sees one result',
   await report.getByRole('button', { name: 'Cancel' }).click();
 
   // Home shows the played grid; opening it again shows the same result, not a new attempt.
-  await page.getByRole('button', { name: 'Back to the Daily' }).click();
+  await page.goto('/daily');
   await expect(page.getByRole('button', { name: 'See your result' })).toBeVisible();
   await page.reload();
   await page.getByRole('button', { name: 'See your result' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: /^[0-7]\/7$/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: PLAQUE })).toBeVisible();
 });
 
 /** Plays a whole Daily from its first question to the result. */
 async function playThrough(page: Page) {
   for (let i = 1; i <= 7; i++) {
-    if (i > 1) await page.getByRole('button', { name: 'Next question' }).click();
+    if (i > 1) {
+      await page.getByRole('button', { name: i === 7 ? 'Last question' : 'Next question' }).click();
+    }
     await answerNext(page, String(((i + 1) % 4) + 1));
   }
   await page.getByRole('button', { name: 'See my result' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: /^[0-7]\/7$/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: PLAQUE })).toBeVisible();
 }
 
 test('Home leads with the Daily, and a challenge reaches a friend with both scores', async ({
@@ -108,15 +127,15 @@ test('Home leads with the Daily, and a challenge reaches a friend with both scor
   await page.getByRole('link', { name: "Play today's Daily" }).click();
   await page.getByRole('button', { name: "Play today's Daily" }).click();
   await playThrough(page);
-  const score = (await page.getByRole('heading', { level: 1 }).textContent()) ?? '';
+  const score = await plaqueScore(page);
 
-  await page.getByRole('button', { name: 'Share my grid' }).click();
+  await page.getByRole('button', { name: 'Share my jewels' }).click();
   await page.getByRole('button', { name: 'Challenge a friend' }).click();
   const shared = () =>
     page.evaluate(() => (window as unknown as { sharedTexts: string[] }).sharedTexts);
   await expect.poll(async () => (await shared()).length).toBe(2);
   const [grid = '', challenge = ''] = await shared();
-  expect(grid).toMatch(new RegExp(`^Quiz Crown Daily.* · ${score}\\n[🟩⚡🟥⬛]{7}\\n`, 'u'));
+  expect(grid).toMatch(new RegExp(`^Quiz Crown Daily.* · ${score}\\n[🟣🔵⚪]{7}\\n`, 'u'));
   expect(challenge.startsWith(`Can you beat ${score}?\n`)).toBe(true);
   const link = new URL(challenge.split('\n')[1] ?? '');
   expect(link.pathname).toBe('/daily');
@@ -131,7 +150,7 @@ test('Home leads with the Daily, and a challenge reaches a friend with both scor
   await friend.getByRole('button', { name: 'Play the Daily' }).click();
   await playThrough(friend);
   await expect(
-    friend.getByText(/^(You beat their score!|It's a tie!|They win this one\.)/),
+    friend.getByText(/^(You beat their score\.|It's a tie\.|They win this one\.)/),
   ).toBeVisible();
   await expect(friend.getByText('Your friend')).toBeVisible();
 

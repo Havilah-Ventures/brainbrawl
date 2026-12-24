@@ -1,44 +1,79 @@
 'use client';
 
-import { Check, ChevronDown, Flame, X } from 'lucide-react';
+import type { DailySquare } from '@quizcrown/contracts';
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { AnswerTile } from '@/components/brand/answer-tile';
+import { AnswerRow } from '@/components/room/answer-row';
+import { JewelRow } from '@/components/room/jewel';
+import { PlayBar } from '@/components/room/play-bar';
+import play from '@/components/room/play.module.css';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
-import { worldAnnouncement } from '@/daily/view';
+import { tr } from '@/copy/room';
+import { dailyJewels, worldAnnouncement, worldHeadline } from '@/daily/view';
 import { SLOTS, answerLabel } from '@/features/game/parts';
-import gameStyles from '@/features/game/game.module.css';
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
-import { play } from '@/lib/sound';
+import { play as playSound } from '@/lib/sound';
 import type { DailyQuestionView, DailyRevealView } from '@/server/commands/daily';
-import styles from './daily.module.css';
-import { WorldCard } from './parts';
 
 interface RevealProps {
   question: DailyQuestionView;
   reveal: DailyRevealView;
+  /** The jewels and the score with this answer counted. */
+  squares: readonly (DailySquare | null)[];
+  points: number;
   busy: boolean;
   onNext: () => void;
   onDeeper: () => void;
+  onLeave: () => void;
 }
 
-/** D3: how you did and why, how the world did, Go deeper; the reveal waits for Next. */
-export function DailyReveal({ question, reveal, busy, onNext, onDeeper }: RevealProps) {
+/**
+ * D3 in the crown room (ADR-0043): "That's right." or "Not this time.", the points and why, how
+ * the world answered, Go deeper, and the answers with the right one in purple. It waits for Next.
+ */
+export function DailyReveal(props: RevealProps) {
+  const { question, reveal, squares, points, busy, onNext, onDeeper, onLeave } = props;
   const correct = reveal.outcome === 'correct';
   const missed = reveal.outcome === 'missed';
-  const title = correct ? t('reveal.correct') : missed ? t('reveal.missed') : t('reveal.wrong');
+  const title = correct
+    ? tr('reveal.right')
+    : missed
+      ? tr('reveal.timeUp')
+      : tr('reveal.notThisTime');
+  const answer = question.options[reveal.correctChoice] ?? '';
+  const sub =
+    correct && reveal.tMs !== null
+      ? tr('reveal.pointsIn', {
+          points: formatPoints(reveal.points),
+          seconds: (reveal.tMs / 1000).toFixed(1),
+        })
+      : tr('reveal.itWas', { answer });
   const base = reveal.points - reveal.speedPoints - reveal.streakPoints;
-  const last = reveal.position === 7;
+  const split = [
+    tr('reveal.split.answer', { points: formatPoints(base) }),
+    tr('reveal.split.speed', { points: formatPoints(reveal.speedPoints) }),
+    ...(reveal.streakPoints > 0
+      ? [tr('reveal.split.streak', { points: formatPoints(reveal.streakPoints), n: reveal.streak })]
+      : []),
+  ].join(' · ');
+  const nextLabel =
+    reveal.position === 7
+      ? tr('reveal.result')
+      : reveal.position === 6
+        ? tr('reveal.last')
+        : tr('reveal.nextQuestion');
   const [deeper, setDeeper] = useState(false);
   const deeperId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const world = reveal.world;
 
-  // Focus moves to the result's title; a chime or a soft fall, once per reveal (the screen is
-  // keyed by question, so Go deeper starts closed each time).
+  // Focus moves to the title; a chime or a soft fall, once per reveal (the screen is keyed by
+  // question, so Go deeper starts closed each time).
   useEffect(() => {
     titleRef.current?.focus();
-    play(correct ? 'correct' : 'wrong');
+    playSound(correct ? 'correct' : 'wrong');
   }, [reveal.position, correct]);
 
   // Enter or Space opens the next question.
@@ -59,89 +94,77 @@ export function DailyReveal({ question, reveal, busy, onNext, onDeeper }: Reveal
   }, [busy, onNext]);
 
   return (
-    <div className={styles.screen}>
-      <section
-        className={cn(
-          gameStyles.result,
-          !correct && (missed ? gameStyles.missed : gameStyles.wrong),
-        )}
-      >
-        <div className={gameStyles.resultHead}>
-          <h1 ref={titleRef} tabIndex={-1} className={gameStyles.resultTitle}>
-            {correct ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
-            {title}
-          </h1>
-          <p className={cn(gameStyles.total, reveal.points === 0 && gameStyles.zero)}>
-            {t('reveal.points', { points: formatPoints(reveal.points) })}
-          </p>
-        </div>
-        {correct ? (
-          <dl className={gameStyles.breakdown}>
-            <div>
-              <dt>{t('reveal.breakdown.base')}</dt>
-              <dd>{formatPoints(base)}</dd>
-            </div>
-            <div>
-              <dt>{t('reveal.breakdown.speed')}</dt>
-              <dd>{formatPoints(reveal.speedPoints)}</dd>
-            </div>
-            <div className={gameStyles.heat}>
-              <dt>{t('reveal.breakdown.streak', { n: reveal.streak })}</dt>
-              <dd>{formatPoints(reveal.streakPoints)}</dd>
-            </div>
-          </dl>
-        ) : null}
+    <div className={cn(play.screen, play.told)}>
+      <PlayBar
+        title={tr('play.question', { n: reveal.position })}
+        points={formatPoints(points)}
+        leaveLabel={t('daily.q.leave')}
+        onLeave={onLeave}
+      />
+      <JewelRow states={dailyJewels(squares)} className={play.jewels} />
+
+      <section className={play.head}>
+        <h1 ref={titleRef} tabIndex={-1} className={play.title}>
+          {title}
+        </h1>
+        <p className={play.sub}>{sub}</p>
+        {correct ? <p className={play.small}>{split}</p> : null}
         {!correct && reveal.streakBefore >= 2 ? (
-          <p className={gameStyles.streakLost}>
-            <Flame aria-hidden="true" />
-            {t('reveal.streakLost', { n: reveal.streakBefore })}
-          </p>
+          <p className={play.small}>{tr('reveal.streakEnded', { n: reveal.streakBefore })}</p>
         ) : null}
-        {reveal.explanation ? <p className={gameStyles.explain}>{reveal.explanation}</p> : null}
-        {reveal.tMs !== null && reveal.choice !== null ? (
-          <p className={styles.muted}>
-            {t('daily.reveal.answered', { s: (reveal.tMs / 1000).toFixed(1) })}
-          </p>
+        {reveal.explanation ? <p className={play.body}>{reveal.explanation}</p> : null}
+        <p className={play.body}>{worldHeadline(world, question.options)}</p>
+        {reveal.deeper ? (
+          <>
+            <button
+              type="button"
+              className={play.more}
+              aria-expanded={deeper}
+              aria-controls={deeperId}
+              onClick={() => {
+                if (!deeper) onDeeper();
+                setDeeper(!deeper);
+              }}
+            >
+              {tr('reveal.deeper')}
+              <ChevronDown aria-hidden="true" />
+            </button>
+            <p id={deeperId} className={play.body} hidden={!deeper}>
+              {reveal.deeper}
+            </p>
+          </>
         ) : null}
       </section>
       <p className="sr-only" aria-live="polite">
         {t('daily.reveal.announce', {
           title,
           points: formatPoints(reveal.points),
-          world: worldAnnouncement(reveal.world),
+          world: worldAnnouncement(world),
         })}
       </p>
 
-      <ul className={gameStyles.answers}>
+      <ul className={play.answers}>
         {question.options.map((text, slot) => {
           const isCorrect = slot === reveal.correctChoice;
           const isMine = slot === reveal.choice;
+          const pct = world.kind === 'split' ? (world.options[slot] ?? 0) : null;
+          const share = pct === null ? undefined : tr('reveal.share', { pct });
+          const extra = [
+            isCorrect && t('question.correctAnswer'),
+            isMine && t('question.yourAnswer'),
+            share,
+          ]
+            .filter(Boolean)
+            .join(', ');
           return (
             <li key={SLOTS[slot]}>
-              <AnswerTile
-                slot={SLOTS[slot] ?? 'a'}
+              <AnswerRow
+                letter={SLOTS[slot] ?? 'a'}
                 text={text}
-                state={isCorrect ? 'correct' : isMine ? 'wrong' : 'dimmed'}
-                tag={
-                  isCorrect ? (
-                    <>
-                      <Check aria-hidden="true" />
-                      {isMine ? t('answer.yours') : t('answer.correct')}
-                    </>
-                  ) : isMine ? (
-                    <>
-                      <X aria-hidden="true" />
-                      {t('answer.yours')}
-                    </>
-                  ) : undefined
-                }
-                label={answerLabel(
-                  slot,
-                  text,
-                  [isCorrect && t('question.correctAnswer'), isMine && t('question.yourAnswer')]
-                    .filter(Boolean)
-                    .join(', ') || undefined,
-                )}
+                state={isCorrect ? 'correct' : isMine ? 'mine' : 'dim'}
+                tag={isMine ? tr('row.yours') : isCorrect ? tr('row.correct') : undefined}
+                note={share}
+                label={answerLabel(slot, text, extra || undefined)}
                 disabled
               />
             </li>
@@ -149,39 +172,11 @@ export function DailyReveal({ question, reveal, busy, onNext, onDeeper }: Reveal
         })}
       </ul>
 
-      <WorldCard
-        world={reveal.world}
-        options={question.options}
-        correctChoice={reveal.correctChoice}
-        choice={reveal.choice}
-      />
-
-      {reveal.deeper ? (
-        <section className={styles.card}>
-          <button
-            type="button"
-            className={styles.deeperButton}
-            aria-expanded={deeper}
-            aria-controls={deeperId}
-            onClick={() => {
-              if (!deeper) onDeeper();
-              setDeeper(!deeper);
-            }}
-          >
-            {t('daily.deeper')}
-            <ChevronDown aria-hidden="true" />
-          </button>
-          <p id={deeperId} className={styles.deeperText} hidden={!deeper}>
-            {reveal.deeper}
-          </p>
-        </section>
-      ) : null}
-
-      <div className={styles.pinned}>
+      <div className={play.foot}>
         <Button size="lg" block disabled={busy} aria-busy={busy} onClick={onNext}>
-          {last ? t('daily.seeResult') : t('daily.next')}
+          {nextLabel}
         </Button>
-        <p className={cn(styles.muted, styles.hint)}>{t('daily.waits')}</p>
+        <p className={play.hint}>{tr('reveal.waits')}</p>
       </div>
     </div>
   );

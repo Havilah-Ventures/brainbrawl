@@ -3,20 +3,18 @@
 .card {
   display: grid;
   gap: var(--qc-space-1);
-  padding: var(--qc-space-4);
-  border-radius: var(--qc-radius-xl);
-  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
-  border: 1px solid color-mix(in srgb, var(--qc-color-purple-500) 35%, transparent);
+  padding-top: var(--qc-space-5);
+  border-top: 1px solid var(--qc-semantic-border-subtle);
   text-align: left;
 }
 .kicker {
   font: var(--qc-typography-caption);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--qc-color-purple-400);
+  color: var(--qc-semantic-accent-highlight);
 }
 .title {
-  font: var(--qc-typography-displayS);
+  font: 400 clamp(1.75rem, 1.5rem + 1vw, 2.25rem) / 1.15 var(--qc-font-family-display);
   margin: 2px 0;
 }
 .muted {
