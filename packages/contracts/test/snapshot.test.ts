@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RoundResult, RoundView } from '../src';
+import { RoomSnapshot, RoundResult, RoundView } from '../src';
 
 const id = '9f1c2c55-3d2a-4c1e-8a57-0b6f6d3f9e11';
 const round = {
@@ -66,5 +66,38 @@ describe('RoundResult', () => {
     expect(
       RoundResult.safeParse({ ...result, players: [{ ...result.players[0], choice: 1 }] }).success,
     ).toBe(false);
+  });
+});
+
+describe('RoomSnapshot room', () => {
+  const room = {
+    id,
+    code: 'TVR2MN',
+    status: 'lobby',
+    hostPlayerId: id,
+    settings: {
+      categories: ['general'],
+      difficulty: 'mixed',
+      questionCount: 5,
+      timeLimitMs: 20_000,
+      familyFriendly: true,
+    },
+    solo: false,
+  };
+  const Room = RoomSnapshot.shape.room;
+
+  it('carries a paired screen (ADR-0035)', () => {
+    expect(Room.safeParse({ ...room, screen: { ids: [id], buttonsOnly: true } }).success).toBe(
+      true,
+    );
+  });
+
+  it('never more than 2 screens, nor an empty list', () => {
+    expect(
+      Room.safeParse({ ...room, screen: { ids: [id, id, id], buttonsOnly: false } }).success,
+    ).toBe(false);
+    expect(Room.safeParse({ ...room, screen: { ids: [], buttonsOnly: false } }).success).toBe(
+      false,
+    );
   });
 });
