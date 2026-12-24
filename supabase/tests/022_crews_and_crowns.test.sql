@@ -1,5 +1,5 @@
 -- Crews and the traveling crown (ADR-0033): owners have accounts, members are guests and only
--- members read a crew; crown rooms need the pilot switch, one live at a time; a crown match settles
+-- members read a crew; crown rooms need the crown switch (on by default, ADR-0042), one live at a time; a crown match settles
 -- once, under its crown's version, only to an eligible member; history survives the rooms'
 -- clean-up; a shared steal shows no names unless allowed; members of a crew in use are kept.
 begin;
@@ -91,8 +91,12 @@ select throws_ok(format($$ select public.crew_leave(%L, %L) $$, :'dad', :'crew')
   'The owner cannot leave: they delete the crew');
 
 -- ── Crown rooms ──────────────────────────────────────────────────────────────
+-- Every crew has the crown (ADR-0042); the team can still turn it off for one crew.
+reset role;
+update public.crews set crowns_on = false where id = :'crew';
+set local role service_role;
 select throws_ok(format($$ select public.create_room(%L, (select '{"categories":["science"],"difficulty":"mixed","questionCount":5,"timeLimitMs":20000,"familyFriendly":true}'::jsonb), 'Maya', 'maya', '{"kind":"preset","presetId":"fizz"}', false, %L) $$, :'maya', :'crew'),
-  'P0001', 'crew.error.crownsOff', 'Crown matches wait for the pilot switch');
+  'P0001', 'crew.error.crownsOff', 'A crew with its crown turned off cannot start a crown match');
 reset role;
 update public.crews set crowns_on = true where id = :'crew';
 set local role service_role;
