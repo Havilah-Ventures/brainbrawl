@@ -1,220 +1,254 @@
 'use client';
 
-import { ArrowLeft, Bookmark, Share2, Swords, Zap } from 'lucide-react';
+import { Bookmark } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { HairlineList, StatRow } from '@/components/room/hairline-list';
+import { JewelKey, JewelRow } from '@/components/room/jewel';
+import { LinkGrid } from '@/components/room/link-grid';
+import { Plaque } from '@/components/room/plaque-image';
+import { TopBar, TopBarLink } from '@/components/room/top-bar';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
+import { tr, type RoomKey } from '@/copy/room';
 import {
   challengeLink,
   challengeShareText,
-  gridLabel,
+  dailyJewels,
   gridShareText,
   readFacts,
   standingText,
   toggleFact,
   versusLine,
 } from '@/daily/view';
-import { cn } from '@/lib/cn';
+import { ReportQuestions } from '@/features/report/report-dialog';
 import { formatPoints } from '@/lib/format';
 import type { DailyLearned, DailyResultView } from '@/server/commands/daily';
-import { ReportQuestions } from '@/features/report/report-dialog';
-import styles from './daily.module.css';
-import { Squares, StreakChip } from './parts';
+import styles from './result.module.css';
+
+const SCORE: readonly RoomKey[] = [
+  'score.zero',
+  'score.one',
+  'score.two',
+  'score.three',
+  'score.four',
+  'score.five',
+  'score.six',
+  'score.seven',
+];
 
 interface ResultProps {
   result: DailyResultView;
-  onHome: () => void;
   onSaved: (learned: DailyLearned) => void;
   /** Share this text (the share sheet, or the clipboard); fires `daily_shared` once sent. */
   onShare: (method: 'grid' | 'challenge', text: string) => void;
 }
 
-/** D4: the score, the grid, the streak, sharing, a friend's score and three facts. */
-export function DailyResult({ result, onHome, onSaved, onShare }: ResultProps) {
-  const theme = result.theme ?? t('daily.home.mix');
+/**
+ * D4 in the crown room (ADR-0043): "Six of seven" on the brass, the jewels and their key, points
+ * and streak, what was missed in full sentences, then Challenge a friend and Share my jewels.
+ */
+export function DailyResult({ result, onSaved, onShare }: ResultProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   // The result never renders on the server: the Daily screen starts by loading.
   const [saved, setSaved] = useState<ReadonlySet<string>>(
     () => new Set(readFacts(localStorage).map((f) => f.text)),
   );
   const standing = standingText(result.standing);
+  const streak = result.streak?.current ?? 0;
+  // One missed question above the buttons, so Challenge a friend stays near the first screen;
+  // the rest of the day's facts follow them.
+  const missedCount = result.squares.filter((s) => s === 'wrong' || s === 'missed').length;
+  const first = result.learned.find((l) => {
+    const square = result.squares[l.position - 1];
+    return square === 'wrong' || square === 'missed';
+  });
+  const more = result.learned.filter((l) => l !== first);
 
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
 
-  let overline: string;
-  if (result.kind === 'catchup') {
-    overline =
-      result.number === null
-        ? t('daily.result.catchUpNoNumber')
-        : t('daily.result.catchUp', { n: result.number });
-  } else {
-    overline =
-      result.number === null
-        ? t('daily.result.titleNoNumber', { theme })
-        : t('daily.result.title', { n: result.number, theme });
-  }
+  const share = (method: 'grid' | 'challenge') => {
+    const link = challengeLink(window.location.origin, result.challenge ?? '');
+    onShare(
+      method,
+      method === 'challenge'
+        ? challengeShareText(result.correctCount, link)
+        : gridShareText({
+            number: result.number,
+            score: result.correctCount,
+            squares: result.squares,
+            streak,
+            link,
+          }),
+    );
+  };
+
+  const facts = (items: readonly DailyLearned[]) => (
+    <HairlineList className={styles.facts}>
+      {items.map((item) => {
+        const isSaved = saved.has(item.text);
+        return (
+          <li key={item.position} className={styles.fact}>
+            <div>
+              <p className={styles.factQuestion}>{item.text}</p>
+              <p className={styles.factText}>
+                {tr('result.answer', { answer: item.answer })} {item.fact}
+              </p>
+            </div>
+            <button
+              type="button"
+              className={styles.save}
+              aria-pressed={isSaved}
+              aria-label={isSaved ? t('daily.result.saved') : t('daily.result.save')}
+              onClick={() => {
+                const now = toggleFact(localStorage, {
+                  text: item.text,
+                  answer: item.answer,
+                  fact: item.fact,
+                });
+                setSaved((prev) => {
+                  const next = new Set(prev);
+                  if (now) next.add(item.text);
+                  else next.delete(item.text);
+                  return next;
+                });
+                if (now) onSaved(item);
+              }}
+            >
+              <Bookmark aria-hidden="true" />
+            </button>
+          </li>
+        );
+      })}
+    </HairlineList>
+  );
 
   return (
     <div className={styles.screen}>
-      <div className={styles.homeTop}>
-        <Button variant="ghost" size="icon" aria-label={t('daily.result.home')} onClick={onHome}>
-          <ArrowLeft aria-hidden="true" />
-        </Button>
-        <p className={styles.overline}>{overline}</p>
-        <span aria-hidden="true" />
+      <TopBar end={<TopBarLink href="/">{tr('result.home')}</TopBarLink>} />
+
+      {result.kind === 'catchup' ? (
+        <p className={styles.caption}>
+          {result.number === null
+            ? t('daily.result.catchUpNoNumber')
+            : t('daily.result.catchUp', { n: result.number })}
+        </p>
+      ) : null}
+
+      <Plaque preload>
+        <span ref={headingRef} tabIndex={-1} role="heading" aria-level={1}>
+          {tr(SCORE[result.correctCount] ?? 'score.zero')}
+        </span>
+      </Plaque>
+
+      <div className={styles.jewels}>
+        <JewelRow states={dailyJewels(result.squares)} />
+        <JewelKey />
       </div>
 
-      <h1 ref={headingRef} tabIndex={-1} className={styles.scoreBig}>
-        {t('daily.result.score', { score: result.correctCount })}
-      </h1>
-      <p className={styles.scoreSub}>
-        {t('daily.result.points', { points: formatPoints(result.points) })}
-        {standing ? (
-          <>
-            {' · '}
-            <b>{standing}</b>
-          </>
+      <div>
+        <StatRow
+          stats={[
+            { value: formatPoints(result.points), label: tr('result.points') },
+            ...(streak >= 1
+              ? [
+                  {
+                    value: streak === 1 ? tr('result.day') : tr('result.days', { n: streak }),
+                    label: tr('result.streak'),
+                  },
+                ]
+              : []),
+          ]}
+        />
+        {standing ? <p className={styles.caption}>{standing}</p> : null}
+        {streak >= 3 ? (
+          // Design guide §19, A1: a streak worth keeping can follow its player to a new phone.
+          <Link className={styles.quiet} href="/account">
+            {t('daily.result.keepSafe')}
+          </Link>
         ) : null}
-      </p>
-      <Squares squares={result.squares} label={gridLabel(result.squares)} center />
-      {result.streak && result.streak.current >= 1 ? (
-        <div className={styles.centerRow}>
-          <StreakChip
-            n={result.streak.current}
-            best={result.streak.newBest && result.streak.current >= 2}
-          />
-        </div>
-      ) : null}
-      {result.streak && result.streak.current >= 3 ? (
-        // Design guide §19, A1: a streak worth keeping can follow its player to a new phone.
-        <Link className={styles.quietLink} href="/account">
-          {t('daily.result.keepSafe')}
-        </Link>
-      ) : null}
+      </div>
 
       {result.versus ? (
-        <section className={`${styles.card} ${styles.challenge}`} aria-labelledby="versus-line">
-          <div className={styles.versus}>
-            <div>
-              <p className={styles.who}>{t('daily.challenge.you')}</p>
-              <p
-                className={cn(
-                  styles.num,
-                  result.versus.yours >= result.versus.theirs && styles.win,
-                )}
-              >
-                {t('daily.result.score', { score: result.versus.yours })}
-              </p>
-            </div>
-            <p className={styles.mid}>{t('daily.challenge.vs')}</p>
-            <div>
-              <p className={styles.who}>{t('daily.challenge.friend')}</p>
-              <p
-                className={cn(
-                  styles.num,
-                  result.versus.theirs >= result.versus.yours && styles.win,
-                )}
-              >
-                {t('daily.result.score', { score: result.versus.theirs })}
-              </p>
-            </div>
-          </div>
-          <p id="versus-line" className={styles.worldHead}>
+        <section aria-labelledby="versus-line">
+          <StatRow
+            stats={[
+              {
+                value: t('daily.result.score', { score: result.versus.yours }),
+                label: t('daily.challenge.you'),
+              },
+              {
+                value: t('daily.result.score', { score: result.versus.theirs }),
+                label: t('daily.challenge.friend'),
+              },
+            ]}
+          />
+          <p id="versus-line" className={styles.caption}>
             {versusLine(result.versus)}
           </p>
         </section>
       ) : null}
 
-      {result.challenge ? (
-        <div className={styles.stack}>
-          <Button
-            size="lg"
-            block
-            onClick={() => {
-              const link = challengeLink(window.location.origin, result.challenge ?? '');
-              onShare(
-                'grid',
-                gridShareText({
-                  number: result.number,
-                  score: result.correctCount,
-                  squares: result.squares,
-                  streak: result.streak?.current ?? 0,
-                  link,
-                }),
-              );
-            }}
-          >
-            <Share2 aria-hidden="true" />
-            {t('daily.result.share')}
-          </Button>
-          <Button
-            variant="secondary"
-            size="lg"
-            block
-            onClick={() => {
-              const link = challengeLink(window.location.origin, result.challenge ?? '');
-              onShare('challenge', challengeShareText(result.correctCount, link));
-            }}
-          >
-            <Swords aria-hidden="true" />
-            {t('daily.result.challenge')}
-          </Button>
-        </div>
-      ) : null}
-
-      {result.learned.length > 0 ? (
-        <section className={styles.card} aria-labelledby="learned-title">
-          <h2 id="learned-title" className={styles.overline}>
-            {t('daily.result.learned')}
+      {first ? (
+        <section className={styles.section} aria-labelledby="missed-title">
+          <h2 id="missed-title" className={styles.h2}>
+            {missedCount === 1 ? tr('result.missedOne') : tr('result.missedMany')}
           </h2>
-          <ul className={styles.learned}>
-            {result.learned.map((item) => {
-              const isSaved = saved.has(item.text);
-              return (
-                <li key={item.position}>
-                  <span>
-                    <strong>{item.answer}</strong>
-                    {item.fact}
-                  </span>
-                  <button
-                    type="button"
-                    className={styles.save}
-                    aria-pressed={isSaved}
-                    aria-label={isSaved ? t('daily.result.saved') : t('daily.result.save')}
-                    onClick={() => {
-                      const now = toggleFact(localStorage, {
-                        text: item.text,
-                        answer: item.answer,
-                        fact: item.fact,
-                      });
-                      setSaved((prev) => {
-                        const next = new Set(prev);
-                        if (now) next.add(item.text);
-                        else next.delete(item.text);
-                        return next;
-                      });
-                      if (now) onSaved(item);
-                    }}
-                  >
-                    <Bookmark aria-hidden="true" />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          {facts([first])}
         </section>
       ) : null}
 
-      {/* Done for today, and more to play (design guide §17). */}
-      <Button asChild variant="secondary" size="lg" block>
-        <Link href="/solo" prefetch={false}>
-          <Zap aria-hidden="true" />
-          {t('solo.keepPlaying')}
-        </Link>
-      </Button>
+      <div className={styles.foot}>
+        {result.challenge ? (
+          <>
+            <Button
+              size="lg"
+              block
+              onClick={() => {
+                share('challenge');
+              }}
+            >
+              {t('daily.result.challenge')}
+            </Button>
+            <button
+              type="button"
+              className={styles.textButton}
+              onClick={() => {
+                share('grid');
+              }}
+            >
+              {tr('result.shareJewels')}
+            </button>
+            <p className={styles.caption}>{tr('result.midnight')}</p>
+          </>
+        ) : (
+          <Button asChild size="lg" block>
+            <Link href="/solo" prefetch={false}>
+              {t('solo.keepPlaying')}
+            </Link>
+          </Button>
+        )}
+      </div>
+
+      {more.length > 0 ? (
+        <section className={styles.section} aria-labelledby="more-title">
+          <h2 id="more-title" className={styles.h2}>
+            {first ? tr('result.more') : tr('result.fromToday')}
+          </h2>
+          {facts(more)}
+        </section>
+      ) : null}
+
+      {/* Done for today, and more to play (design guide §17, ADR-0028). */}
+      <LinkGrid
+        items={[
+          ...(result.challenge ? [{ href: '/solo', label: tr('links.solo') }] : []),
+          { href: '/host', label: tr('links.host') },
+          { href: '/join', label: tr('links.join') },
+        ]}
+      />
 
       <ReportQuestions
         items={result.questions.map((q) => ({
@@ -223,15 +257,6 @@ export function DailyResult({ result, onHome, onSaved, onShare }: ResultProps) {
           target: { kind: 'daily', attemptId: result.attemptId, position: q.position },
         }))}
       />
-
-      <div className={styles.pair}>
-        <Button asChild variant="ghost">
-          <Link href="/host">{t('daily.home.create')}</Link>
-        </Button>
-        <Button asChild variant="ghost">
-          <Link href="/join">{t('daily.home.join')}</Link>
-        </Button>
-      </div>
     </div>
   );
 }

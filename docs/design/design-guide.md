@@ -399,6 +399,9 @@ In `apps/web/src/components/room/`. The table above describes the neon component
 | **Jewels** (`Jewel`, `JewelRow`, `JewelKey`) | One jewel a question: right (purple), right and fast (teal), missed (a cross), current (a gold ring), not reached (a faint ring); the shapes tell them apart without colour. Up to 10 on a row, more split over two. The row is one image with one label: "Question 6 of 7. 4 right, 1 missed so far." A jewel sets in 300 ms; nothing loops. Colours: `color.jewel.*` |
 | **Plaque** (`Plaque`, `PlaqueText`, `PlaqueName`) | Words on the brass are live HTML in plaque ink, placed in percentages of the image box (`SCENE_PLAQUE`) and sized in container units. A name up to 16 characters shrinks to one line and is never cut off; no holder shows a blank line, read out as "No one yet" |
 | **Top bar** (`TopBar`, `TopBarLink`) | "Quiz Crown" in words, no crown icon (the scene or the jewels carry the one crown), and one quiet link at the right |
+| **Answer row** (`AnswerRow`, step 4) | A real button at least 64 px tall: the italic gold letter, the answer in Bodoni, and words at the right ("Locked", "Your answer", "Correct") with an optional figure under them ("18% chose this"). States: idle, locked (no colour until the server replies), dim, correct (the one purple fill, reaching a little past the text column), and a wrong pick that stays bright |
+| **Timer line** (`TimerLine`, step 4) | A 3 px line that empties and the seconds in Bodoni, gold in the last 5 seconds; never more seconds than the limit. The line carries `role="timer"`. With `split`, from 1024 px the parent grid puts the seconds (`count`) above the question and the line (`line`) along the foot |
+| **Play bar and layout** (`PlayBar`, `play.module.css`, step 4) | *Leave* · "Question {n}" · the score. From 1024 px the question screen is two columns, the jewels take the place of "Question {n}" in the top line, and the reveal puts its words left and the answers and gold button right. The plaque image for one engraved line is in `plaque-image.tsx`, apart from Home's `plaque.tsx`, so Home loads no image code |
 
 **Icons:** generic UI icons come from **Lucide** (ISC licence, free, the shadcn/ui default). The brand mark, answer shapes and the category icons stay custom SVG (today the app uses Lucide icons for every category; ADR-0017's are BookOpen, Scale and Cpu).
 
@@ -626,36 +629,38 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
 
 ### Shared pieces
 
-**Result squares.** One vocabulary for the progress row (D2), the result grid (D4), Home after playing (D1) and the shared text (D5). Each state has its own glyph, so colour is never the only cue.
+In the crown room ([ADR-0043](../adr/0043-the-crown-room.md)) the Daily's screens are drawn from §12's crown room parts: the jewels, the answer rows, the timer line, the plaque and hairlines. No cards, no answer colours or shapes.
 
-| State | Square | Glyph | Shared text | Screen reader |
-|---|---|---|---|---|
-| Right | `feedback.correct` fill | check, navy | 🟩 | "right" |
-| Right and fast | `feedback.correct` fill | bolt, navy | ⚡ | "right and fast" |
-| Not this time | `bg.raised`, `feedback.wrong` border | cross, red | 🟥 | "not this time" |
-| Missed | `bg.input`, dashed `border.strong` | dash | ⬛ | "missed" |
-| Now (D2 only) | `bg.input`, cyan ring and glow | none | — | "question {n}, now" |
-| To come | `bg.input`, `border.subtle` | none | — | not read |
+**Jewels.** One jewel per question, the same on the question, the reveal, the result and the Daily's landing. Each state has its own shape or mark as well as its colour, so colour is never alone.
+
+| Square (engine) | Jewel | Shared text | Read as part of |
+|---|---|---|---|
+| Right | purple jewel | 🟣 | "{n} right" |
+| Right and fast | blue jewel | 🔵 | "{n} right" |
+| Not this time | crossed-out setting | ⚪ | "{n} missed" |
+| Missed | crossed-out setting | ⚪ | "{n} missed" |
+| Now (question only) | gold ring | — | "Question {n} of 7" |
+| To come | dim ring | — | — |
 
 - **Fast** means a right answer locked within 5 seconds, a quarter of the 20-second timer. The rule lives in the engine (`daily@v1`), not the screen.
-- The row is one `<ol>` with an `aria-label` that reads it as a sentence ("Question 5 of 7. So far: right and fast, right and fast, not this time, right."). The squares themselves are hidden from screen readers.
+- The row is one image to a screen reader, labelled once: "Question 6 of 7. 4 right, 1 missed so far." On the result: "6 of 7 right." The result adds the small key under the jewels: Right, Right and fast, Missed.
 
-**Streak chip.** Flame in `accent.heat`, the count in Unbounded, "day streak". Shown on Home from a 1-day streak. On Result it adds "· a new best" when it is one.
-
-**World card.** "The world so far today", then the headline and four bars. Each bar has the option's shape in its answer colour, the option text, the bar and a whole percent. The correct option adds a check and a `feedback.correct` bar; yours adds "· you". The headline picks one line, in order:
-1. under 50 answers: "You're one of the first to answer this today." No bars.
+**The world's answers.** On a reveal, each answer row says what share of the world chose it ("18% chose this"), and one line under the explanation gives the headline, in order:
+1. under 50 answers: "You're one of the first to answer this today.";
 2. 35% or fewer got it: "Only {pct}% got this." plus "Most guessed {option}." when a wrong option led;
 3. otherwise: "{pct}% got this."
+
+The stumper on the landing shows the same as a list: the italic letter, the answer, its share and a thin line, the right answer's line in purple and marked "Correct answer".
 
 ### D1 · Home with today's Daily
 
 - **Purpose:** one tap into today's Daily, and a reason to come back tomorrow.
-- **Layout:** lockup and streak chip → date → *Today's Daily* (the `<h1>`) → the Daily card (overline "Today's theme · #{n}", "Resets in {time}", the theme, "7 questions · about 2 minutes · the same set for everyone on Earth today", seven empty squares, *Play today's Daily* in gold, the player count) → *Play solo* (§17, S1) → *Yesterday's stumper* → "Playing with friends?", then *Create a room* (purple) and *Join a room* (outline) side by side → the fine print.
+- **Layout:** the top line (the words "Quiz Crown", and "{n} day streak" or "Home" at the right, both opening Your progress) → "Today's theme · #{n}" → the theme as the `<h1>` → "7 questions · about 2 minutes · the same set for everyone on Earth today" → the seven jewels → *Play today's Daily* in gold, with "Resets in {time} · {count} players have played today" under it → the catch-up link → *Yesterday's stumper* → *Play solo* (§17, S1) under a hairline → *Host a game* and *Join with a code* as a link grid (§12). The main Home (§13.1) leads to this screen.
 - **Rules:**
   - *Play* is the one gold action on Home. Create and Join step down.
   - "Resets in" counts down to the player's own midnight (ADR-0024). Under an hour it shows minutes only.
   - The player count shows from **500 players that day**, rounded down to a hundred above 10,000 ("12,400 players have played today"). Below 500 it's left out, not faked.
-  - *Yesterday's stumper* shows once yesterday's question 7 has 50 answers, and only once yesterday has ended everywhere (even at UTC−12), so its answer spoils nobody's Daily. Until then the card shows the day before's, as *A recent stumper*. The card: a help icon, the overline, the question, "Only {pct}% got this." and *See why*, a disclosure (`aria-expanded`) that opens, read-only, *How the world answered* (the four bars, the right answer ticked), the explanation and the longer fact.
+  - *Yesterday's stumper* shows once yesterday's question 7 has 50 answers, and only once yesterday has ended everywhere (even at UTC−12), so its answer spoils nobody's Daily. Until then it shows the day before's, as *A recent stumper*. Under a hairline: the overline, the question, "Only {pct}% got this." and *See why*, a disclosure (`aria-expanded`) that opens, read-only, *How the world answered*, the explanation and the longer fact.
   - The world rank, best topic and facts tiles in the approved mockup wait for the knowledge profile (Phase C).
 - **States of the Daily card:**
 
@@ -671,42 +676,50 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
 
 ### D2 · Daily question
 
-- **Layout:** top bar (*Leave* icon button · "Daily · {theme}" · your points) → the progress row of seven squares → timer ring → question card ("Question {n} of 7 · {difficulty}") → four answer tiles → "Faster answers earn more points".
-- **Same as rooms (§10):** answer tiles, shapes, letters, one tap locks, keys 1–4 and A–D, the timer ring drawn from the server's `ends_at`, urgent at 5 seconds, announcements at 10 and 5 seconds, `classic@v1` points.
-- **Different from rooms:** no room progress or avatars; question 7 reads "Question 7 of 7 · World stumper" with the overline in `accent.highlight`.
+- **Reference:** `question.png`, `question-desktop.png` (ADR-0043).
+- **Layout (phone):** *Leave* · "Question {n}" · your points → the seven jewels, the one on screen ringed in gold → the timer line and the seconds → the question in Bodoni → four answer rows at the foot, near the thumb → "Faster answers earn more."
+- **Layout (from 1024 px):** *Leave*, the jewels and the points along the top; the seconds in gold and the question at the left; the answers at the right; the timer line along the foot.
+- **Answers:** real buttons at least 64 px tall, lettered A–D in italic gold. A tap says "Locked" on that row and dims the others; nothing changes colour until the server replies. Keys 1–4 and A–D answer.
+- **Question size** steps down with length (34, 28, 24 px on a phone) so all four answers stay in view at 375 × 667, the longest approved question (115 characters) included.
+- **Timer:** drawn from the server's `ends_at`, never more than the limit, gold in the last 5 seconds, announced at 10 and 5 seconds.
+- **Question 7** has "World stumper" above it in gold.
 - **Leave:** a dialog, *Leave the Daily?* / "You can come back to it today. A question left on screen counts as missed." *Keep playing* comes first and has focus; *Leave* goes Home.
 
 ### D3 · Reveal and Go deeper
 
-- **Layout:** the result card (as §10: "Correct" / "Not this time" / "Missed it", the total, the Correct · Speed · Streak breakdown, then the answer and "Answered in {s} s") → the world card → *Go deeper* → *Next question* in gold, pinned low → "The timer waits while you read".
+- **Reference:** `answer-right.png`, `answer-wrong.png` (ADR-0043).
+- **Layout:** the same top line and jewels, this question's jewel now set → "That's right." with "{points} points in {s} seconds" in gold and the breakdown under it ("1,000 for the answer · 493 for speed · 200 for a streak of 3"); or "Not this time." / "Time's up." with "It was {answer}" → the explanation → the world's headline → *Go deeper* → the answer rows, the right one filled purple and labelled "Correct" (or "Your answer"), a wrong pick bright and labelled "Your answer", the others dim, each with its share of the world → the gold button → "The clock waits while you read." The gold button reads *Next question*, *Last question* after question 6, and *See my result* after question 7. From 1024 px the words stand at the left and the answers and button at the right.
 - **Rules:**
   - The reveal waits. *Next* (or Enter or Space) opens the next question. On question 7 it reads *See my result*.
   - The answer key arrives only with this reveal, after the server has locked the answer (ADR-0004).
   - *Go deeper* is a disclosure button (`aria-expanded`), closed when the reveal opens; it shows the question's longer fact (2–4 sentences). Opening it fires `go_deeper_opened`. A question with no longer fact shows no button.
   - No report link on the reveal: reports come after the game, from the result (D4; [ADR-0030](../adr/0030-reports-after-the-game.md)).
   - Focus moves to the result card's title. The polite live region says "Correct, plus 1,528 points. 18% of the world got this." (or "…The world's split shows from 50 answers.").
-  - Wrong and missed follow §13.8–9: your tile marked "Your answer", the correct one with its check, the streak line when a streak of 2 or more ended.
+  - A wrong or missed answer adds "Your streak of {n} right answers ended." when a streak of 2 or more ended.
+  - *Leave* on a reveal goes back to the landing with nothing lost: the next question isn't open yet.
 
 ### D4 · Result, share and tomorrow
 
-- **Layout:** back to Home · "Daily #{n} · {theme}" → the score ("6/7", `displayXl` at 56 px) → "{points} points · {standing}" → the result grid → the streak chip → *Share my grid* (gold, full width) → *Challenge a friend* (purple, full width) → *3 things you learned today* → *Keep playing solo* (purple, §17) → *Was any question wrong or unclear?* → *Tomorrow's theme* with *Remind me* → *Create a room* and *Join a room* (outline).
+- **Reference:** `daily-result.png` (ADR-0043).
+- **Layout:** "Quiz Crown" · *Home* → "Six of seven" engraved on the brass plaque (the `<h1>`, live text) → the seven jewels and their key → points and streak side by side ("8,866 points | 4 days streak") → the standing → "Keep your streak safe on a new phone" from 3 days → both scores, from a challenge → *The one you missed* (or *One you missed*): the question in full, "The answer: {answer}." and its fact, so it reads alone → *Challenge a friend* (gold) → *Share my jewels* (a text button) → "New questions at midnight." → *More from today*: the other facts → *Play solo*, *Host a game*, *Join with a code* → *Was any question wrong or unclear?*
+- **A catch-up** has no challenge, so its gold button is *Keep playing solo*.
 - **Standing:** from 50 players of that Daily, by points among first attempts:
   - in the top half: "Top {n}% worldwide today" (rounded up to a whole percent, at least 1%);
   - otherwise: "Better than {n}% of players today", or nothing when that would be 0%. Never "bottom".
   - Under 50 players: "You're one of the first 50 to play today".
-- **3 things you learned:** picked by the engine (`daily@v1`): the facts of your wrong and missed answers first, then the right answers with the lowest world rate, then the latest questions. Always three. Each has a *Save* toggle (`aria-pressed`, bookmark icon) that keeps the fact on this phone and fires `fact_saved`.
+- **The facts:** three, picked by the engine (`daily@v1`): your wrong and missed answers first, then the right answers with the lowest world rate, then the latest questions. The first missed one sits above the buttons, so *Challenge a friend* stays near the first screen; the rest follow them. Each has a *Save* toggle (`aria-pressed`, bookmark icon) that keeps the fact on this phone and fires `fact_saved`.
 - **Remind me:** where web push is supported, it asks the browser for permission and fires `reminder_opted_in`; elsewhere it opens a short "Add Quiz Crown to your home screen" how-to. Built in the reminders PR; until then the card shows the theme only.
-- **Was any question wrong or unclear?** a quiet line under *3 things you learned*, as in §13 ([ADR-0030](../adr/0030-reports-after-the-game.md)), listing the day's seven questions.
+- **Was any question wrong or unclear?** a quiet line at the foot, as in §13 ([ADR-0030](../adr/0030-reports-after-the-game.md)), listing the day's seven questions.
 - **Catch-up result:** the same screen with "Catch-up · Daily #{n}" in the overline, no streak change and no standing.
 - **Already played:** opening today's Daily again shows this screen, never a second scored attempt.
 
 ### Sharing (D5)
 
-- **Share my grid** copies, or opens the share sheet with, this text. Emoji appear only here, never in the interface:
+- **Share my jewels** copies, or opens the share sheet with, this text. Emoji appear only here, never in the interface; they match the jewels (🟣 right, 🔵 right and fast, ⚪ not this time or missed):
 
   ```
   Quiz Crown Daily #142 · 6/7
-  ⚡⚡🟥🟩⚡🟩🟩
+  🔵🔵⚪🟣🔵🟣🟣
   🔥 13
   quizcrown.vercel.app/daily?c=…
   ```
@@ -714,12 +727,12 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
   The streak line is left out under 2 days. It fires `daily_shared` with method `grid`.
 - **Challenge a friend** shares the same link with "Can you beat 6/7?" as the text. It fires `daily_shared` with method `challenge`.
 - **The link** carries the Daily's date and a server-signed score (`c`), never a name or an id. A tampered or expired signature drops the challenge quietly and opens the plain Daily.
-- **The friend** sees the challenge card above the Daily: "A friend challenged you" · *Can you beat 6/7?* · the theme · *Play the Daily* · "No sign-up. The questions stay a surprise." The result adds both scores side by side: "You beat their score!", "It's a tie!" or "They win this one. Tomorrow's yours." If they've already played today, the comparison shows at once.
+- **The friend** sees the challenge card above the Daily: "A friend challenged you" · *Can you beat 6/7?* · the theme · *Play the Daily* · "No sign-up. The questions stay a surprise." The result adds both scores side by side: "You beat their score.", "It's a tie." or "They win this one. Tomorrow's yours." If they've already played today, the comparison shows at once.
 - **Preview image:** "Today's Daily", the day's theme and "Can you beat 6/7?" on the arena, drawn on the server like the invite image (B1). Never a question. A classic mix has no theme, so its card shows the score alone.
 
 ### Accessibility and speed
 
-- Everything in §9, plus: one `<h1>` per screen (Today's Daily, the question, the score); the progress row and grid read as sentences; Next is reachable with Enter and Space; Save and Go deeper state their state.
+- Everything in §9, plus: one `<h1>` per screen (the theme, the question, the reveal's title, the plaque); the jewels read as one sentence; Next is reachable with Enter and Space; Save and Go deeper state their state.
 - The first question is on screen within 1 second of *Play* on a mid-range Android over slow 4G (ADR-0024). The Daily gets its own budget in `bundle-budget.json`, as light as the home page.
 
 ### Analytics (ADR-0025)
@@ -728,7 +741,7 @@ Challenge link (D5) ─► the same flow ─► Result with both scores side by 
 
 ### Copy keys
 
-`daily.home.title` "Today's Daily" · `daily.home.theme` "Today's theme · #{n}" · `daily.home.resets` "Resets in {time}" · `daily.home.blurb` "7 questions · about 2 minutes · the same set for everyone on Earth today" · `daily.home.play` "Play today's Daily" · `daily.home.carryOn` "Carry on" · `daily.home.next` "Question {n} of 7 next" · `daily.home.played` "{score}/7 · {points} points" · `daily.home.nextDaily` "Next Daily in {time}" · `daily.home.seeResult` "See your result" · `daily.home.count` "{count} players have played today" · `daily.home.atRisk` "Play today to keep your {n}-day streak" · `daily.home.freezeUsed` "We used a streak freeze for yesterday. Your {n}-day streak is safe." · `daily.home.catchUp` "Missed yesterday? Play Daily #{n}. It won't extend your streak." · `daily.home.stumper` "Yesterday's stumper" · `daily.home.stumperEarlier` "A recent stumper" · `daily.home.seeWhy` "See why" · `daily.world.titleDone` "How the world answered" · `daily.home.friends` "Playing with friends?" · `daily.home.create` "Create a room" · `daily.home.join` "Join a room" · `daily.streak` "{n} day streak" · `daily.streakBest` "{n}-day streak · a new best" · `daily.q.top` "Daily · {theme}" · `daily.q.meta` "Question {n} of 7 · {difficulty}" · `daily.q.stumper` "World stumper" · `daily.q.hint` "Faster answers earn more points" · `daily.q.leave` "Leave the Daily" · `daily.leave.title` "Leave the Daily?" · `daily.leave.body` "You can come back to it today. A question left on screen counts as missed." · `daily.leave.stay` "Keep playing" · `daily.leave.go` "Leave" · `daily.reveal.answered` "Answered in {s} s" · `daily.world.title` "The world so far today" · `daily.world.first` "You're one of the first to answer this today." · `daily.world.only` "Only {pct}% got this." · `daily.world.pct` "{pct}% got this." · `daily.world.most` "Most guessed {option}." · `daily.world.you` "you" · `daily.deeper` "Go deeper" · `daily.next` "Next question" · `daily.seeResult` "See my result" · `daily.waits` "The timer waits while you read" · `daily.report` "Report" · `daily.result.title` "Daily #{n} · {theme}" · `daily.result.catchUp` "Catch-up · Daily #{n}" · `daily.result.points` "{points} points" · `daily.result.top` "Top {n}% worldwide today" · `daily.result.better` "Better than {n}% of players today" · `daily.result.first` "You're one of the first 50 to play today" · `daily.result.share` "Share my grid" · `daily.result.challenge` "Challenge a friend" · `daily.result.learned` "3 things you learned today" · `daily.result.save` "Save to your facts" · `daily.result.saved` "Saved to your facts" · `daily.result.tomorrow` "Tomorrow's theme" · `daily.result.unlocks` "Unlocks in {time}" · `daily.result.remind` "Remind me" · `daily.share.challengeText` "Can you beat {score}/7?" · `daily.challenge.kicker` "A friend challenged you" · `daily.challenge.title` "Can you beat {score}/7?" · `daily.challenge.play` "Play the Daily" · `daily.challenge.note` "No sign-up. The questions stay a surprise." · `daily.challenge.you` "You" · `daily.challenge.friend` "Your friend" · `daily.challenge.win` "You beat their score!" · `daily.challenge.tie` "It's a tie!" · `daily.challenge.lose` "They win this one. Tomorrow's yours." · `daily.square.{right,fast,wrong,missed,now}` "right", "right and fast", "not this time", "missed", "question {n}, now"
+The Daily's own words are the `daily.*` keys in `apps/web/src/copy/en.ts`. The crown room words it shares with the room are in `apps/web/src/copy/room.ts` (`tr`), kept out of the dictionary every page loads: `play.leave` "Leave" · `play.question` "Question {n}" · `play.hint` "Faster answers earn more." · `play.stumper` "World stumper" · `row.locked` "Locked" · `row.yours` "Your answer" · `row.correct` "Correct" · `reveal.right` "That's right." · `reveal.notThisTime` "Not this time." · `reveal.timeUp` "Time's up." · `reveal.pointsIn` "{points} points in {seconds} seconds" · `reveal.itWas` "It was {answer}" · `reveal.split.answer` "{points} for the answer" · `reveal.split.speed` "{points} for speed" · `reveal.split.streak` "{points} for a streak of {n}" · `reveal.streakEnded` "Your streak of {n} right answers ended." · `reveal.share` "{pct}% chose this" · `reveal.nextQuestion` "Next question" · `reveal.last` "Last question" · `reveal.result` "See my result" · `reveal.waits` "The clock waits while you read." · `reveal.deeper` "Go deeper" · `score.zero` … `score.seven` "None of seven" … "Seven of seven" · `result.points` "points" · `result.streak` "streak" · `result.days` "{n} days" · `result.day` "1 day" · `result.missedOne` "The one you missed" · `result.missedMany` "One you missed" · `result.more` "More from today" · `result.fromToday` "From today" · `result.answer` "The answer: {answer}." · `result.shareJewels` "Share my jewels" · `result.midnight` "New questions at midnight." · `result.home` "Home" · `daily.streak` "{n} day streak" · `links.host` "Host a game" · `links.join` "Join with a code" · `links.solo` "Play solo"
 
 ## 17. Solo (Phase B)
 

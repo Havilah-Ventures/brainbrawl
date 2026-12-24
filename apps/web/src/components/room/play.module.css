@@ -1,0 +1,231 @@
+/*
+ * A question and its reveal in the crown room (ADR-0043), for the Daily now and the room next:
+ * the jewels, the timer line, the question in Bodoni, and the answers near the thumb.
+ */
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qc-space-5);
+  padding-inline: var(--qc-space-2);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 3rem;
+}
+.leave {
+  justify-self: start;
+  min-height: var(--qc-size-touchMin);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  color: var(--qc-semantic-text-secondary);
+  cursor: pointer;
+}
+.leave:hover {
+  color: var(--qc-semantic-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.barTitle {
+  font: 400 clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem) / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+}
+.barPoints {
+  justify-self: end;
+  font: 400 clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem) / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.kicker {
+  margin-bottom: var(--qc-space-2);
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--qc-semantic-accent-highlight);
+}
+/* Steps down with length so all four answers stay in view at 375 × 667 (ADR-0043). */
+.question {
+  font: 400 2.125rem / 1.18 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.question[data-length='long'] {
+  font-size: 1.75rem;
+}
+.question[data-length='longest'] {
+  font-size: 1.5rem;
+}
+
+/* The answers sit at the foot of the screen, near the thumb. */
+.answers {
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+.hint {
+  font: var(--qc-typography-body);
+  font-size: 1rem;
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-3);
+}
+.title {
+  font: 400 2.75rem / 1.05 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+}
+.title:focus {
+  outline: none;
+}
+.sub {
+  font: 500 1.5rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-accent-highlight);
+}
+.body {
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--qc-semantic-text-secondary);
+}
+.small {
+  font: var(--qc-typography-caption);
+  font-size: 0.875rem;
+  color: var(--qc-semantic-text-secondary);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qc-space-1);
+  align-self: flex-start;
+  min-height: var(--qc-size-touchMin);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 1.25rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  cursor: pointer;
+}
+.more svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
+}
+.more[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-3);
+  padding-top: var(--qc-space-2);
+}
+
+/* Above a question the jewels are small marks of progress (question.png); the result's are larger. */
+.jewels svg {
+  max-width: 1.625rem;
+}
+
+/* Short phones (375 × 667): the longest question and answers stay in view. */
+@media (max-height: 700px) and (max-width: 1023px) {
+  .screen {
+    gap: var(--qc-space-3);
+  }
+}
+
+/*
+ * On a desk (ADR-0043, question-desktop): Leave, the jewels and the score along the top; the
+ * seconds and the question at the left; the answers at the right; the timer line at the foot.
+ */
+@media (min-width: 1024px) {
+  .ask,
+  .told {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 8vw, 9rem);
+    row-gap: var(--qc-space-6);
+    padding: var(--qc-space-4) clamp(1rem, 4vw, 3.5rem) var(--qc-space-8);
+  }
+  .ask {
+    grid-template-rows: auto 1fr auto 1fr auto auto;
+    grid-template-areas:
+      'bar bar'
+      'count answers'
+      'prompt answers'
+      '. answers'
+      'line line'
+      'hint hint';
+  }
+  .told {
+    grid-template-rows: auto 1fr auto auto 1fr;
+    grid-template-areas:
+      'bar bar'
+      '. .'
+      'head answers'
+      'head foot'
+      '. .';
+  }
+  .bar {
+    grid-area: bar;
+  }
+  /* The jewels sit in the middle of the top line, where the phone says "Question 6". */
+  .jewels {
+    grid-area: bar;
+    justify-self: center;
+    width: min(26rem, 34vw);
+  }
+  .ask .barTitle,
+  .told .barTitle {
+    visibility: hidden;
+  }
+  .prompt {
+    grid-area: prompt;
+  }
+  .ask .answers,
+  .told .answers {
+    grid-area: answers;
+    align-self: center;
+    margin: 0;
+  }
+  .ask .hint {
+    grid-area: hint;
+  }
+  .told .head {
+    grid-area: head;
+  }
+  .told .foot {
+    grid-area: foot;
+    align-self: start;
+  }
+  .question {
+    font-size: clamp(2.75rem, 4.2vw, 4.125rem);
+  }
+  .question[data-length='long'] {
+    font-size: clamp(2.375rem, 3.5vw, 3.375rem);
+  }
+  .question[data-length='longest'] {
+    font-size: clamp(2rem, 2.9vw, 2.75rem);
+  }
+  .title {
+    font-size: clamp(3rem, 4.2vw, 4.125rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more svg {
+    transition: none;
+  }
+}

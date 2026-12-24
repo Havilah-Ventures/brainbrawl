@@ -1,0 +1,63 @@
+.timer {
+  display: flex;
+  align-items: center;
+  gap: var(--qc-space-4);
+}
+.track {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  background: var(--qc-semantic-border-subtle);
+  overflow: hidden;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--qc-semantic-action-primary);
+  transform-origin: left center;
+  transition: transform 250ms linear;
+}
+.number {
+  min-width: 2ch;
+  font: 400 clamp(2.75rem, 2rem + 3vw, 4.5rem) / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.urgent .number {
+  color: var(--qc-semantic-feedback-timerUrgent);
+}
+.urgent .fill {
+  background: var(--qc-semantic-feedback-timerUrgent);
+}
+
+@media (max-height: 700px) and (max-width: 1023px) {
+  .number {
+    font-size: 2.25rem;
+  }
+}
+
+/* On a desk (ADR-0043, question-desktop): the seconds in gold above the question, the line
+   along the foot of the screen. */
+@media (min-width: 1024px) {
+  .split {
+    display: contents;
+  }
+  .split .track {
+    grid-area: line;
+    align-self: end;
+  }
+  .split .number {
+    grid-area: count;
+    align-self: end;
+    font-size: 7.5rem;
+    color: var(--qc-semantic-accent-highlight);
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

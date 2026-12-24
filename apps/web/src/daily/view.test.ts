@@ -1,12 +1,11 @@
 import type { WorldSplit } from '@quizcrown/game-engine';
 import { describe, expect, it } from 'vitest';
 import {
+  dailyJewels,
   challengeLink,
   challengeShareText,
   formatDuration,
   gridShareText,
-  gridLabel,
-  progressLabel,
   readFacts,
   standingText,
   toggleFact,
@@ -25,19 +24,6 @@ describe('formatDuration', () => {
     expect(formatDuration(61_000)).toBe('2 min');
     expect(formatDuration(0)).toBe('1 min');
     expect(formatDuration(-5)).toBe('1 min');
-  });
-});
-
-describe('progress and grid sentences', () => {
-  it('reads the progress row as a sentence', () => {
-    expect(progressLabel(['fast', 'wrong', 'right', null, null, null, null], 4)).toBe(
-      'Question 4 of 7. So far: right and fast, not this time, right.',
-    );
-    expect(progressLabel([null, null, null, null, null, null, null], 1)).toBe('Question 1 of 7.');
-  });
-
-  it('reads the grid', () => {
-    expect(gridLabel(['right', 'missed'])).toBe('Your Daily: right, missed.');
   });
 });
 
@@ -114,6 +100,21 @@ describe('saved facts', () => {
   });
 });
 
+describe('jewels', () => {
+  it('sets a jewel per answer and rings the question on screen', () => {
+    expect(dailyJewels(['fast', 'right', 'wrong', 'missed', null, null, null], 5)).toEqual([
+      'fast',
+      'right',
+      'wrong',
+      'wrong',
+      'current',
+      'empty',
+      'empty',
+    ]);
+    expect(dailyJewels([null, null])).toEqual(['empty', 'empty']);
+  });
+});
+
 describe('sharing', () => {
   it('builds the grid text, with the streak from 2 days', () => {
     expect(
@@ -125,11 +126,11 @@ describe('sharing', () => {
         link: 'https://quizcrown.vercel.app/daily?c=x',
       }),
     ).toBe(
-      'Quiz Crown Daily #142 · 6/7\n⚡⚡🟥🟩⚡🟩🟩\n🔥 13\nhttps://quizcrown.vercel.app/daily?c=x',
+      'Quiz Crown Daily #142 · 6/7\n🔵🔵⚪🟣🔵🟣🟣\n🔥 13\nhttps://quizcrown.vercel.app/daily?c=x',
     );
     expect(
       gridShareText({ number: null, score: 0, squares: ['missed'], streak: 1, link: 'L' }),
-    ).toBe('Quiz Crown Daily · 0/7\n⬛\nL');
+    ).toBe('Quiz Crown Daily · 0/7\n⚪\nL');
   });
 
   it('builds the challenge text and link', () => {
@@ -139,8 +140,8 @@ describe('sharing', () => {
   });
 
   it('compares scores kindly', () => {
-    expect(versusLine({ yours: 6, theirs: 5 })).toBe('You beat their score!');
-    expect(versusLine({ yours: 5, theirs: 5 })).toBe("It's a tie!");
+    expect(versusLine({ yours: 6, theirs: 5 })).toBe('You beat their score.');
+    expect(versusLine({ yours: 5, theirs: 5 })).toBe("It's a tie.");
     expect(versusLine({ yours: 2, theirs: 5 })).toBe("They win this one. Tomorrow's yours.");
   });
 });

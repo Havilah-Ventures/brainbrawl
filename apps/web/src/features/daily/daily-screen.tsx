@@ -382,7 +382,6 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
         <>
           <DailyQuestion
             question={phase.question}
-            theme={phase.play.theme}
             squares={phase.play.squares}
             points={phase.play.points}
             now={now}
@@ -416,7 +415,13 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
           key={phase.reveal.position}
           question={phase.question}
           reveal={phase.reveal}
+          squares={phase.play.squares}
+          points={phase.play.points}
           busy={busy}
+          onLeave={() => {
+            // Between questions nothing is lost: the next one isn't open yet.
+            void loadHome();
+          }}
           onNext={() => {
             void next();
           }}
@@ -435,9 +440,6 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
           <Toaster toasts={toasts} onDismiss={dismiss} />
           <DailyResult
             result={phase.result}
-            onHome={() => {
-              void loadHome();
-            }}
             onSaved={(item) => {
               void noteDailyAction({
                 attemptId: phase.result.attemptId,
