@@ -64,3 +64,6 @@ change-of-plan/
 
 # Owner feedback and third-party images: local only, never committed (ADR-0010)
 Feedback/
+# The Crown Room design pack (local review material, not for the public repo)
+new-design/
+new design/

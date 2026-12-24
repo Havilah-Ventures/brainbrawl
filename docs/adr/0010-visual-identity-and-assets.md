@@ -1,6 +1,6 @@
 # ADR-0010: Visual identity and original assets
 
-- Status: Accepted
+- Status: Accepted. The look (base, accents, glows), the answer colours and shapes, and the feedback colours are superseded by [ADR-0043](0043-the-crown-room.md).
 - Date: 2026-12-17
 
 ## Context
