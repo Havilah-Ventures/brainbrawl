@@ -15,7 +15,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0007](0007-ai-question-pipeline.md) | OpenAI question pipeline | Accepted; AI drafts for hosts added by 0038 |
 | [0008](0008-avatar-model.md) | Avatar data model and phasing | Accepted |
 | [0009](0009-children-and-privacy.md) | Children, privacy and safety | Accepted (for hosts, partly superseded by 0015) |
-| [0010](0010-visual-identity-and-assets.md) | Visual identity and original assets | Accepted |
+| [0010](0010-visual-identity-and-assets.md) | Visual identity and original assets | Accepted; the look, answer colours and shapes superseded by 0043 |
 | [0011](0011-cost-policy.md) | Operating cost policy | Accepted |
 | [0012](0012-defer-dedicated-room-server.md) | Defer a dedicated room server | Accepted |
 | [0013](0013-quality-gates-and-observability.md) | Quality gates and observability | Accepted (visibility line superseded by 0014) |
@@ -27,7 +27,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0019](0019-tester-mailing-list.md) | An opt-in mailing list for adults, kept apart from play | Accepted |
 | [0020](0020-solo-mode.md) | Solo mode | Superseded by [0024](0024-daily-challenge.md) |
 | [0021](0021-crews.md) | Crews: groups that keep their scores between games | Superseded by [0033](0033-crews-and-the-traveling-crown.md) |
-| [0022](0022-rename-to-quiz-crown.md) | Rename to Quiz Crown | Accepted; its kept-names list superseded by 0029 |
+| [0022](0022-rename-to-quiz-crown.md) | Rename to Quiz Crown | Accepted; its kept-names list superseded by 0029, its fonts by 0043 |
 | [0023](0023-daily-first-strategy.md) | Daily-first strategy: a habit, a party, and curiosity | Accepted; roadmap and gates superseded by 0032 |
 | [0024](0024-daily-challenge.md) | The Daily challenge | Accepted; solo play added beside it by 0031 |
 | [0025](0025-answer-stats-and-analytics.md) | World answer stats, calibrated difficulty and analytics | Accepted; where reports are shown superseded by 0030 |
@@ -48,6 +48,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0040](0040-moving-to-aws.md) | Moving the backend to AWS, when and how | Accepted as a plan; the move is confirmed by a later ADR |
 | [0041](0041-one-category-rule-for-mixes.md) | One question per category applies to classic mixes, not themed Dailies | Accepted |
 | [0042](0042-crowns-on-for-every-crew.md) | The crown is on for every crew | Accepted |
+| [0043](0043-the-crown-room.md) | The crown room: the redesign of the whole app | Accepted |
 
 ## Template
 

@@ -24,6 +24,7 @@ Quiz Crown is for anyone, of any age, in any country, and in more languages over
 - Write **Quiz Crown**: two words, both capitalised. Never "QuizCrown", "Quizcrown" or "QUIZ CROWN" in running text.
 - Voice: warm, quick, a little playful, never mocking. A wrong answer is "Not this time", never "Wrong!". Plain words that translate.
 - Colours and type come from `docs/design/tokens.json` and the design guide, not from colour values in notes. No emoji in the interface; icons are our own inline SVG.
+- **The crown room (ADR-0043)** is the look: the crown on its stand with the holder's name on the plaque, jewels for right answers, Bodoni Moda and Inter, one gold button per screen, purple only for correct, no cards. The redesign lands step by step on `redesign/crown-room`; its brief and references stay local in `new-design/` (gitignored).
 - Quiz Crown everywhere (ADR-0029): the live UI, the address `quizcrown.vercel.app`, the repo `Havilah-Ventures/quizcrown`, the folder `C:\dev\quizcrown`, the `@quizcrown/*` packages, design tokens `--qc-*` and phone storage keys `qc.*`. The avatars are "avatars" in copy and code. Only dated records (accepted ADRs, `docs/product/source/`, the Playtest 1 findings) and applied migrations keep the old name.
 
 ## What's live, and what to protect
@@ -54,7 +55,7 @@ Rules today:
 - joining with no sign-up, and the fast pace;
 - explanations and the points breakdown, awards, taken avatars locking;
 - keys 1–4 answer A–D;
-- answer shapes: A hexagon, B star, C circle, D diamond;
+- answers lettered A–D, never told apart by colour alone (ADR-0043 retired the answer colours and shapes);
 - no console errors; the home page's own JavaScript under 15 KB gzipped (145 KB on first load with React and Next), with every page in its budget (`pnpm size`).
 
 **Visual references:**
