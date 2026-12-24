@@ -32,6 +32,8 @@ This guide is the approval gate for Phase 1 UI work (ADR-0010). Where it conflic
 17. [Solo (Phase B)](#17-solo-phase-b)
 18. [Pace, Next, the ending and the QR code (ADR-0034)](#18-pace-next-the-ending-and-the-qr-code-adr-0034)
 19. [Your progress, moving phones and sign-in (ADR-0036)](#19-your-progress-moving-phones-and-sign-in-adr-0036)
+20. [Crews and the traveling crown (ADR-0033)](#20-crews-and-the-traveling-crown-adr-0033)
+21. [TV and big screen (ADR-0035)](#21-tv-and-big-screen-adr-0035)
 
 ---
 
@@ -551,7 +553,7 @@ Mockup: [`states.html`](mockups/states.html)
 **Copy:** `state.reconnecting.*` · `state.late.title` "The game's already on!" · `state.late.at` "You'll jump in at question {n} of {total}." · `state.late.missed` "Questions you missed give 0 points. You don't lose anything, so you can still climb." · `state.late.nextGame` "This game's nearly over. You'll play in the next one." · `state.removed.title` "You've been removed from this room" · `state.removed.body` "The host removed you from this game. You can start your own game or join another one." · `state.closed.title` "This room has closed" · `state.offline.title` "You're offline" · `state.error.title` "Something went wrong" · `state.error.body` "We couldn't load the game. Check your connection and try again." · `state.error.ref` "Ref: {id}" · `toast.newHost` "{old} left. {new} is the host now."
 
 ### Larger screens
-Phase 1 is designed for phones. On tablets and laptops the same layouts sit in a centred column (max 480 px) on the full-width arena backdrop. A dedicated "TV mode" for a shared screen is a later idea, not Phase 1.
+Phase 1 is designed for phones. On tablets and laptops the same layouts sit in a centred column (max 480 px) on the full-width arena backdrop. TV mode and the two-column layout for wide screens are in §21 (ADR-0035).
 
 ## 14. Open decisions
 
@@ -1003,3 +1005,111 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
 ### Copy keys
 
 `crew.banner.holds` "{holder} holds the crown" · `crew.banner.left` "{time} left · {crew}" · `crew.banner.you` "You hold the crown · defend within {time}" · `crew.banner.grabs` "The crown is up for grabs · {crew}" · `crew.banner.none` "No crown yet · {crew}" · `crew.new.title` "Start a crew" · `crew.new.lead` "A lasting group with one crown. Win a crown match to take it; hold it by defending it." · `crew.new.name` "Crew name" · `crew.new.deadline` "Defend the crown within" · `crew.new.days` "{n} days" · `crew.new.seat` "Your seat" · `crew.new.go` "Start the crew" · `crew.keep.title` "Keep this group?" · `crew.keep.body` "Start a crew and play for a crown that stays with the winner until someone takes it." · `crew.keep.go` "Start a crew" · `crew.invite.title` "Join {owner}'s crew, {crew}?" · `crew.invite.body` "You'll play for its crown as {name}. No sign-up." · `crew.join.go` "Join the crew" · `crew.join.later` "Not now" · `crew.join.name` "Your name in this crew" · `crew.join.members` "holds the crown · {n} members" · `crew.join.nameTaken` "Someone in this crew already uses that name." · `crew.join.full` "This crew is full." · `crew.join.wrong` "That crew code didn't work. Check it with whoever invited you." · `crew.home.reign` "{length} · {defences}" (each from `crew.time.*`, singular and plural) · `crew.home.defend` "Defend within {time}" · `crew.home.defendToday` "Defend by {time} today" · `crew.home.grabs` "The crown is up for grabs" · `crew.home.grabsBody` "The next crown match decides it, whoever plays." · `crew.home.none` "No crown yet. Win the first crown match to claim it." · `crew.home.play` "Play for the crown" · `crew.home.nudge` "Remind {holder}: {time} left" · `crew.home.nudgeHolder` "Dare your crew to take it" · `crew.home.members` "Members" · `crew.home.record` "{games} games · {points} pts" · `crew.home.crowns` "{n} crowns" · `crew.home.invite` "Invite to the crew" · `crew.home.history` "See crown history" · `crew.home.settings` "Crew settings" · `crew.owner.rename` "Rename the crew" · `crew.owner.members` "Members" · `crew.owner.rejoin` "Send a rejoin link" · `crew.owner.deadline` "Defence deadline" · `crew.owner.deadlineLater` "A new deadline starts with the next reign." · `crew.owner.reset` "Reset the invite code" · `crew.owner.delete` "Delete the crew" · `crew.owner.delete.title` "Delete {crew}?" · `crew.owner.delete.body` "Its crown and history go for good." · `crew.owner.delete.keep` "Keep it" · `crew.owner.delete.go` "Delete" · `crew.leave` "Leave the crew" · `crew.leave.body` "You'll show as Former member in its history." · `crew.leave.holder` "The crown will be up for grabs." · `setup.kind.quick` "Quick game" · `setup.kind.crown` "Play for the crown" · `setup.kind.crew` "Crew" · `setup.crown.open` "{crew} already has a crown match open. Join it with code {code}." · `setup.crown.daily` "That's 5 crown matches today. The crown rests until tomorrow." · `lobby.crown.strip` "Crown match · {crew}" · `lobby.crown.guest` "Guest" · `lobby.crown.guestNote` "{name} is a guest: they can win the game, but not the crown." · `lobby.crown.youGuest` "You're a guest in this crown match: play to win the game; only crew members can take the crown." · `lobby.crown.late` "You joined late: this game won't count for you for the crown." · `crown.goesTo` "The crown goes to…" · `crown.stole` "{winner} stole the crown!" · `crown.stole.body` "{holder} ruled for {days} days. Won by {margin} points." · `crown.kept` "{holder} keeps the crown." · `crown.kept.body` "{n} defences." · `crown.first` "{winner} claims the first crown!" · `crown.took` "{winner} takes the crown!" · `crown.void` "This one doesn't count for the crown." · `crown.void.body` "It needs 2 crew members from the first question." · `crown.announce` "{winner} stole the crown from {holder}" · `crown.showNames` "Show names" · `crown.share` "Share the steal" · `final.rematch.wantsBack` "{holder} wants it back: rematch" · `final.rematch.takeBack` "Take it back: rematch" (each with a `…Start` form for the host, "({n} ready)") · `crown.continue` "Continue" · `steal.title` "{winner} just stole the crown. Think you could take it?" · `steal.titleAnon` "The crown was just stolen. Think you could take it?" · `steal.question` "A question from that match" · `steal.start` "Start your own crew" · `steal.daily` "Play today's Daily" · `steal.expired` "This steal is old news. Start your own crew?" · `history.title` "Crown history" · `history.stole` "Stole it from {holder}" · `history.first` "Claimed the first crown" · `history.grabs` "Took it while up for grabs" · `history.reign` "{days} days · {n} defences" · `history.longest` "longest reign" · `history.holding` "holding" · `history.former` "Former member"
+
+## 21. TV and big screen (ADR-0035)
+
+Mockup: [`mockups/tv.html`](mockups/tv.html). The rules are binding in [ADR-0035](../adr/0035-tv-mode.md); this section is how they look. Names, questions and numbers in the mockup are samples.
+
+**Benchmark:** Kahoot puts the question only on the big screen, so a player who can't see it is lost; Jackbox needs a paid pack and, on a TV, a console or a streaming stick. Quiz Crown pairs any browser in two taps, never asks anyone to type on a TV remote, and keeps the question on every phone unless the host chooses the full show.
+
+**Switch:** off unless `TV_MODE=on`. With it off, `/tv` is not found and no phone shows *Show on a big screen*.
+
+### Flow
+
+```
+TV: open /tv ─► T1 pairing code ─┐
+Host's lobby ─► Show on a big screen (P2) ─► type the 4 digits, or scan the TV's QR ─► T2 lobby
+  ─► T3 question ─► T4 reveal ─► T5 standings ─► … ─► T6 podium (and the crown moment, §20 C9) ─► awards
+  ─► T7 results ─► rematch: back to T3, or the host closes the room: back to T1
+Phones, while a screen is paired: P1 big answer buttons (the question text stays unless Buttons only)
+A laptop with no TV: W1 two columns
+```
+
+### The TV's scale
+
+- **Laid out for 16:9,** at 1920 × 1080 and 1280 × 720; any other size letterboxes inside a 16:9 stage, centred on the arena backdrop.
+- **Type is the token scale, multiplied:** one variable, `--tv-scale`, is 2.5 at 1920 wide and 1.67 at 1280 (it follows the stage width). So the question is `question` × scale (55 px at 1920), answers `answer` × scale, the room code `displayXl` × scale. No new sizes, no new colours.
+- **Readable from across a room:** nothing smaller than `label` × scale (35 px at 1920); contrast 4.5:1 or more on the backdrop, as everywhere; every answer keeps its colour, letter and shape (§7).
+- **Safe area:** 5% inset on every side, for TVs that crop the edge.
+- **Corner controls,** always visible at the top right: *Mute* / *Unmute* and *Full screen* (real buttons with labels, reachable with a TV remote's arrows and OK). The cursor and the controls fade after 3 s without movement, and come back on any key or move.
+
+### T1 · Pairing (the TV)
+
+- **Route:** `/tv`, not indexed, no seat and no name. It opens on any modern browser: a smart TV's, a laptop on HDMI, a projector's computer.
+- **Shows:** the logo, "Show a game on this screen", a **4-digit code** (`displayXl` × scale, digits spaced) and a QR code that opens the pairing link on the host's phone. Under it: "On the host's phone, tap *Show on a big screen*, then type this code or scan it."
+- **The code** changes every 10 minutes and after each use; the screen keeps it fresh by itself. A wrong or old code on the phone: "That code didn't match. Check the code on the TV."
+- **Paired:** "Connected to {host}'s room" for a moment, then T2.
+
+### P2 · Show on a big screen (the host's phone)
+
+- **In the lobby,** under the room code, a secondary button with a screen icon: *Show on a big screen*. Only the host sees it.
+- **A sheet:** "On the TV or laptop, open **quizcrown.vercel.app/tv**", then *Enter the code on the screen* (four boxes, numeric keyboard). Two shortcuts:
+  - the phone's camera scans the TV's QR code, which opens the same pairing on the host's phone, with the code filled in;
+  - *Copy pairing link*: a one-time link the host's phone makes (ADR-0035), for a laptop that can open it directly. It works once, within 10 minutes, and its secret sits after the `#`.
+- **Either way the host's phone decides:** the TV only shows a code; the server issues the viewer token after the host confirms it.
+- **Once paired:** the button becomes a chip, "Screen connected" with a tick, and the sheet offers *Add another screen* (up to 2) and *Disconnect* for each.
+- **Buttons only:** a switch in the same sheet, off by default: "Show the question only on the big screen". Its note: "Players who can't see the screen well can still read it on their phone when this is off."
+- **Phones go quiet:** pairing turns sound off on every phone of the room by default; each player can turn theirs back on (the lobby's sound button).
+
+### T2 · Lobby (the TV)
+
+- **Left half:** "Join at **quizcrown.vercel.app**", the room code in `displayXl` × scale with wide spacing, and the QR code at about 40% of the stage's height (the lobby QR of §18, larger).
+- **Right half:** the players as a grid of avatars with names, each popping in as it joins (scale from 0.6 with a small bounce, 300 ms; reduced motion: a fade), and "{n} players".
+- **Under them:** the room's settings in words ("10 questions · Mixed · 20 seconds") and "Waiting for {host} to start".
+- **A crown match** adds the strip of §20 C8 ("Crown match · {crew}") above the players, and the holder wears the crown.
+
+### T3 · Question (the TV)
+
+- **Intro:** the category and "Question 3 of 10" as on the phone, large, for the intro's time.
+- **Then:** the question across the top (`question` × scale, up to three lines; longer ones shrink one step), the four answers in a 2 × 2 grid, each with its badge (shape and letter) and text, and the timer as a large ring with the seconds in the middle, plus "{n} of {total} answered" underneath.
+- **Last 5 seconds:** the ring turns heat orange and ticks (in the room's sound style); announced once to screen readers as on the phone.
+- The TV never shows who answered what before the reveal.
+
+### T4 · Reveal (the TV)
+
+- **The right answer:** green border, check icon and "Correct" in words; the others dim, never only by colour.
+- **The split:** each tile fills with a bar and its count, growing over 600 ms (reduced motion: no growth). With a world split (a question with 50 or more world answers, ADR-0025): a second, thinner bar per answer, labelled "The world: {pct}%".
+- **Then:** "{n} of {total} got it right" and the explanation in a band under the grid (`body` × scale).
+
+### T5 · Standings (the TV)
+
+- **The top 10,** each row with place, avatar, name, points and movement (an up or down arrow with the number of places, in words for screen readers). Rows slide into their new order over 500 ms (reduced motion: no slide).
+- **Below the top 10:** "+{n} more players". The last question shows no standings (`classic@v2`, §18): the podium answers it.
+
+### T6 · Finale (the TV)
+
+- **Podium:** the three steps of §13, full width, with the same timing on the room's clock as every phone; awards after it, one card at a time.
+- **A crown match:** the crown moment of §20 C9 between the podium and the awards: "The crown goes to…", then the crown flying to the new holder, the headline in `displayXl` × scale.
+
+### T7 · Results (the TV)
+
+- **The final standings** (top 10) on the left; on the right the rematch meter ("{n} players want a rematch") and a QR code under "Host your own game".
+- When the host starts the rematch, the TV goes straight to T3. When the host leaves or the room closes, the TV goes back to T1 with a new code: "That game has ended. Pair this screen for the next one."
+
+### P1 · Phones while a screen is paired
+
+- **The answers:** four large tiles in a 2 × 2 grid filling the lower two thirds of the screen, each with its shape, letter and text (text first, so a player never depends on seeing the TV).
+- **The question text** stays above them, one step smaller, unless the host turned on *Buttons only*: then the phone shows "Look at the screen" and the question number above the four tiles, which show shape and letter only.
+- **Keys 1–4** answer, as everywhere. After answering: "Locked", as now; the reveal and standings still show on the phone, smaller, for anyone who can't see the TV.
+- With no screen, nothing changes.
+
+### W1 · Wide screens without a TV
+
+- **From 1024 px wide,** the room's screens use two columns: the question and answers on the left (max 720 px), and the players, standings or answered count on the right (max 400 px), on the full-width arena backdrop.
+- Lobby, reveal, standings and results follow the same split. Below 1024 px, everything stays the phone column of §13.
+
+### Accessibility and speed
+
+- **Never colour alone:** answer shapes and letters, "Correct" in words, movement arrows with numbers.
+- **Motion:** every animation has the reduced-motion path; nothing flashes more than three times a second (§6).
+- **Remote control:** every control on the TV is a real button, in a sensible arrow-key order with a visible focus ring sized by the scale.
+- **Sound:** on the TV in the room's sound style; mute is always one press away, and the TV starts muted until the first press if the browser blocks sound.
+- **Speed:** `/tv` loads no host or player code: a budget of its own in `pnpm size` (about 90 KB, set when built). It uses one realtime connection, like a phone.
+
+### Analytics (ADR-0025, ADR-0035)
+
+`screen_paired` (how: code or QR; screens in the room, 1 or 2) · `screen_unpaired` · `buttons_only_set`. Games carry whether a screen was paired, so the share of games played with a screen and their rematch rate can be compared. None carries a name.
+
+### Copy keys
+
+`tv.pair.title` "Show a game on this screen" · `tv.pair.how` "On the host's phone, tap Show on a big screen, then type this code or scan it." · `tv.pair.done` "Connected to {host}'s room" · `tv.pair.ended` "That game has ended. Pair this screen for the next one." · `tv.lobby.join` "Join at {site}" · `tv.lobby.players` "{n} players" · `tv.lobby.waiting` "Waiting for {host} to start" · `tv.question.answered` "{n} of {total} answered" · `tv.reveal.right` "{n} of {total} got it right" · `tv.reveal.world` "The world: {pct}%" · `tv.standings.more` "+{n} more players" · `tv.mute` "Mute" · `tv.unmute` "Unmute" · `tv.fullscreen` "Full screen" · `tv.exitFullscreen` "Leave full screen" · `screen.show` "Show on a big screen" · `screen.open` "On the TV or laptop, open {site}" · `screen.copy` "Copy pairing link" · `screen.enter` "Enter the code on the screen" · `screen.scan` "Scan the screen's code" · `screen.wrong` "That code didn't match. Check the code on the TV." · `screen.connected` "Screen connected" · `screen.add` "Add another screen" · `screen.disconnect` "Disconnect" · `screen.full` "This room already has 2 screens." · `screen.buttonsOnly` "Show the question only on the big screen" · `screen.buttonsOnlyNote` "Players who can't see the screen well can still read it on their phone when this is off." · `screen.look` "Look at the screen"
