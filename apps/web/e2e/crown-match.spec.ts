@@ -209,9 +209,11 @@ test("Keep this group? A quick game's host starts a crew; a player joins it from
     await ben.getByRole('button', { name: 'Join the crew' }).click();
     await expect(ben.getByText("You're in Friday Club.")).toBeVisible();
 
-    // C1: Home now shows Ben the crew, above the Daily.
+    // Home's plaque (ADR-0043): Ben's crew, no holder yet, so a blank line; it opens the crew.
     await ben.goto('/');
-    await expect(ben.getByRole('link', { name: /No crown yet · Friday Club/ })).toBeVisible();
+    await expect(
+      ben.getByRole('link', { name: 'This crown belongs to No one yet' }),
+    ).toHaveAttribute('href', /^\/c\/[0-9a-f-]{36}$/);
   } finally {
     await sql`delete from public.rooms where created_by = ${adaId}`;
     await sql`delete from public.crews where owner_id = ${adaId}`;

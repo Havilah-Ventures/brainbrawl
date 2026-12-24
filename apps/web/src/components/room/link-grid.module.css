@@ -23,8 +23,8 @@
   display: grid;
   flex: 1;
   place-items: center;
-  min-height: 3.5rem;
-  padding: var(--qc-space-3) var(--qc-space-2);
+  min-height: 3.125rem;
+  padding: var(--qc-space-2);
   font: 400 clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem) / 1.2 var(--qc-font-family-display);
   color: var(--qc-semantic-text-primary);
   text-align: center;
@@ -34,4 +34,22 @@
 }
 .link:hover {
   text-decoration-line: underline;
+}
+
+/* One row of words from 1024 px, with a hairline above and none between. */
+@media (min-width: 1024px) {
+  .auto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--qc-space-8);
+  }
+  .auto li,
+  .auto li:nth-child(odd),
+  .auto li:last-child:nth-child(odd) {
+    border: 0;
+  }
+  .auto .link {
+    place-items: center start;
+    padding-inline: 0;
+  }
 }

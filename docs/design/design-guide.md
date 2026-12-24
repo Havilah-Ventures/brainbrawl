@@ -427,14 +427,18 @@ Home ─┬─ Create ─► Player setup (host) ─► Host setup ─► Lobby 
 **Wake Lock:** from the lobby to the final results, the screen stays awake where the browser supports it.
 
 ### 1. Home
-Mockup: [`flow-entry.html`](mockups/flow-entry.html)
+Reference: the crown room's `home-first-visit`, `home-crown-holder` and `home-desktop` (ADR-0043, step 3). The neon mockup [`flow-entry.html`](mockups/flow-entry.html) is retired.
 
-- **Purpose:** start or join a game in one tap.
-- **Layout:** logo lockup and tagline → avatar crew illustration → *Create game* (gold) → *Join game* (purple) → fine print (2–30 players · no app, no sign-up · How to play · Privacy · Get news).
-- **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device that is still in a live room sees a "Back to your game" banner on top.
-- **Phase B:** once the Daily is switched on, Home leads with it (§16, D1). *Create a room* and *Join a room* move under it.
-- **Solo (§17, ADR-0031):** with the Daily off, the *Play solo* card follows *Create game* and *Join game*.
-- **Copy:** `home.tagline` · `home.create` "Create game" · `home.join` "Join game" · `home.fine` "2–30 players · no app, no sign-up" · `home.howTo` "How to play" · `home.privacy` "Privacy" · `home.news` "Get news" · `home.resume` "Back to your game in {code}"
+- **Purpose:** today's Daily in one tap, and every other way in one tap below it.
+- **Layout (phone):** the words *Quiz Crown* and one quiet link at the top → the scene (`scene-phone.webp`) with the plaque → headline → one gold button → one caption → the link grid (*Host a game*, *Join with a code*, *Your crews*, *Play solo*) → How to play · Privacy · Terms · Get news. One screen at 390 × 844; at 375 × 667 the gold button stays in view (the scene narrows on short screens).
+- **Layout (from 1024 px):** `scene-desk.webp` fills the width; the words stand on its left, the link grid becomes one row, *How to play* moves to the top. The phone and desk pictures are art-directed, so a phone never downloads both.
+- **Before today's Daily:** *Seven questions. One crown.* → **Play today's Daily** → *About 2 minutes. New at midnight.*; the top link is *Your progress*.
+- **After it (on this phone, until its midnight):** *Six of seven, Maya.* (the name this phone last played as; without one, *Six of seven.*) → **Challenge a friend** (opens the result, where the challenge is shared) → *8,866 points. Next set at midnight.*; the top link becomes the streak, *4 day streak*. The Daily screen stores the result on the phone (`qc.daily.done`), so Home stays static and asks the server nothing.
+- **The plaque:** for a crew member, the most urgent crew's holder, *Up for grabs* once the defense deadline has passed, or the blank line before the first crown; a phone in no crew never asks. Tapping opens that crew, or *Start a crew* with none. Nicknames reach only that crew's members (`/c/banner` answers per session). With crews off, the plaque is a blank line and not a link.
+- **Your crews** opens `/c`, which goes to the most urgent crew or to *Start a crew*.
+- **Daily off:** the headline is the tagline and the gold button is *Host a game*.
+- **Behaviour:** an invite link or QR (`/join/K7RX4M`) skips Home and opens Join with the code filled in. A returning device still in a live room sees "Back to your game" as a hairline row above the headline.
+- **Copy:** server-only in `pages.ts` (`home.headline`, `home.note`, `home.lead`, `home.played.*`, `home.streak`, `home.links.*`, `home.number.*`), passed to Home's two small browser parts as props, so Home's JavaScript carries none of it. Kept from before: `home.daily.play`, `home.howTo`, `home.privacy`, `home.terms`, `home.news`, `home.resume`, `account.open`.
 
 ### 1b. How to play
 No mockup: built from the step-card and button components (approved with the copy on 2026-12-18).

@@ -1,117 +1,137 @@
-import type { AvatarId } from '@quizcrown/contracts';
-import { UserRound } from 'lucide-react';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
-import { Logo } from '@/components/brand/logo';
-import { Button } from '@/components/ui/button';
+import { LinkGrid, type LinkGridItem } from '@/components/room/link-grid';
+import { TopBar } from '@/components/room/top-bar';
 import { t } from '@/copy';
-import { CrewHomeBanner } from '@/features/crew/home-banner';
-import { SoloCard } from '@/features/solo/solo-card';
-import { cn } from '@/lib/cn';
+import { tr } from '@/copy/room';
+import { tp } from '@/copy/server';
 import styles from './home.module.css';
+import { HomeCorner, HomeDaily, HomePlaque } from './home-live';
 import { ResumeBanner } from './resume-banner';
 
-const CREW: readonly { id: AvatarId; size: number; className: string | undefined }[] = [
-  { id: 'fizz', size: 76, className: styles.m1 },
-  { id: 'mochi', size: 88, className: styles.m2 },
-  { id: 'spark', size: 118, className: styles.m3 },
-  { id: 'hoot', size: 88, className: styles.m4 },
-  { id: 'pip', size: 76, className: styles.m5 },
-];
+const NUMBERS = [
+  tp('home.number.zero'),
+  tp('home.number.one'),
+  tp('home.number.two'),
+  tp('home.number.three'),
+  tp('home.number.four'),
+  tp('home.number.five'),
+  tp('home.number.six'),
+  tp('home.number.seven'),
+] as const;
 
 /**
- * Screen 1: start or join a game in one tap. With the Daily on, Home leads with it and the rooms
- * move under it (design guide §6, Phase B).
+ * The scene, art-directed: the phone picture below 1024 px and the desk picture from there, so
+ * a phone never downloads both (ADR-0043). It is the page's main image, fetched first.
+ */
+function Scene() {
+  const common = { alt: '', sizes: '100vw', quality: 80 } as const;
+  const {
+    props: { srcSet: desk },
+  } = getImageProps({
+    ...common,
+    src: '/brand/crown-room/scene-desk.webp',
+    width: 1800,
+    height: 1125,
+  });
+  const {
+    props: { srcSet: phone, ...img },
+  } = getImageProps({
+    ...common,
+    src: '/brand/crown-room/scene-phone.webp',
+    width: 780,
+    height: 1160,
+    sizes: '(min-width: 480px) 480px, 100vw',
+  });
+  return (
+    <picture>
+      <source media="(min-width: 1024px)" srcSet={desk} sizes="100vw" />
+      <source srcSet={phone} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt="" comes from getImageProps: decorative */}
+      <img {...img} className={styles.sceneImage} fetchPriority="high" loading="eager" />
+    </picture>
+  );
+}
+
+/**
+ * Home (ADR-0043): the crown on its stand, whose plaque names the holder of this phone's most
+ * urgent crown; one headline; one gold button; then the other ways in as words. A static page:
+ * what this phone knows (today's score, its crew) swaps in after the first paint.
  */
 export function HomeScreen({ daily = false, crews = false }: { daily?: boolean; crews?: boolean }) {
+  const links: LinkGridItem[] = [
+    ...(daily ? [{ href: '/host', label: tp('home.links.host') }] : []),
+    { href: '/join', label: tp('home.links.join') },
+    ...(crews ? [{ href: '/c', label: tp('home.links.crews') }] : []),
+    { href: '/solo', label: tp('home.links.solo') },
+  ];
+  const linkClass = styles.cornerLink ?? '';
+
   return (
-    <main className="relative mx-auto flex min-h-dvh w-full max-w-content flex-col gap-4 px-4 pt-14 pb-6">
-      {/* Design guide §19, A1: the way to Your progress. Home never asks anyone to sign in. */}
-      <Button
-        asChild
-        variant="ghost"
-        size="icon"
-        className="absolute top-3 right-4"
-        aria-label={t('account.open')}
-      >
-        <Link href="/account" prefetch={false}>
-          <UserRound aria-hidden="true" />
-        </Link>
-      </Button>
-      <ResumeBanner />
-      <div className="mt-4.5 grid justify-items-center gap-2.5">
-        <h1 className="text-[clamp(1.375rem,7vw,1.75rem)]">
-          <Logo />
-        </h1>
-        <p className="max-w-[26ch] text-center font-display text-[0.8125rem] leading-[1.2] font-bold tracking-[0.08em] text-balance text-accent-electric uppercase">
-          {t('home.tagline')}
-        </p>
-      </div>
-
-      <div className={styles.crew} aria-hidden="true">
-        {CREW.map(({ id, size, className }) => (
-          <AvatarPortrait
-            key={id}
-            id={id}
-            size={size}
-            decorative
-            className={cn(styles.member, className)}
-          />
-        ))}
-      </div>
-
-      <div className="mt-auto grid gap-3">
-        {/* C1 (design guide §20): only for crew members, above the Daily. */}
-        {crews ? <CrewHomeBanner /> : null}
-        {daily ? (
-          <>
-            <Button asChild variant="primary" size="lg" block>
-              <Link href="/daily">{t('home.daily.play')}</Link>
-            </Button>
-            <SoloCard />
-            <p className="type-caption mt-2 text-center text-text-secondary">
-              {t('home.daily.friends')}
-            </p>
-            {/* The same pair as the Daily screen: purple is solo's, so both are outlined. */}
-            <div className="grid grid-cols-2 gap-3">
-              <Button asChild variant="ghost" block className="whitespace-nowrap">
-                <Link href="/host">{t('daily.home.create')}</Link>
-              </Button>
-              <Button asChild variant="ghost" block className="whitespace-nowrap">
-                <Link href="/join">{t('daily.home.join')}</Link>
-              </Button>
+    <main className={styles.home}>
+      <div className={styles.top}>
+        <TopBar
+          home={null}
+          end={
+            <div className={styles.corner}>
+              <Link href="/how-to-play" className={`${linkClass} ${styles.deskOnly}`}>
+                {t('home.howTo')}
+              </Link>
+              <HomeCorner
+                streak={tp('home.streak')}
+                progress={t('account.open')}
+                linkClass={linkClass}
+              />
             </div>
-          </>
+          }
+        />
+      </div>
+
+      <div className={styles.scene}>
+        <Scene />
+        <HomePlaque
+          crews={crews}
+          caption={tr('plaque.belongsTo')}
+          blank={tr('plaque.blank')}
+          className={styles.plaque}
+        />
+      </div>
+
+      <div className={styles.content}>
+        <ResumeBanner />
+        {daily ? (
+          <HomeDaily
+            copy={{
+              headline: tp('home.headline'),
+              note: tp('home.note'),
+              play: t('home.daily.play'),
+              named: tp('home.played.named'),
+              plain: tp('home.played.plain'),
+              playedNote: tp('home.played.note'),
+              challenge: tp('home.played.challenge'),
+              numbers: NUMBERS,
+            }}
+          >
+            <p className={styles.lead}>{tp('home.lead')}</p>
+          </HomeDaily>
         ) : (
           <>
-            <Button asChild variant="primary" size="lg" block>
-              <Link href="/host">{t('home.create')}</Link>
-            </Button>
-            <Button asChild variant="secondary" size="lg" block>
-              <Link href="/join">{t('home.join')}</Link>
-            </Button>
-            <SoloCard />
+            <h1 className={styles.headline}>{t('home.tagline')}</h1>
+            <Link href="/host" className={styles.gold}>
+              {tp('home.links.host')}
+            </Link>
+            <p className={styles.note}>{t('home.fine')}</p>
           </>
         )}
-        <p className="type-caption text-center text-text-muted">
-          {t('home.fine')}
-          {' · '}
-          <Link className="text-text-secondary underline" href="/how-to-play">
+        <LinkGrid items={links} layout="auto" className={styles.links} />
+        <footer className={styles.foot}>
+          <Link href="/how-to-play" className={styles.phoneOnly}>
             {t('home.howTo')}
           </Link>
-          {' · '}
-          <Link className="text-text-secondary underline" href="/privacy">
-            {t('home.privacy')}
-          </Link>
-          {' · '}
-          <Link className="text-text-secondary underline" href="/terms">
-            {t('home.terms')}
-          </Link>
-          {' · '}
-          <Link className="text-text-secondary underline" href="/news?from=home">
-            {t('home.news')}
-          </Link>
-        </p>
+          <Link href="/privacy">{t('home.privacy')}</Link>
+          <Link href="/terms">{t('home.terms')}</Link>
+          <Link href="/news?from=home">{t('home.news')}</Link>
+        </footer>
       </div>
     </main>
   );

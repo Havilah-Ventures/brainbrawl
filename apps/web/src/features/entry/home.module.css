@@ -1,51 +1,231 @@
-/* Home (design guide §13.1): the crew of avatars, placed as in the approved mockup. */
-.crew {
+/* Home (ADR-0043): the scene, the plaque, one headline, one gold button, then words. */
+
+.home {
   position: relative;
-  height: 270px;
-  margin: auto -16px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 100dvh;
+  margin-inline: auto;
 }
 
-.crew::after {
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding: var(--qc-space-3) var(--qc-space-5) 0;
+}
+.corner {
+  display: flex;
+  align-items: center;
+  gap: var(--qc-space-6);
+}
+.cornerLink {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--qc-size-touchMin);
+  margin: 0;
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  color: var(--qc-semantic-text-primary);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+a.cornerLink:hover {
+  text-decoration-line: underline;
+}
+
+/* The scene keeps its aspect ratio, or the words drift off the brass. On a short phone it
+   narrows, so the gold button stays in view at 375 × 667. Its marble foot runs under the
+   headline. */
+.scene {
+  --scene-w: min(100%, calc((100svh - 12rem) * 0.81));
+  position: relative;
+  width: var(--scene-w);
+  margin: 2.5rem auto calc(var(--scene-w) * -0.25);
+  aspect-ratio: 780 / 1160;
+}
+/* The band under the top line, in the picture's own top colour, so the crown sits below the
+   words as in the reference without a seam. */
+.scene::before {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: 18px;
-  width: 300px;
-  height: 56px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--qc-semantic-accent-electric) 33%, transparent),
-    transparent
-  );
+  inset: -2.5rem 0 auto;
+  height: 2.5rem;
+  background: var(--qc-color-scene-top);
+}
+.sceneImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The marble fades into the page, so its edge never shows beside the words. */
+  mask-image: linear-gradient(to bottom, #000 86%, transparent);
 }
 
-.member {
+/* The blank brass inside the phone picture (5.1%, 61.7%, 89.5% × 17.2%). */
+.plaque {
   position: absolute;
-  z-index: 1;
-  border-radius: 50%;
-  box-shadow: 0 10px 30px -8px #000;
+  left: 5.1%;
+  top: 61.7%;
+  width: 89.5%;
+  height: 17.2%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  color: var(--qc-color-plaque-ink);
+  text-align: center;
+  text-decoration: none;
+}
+.plaqueLink:focus-visible {
+  outline-offset: -4px;
 }
 
-.m1 {
-  left: 6%;
-  top: 92px;
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-3);
+  padding: 0 var(--qc-space-5);
 }
-.m2 {
-  left: 22%;
-  top: 40px;
+
+.headline {
+  margin: 0;
+  font: 400 1.5625rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-align: center;
+  text-wrap: balance;
 }
-.m3 {
-  left: 35%;
-  top: 96px;
-  z-index: 2;
+.lead {
+  display: none;
 }
-.m4 {
-  left: 58%;
-  top: 36px;
+
+/* The one gold button: a link, so it works before any script runs. */
+.gold {
+  display: grid;
+  place-items: center;
+  min-height: 3.75rem;
+  padding: 0 var(--qc-space-8);
+  border-radius: var(--qc-radius-sm);
+  background: var(--qc-semantic-action-primary);
+  color: var(--qc-semantic-text-onAccent);
+  font: 600 1.3125rem / 1.2 var(--qc-font-family-display);
+  text-align: center;
+  text-decoration: none;
 }
-.m5 {
-  left: 76%;
-  top: 100px;
+.gold:hover {
+  background: var(--qc-semantic-action-primaryHover);
+}
+
+.note {
+  margin: calc(var(--qc-space-1) * -1) 0 var(--qc-space-2);
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-secondary);
+  text-align: center;
+}
+
+.links {
+  margin-top: 0;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--qc-space-6);
+}
+.foot a {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--qc-size-touchMin);
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-secondary);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.foot a:hover {
+  text-decoration-line: underline;
+}
+
+.deskOnly {
+  display: none;
+}
+
+/* From 1024 px: the desk picture fills the width, the words stand on its left (ADR-0043). */
+@media (min-width: 1024px) {
+  .home {
+    max-width: none;
+    min-height: max(100dvh, 62.5vw);
+  }
+  .top {
+    padding: 2.25vw 6.1vw 0;
+  }
+  .deskOnly {
+    display: inline-grid;
+  }
+  .phoneOnly,
+  .foot .phoneOnly {
+    display: none;
+  }
+  .scene {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 1800 / 1125;
+  }
+  .scene::before {
+    content: none;
+  }
+  /* The blank brass inside the desk picture (54.4%, 66.7%, 39.2% × 17.6%). */
+  .plaque {
+    left: 54.4%;
+    top: 66.7%;
+    width: 39.2%;
+    height: 17.6%;
+  }
+  .content {
+    width: min(56vw, 52rem);
+    gap: var(--qc-space-6);
+    padding: 16vw 0 3rem 6.1vw;
+    margin-top: 0;
+  }
+  .headline {
+    font-size: clamp(3.5rem, 5.8vw, 5.25rem);
+    line-height: 1.05;
+    text-align: left;
+  }
+  .lead {
+    display: block;
+    max-width: 26em;
+    margin: calc(var(--qc-space-2) * -1) 0 0;
+    font: var(--qc-typography-body);
+    font-size: 1.1875rem;
+    color: var(--qc-semantic-text-secondary);
+  }
+  .gold {
+    justify-self: start;
+    align-self: flex-start;
+    font-size: 1.5rem;
+    min-height: 4.25rem;
+  }
+  /* The first-visit note repeats the lead; today's score doesn't. */
+  .note {
+    text-align: left;
+    margin: 0;
+  }
+  .note:not([data-done]) {
+    display: none;
+  }
+  .links {
+    margin-top: auto;
+  }
+  .foot {
+    justify-content: flex-start;
+  }
+  .foot a {
+    font-size: 1rem;
+  }
 }

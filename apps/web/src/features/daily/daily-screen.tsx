@@ -27,6 +27,7 @@ import {
   shareDailyAction,
   startDailyAction,
 } from './actions';
+import { rememberDoneToday } from './done-today';
 import { DailyHome } from './home-card';
 import { DailyQuestion } from './question';
 import { DailyResult } from './result';
@@ -79,6 +80,8 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
   const [busy, setBusy] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const clockRef = useRef(new ServerClock());
+  // When this player's day ends, from the last home load: Home keeps today's result until then.
+  const dayEndsRef = useRef<number | null>(null);
   const phaseRef = useRef(phase);
   const closeRef = useRef<((play: Play, question: DailyQuestionView) => Promise<void>) | null>(
     null,
@@ -120,7 +123,17 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
       setPhase({ kind: 'error' });
       return;
     }
-    setPhase({ kind: 'home', home: loaded.value, hour: new Date().getHours() });
+    const home = loaded.value;
+    dayEndsRef.current = Date.now() + home.resetsInMs;
+    if (home.attempt?.finished && home.attempt.kind === 'today') {
+      rememberDoneToday({
+        until: dayEndsRef.current,
+        correct: home.attempt.squares.filter((s) => s === 'right' || s === 'fast').length,
+        points: home.attempt.points,
+        streak: home.streak.current,
+      });
+    }
+    setPhase({ kind: 'home', home, hour: new Date().getHours() });
   }, [call, challenge]);
 
   const finish = useCallback(
@@ -132,7 +145,16 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
         await loadHome();
         return;
       }
-      setPhase({ kind: 'result', result: finished.value });
+      const result = finished.value;
+      if (result.kind === 'today' && dayEndsRef.current !== null) {
+        rememberDoneToday({
+          until: dayEndsRef.current,
+          correct: result.correctCount,
+          points: result.points,
+          streak: result.streak?.current ?? null,
+        });
+      }
+      setPhase({ kind: 'result', result });
     },
     [call, challenge, loadHome],
   );
