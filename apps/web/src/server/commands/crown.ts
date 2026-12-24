@@ -404,7 +404,8 @@ export async function answerSteal(db: Db, raw: unknown): Promise<CommandResult<S
     .select('correct_index, explanation')
     .eq('id', share.question_id)
     .maybeSingle();
-  if (!question) return fail('stale');
+  // A steal is a four-answer question (ADR-0037 rounds aren't shared yet).
+  if (!question || question.correct_index === null) return fail('stale');
   await db.rpc('crew_track', {
     p_user_id: null as unknown as string,
     p_type: 'crown_share_answered',

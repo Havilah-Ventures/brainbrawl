@@ -9,19 +9,9 @@ import { Regions, capKeys } from './regions.ts';
 const option = z.string().trim().min(1).max(60);
 const sameText = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
-/**
- * One curated question as written in `supabase/seed/questions/{category}.json` (docs/tech/04).
- * Limits match the `questions` table, so a file that passes here also loads.
- */
-export const SeedQuestion = z.strictObject({
+const shared = {
   ref: QuestionRef,
   text: z.string().trim().min(10).max(140),
-  options: z
-    .tuple([option, option, option, option])
-    .refine((opts) => opts.every((o, i) => opts.findIndex((p) => sameText(o, p)) === i), {
-      error: 'The four options must all be different',
-    }),
-  correct: z.int().min(0).max(3),
   explanation: z.string().trim().min(1).max(200),
   source: z.strictObject({
     url: z.url({ protocol: /^https$/ }),
@@ -34,8 +24,108 @@ export const SeedQuestion = z.strictObject({
   tags: z.array(z.string().regex(/^[a-z0-9-]{1,24}$/)).default([]),
   /** Questions are retired, never deleted, so past games can still be replayed. */
   status: z.enum(['approved', 'retired']).default('approved'),
+};
+
+const fourOptions = z
+  .tuple([option, option, option, option])
+  .refine((opts) => opts.every((o, i) => opts.findIndex((p) => sameText(o, p)) === i), {
+    error: 'The four options must all be different',
+  });
+const correct = z.int().min(0).max(3);
+
+/**
+ * A picture or a sound (ADR-0037): the file under `supabase/seed/assets/`, with a random name
+ * that never gives the answer away; the alt text or the sound's description, read with the
+ * question so no one is shut out; and its licence (ADR-0010).
+ */
+const asset = (folder: 'pictures' | 'sounds', extensions: string) => ({
+  file: z.string().regex(new RegExp(`^${folder}/[0-9a-f]{32}\\.(${extensions})$`), {
+    error: `A file in ${folder}/ with a random 32-character name`,
+  }),
+  alt: z.string().trim().min(10).max(250),
+  licence: z.string().trim().min(2).max(200),
 });
+
+/**
+ * Four answers: every question until ADR-0037, and still the default, so a question without a
+ * `type` is one. The Daily uses these only (ADR-0024).
+ */
+export const SeedChoice = z.strictObject({
+  ...shared,
+  type: z.literal('choice').default('choice'),
+  options: fourOptions,
+  correct,
+});
+
+/** True or false (ADR-0037): `text` is a statement, `answer` whether it's true. */
+export const SeedTrueFalse = z.strictObject({
+  ...shared,
+  type: z.literal('trueFalse'),
+  answer: z.boolean(),
+});
+
+/**
+ * Closest number (ADR-0037): the answer, its unit ("m"), the decimal places a guess may have,
+ * and the answer in a second unit where it matters ("19,341 ft"). The question names the unit.
+ */
+export const SeedClosest = z
+  .strictObject({
+    ...shared,
+    type: z.literal('closest'),
+    answer: z.number().refine(Number.isFinite, { error: 'A finite number' }),
+    unit: z.string().trim().min(1).max(12),
+    decimals: z.int().min(0).max(3).default(0),
+    altAnswer: z.string().trim().min(1).max(40).optional(),
+  })
+  .refine((q) => Number(q.answer.toFixed(q.decimals)) === q.answer, {
+    path: ['answer'],
+    error: 'The answer has more decimal places than a guess may',
+  });
+
+/** Picture (ADR-0037): four answers under a picture. WebP, at most 60 KB. */
+export const SeedPicture = z.strictObject({
+  ...shared,
+  type: z.literal('picture'),
+  options: fourOptions,
+  correct,
+  picture: z.strictObject(asset('pictures', 'webp')),
+});
+
+/** Sound (ADR-0037): four answers after a clip of 1–10 s. MP3 or M4A, at most 80 KB. */
+export const SeedSound = z.strictObject({
+  ...shared,
+  type: z.literal('sound'),
+  options: fourOptions,
+  correct,
+  sound: z.strictObject({ ...asset('sounds', 'mp3|m4a'), clipMs: z.int().min(1000).max(10_000) }),
+});
+
+/**
+ * One curated question as written in `supabase/seed/questions/{category}.json` (docs/tech/04).
+ * Limits match the `questions` table, so a file that passes here also loads.
+ */
+export const SeedQuestion = z.union([
+  SeedChoice,
+  SeedTrueFalse,
+  SeedClosest,
+  SeedPicture,
+  SeedSound,
+]);
 export type SeedQuestion = z.infer<typeof SeedQuestion>;
+
+/** The largest files, so a question loads fast on a cheap phone (design guide §22). */
+export const ASSET_MAX_BYTES = { pictures: 60 * 1024, sounds: 80 * 1024 } as const;
+
+/** A true-or-false question's statement is true in 40–60% of a category's live ones, from 10. */
+export function trueFalseBalance(category: CategoryId, answers: readonly boolean[]): string[] {
+  if (answers.length < 10) return [];
+  const share = answers.filter(Boolean).length / answers.length;
+  return share < 0.4 || share > 0.6
+    ? [
+        `${category}: ${String(Math.round(share * 100))}% of live true-or-false questions are true (40–60%)`,
+      ]
+    : [];
+}
 
 /** A whole category file: every ref unique and carrying the category's prefix. */
 export const seedQuestionFile = (category: CategoryId) =>
@@ -91,7 +181,7 @@ export const DAILY_CURVE = ['easy', 'easy', 'medium', 'medium', 'medium', 'hard'
  * One question of a written Daily: a bank question with its category and the Go deeper fact,
  * which every Daily question has (ADR-0024). After its day it joins the room pool.
  */
-export const SeedDailyQuestion = SeedQuestion.omit({ status: true }).extend({
+export const SeedDailyQuestion = SeedChoice.omit({ status: true, type: true }).extend({
   category: CategoryId,
   deeper: z.string().trim().min(40).max(600),
 });
