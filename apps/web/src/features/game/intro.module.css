@@ -1,0 +1,38 @@
+/* A round's intro in the crown room (ADR-0043): the number large in Bodoni, nothing else loud. */
+.intro {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: var(--qc-space-2);
+  text-align: center;
+}
+.number {
+  font: 400 clamp(7rem, 30vw, 11rem) / 1 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums;
+  color: var(--qc-semantic-text-primary);
+  animation: settle 300ms var(--qc-motion-easing-standard);
+}
+.final {
+  color: var(--qc-semantic-accent-highlight);
+}
+.of {
+  font: 400 1.5rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-secondary);
+}
+.go {
+  margin-top: var(--qc-space-4);
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-secondary);
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .number {
+    animation: none;
+  }
+}

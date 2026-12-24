@@ -1,5 +1,6 @@
 import { t } from '@/copy';
-import { worldHeadline } from '@/daily/view';
+import { td } from '@/copy/daily';
+import { worldHeadline } from '@/room/world-words';
 import { SLOTS } from '@/features/game/parts';
 import { cn } from '@/lib/cn';
 import type { WorldSplit } from '@/server/commands/daily';
@@ -15,7 +16,7 @@ export function WorldCard({
   options,
   correctChoice,
   choice,
-  title = t('daily.world.title'),
+  title = td('daily.world.title'),
   firstText,
 }: {
   world: WorldSplit;
@@ -45,7 +46,7 @@ export function WorldCard({
               <li
                 key={SLOTS[slot]}
                 className={cn(isCorrect && styles.isCorrect)}
-                aria-label={t('daily.world.bar', { letter, text, pct })}
+                aria-label={td('daily.world.bar', { letter, text, pct })}
               >
                 <span className={styles.letter} aria-hidden="true">
                   {letter}
@@ -56,7 +57,7 @@ export function WorldCard({
                     <span className={styles.mark}>&nbsp;·&nbsp;{t('answer.correct')}</span>
                   ) : null}
                   {slot === choice ? (
-                    <span className={styles.you}>&nbsp;·&nbsp;{t('daily.world.you')}</span>
+                    <span className={styles.you}>&nbsp;·&nbsp;{td('daily.world.you')}</span>
                   ) : null}
                 </span>
                 <span className={styles.pct} aria-hidden="true">

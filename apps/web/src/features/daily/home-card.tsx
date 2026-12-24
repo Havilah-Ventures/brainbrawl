@@ -4,9 +4,9 @@ import { JewelRow } from '@/components/room/jewel';
 import { LinkGrid } from '@/components/room/link-grid';
 import { TopBar, TopBarLink } from '@/components/room/top-bar';
 import { Button } from '@/components/ui/button';
-import { t } from '@/copy';
-import { tr } from '@/copy/room';
-import { dailyJewels, formatDuration, worldAnnouncement } from '@/daily/view';
+import { td } from '@/copy/daily';
+import { dailyJewels, formatDuration } from '@/daily/view';
+import { worldAnnouncement } from '@/room/world-words';
 import { SoloCard } from '@/features/solo/solo-card';
 import { formatPoints } from '@/lib/format';
 import type { DailyHomeView, DailyStumperView } from '@/server/commands/daily';
@@ -38,14 +38,14 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
   const resets = formatDuration(home.resetsInMs);
   const atRisk = streak.atRisk && hour >= AT_RISK_FROM_HOUR;
   const playLabel = finished
-    ? t('daily.home.seeResult')
+    ? td('daily.home.seeResult')
     : started
-      ? t('daily.home.carryOn')
-      : t('daily.home.play');
+      ? td('daily.home.carryOn')
+      : td('daily.home.play');
   const status = finished
-    ? t('daily.home.played', { score, points: formatPoints(attempt?.points ?? 0) })
+    ? td('daily.home.played', { score, points: formatPoints(attempt?.points ?? 0) })
     : started && attempt.next
-      ? t('daily.home.next', { n: attempt.next })
+      ? td('daily.home.next', { n: attempt.next })
       : null;
 
   return (
@@ -53,37 +53,37 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
       <TopBar
         end={
           <TopBarLink href="/account">
-            {streak.current >= 1 ? tr('daily.streak', { n: streak.current }) : tr('result.home')}
+            {streak.current >= 1 ? td('daily.streak', { n: streak.current }) : td('result.home')}
           </TopBarLink>
         }
       />
 
       {home.challenge ? (
         <section className={styles.lead} aria-labelledby="challenge-title">
-          <p className={styles.overline}>{t('daily.challenge.kicker')}</p>
+          <p className={styles.overline}>{td('daily.challenge.kicker')}</p>
           <h1 id="challenge-title" className={styles.h1}>
-            {t('daily.challenge.title', { score: home.challenge.score })}
+            {td('daily.challenge.title', { score: home.challenge.score })}
           </h1>
-          <p className={styles.muted}>{t('daily.challenge.note')}</p>
+          <p className={styles.muted}>{td('daily.challenge.note')}</p>
         </section>
       ) : null}
 
       <section className={styles.lead} aria-labelledby="daily-theme">
         <p className={styles.overline}>
           {home.number === null
-            ? t('daily.home.themeNoNumber')
-            : t('daily.home.theme', { n: home.number })}
+            ? td('daily.home.themeNoNumber')
+            : td('daily.home.theme', { n: home.number })}
         </p>
         {home.challenge ? (
           <h2 id="daily-theme" className={styles.theme}>
-            {home.theme ?? t('daily.home.mix')}
+            {home.theme ?? td('daily.home.mix')}
           </h2>
         ) : (
           <h1 id="daily-theme" className={styles.h1}>
-            {home.theme ?? t('daily.home.mix')}
+            {home.theme ?? td('daily.home.mix')}
           </h1>
         )}
-        <p className={styles.muted}>{t('daily.home.blurb')}</p>
+        <p className={styles.muted}>{td('daily.home.blurb')}</p>
       </section>
 
       <JewelRow states={dailyJewels(squares, started ? (attempt.next ?? undefined) : undefined)} />
@@ -91,26 +91,26 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
       <div className={styles.play}>
         {status ? <p className={styles.status}>{status}</p> : null}
         {atRisk && !finished ? (
-          <p className={styles.status}>{t('daily.home.atRisk', { n: streak.current })}</p>
+          <p className={styles.status}>{td('daily.home.atRisk', { n: streak.current })}</p>
         ) : null}
         <Button size="lg" block disabled={busy} aria-busy={busy} onClick={onPlay}>
-          {home.challenge && !finished && !started ? t('daily.challenge.play') : playLabel}
+          {home.challenge && !finished && !started ? td('daily.challenge.play') : playLabel}
         </Button>
         <p className={styles.muted}>
           {finished
-            ? t('daily.home.nextDaily', { time: resets })
-            : t('daily.home.resets', { time: resets })}
+            ? td('daily.home.nextDaily', { time: resets })
+            : td('daily.home.resets', { time: resets })}
           {home.players === null
             ? null
-            : ` · ${t('daily.home.count', { count: formatPoints(home.players) })}`}
+            : ` · ${td('daily.home.count', { count: formatPoints(home.players) })}`}
         </p>
       </div>
 
       {home.catchUp ? (
         <button type="button" className={styles.link} disabled={busy} onClick={onCatchUp}>
           {home.catchUp.number === null
-            ? t('daily.home.catchUpNoNumber')
-            : t('daily.home.catchUp', { n: home.catchUp.number })}
+            ? td('daily.home.catchUpNoNumber')
+            : td('daily.home.catchUp', { n: home.catchUp.number })}
         </button>
       ) : null}
 
@@ -120,8 +120,8 @@ export function DailyHome({ home, hour, busy, onPlay, onCatchUp }: HomeCardProps
 
       <LinkGrid
         items={[
-          { href: '/host', label: tr('links.host') },
-          { href: '/join', label: tr('links.join') },
+          { href: '/host', label: td('links.host') },
+          { href: '/join', label: td('links.join') },
         ]}
       />
     </div>
@@ -138,7 +138,7 @@ function Stumper({ stumper }: { stumper: DailyStumperView }) {
   return (
     <section className={styles.section} aria-labelledby="stumper-title">
       <h2 id="stumper-title" className={styles.overline}>
-        {stumper.yesterday ? t('daily.home.stumper') : t('daily.home.stumperEarlier')}
+        {stumper.yesterday ? td('daily.home.stumper') : td('daily.home.stumperEarlier')}
       </h2>
       <p className={styles.stumperText}>{stumper.text}</p>
       {/* Open, the world's answers below say it with the bars. */}
@@ -154,7 +154,7 @@ function Stumper({ stumper }: { stumper: DailyStumperView }) {
           setOpen(!open);
         }}
       >
-        {t('daily.home.seeWhy')}
+        {td('daily.home.seeWhy')}
         <ChevronDown aria-hidden="true" />
       </button>
       <div id={whyId} className={styles.stumperWhy} hidden={!open}>
@@ -163,7 +163,7 @@ function Stumper({ stumper }: { stumper: DailyStumperView }) {
           options={stumper.options}
           correctChoice={stumper.correctChoice}
           choice={null}
-          title={t('daily.world.titleDone')}
+          title={td('daily.world.titleDone')}
         />
         {stumper.explanation ? <p className={styles.body}>{stumper.explanation}</p> : null}
         {stumper.deeper ? <p className={styles.body}>{stumper.deeper}</p> : null}

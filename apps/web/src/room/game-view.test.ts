@@ -148,7 +148,7 @@ describe('stageAt', () => {
     expect(stageAt(s, 72_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
   });
 
-  it('shows the crown moment after the podium in a crown match that counts (ADR-0033, C9)', () => {
+  it('shows the crown moment before the podium in a crown match that counts (ADR-0043, C9)', () => {
     const s = snapshot(
       {
         round: round(R2, 2, 40_000, 60_000),
@@ -160,7 +160,9 @@ describe('stageAt', () => {
     );
     const crown = { crewName: 'Okafors', members: [], holderPlayerId: null, counts: true };
     const crowned = { ...s, room: { ...s.room, crown } };
-    expect(stageAt(crowned, 72_000)).toEqual({ kind: 'finale', beat: 'crown', endsAt: 79_000 });
+    // The last reveal ends at 65 000: the crown first, then the podium, so nothing spoils it.
+    expect(stageAt(crowned, 65_000)).toEqual({ kind: 'finale', beat: 'crown', endsAt: 73_000 });
+    expect(stageAt(crowned, 73_000)).toEqual({ kind: 'finale', beat: 'podium', endsAt: 79_000 });
     expect(stageAt(crowned, 79_000)).toEqual({ kind: 'finale', beat: 'results', endsAt: null });
     // Past the day's limit, a crown room's game plays as an ordinary one.
     const resting = { ...s, room: { ...s.room, crown: { ...crown, counts: false } } };

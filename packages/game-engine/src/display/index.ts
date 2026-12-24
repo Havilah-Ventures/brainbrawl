@@ -3,6 +3,7 @@
 
 import type { Pacing } from '@quizcrown/contracts';
 export { type WorldSplit, worldSplit } from './world';
+export { FAST_MS, roundJewel, SPEED_BONUS_MAX, type RoundJewel } from './jewel';
 export { leadChanged, leaderOf, nearMiss, type NearMiss, type StandingRow } from './standings';
 
 export type Beat =
@@ -31,7 +32,7 @@ export interface RoundTimes {
  * (docs/tech/05#timeline). `next` means this round is done: render the next round's beats.
  * After the last round come the podium, the awards and the final results, which stay; the last
  * round has no leaderboard, so nothing spoils the podium (ADR-0034). A crown match shows the crown
- * moment after the podium (design guide §20, C9).
+ * moment first, before the podium names anyone (ADR-0043; design guide §20, C9).
  */
 export function beatAt(
   pacing: Pacing,
@@ -50,9 +51,9 @@ export function beatAt(
   if (round.roundNo < game.questionCount) {
     steps.push(['board', pacing.boardMs], ['next', Number.POSITIVE_INFINITY]);
   } else {
-    steps.push(['podium', pacing.podiumMs]);
-    // A crown match (ADR-0033): did the crown move? Between the podium and the awards.
+    // A crown match (ADR-0033): did the crown move? First, so no podium spoils it (ADR-0043).
     if (game.crownMoment === true) steps.push(['crown', CROWN_MOMENT_MS]);
+    steps.push(['podium', pacing.podiumMs]);
     if (game.awardCount > 0) steps.push(['awards', pacing.awardMs * game.awardCount]);
     steps.push(['results', Number.POSITIVE_INFINITY]);
   }

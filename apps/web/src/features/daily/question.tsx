@@ -9,6 +9,7 @@ import { PlayBar } from '@/components/room/play-bar';
 import play from '@/components/room/play.module.css';
 import { TimerLine } from '@/components/room/timer-line';
 import { t } from '@/copy';
+import { td } from '@/copy/daily';
 import { tr } from '@/copy/room';
 import { dailyJewels } from '@/daily/view';
 import { SLOTS, answerLabel } from '@/features/game/parts';
@@ -76,7 +77,7 @@ export function DailyQuestion(props: QuestionProps) {
       <PlayBar
         title={tr('play.question', { n: question.position })}
         points={formatPoints(points)}
-        leaveLabel={t('daily.q.leave')}
+        leaveLabel={td('daily.q.leave')}
         onLeave={onLeave}
       />
       <JewelRow states={dailyJewels(squares, question.position)} className={play.jewels} />
@@ -86,7 +87,7 @@ export function DailyQuestion(props: QuestionProps) {
       </p>
 
       <div className={play.prompt}>
-        {stumper ? <p className={play.kicker}>{tr('play.stumper')}</p> : null}
+        {stumper ? <p className={play.kicker}>{td('play.stumper')}</p> : null}
         <h1 className={play.question} data-length={questionLength(question.text)}>
           {question.text}
         </h1>

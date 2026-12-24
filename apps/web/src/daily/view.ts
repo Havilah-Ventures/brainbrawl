@@ -1,7 +1,7 @@
 import type { DailySquare } from '@quizcrown/contracts';
-import type { WorldSplit, WorldStanding } from '@quizcrown/game-engine';
+import type { WorldStanding } from '@quizcrown/game-engine';
 import type { JewelState } from '@/components/room/jewel-label';
-import { t } from '@/copy';
+import { td } from '@/copy/daily';
 
 // What the Daily's screens say (design guide §16), kept apart from the components so it's tested.
 
@@ -10,7 +10,7 @@ export function formatDuration(ms: number): string {
   const minutes = Math.max(1, Math.ceil(ms / 60_000));
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
-  return h > 0 ? t('daily.time.hoursMinutes', { h, m }) : t('daily.time.minutes', { m });
+  return h > 0 ? td('daily.time.hoursMinutes', { h, m }) : td('daily.time.minutes', { m });
 }
 
 /**
@@ -25,32 +25,16 @@ export function dailyJewels(squares: readonly (DailySquare | null)[], now?: numb
   });
 }
 
-/** The world card's headline (design guide §16): first, "Only 18%…", or "62%…". */
-export function worldHeadline(world: WorldSplit, options: readonly string[]): string {
-  if (world.kind === 'first') return t('daily.world.first');
-  const head = t(world.only ? 'daily.world.only' : 'daily.world.pct', { pct: world.percent });
-  const most = world.mostGuessed === null ? undefined : options[world.mostGuessed];
-  return world.only && most !== undefined
-    ? `${head} ${t('daily.world.most', { option: most })}`
-    : head;
-}
-
-/** The polite announcement after a reveal. */
-export function worldAnnouncement(world: WorldSplit): string {
-  if (world.kind === 'first') return t('daily.world.firstAnnounce');
-  return t(world.only ? 'daily.world.only' : 'daily.world.pct', { pct: world.percent });
-}
-
 /** "Top 9% worldwide today", "Better than 38%…", the first-50 line, or nothing. */
 export function standingText(standing: WorldStanding | null): string | null {
   if (!standing) return null;
   switch (standing.kind) {
     case 'first':
-      return t('daily.result.first');
+      return td('daily.result.first');
     case 'top':
-      return t('daily.result.top', { n: standing.percent });
+      return td('daily.result.top', { n: standing.percent });
     case 'better':
-      return t('daily.result.better', { n: standing.percent });
+      return td('daily.result.better', { n: standing.percent });
     default:
       return null;
   }
@@ -119,8 +103,8 @@ export function gridShareText(input: {
 }): string {
   const title =
     input.number === null
-      ? t('daily.share.titleNoNumber', { score: input.score })
-      : t('daily.share.title', { n: input.number, score: input.score });
+      ? td('daily.share.titleNoNumber', { score: input.score })
+      : td('daily.share.title', { n: input.number, score: input.score });
   const lines = [title, input.squares.map((s) => SHARE_SQUARES[s]).join('')];
   // The streak line from 2 days: "1" is no streak yet.
   if (input.streak >= 2) lines.push(`\u{1F525} ${String(input.streak)}`);
@@ -130,7 +114,7 @@ export function gridShareText(input: {
 
 /** "Can you beat 6/7?" and the link. */
 export function challengeShareText(score: number, link: string): string {
-  return `${t('daily.share.challengeText', { score })}\n${link}`;
+  return `${td('daily.share.challengeText', { score })}\n${link}`;
 }
 
 /** The link a challenge travels in. Nothing about the sharer is in it (design guide §16). */
@@ -140,7 +124,7 @@ export function challengeLink(origin: string, token: string): string {
 
 /** "You beat their score!", a tie, or "They win this one". */
 export function versusLine(versus: { yours: number; theirs: number }): string {
-  if (versus.yours > versus.theirs) return t('daily.challenge.win');
-  if (versus.yours === versus.theirs) return t('daily.challenge.tie');
-  return t('daily.challenge.lose');
+  if (versus.yours > versus.theirs) return td('daily.challenge.win');
+  if (versus.yours === versus.theirs) return td('daily.challenge.tie');
+  return td('daily.challenge.lose');
 }

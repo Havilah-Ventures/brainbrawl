@@ -10,7 +10,7 @@ import { Plaque } from '@/components/room/plaque-image';
 import { TopBar, TopBarLink } from '@/components/room/top-bar';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
-import { tr, type RoomKey } from '@/copy/room';
+import { td, type DailyKey } from '@/copy/daily';
 import {
   challengeLink,
   challengeShareText,
@@ -26,7 +26,7 @@ import { formatPoints } from '@/lib/format';
 import type { DailyLearned, DailyResultView } from '@/server/commands/daily';
 import styles from './result.module.css';
 
-const SCORE: readonly RoomKey[] = [
+const SCORE: readonly DailyKey[] = [
   'score.zero',
   'score.one',
   'score.two',
@@ -94,14 +94,14 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
             <div>
               <p className={styles.factQuestion}>{item.text}</p>
               <p className={styles.factText}>
-                {tr('result.answer', { answer: item.answer })} {item.fact}
+                {td('result.answer', { answer: item.answer })} {item.fact}
               </p>
             </div>
             <button
               type="button"
               className={styles.save}
               aria-pressed={isSaved}
-              aria-label={isSaved ? t('daily.result.saved') : t('daily.result.save')}
+              aria-label={isSaved ? td('daily.result.saved') : td('daily.result.save')}
               onClick={() => {
                 const now = toggleFact(localStorage, {
                   text: item.text,
@@ -127,19 +127,19 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
 
   return (
     <div className={styles.screen}>
-      <TopBar end={<TopBarLink href="/">{tr('result.home')}</TopBarLink>} />
+      <TopBar end={<TopBarLink href="/">{td('result.home')}</TopBarLink>} />
 
       {result.kind === 'catchup' ? (
         <p className={styles.caption}>
           {result.number === null
-            ? t('daily.result.catchUpNoNumber')
-            : t('daily.result.catchUp', { n: result.number })}
+            ? td('daily.result.catchUpNoNumber')
+            : td('daily.result.catchUp', { n: result.number })}
         </p>
       ) : null}
 
       <Plaque preload>
         <span ref={headingRef} tabIndex={-1} role="heading" aria-level={1}>
-          {tr(SCORE[result.correctCount] ?? 'score.zero')}
+          {td(SCORE[result.correctCount] ?? 'score.zero')}
         </span>
       </Plaque>
 
@@ -151,12 +151,12 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
       <div>
         <StatRow
           stats={[
-            { value: formatPoints(result.points), label: tr('result.points') },
+            { value: formatPoints(result.points), label: td('result.points') },
             ...(streak >= 1
               ? [
                   {
-                    value: streak === 1 ? tr('result.day') : tr('result.days', { n: streak }),
-                    label: tr('result.streak'),
+                    value: streak === 1 ? td('result.day') : td('result.days', { n: streak }),
+                    label: td('result.streak'),
                   },
                 ]
               : []),
@@ -166,7 +166,7 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
         {streak >= 3 ? (
           // Design guide §19, A1: a streak worth keeping can follow its player to a new phone.
           <Link className={styles.quiet} href="/account">
-            {t('daily.result.keepSafe')}
+            {td('daily.result.keepSafe')}
           </Link>
         ) : null}
       </div>
@@ -176,12 +176,12 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
           <StatRow
             stats={[
               {
-                value: t('daily.result.score', { score: result.versus.yours }),
-                label: t('daily.challenge.you'),
+                value: td('daily.result.score', { score: result.versus.yours }),
+                label: td('daily.challenge.you'),
               },
               {
-                value: t('daily.result.score', { score: result.versus.theirs }),
-                label: t('daily.challenge.friend'),
+                value: td('daily.result.score', { score: result.versus.theirs }),
+                label: td('daily.challenge.friend'),
               },
             ]}
           />
@@ -194,7 +194,7 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
       {first ? (
         <section className={styles.section} aria-labelledby="missed-title">
           <h2 id="missed-title" className={styles.h2}>
-            {missedCount === 1 ? tr('result.missedOne') : tr('result.missedMany')}
+            {missedCount === 1 ? td('result.missedOne') : td('result.missedMany')}
           </h2>
           {facts([first])}
         </section>
@@ -210,7 +210,7 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
                 share('challenge');
               }}
             >
-              {t('daily.result.challenge')}
+              {td('daily.result.challenge')}
             </Button>
             <button
               type="button"
@@ -219,9 +219,9 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
                 share('grid');
               }}
             >
-              {tr('result.shareJewels')}
+              {td('result.shareJewels')}
             </button>
-            <p className={styles.caption}>{tr('result.midnight')}</p>
+            <p className={styles.caption}>{td('result.midnight')}</p>
           </>
         ) : (
           <Button asChild size="lg" block>
@@ -235,7 +235,7 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
       {more.length > 0 ? (
         <section className={styles.section} aria-labelledby="more-title">
           <h2 id="more-title" className={styles.h2}>
-            {first ? tr('result.more') : tr('result.fromToday')}
+            {first ? td('result.more') : td('result.fromToday')}
           </h2>
           {facts(more)}
         </section>
@@ -244,9 +244,9 @@ export function DailyResult({ result, onSaved, onShare }: ResultProps) {
       {/* Done for today, and more to play (design guide §17, ADR-0028). */}
       <LinkGrid
         items={[
-          ...(result.challenge ? [{ href: '/solo', label: tr('links.solo') }] : []),
-          { href: '/host', label: tr('links.host') },
-          { href: '/join', label: tr('links.join') },
+          ...(result.challenge ? [{ href: '/solo', label: td('links.solo') }] : []),
+          { href: '/host', label: td('links.host') },
+          { href: '/join', label: td('links.join') },
         ]}
       />
 

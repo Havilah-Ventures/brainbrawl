@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/ui/page-shell';
 import { t } from '@/copy';
+import { td } from '@/copy/daily';
 import { dailyEnabled } from '@/env';
 import { DailyScreen } from '@/features/daily/daily-screen';
 import { OG_SIZE } from '@/lib/og-size';
@@ -23,18 +24,18 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const token = await challengeToken(searchParams);
   const challenge = token ? readChallengeToken(token) : null;
   if (!token || !challenge) {
-    return { title: t('daily.meta.title'), description: t('daily.meta.description') };
+    return { title: td('daily.meta.title'), description: td('daily.meta.description') };
   }
-  const title = t('daily.meta.challengeTitle', { score: challenge.score });
+  const title = td('daily.meta.challengeTitle', { score: challenge.score });
   const image = `/og/challenge/${encodeURIComponent(token)}`;
   return {
     title: { absolute: title },
-    description: t('daily.meta.description'),
+    description: td('daily.meta.description'),
     // A challenge is for the friend it was sent to; /daily itself is in the sitemap (ADR-0034).
     robots: { index: false, follow: true },
     openGraph: {
       title,
-      description: t('daily.meta.description'),
+      description: td('daily.meta.description'),
       images: [{ url: image, ...OG_SIZE, alt: t('og.challenge.alt', { score: challenge.score }) }],
     },
     twitter: { card: 'summary_large_image', title, images: [image] },

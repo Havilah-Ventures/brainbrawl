@@ -1,126 +1,129 @@
-/* C9 · The crown moment (design guide §20, mockups/crews.html). Tokens only, but the crown's glow. */
-
+/*
+ * The crown changes hands (ADR-0043, crown-moment.png): the crown on its stand, the holder's name
+ * on the brass, one headline and the margin. The old name fades out (400 ms), the new one in
+ * (600 ms), after a short hold. Nothing loops; reduced motion shows the end at once.
+ */
 .moment {
-  display: grid;
+  display: flex;
   flex: 1;
-  align-content: center;
-  justify-items: center;
-  gap: var(--qc-space-4);
+  flex-direction: column;
+  gap: var(--qc-space-5);
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
   text-align: center;
 }
-.overline {
-  font: var(--qc-typography-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--qc-semantic-accent-highlight);
-}
-.pair {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 36px;
-}
-.from {
-  opacity: 0.55;
-}
-.arrow {
-  width: 28px;
-  height: 28px;
-  color: var(--qc-semantic-accent-highlight);
-}
-.seat {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  font: var(--qc-typography-label);
-}
-.crown {
-  position: absolute;
-  top: -40px;
-  left: 50%;
-  width: 52px;
-  transform: translateX(-50%);
-  filter: drop-shadow(
-    0 0 10px color-mix(in srgb, var(--qc-semantic-accent-highlight) 70%, transparent)
-  );
-}
-/* The flight: from the old holder to the new, after the hold. */
-.flies {
-  animation: fly 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: var(--hold);
-}
-@keyframes fly {
-  from {
-    transform: translateX(calc(-50% - var(--distance))) translateY(-24px) scale(0.8);
-    opacity: 0.6;
-  }
-  to {
-    transform: translateX(-50%);
-    opacity: 1;
-  }
-}
-.lands {
-  animation: land 600ms ease-out both;
-  animation-delay: var(--hold);
-}
-@keyframes land {
-  from {
-    transform: translateX(-50%) translateY(-18px) scale(0.6);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(-50%);
-    opacity: 1;
-  }
-}
-.words {
-  display: grid;
-  gap: var(--qc-space-2);
-  animation: show 400ms ease-out both;
-  animation-delay: var(--words);
-}
-@keyframes show {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.words h2 {
-  font: var(--qc-typography-displayM);
-  text-wrap: balance;
+.crew {
+  min-height: 3rem;
+  align-content: center;
+  text-align: start;
+  font: 400 1.75rem / 1.1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
   overflow-wrap: anywhere;
 }
-.words p {
+
+/*
+ * The phone picture keeps its ratio so the names stay on the brass (5.1%, 61.7%, 89.5% × 17.2%).
+ * It runs to the screen's edges as in the reference, at most 30rem wide, and narrows on a short
+ * phone so the words stay in view; then its sides fade into the page, so no edge shows.
+ */
+.scene {
+  --scene-w: min(100vw, 30rem, calc((100svh - 15rem) * 0.81));
+  position: relative;
+  align-self: center;
+  width: var(--scene-w);
+  margin-bottom: calc(var(--scene-w) * -0.22);
+  aspect-ratio: 780 / 1160;
+}
+.sceneImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image:
+    linear-gradient(to bottom, #000 86%, transparent),
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+.plaque {
+  position: absolute;
+  left: 5.1%;
+  top: 61.7%;
+  width: 89.5%;
+  height: 17.2%;
+  display: grid;
+  container-type: size;
+  color: var(--qc-color-plaque-ink);
+}
+.plaque > * {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+.leaves {
+  animation: leave 400ms ease-in both;
+  animation-delay: var(--hold);
+}
+.arrives {
+  animation: arrive 600ms ease-out both;
+  animation-delay: calc(var(--hold) + 400ms);
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.words {
+  position: relative;
+  display: grid;
+  gap: var(--qc-space-3);
+}
+.goesTo,
+.told {
+  grid-area: 1 / 1;
+}
+.goesTo {
+  align-self: start;
+  font: 400 1.75rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-secondary);
+  animation: leave 300ms ease-in both;
+  animation-delay: var(--hold);
+}
+.told {
+  display: grid;
+  gap: var(--qc-space-3);
+  animation: arrive 600ms ease-out both;
+  animation-delay: var(--words);
+}
+.title {
+  font: 400 clamp(2.25rem, 9vw, 2.75rem) / 1.1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-wrap: balance;
+}
+.body {
   font: var(--qc-typography-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
   color: var(--qc-semantic-text-secondary);
   text-wrap: balance;
 }
-.fine {
-  font: var(--qc-typography-caption);
-  color: var(--qc-semantic-text-muted);
+.plain {
+  justify-content: center;
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .flies,
-  .lands {
-    animation: appear 400ms ease-out both;
-    animation-delay: var(--hold);
+  .leaves,
+  .goesTo {
+    animation: none;
+    opacity: 0;
   }
-  .words {
-    animation: appear 400ms ease-out both;
-    animation-delay: var(--words);
-  }
-  @keyframes appear {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  .arrives,
+  .told {
+    animation: none;
   }
 }

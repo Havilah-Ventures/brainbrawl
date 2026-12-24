@@ -30,7 +30,7 @@ test('one phone plays a whole solo game, then plays again', async ({ browser }) 
   const code = codeOf(me.url());
 
   for (let no = 1; no <= QUESTIONS; no++) {
-    await expect(me.getByText(`Solo · Q ${String(no)}/${String(QUESTIONS)}`)).toBeVisible({
+    await expect(me.getByText(`Question ${String(no)}`, { exact: true })).toBeVisible({
       timeout: 15_000,
     });
     const right = await correctSlot(sql, code, no);
@@ -39,8 +39,10 @@ test('one phone plays a whole solo game, then plays again', async ({ browser }) 
 
     // S3: the reveal, then how the world answered in place of the room's counts.
     await expect(revealedAnswer(me, right)).toBeVisible();
-    await expect(me.getByText(no === 2 ? 'Not this time' : 'Correct!')).toBeVisible();
-    await expect(me.getByText('How the world answered')).toBeVisible();
+    await expect(
+      me.getByRole('heading', { name: no === 2 ? 'Not this time.' : "That's right." }),
+    ).toBeVisible();
+    await expect(me.getByText("You're one of the first to answer this today.")).toBeVisible();
     await expect(me.getByText(/got it right$/)).toHaveCount(0);
     await expect(
       me
@@ -88,7 +90,7 @@ test('one phone plays a whole solo game, then plays again', async ({ browser }) 
 
   // Play again: a new game in the same room.
   await me.getByRole('button', { name: 'Play again' }).click();
-  await expect(me.getByText(`Solo · Q 1/${String(QUESTIONS)}`)).toBeVisible({ timeout: 15_000 });
+  await expect(me.getByText('Question 1', { exact: true })).toBeVisible({ timeout: 15_000 });
   expect(codeOf(me.url())).toBe(code);
 });
 
@@ -96,13 +98,13 @@ test('Quick game starts at once, and Leave asks first', async ({ browser }) => {
   const me = await phone(browser);
   await me.goto('/');
   await me.getByRole('link', { name: 'Play solo' }).click();
-  await expect(me.getByText('Solo · Q 1/10')).toBeVisible({ timeout: 15_000 });
+  await expect(me.getByText('Question 1', { exact: true })).toBeVisible({ timeout: 15_000 });
 
   await me.getByRole('button', { name: 'Leave the game' }).click();
   const dialog = me.getByRole('dialog', { name: 'Leave this game?' });
   await expect(dialog.getByRole('button', { name: 'Keep playing' })).toBeFocused();
   await dialog.getByRole('button', { name: 'Keep playing' }).click();
-  await expect(me.getByText('Solo · Q 1/10')).toBeVisible();
+  await expect(me.getByText('Question 1', { exact: true })).toBeVisible();
 
   await me.getByRole('button', { name: 'Leave the game' }).click();
   await me.getByRole('dialog').getByRole('button', { name: 'Leave', exact: true }).click();

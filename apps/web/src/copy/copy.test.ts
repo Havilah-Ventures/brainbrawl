@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { t } from '.';
 import { accountCopy, ta } from './account';
 import { crewCopy, tc } from './crew';
+import { dailyCopy, td } from './daily';
 import { en } from './en';
 import { pages } from './pages';
 import { roomCopy, tr } from './room';
 import { tv, tvCopy } from './tv';
 
-const ALL = { ...en, ...pages, ...accountCopy, ...crewCopy, ...tvCopy, ...roomCopy };
+const ALL = { ...en, ...pages, ...accountCopy, ...crewCopy, ...tvCopy, ...roomCopy, ...dailyCopy };
 
 describe('t', () => {
   it('returns plain strings unchanged', () => {
@@ -53,12 +54,22 @@ describe('t', () => {
 
   it("keeps the crown room's copy in its own dictionary, apart from every other", () => {
     for (const key of Object.keys(roomCopy)) {
-      for (const other of [en, pages, accountCopy, crewCopy, tvCopy]) {
+      for (const other of [en, pages, accountCopy, crewCopy, tvCopy, dailyCopy]) {
         expect(Object.keys(other)).not.toContain(key);
       }
     }
     expect(tr('jewels.done', { right: 6, total: 7 })).toBe('6 of 7 right.');
     expect(() => tr('jewels.done')).toThrow(/right/);
+  });
+
+  it("keeps the Daily's crown room copy in its own dictionary, apart from every other", () => {
+    for (const key of Object.keys(dailyCopy)) {
+      for (const other of [en, pages, accountCopy, crewCopy, tvCopy]) {
+        expect(Object.keys(other)).not.toContain(key);
+      }
+    }
+    expect(td('result.days', { n: 4 })).toBe('4 days');
+    expect(() => td('result.days')).toThrow(/n/);
   });
 
   // Copy never guesses who someone is (CLAUDE.md): no he, she, his or her in crew lines.

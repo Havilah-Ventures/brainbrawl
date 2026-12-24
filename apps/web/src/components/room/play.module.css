@@ -36,8 +36,13 @@
   font: 400 clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem) / 1 var(--qc-font-family-display);
   color: var(--qc-semantic-text-primary);
 }
-.barPoints {
+.barEnd {
+  display: flex;
   justify-self: end;
+  align-items: center;
+  gap: var(--qc-space-2);
+}
+.barPoints {
   font: 400 clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem) / 1 var(--qc-font-family-display);
   color: var(--qc-semantic-text-primary);
   font-variant-numeric: tabular-nums lining-nums;

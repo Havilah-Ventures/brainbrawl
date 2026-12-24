@@ -31,9 +31,9 @@ describe('reignText', () => {
 });
 
 describe('defencesText', () => {
-  it('says one defence, or the number', () => {
-    expect(defencesText(0)).toBe('0 defences');
-    expect(defencesText(1)).toBe('1 defence');
-    expect(defencesText(3)).toBe('3 defences');
+  it('says one defense, or the number', () => {
+    expect(defencesText(0)).toBe('0 defenses');
+    expect(defencesText(1)).toBe('1 defense');
+    expect(defencesText(3)).toBe('3 defenses');
   });
 });

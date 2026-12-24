@@ -1,0 +1,121 @@
+/*
+ * Live standings in the crown room (ADR-0043): hairline rows, names left, scores right. The
+ * leader gets a small jewel, not a crown. Rows slide from their old place.
+ */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+.row {
+  display: grid;
+  grid-template-columns: 2rem 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--qc-space-3);
+  min-height: 3.5rem;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  animation: slide 700ms var(--qc-motion-easing-standard);
+}
+@keyframes slide {
+  from {
+    transform: translateY(var(--from, 0));
+  }
+}
+.rank {
+  font: 400 1.375rem / 1 var(--qc-font-family-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--qc-semantic-text-secondary);
+}
+.move {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font: var(--qc-typography-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--qc-semantic-text-secondary);
+}
+.move svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.same {
+  color: var(--qc-color-text-dim);
+}
+.name {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+}
+.nameLine {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--qc-space-2);
+}
+.nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leader {
+  flex: none;
+  width: 1.125rem;
+}
+.you {
+  flex: none;
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-accent-highlight);
+}
+.streak {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+.score {
+  font: 400 1.375rem / 1 var(--qc-font-family-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--qc-semantic-text-primary);
+}
+.isYou .rank,
+.isYou .score {
+  color: var(--qc-semantic-accent-highlight);
+}
+.gap {
+  padding-block: var(--qc-space-2);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  text-align: center;
+  letter-spacing: 0.3em;
+  color: var(--qc-color-text-dim);
+}
+
+@media (min-width: 1024px) {
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      'head list'
+      'foot list';
+    align-content: center;
+    column-gap: var(--qc-space-12);
+  }
+  .board > :first-child {
+    grid-area: head;
+    align-self: end;
+  }
+  .list {
+    grid-area: list;
+    align-self: center;
+  }
+  .board .foot {
+    grid-area: foot;
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation: none;
+  }
+}
