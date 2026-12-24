@@ -102,6 +102,22 @@ function awardText(award: Award): { name: string; why: string } {
         name: t('award.unlucky'),
         why: t('award.unlucky.why', { n: award.correct, place: formatPlace(award.place) }),
       };
+    case 'photo':
+      return { name: t('award.photo'), why: t('award.photo.why', { n: formatPoints(award.gap) }) };
+    case 'lightning':
+      return {
+        name: t('award.lightning'),
+        why: t('award.lightning.why', { s: (award.tMs / 1000).toFixed(1), n: award.roundNo }),
+      };
+    case 'steady':
+      return { name: t('award.steady'), why: t('award.steady.why', { n: award.answered }) };
+    case 'bloomer':
+      return {
+        name: t('award.bloomer'),
+        why: t('award.bloomer.why', { points: formatPoints(award.points) }),
+      };
+    case 'bold':
+      return { name: t('award.bold'), why: t('award.bold.why', { n: award.correct }) };
   }
 }
 
@@ -136,6 +152,37 @@ function AwardIcon({ kind }: { kind: Award['kind'] }) {
       return (
         <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M12 12C9 9 6 7.5 6 5.5a3 3 0 0 1 6-.5 3 3 0 0 1 6 .5c0 2-3 3.5-6 6.5zM12 12c-3 3-4.5 6-6.5 6a3 3 0 0 1-.5-6 3 3 0 0 1 .5-6M12 12c3 3 4.5 6 6.5 6a3 3 0 0 0 .5-6M12 12v9" />
+        </svg>
+      );
+    // classic@v3 (design guide §22 R10): a finish flag, a bolt, a balance, a bloom, a target.
+    case 'photo':
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M4 4v16M4 4h4v4H4M8 8h4v4H8M12 4h4v4h-4M16 8h4v4h-4M4 12h4v4H4M12 12h4v4h-4" />
+        </svg>
+      );
+    case 'lightning':
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+        </svg>
+      );
+    case 'steady':
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8" />
+        </svg>
+      );
+    case 'bloomer':
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M12 5a3 3 0 1 0 0 6 3 3 0 1 0 0-6M12 11v10M12 16c-3 0-5-2-5-4 3 0 5 2 5 4zM12 18c3 0 5-2 5-4-3 0-5 2-5 4z" />
+        </svg>
+      );
+    case 'bold':
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M20 4l-6.5 6.5" />
         </svg>
       );
   }

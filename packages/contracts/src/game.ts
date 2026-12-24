@@ -12,6 +12,30 @@ export type GameDifficulty = z.infer<typeof GameDifficulty>;
 export const GamePace = z.enum(['quick', 'relaxed']);
 export type GamePace = z.infer<typeof GamePace>;
 
+/** The kinds of question a game can mix (ADR-0037). `choice` is four answers, always on. */
+export const RoundType = z.enum(['choice', 'trueFalse', 'closest', 'picture', 'sound']);
+export type RoundType = z.infer<typeof RoundType>;
+
+/** Our own team names (ADR-0037, design guide §22 R7): chosen, never typed, so nothing to filter. */
+export const TeamName = z.enum([
+  'comets',
+  'owls',
+  'foxes',
+  'lanterns',
+  'rockets',
+  'waves',
+  'pines',
+  'sparks',
+]);
+export type TeamName = z.infer<typeof TeamName>;
+
+export const TeamSettings = z.strictObject({
+  count: z.int().min(2).max(4),
+  /** Players pick a team in the lobby, or the server balances them when the game starts. */
+  mode: z.enum(['pick', 'balance']),
+});
+export type TeamSettings = z.infer<typeof TeamSettings>;
+
 export const GameSettings = z.strictObject({
   categories: z
     .array(CategoryId)
@@ -23,6 +47,17 @@ export const GameSettings = z.strictObject({
   familyFriendly: z.boolean(),
   /** Absent in rooms made before `classic@v2`: those play at the ruleset's default pace. */
   pace: GamePace.optional(),
+  /**
+   * From `classic@v3` (ADR-0037). Absent: four answers only, no surprises, no teams. `choice`
+   * is always in the list.
+   */
+  roundTypes: z
+    .array(RoundType)
+    .refine((types) => types.includes('choice'), { error: 'Four answers is always on' })
+    .refine((types) => new Set(types).size === types.length, { error: 'Each type once' })
+    .optional(),
+  surprises: z.boolean().optional(),
+  teams: TeamSettings.optional(),
 });
 export type GameSettings = z.infer<typeof GameSettings>;
 
@@ -56,5 +91,20 @@ export const Award = z.discriminatedUnion('kind', [
     correct: z.int().positive(),
     place: z.int().min(4),
   }),
+  /** From `classic@v3` (ADR-0037). Second place, and how far behind first. */
+  z.strictObject({ kind: z.literal('photo'), playerId, gap: z.int().nonnegative() }),
+  /** The fastest single correct answer: its response time and its question. */
+  z.strictObject({
+    kind: z.literal('lightning'),
+    playerId,
+    tMs: z.int().nonnegative(),
+    roundNo: z.int().positive(),
+  }),
+  /** Answered every question they played. */
+  z.strictObject({ kind: z.literal('steady'), playerId, answered: z.int().positive() }),
+  /** The most points after halftime. */
+  z.strictObject({ kind: z.literal('bloomer'), playerId, points: z.int().positive() }),
+  /** Right answers on questions most of the room got wrong. */
+  z.strictObject({ kind: z.literal('bold'), playerId, correct: z.int().positive() }),
 ]);
 export type Award = z.infer<typeof Award>;

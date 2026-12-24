@@ -3,6 +3,7 @@ import type {
   CategoryId,
   Difficulty,
   GameSettings,
+  RoundType,
   Ruleset,
 } from '@quizcrown/contracts';
 import { capKeys, regionCap } from '@quizcrown/contracts/regions';
@@ -19,6 +20,8 @@ export interface CandidateQuestion {
   regions: readonly string[];
   /** When this room last saw the question (epoch ms), or null if it never has. */
   lastSeenAt: number | null;
+  /** The question's format (ADR-0037). Absent: four answers. */
+  type?: RoundType;
 }
 
 /** `optionOrder[slot]` is the authored option shown in display slot `slot` (A–D). */
@@ -28,6 +31,8 @@ export interface PlannedRound {
   roundNo: number;
   questionId: string;
   optionOrder: OptionOrder;
+  /** From `classic@v3` (ADR-0037): the round's format. */
+  type?: RoundType;
 }
 
 export interface GamePlan {
@@ -93,15 +98,31 @@ export function planGame(input: {
   const used = new Map<string, number>();
   const fits = (q: CandidateQuestion) => capKeys(q.regions).every((k) => (used.get(k) ?? 0) < cap);
 
+  // The round-type mix (ADR-0037): each other format up to its share; four answers fill the rest.
+  const typeCap = (type: RoundType) =>
+    type === 'choice'
+      ? Infinity
+      : (settings.roundTypes ?? ['choice']).includes(type) && ruleset.rounds
+        ? Math.floor((ruleset.rounds.perTen[type] * settings.questionCount) / 10)
+        : 0;
+  const typeUsed = new Map<RoundType, number>();
+  const typeFits = (q: CandidateQuestion) => {
+    const type = q.type ?? 'choice';
+    return (typeUsed.get(type) ?? 0) < typeCap(type);
+  };
+
   const picked: CandidateQuestion[] = [];
   for (const levels of PREFERENCE[settings.difficulty]) {
     if (picked.length >= settings.questionCount) break;
-    const group = pool.filter((c) => levels.includes(c.difficulty));
+    const group = pool.filter(
+      (c) => levels.includes(c.difficulty) && typeCap(c.type ?? 'choice') > 0,
+    );
     for (const q of order(group, random)) {
       if (picked.length >= settings.questionCount) break;
-      if (!fits(q)) continue;
+      if (!fits(q) || !typeFits(q)) continue;
       picked.push(q);
       for (const key of capKeys(q.regions)) used.set(key, (used.get(key) ?? 0) + 1);
+      typeUsed.set(q.type ?? 'choice', (typeUsed.get(q.type ?? 'choice') ?? 0) + 1);
     }
   }
   if (picked.length < settings.questionCount) {
@@ -109,11 +130,20 @@ export function planGame(input: {
   }
 
   return {
-    rounds: picked.map((q, i) => ({
-      roundNo: i + 1,
-      questionId: q.id,
-      optionOrder: shuffle([0, 1, 2, 3], random) as OptionOrder,
-    })),
+    rounds: picked.map((q, i) => {
+      const type = q.type ?? 'choice';
+      // True or false keeps True as A and False as B; a number has no options to shuffle.
+      const optionOrder =
+        type === 'trueFalse' || type === 'closest'
+          ? ([0, 1, 2, 3] as OptionOrder)
+          : (shuffle([0, 1, 2, 3], random) as OptionOrder);
+      return {
+        roundNo: i + 1,
+        questionId: q.id,
+        optionOrder,
+        ...(ruleset.rounds ? { type } : {}),
+      };
+    }),
     players: players.map((id) => newPlayerState(id)),
   };
 }

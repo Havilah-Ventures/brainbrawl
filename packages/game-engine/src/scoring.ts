@@ -13,7 +13,11 @@ export interface ScoreInput {
   streakBefore: number;
 }
 
-export type AnswerOutcome = 'correct' | 'wrong' | 'missed' | 'late';
+/**
+ * `near` (closest-number rounds, ADR-0037): answered but not the closest. It can still earn
+ * points, and it resets the streak.
+ */
+export type AnswerOutcome = 'correct' | 'near' | 'wrong' | 'missed' | 'late';
 
 export interface ScoredAnswer {
   outcome: AnswerOutcome;
@@ -63,7 +67,95 @@ export function scoreAnswer(ruleset: Readonly<Ruleset>, input: ScoreInput): Scor
   };
 }
 
-function zero(outcome: Exclude<AnswerOutcome, 'correct'>, tMs: number | null): ScoredAnswer {
+export interface ClosestInput {
+  revealedAt: number;
+  endsAt: number;
+  receivedAt: number | null;
+  /** The player's number; ignored when `receivedAt` is null. */
+  value: number;
+  answer: number;
+  /** The smallest distance of any accepted guess in the round (the closest players' distance). */
+  bestDistance: number;
+  streakBefore: number;
+}
+
+export interface ScoredGuess extends ScoredAnswer {
+  /** How far the guess was from the answer; null for missed and late answers. */
+  distance: number | null;
+  /** The exact answer's bonus, already in `points`. */
+  exactPoints: number;
+}
+
+/**
+ * Scores one closest-number guess under `closest@v1` (ADR-0037). Compared on the server only:
+ *
+ *   d       = |value − answer|
+ *   closest → base (every guess tied at the best distance), plus the exact bonus when d = 0;
+ *             the streak continues
+ *   other   → round(base × max(0, 1 − (d / max(|answer|, 1)) / zeroAt)), outcome `near`;
+ *             the streak resets
+ *
+ * No speed bonus. `tMs` is kept, as for any answer.
+ */
+export function scoreClosest(ruleset: Readonly<Ruleset>, input: ClosestInput): ScoredGuess {
+  const c = ruleset.closest;
+  if (!c) throw new RangeError(`${ruleset.id}@v${String(ruleset.version)} has no closest rounds`);
+  const { revealedAt, endsAt, receivedAt, value, answer, bestDistance, streakBefore } = input;
+  const timeLimitMs = endsAt - revealedAt;
+  if (!(timeLimitMs > 0)) throw new RangeError('endsAt must be after revealedAt');
+  if (!Number.isInteger(streakBefore) || streakBefore < 0) {
+    throw new RangeError('streakBefore must be a non-negative integer');
+  }
+  if (![value, answer, bestDistance].every(Number.isFinite) || bestDistance < 0) {
+    throw new RangeError('value, answer and bestDistance must be finite numbers');
+  }
+
+  if (receivedAt === null) return { ...zero('missed', null), distance: null, exactPoints: 0 };
+  if (receivedAt > endsAt + ruleset.scoring.acceptanceGraceMs) {
+    return { ...zero('late', null), distance: null, exactPoints: 0 };
+  }
+
+  const tMs = clamp(receivedAt - revealedAt - ruleset.scoring.speedGraceMs, 0, timeLimitMs);
+  const distance = Math.abs(value - answer);
+  if (distance < bestDistance) throw new RangeError('A guess is closer than bestDistance');
+
+  if (distance === bestDistance) {
+    const streak = streakBefore + 1;
+    const streakPoints = Math.min(
+      ruleset.scoring.streakStep * (streak - 1),
+      ruleset.scoring.streakCap,
+    );
+    const exactPoints = distance === 0 ? c.exactBonus : 0;
+    return {
+      outcome: 'correct',
+      tMs,
+      speedPoints: 0,
+      streakPoints,
+      points: c.basePoints + streakPoints + exactPoints,
+      streak,
+      distance,
+      exactPoints,
+    };
+  }
+
+  const off = distance / Math.max(Math.abs(answer), 1);
+  const points = Math.round(c.basePoints * Math.max(0, 1 - off / (c.zeroAtPercent / 100)));
+  return {
+    outcome: 'near',
+    tMs,
+    speedPoints: 0,
+    streakPoints: 0,
+    points,
+    streak: 0,
+    distance,
+    exactPoints: 0,
+  };
+}
+
+function zero(
+  outcome: Exclude<AnswerOutcome, 'correct' | 'near'>,
+  tMs: number | null,
+): ScoredAnswer {
   return { outcome, tMs, speedPoints: 0, streakPoints: 0, points: 0, streak: 0 };
 }
 
