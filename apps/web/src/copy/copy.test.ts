@@ -4,8 +4,9 @@ import { accountCopy, ta } from './account';
 import { crewCopy, tc } from './crew';
 import { en } from './en';
 import { pages } from './pages';
+import { tv, tvCopy } from './tv';
 
-const ALL = { ...en, ...pages, ...accountCopy, ...crewCopy };
+const ALL = { ...en, ...pages, ...accountCopy, ...crewCopy, ...tvCopy };
 
 describe('t', () => {
   it('returns plain strings unchanged', () => {
@@ -38,6 +39,15 @@ describe('t', () => {
     }
     expect(tc('crew.home.defend', { time: '2 days' })).toBe('Defend within 2 days');
     expect(() => tc('crew.home.defend')).toThrow(/time/);
+  });
+
+  it("keeps the big screen's copy in its own dictionary, apart from every other", () => {
+    for (const key of Object.keys(tvCopy)) {
+      expect(Object.keys(en)).not.toContain(key);
+      expect(Object.keys(crewCopy)).not.toContain(key);
+    }
+    expect(tv('tv.question.of', { n: 3, total: 10 })).toBe('Question 3 of 10');
+    expect(() => tv('tv.question.of')).toThrow(/n/);
   });
 
   // Copy never guesses who someone is (CLAUDE.md): no he, she, his or her in crew lines.

@@ -11,7 +11,7 @@
  */
 
 /** Pages that render on each request and show what other people typed: these get a nonce. */
-const NONCE_PAGES = /^\/(?:r|join|daily|news|account|move|c|s)(?:\/|$)/;
+const NONCE_PAGES = /^\/(?:r|join|daily|news|account|move|c|s|tv)(?:\/|$)/;
 
 export function usesNonce(pathname: string): boolean {
   return NONCE_PAGES.test(pathname);

@@ -82,6 +82,12 @@ export const en = {
   'setup.crown.open': 'This crew already has a crown match open. Join it from the crew page.',
   'setup.crown.daily': "That's 5 crown matches today. The crown rests until tomorrow.",
   'crown.error.noShare': 'Only a crown that changed hands can be shared.',
+  // TV and big screen (design guide §21).
+  'screen.error.wrong': "That code didn't match. Check the code on the TV.",
+  'screen.error.full': 'This room already has 2 screens.',
+  'screen.error.tooMany': 'Too many tries. Wait a few minutes, then try again.',
+  'screen.error.gone': "That link has expired. Make a new one on the host's phone.",
+  'screen.error.busy': 'Too many screens are pairing right now. Try again in a moment.',
   'crew.error.crownsOff': "Crown matches aren't on for this crew yet.",
   'lobby.crown.strip': 'Crown match · {crew}',
   'lobby.crown.holder': 'Holds the crown',

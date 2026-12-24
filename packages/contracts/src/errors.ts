@@ -40,6 +40,12 @@ export const COMMAND_ERRORS = [
   'setup.crown.daily',
   'crew.error.crownsOff',
   'crown.error.noShare',
+  // TV and big screen (ADR-0035).
+  'screen.error.wrong',
+  'screen.error.full',
+  'screen.error.tooMany',
+  'screen.error.gone',
+  'screen.error.busy',
   'stale',
 ] as const;
 

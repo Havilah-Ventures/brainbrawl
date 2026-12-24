@@ -31,6 +31,9 @@ export const pages = {
   'privacy.crews.title': 'Crews',
   'privacy.crews.body':
     "If you join a crew, it keeps the name and avatar you chose for it, your games, points, wins and crowns in that crew, and its crown history. Only the crew's members see them, and its owner can rename or remove members. Joining needs no sign-up; starting a crew needs a Google account and someone aged 18 or over. If you leave or are removed, your place in the crown history stays as Former member. While you have a place in a crew that has played in the last 12 months, we keep your sign-in, so your place stays yours. A crew is deleted 12 months after its last game, or straight away when its owner deletes it or their account. If the owner sends you a link to take your place on a new phone, we store only a scrambled version of it, and delete it once it's used or after 24 hours. When a crown changes hands, any player of that game can share it: the link works for 30 days and shows one question from the game, and names only if the sharer ticked Show names, never anything else about the crew. Answering a shared question stores nothing about you. This phone remembers that it's in a crew, so Home can show its crown.",
+  'privacy.screens.title': 'Big screens',
+  'privacy.screens.body':
+    "A TV or laptop showing a game signs in like a guest phone, with no name and no account. Its 4-digit pairing code is kept for 10 minutes. A pairing link the host copies is stored only as a scrambled version, and deleted once it's used or after 10 minutes. We note which screens show a room, and that note goes with the room. A screen sees what the room's players see, never anyone's own answers.",
   'privacy.services.title': 'Who runs it',
   'privacy.services.body':
     'The game is hosted by Vercel, and the data is stored by Supabase. They store it for us and nothing else. If you sign in with Google, Google checks who you are.',

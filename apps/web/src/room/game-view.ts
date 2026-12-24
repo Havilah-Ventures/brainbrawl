@@ -45,10 +45,12 @@ export function stageAt(snapshot: RoomSnapshot, now: number): Stage {
   if (!game || game.status === 'abandoned' || snapshot.room.status === 'lobby')
     return { kind: 'lobby' };
   const me = snapshot.me;
-  if (!me?.inGame) return game.status === 'playing' ? { kind: 'nextGame' } : RESULTS;
+  // A big screen has no seat (ADR-0035): it watches every round from the first.
+  const watching = me === null;
+  if (!watching && !me.inGame) return game.status === 'playing' ? { kind: 'nextGame' } : RESULTS;
 
   const total = game.questionCount;
-  const firstRoundNo = me.firstRoundNo ?? 1;
+  const firstRoundNo = watching ? 1 : (me.firstRoundNo ?? 1);
   const timing = {
     questionCount: total,
     awardCount: game.final?.awards.length ?? 0,

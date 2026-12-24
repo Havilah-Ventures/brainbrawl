@@ -1,0 +1,119 @@
+/* P2 · Show on a big screen (design guide §21): the host's sheet, and the "Screen connected" chip. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qc-space-2);
+  min-height: var(--qc-size-touchMin);
+  padding: 0 var(--qc-space-4);
+  border-radius: var(--qc-radius-pill);
+  border: 1px solid color-mix(in srgb, var(--qc-semantic-feedback-correct) 45%, transparent);
+  background: color-mix(in srgb, var(--qc-semantic-feedback-correct) 12%, transparent);
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-primary);
+}
+.chip svg {
+  width: 18px;
+  height: 18px;
+  color: var(--qc-semantic-feedback-correct);
+}
+.sheet {
+  gap: var(--qc-space-4);
+  text-align: left;
+  max-width: 400px;
+}
+/* Only while open: a display on the dialog itself would show it closed too. */
+.sheet[open] {
+  display: grid;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-3);
+}
+.head h2 {
+  margin: 0;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--qc-size-touchMin);
+  height: var(--qc-size-touchMin);
+  border-radius: 50%;
+  color: var(--qc-semantic-text-secondary);
+}
+.close svg {
+  width: 22px;
+  height: 22px;
+}
+.screens {
+  display: grid;
+  gap: var(--qc-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.screens li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-3);
+  font: var(--qc-typography-label);
+}
+.screens li span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qc-space-2);
+}
+.screens svg {
+  width: 18px;
+  height: 18px;
+  color: var(--qc-semantic-feedback-correct);
+}
+.pair {
+  display: grid;
+  gap: var(--qc-space-3);
+}
+.note {
+  margin: 0 !important;
+  color: var(--qc-semantic-text-secondary);
+}
+.label {
+  font: var(--qc-typography-label);
+}
+.code {
+  width: 100%;
+  min-height: 64px;
+  border-radius: var(--qc-radius-md);
+  border: 2px solid var(--qc-semantic-border-strong);
+  background: var(--qc-semantic-bg-input);
+  color: var(--qc-semantic-text-primary);
+  font: var(--qc-typography-displayL);
+  letter-spacing: 0.5em;
+  text-align: center;
+  padding-left: 0.5em;
+}
+.code:focus-visible {
+  outline: none;
+  border-color: var(--qc-semantic-border-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--qc-semantic-border-focus) 20%, transparent);
+}
+.error {
+  margin: 0 !important;
+  color: var(--qc-semantic-feedback-wrong) !important;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qc-space-2);
+  min-height: var(--qc-size-touchMin);
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
+  text-decoration: underline;
+}
+.link svg {
+  width: 18px;
+  height: 18px;
+}

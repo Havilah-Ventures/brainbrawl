@@ -10,6 +10,7 @@ import {
   TriangleAlert,
   WifiOff,
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -49,18 +50,29 @@ import { SettingsSummary } from './settings-summary';
 
 type Player = RoomSnapshot['players'][number];
 
+// TV mode (ADR-0035): the host's Show on a big screen, loaded only where it's on.
+const ScreenControl = dynamic(() =>
+  import('@/features/tv/screen-control').then((m) => m.ScreenControl),
+);
+
 /** The room: the lobby, then the game, on one route (docs/tech/01#why-one-room-route). */
 export function RoomScreen({
   code,
   options,
   daily = false,
   crews = false,
+  tv = false,
+  scannedScreen,
 }: {
   code: string;
   options: SettingsOptions;
   /** The Daily is on: guests see it at the end (ADR-0028). */
   daily?: boolean;
   crews?: boolean;
+  /** TV mode is on (ADR-0035): the host can pair a big screen. */
+  tv?: boolean;
+  /** A screen's code the host's phone scanned off the TV. */
+  scannedScreen?: string | undefined;
 }) {
   const router = useRouter();
   const { toasts, show, dismiss } = useToasts();
@@ -130,6 +142,8 @@ export function RoomScreen({
         options={options}
         showToast={show}
         onLeft={leave}
+        tv={tv}
+        scannedScreen={scannedScreen}
       />
     );
   } else if (view.at === 'removed' || view.at === 'closed') {
@@ -218,9 +232,20 @@ interface LobbyProps {
   options: SettingsOptions;
   showToast: (text: string, tone?: 'info' | 'error') => void;
   onLeft: () => void;
+  tv: boolean;
+  scannedScreen: string | undefined;
 }
 
-function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: LobbyProps) {
+function Lobby({
+  snapshot,
+  presence,
+  connection,
+  options,
+  showToast,
+  onLeft,
+  tv,
+  scannedScreen,
+}: LobbyProps) {
   const [editing, setEditing] = useState<GameSettings | null>(null);
   const [removing, setRemoving] = useState<Player | null>(null);
   const [leaving, setLeaving] = useState(false);
@@ -326,6 +351,9 @@ function Lobby({ snapshot, presence, connection, options, showToast, onLeft }: L
               </p>
             ) : null}
           </>
+        ) : null}
+        {isHost && tv && !snapshot.room.solo ? (
+          <ScreenControl snapshot={snapshot} showToast={showToast} scannedCode={scannedScreen} />
         ) : null}
 
         {crown ? <CrownStrip crown={crown} me={meId} /> : null}

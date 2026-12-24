@@ -1,5 +1,6 @@
 'use client';
 
+import type { CommandResult } from '@quizcrown/contracts';
 import { ArrowRight } from 'lucide-react';
 import { type CSSProperties, useEffect, useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
@@ -81,11 +82,14 @@ export function CrownMoment({
   gameId,
   startedAt,
   now,
+  load = crownMomentAction,
 }: {
   gameId: string;
   /** When this beat began (database time): a phone arriving late joins part-way. */
   startedAt: number;
   now: number;
+  /** How to ask for the moment: a player's phone, or a big screen with no seat (ADR-0035). */
+  load?: (input: { gameId: string }) => Promise<CommandResult<Moment | null>>;
 }) {
   // Fixed at mount: the clock ticks, and the animation delays must not move with it.
   const [elapsedMs] = useState(() => Math.max(0, now - startedAt));
@@ -93,7 +97,7 @@ export function CrownMoment({
 
   useEffect(() => {
     let live = true;
-    crownMomentAction({ gameId })
+    load({ gameId })
       .then((result) => {
         if (live) setMoment(result.ok ? result.value : null);
       })
@@ -103,7 +107,7 @@ export function CrownMoment({
     return () => {
       live = false;
     };
-  }, [gameId]);
+  }, [gameId, load]);
 
   const moved =
     moment !== 'loading' &&
