@@ -23,7 +23,7 @@ export default async function RoomPage({
   const scanned =
     tv && typeof screen === 'string' && /^[0-9]{4}$/.test(screen) ? screen : undefined;
   return (
-    <PageShell>
+    <PageShell wide>
       <RoomScreen
         code={normaliseRoomCodeInput(code).slice(0, ROOM_CODE_LENGTH)}
         options={settingsOptions()}

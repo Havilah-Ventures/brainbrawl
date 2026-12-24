@@ -6,6 +6,7 @@ import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
 import { boardRows } from '@/room/game-view';
+import wide from '@/room/wide.module.css';
 import styles from './game.module.css';
 import { NextButton, Pips, type NextControl, type Player, secondsUntil } from './parts';
 
@@ -35,56 +36,62 @@ export function BoardScreen(props: BoardScreenProps) {
   const banner = momentText(moment, players);
 
   return (
-    <div className={styles.screen}>
-      <Pips total={total} done={roundNo} label={t('board.done', { n: roundNo, total })} />
-      <div className={styles.boardTitle}>
-        <h1 className="type-display-m">{t('board.title')}</h1>
-        <span className="text-text-secondary">{t('board.after', { n: roundNo, total })}</span>
+    <div className={cn(styles.screen, wide.wide)}>
+      <div className={wide.full}>
+        <Pips total={total} done={roundNo} label={t('board.done', { n: roundNo, total })} />
       </div>
-      {banner ? (
-        <div className={cn(styles.banner, styles.moment)} role="status">
-          <Sparkles aria-hidden="true" />
-          <span>{banner}</span>
+      <div className={wide.main}>
+        <div className={styles.boardTitle}>
+          <h1 className="type-display-m">{t('board.title')}</h1>
+          <span className="text-text-secondary">{t('board.after', { n: roundNo, total })}</span>
         </div>
-      ) : null}
-      <ol className={styles.board} aria-label={t('board.title')}>
-        {boardRows(standings, meId).map((row) => {
-          if (row.kind === 'gap') {
+        {banner ? (
+          <div className={cn(styles.banner, styles.moment)} role="status">
+            <Sparkles aria-hidden="true" />
+            <span>{banner}</span>
+          </div>
+        ) : null}
+      </div>
+      <div className={wide.side}>
+        <ol className={styles.board} aria-label={t('board.title')}>
+          {boardRows(standings, meId).map((row) => {
+            if (row.kind === 'gap') {
+              return (
+                <li key="gap" className={styles.gap} aria-hidden="true">
+                  •••
+                </li>
+              );
+            }
+            const s = row.entry;
+            const player = players.get(s.playerId);
+            if (!player) return null;
+            const moved = s.prevRank === null ? 0 : s.prevRank - s.rank;
+            const you = s.playerId === meId;
             return (
-              <li key="gap" className={styles.gap} aria-hidden="true">
-                •••
+              <li
+                key={s.playerId}
+                className={cn(styles.row, you && styles.isYou, s.rank === 1 && styles.isFirst)}
+                style={{ '--from': `${String(-moved * ROW_STEP_PX)}px` } as CSSProperties}
+              >
+                <span className={styles.rank}>{s.rank}</span>
+                <Movement moved={moved} />
+                <AvatarPortrait id={player.avatar.presetId} size={40} you={you} decorative />
+                <span className={styles.name}>
+                  {you ? t('board.you', { name: player.nickname }) : player.nickname}
+                  {s.streak >= 2 ? (
+                    <small>
+                      <Flame aria-hidden="true" />
+                      {t('board.streak', { n: s.streak })}
+                    </small>
+                  ) : null}
+                </span>
+                <span className={styles.rowScore}>{formatPoints(s.score)}</span>
               </li>
             );
-          }
-          const s = row.entry;
-          const player = players.get(s.playerId);
-          if (!player) return null;
-          const moved = s.prevRank === null ? 0 : s.prevRank - s.rank;
-          const you = s.playerId === meId;
-          return (
-            <li
-              key={s.playerId}
-              className={cn(styles.row, you && styles.isYou, s.rank === 1 && styles.isFirst)}
-              style={{ '--from': `${String(-moved * ROW_STEP_PX)}px` } as CSSProperties}
-            >
-              <span className={styles.rank}>{s.rank}</span>
-              <Movement moved={moved} />
-              <AvatarPortrait id={player.avatar.presetId} size={40} you={you} decorative />
-              <span className={styles.name}>
-                {you ? t('board.you', { name: player.nickname }) : player.nickname}
-                {s.streak >= 2 ? (
-                  <small>
-                    <Flame aria-hidden="true" />
-                    {t('board.streak', { n: s.streak })}
-                  </small>
-                ) : null}
-              </span>
-              <span className={styles.rowScore}>{formatPoints(s.score)}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <div className={`${styles.footer} mt-auto`}>
+          })}
+        </ol>
+      </div>
+      <div className={cn(styles.footer, wide.full, 'mt-auto')}>
         <span className={styles.footerEnd}>
           {nextNo === null
             ? t('board.last', { s: seconds })

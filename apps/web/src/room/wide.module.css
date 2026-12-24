@@ -1,0 +1,40 @@
+/*
+ * W1 (design guide §21): from 1024 px the room's screens use two columns, the question or main
+ * content on the left (max 720 px) and the players, standings or counts on the right (max 400 px).
+ * Below that, .main and .side vanish (display: contents) and the phone column of §13 is unchanged.
+ * Phone order is DOM order; on wide screens each part is placed by its column, not its order.
+ */
+.main,
+.side {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  div.wide {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(0, 400px);
+    grid-auto-flow: row dense;
+    justify-content: center;
+    align-content: start;
+    column-gap: var(--qc-space-8);
+    row-gap: var(--qc-space-4);
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+  .main,
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qc-space-4);
+    min-width: 0;
+  }
+  .main {
+    grid-column: 1;
+    grid-row: span 6;
+  }
+  .side {
+    grid-column: 2;
+    align-self: start;
+  }
+}

@@ -18,8 +18,32 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 const listeners = new Set<() => void>();
 
-/** On unless the player turned it off on this device. */
+// A big screen plays the sound for the room (design guide §21): pairing quiets the phones, for
+// this tab only, and only once per room, so a player who turns theirs back on keeps it on. The
+// device's own choice is never changed by it.
+const QUIET_KEY = 'qc.quiet';
+const QUIETED_KEY = 'qc.quieted';
+
+function session(key: string): string | null {
+  try {
+    return window.sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function setSession(key: string, value: string | null): void {
+  try {
+    if (value === null) window.sessionStorage.removeItem(key);
+    else window.sessionStorage.setItem(key, value);
+  } catch {
+    // Not remembered: the quiet lasts until the page reloads at most.
+  }
+}
+
+/** On unless the player turned it off on this device, or a big screen quieted this room. */
 export function soundOn(): boolean {
+  if (session(QUIET_KEY) !== null) return false;
   try {
     return window.localStorage.getItem(STORAGE_KEY) !== 'off';
   } catch {
@@ -27,7 +51,24 @@ export function soundOn(): boolean {
   }
 }
 
+/** A screen was paired with this room: quiet this phone, the first time only. */
+export function quietForScreen(roomId: string): void {
+  if (session(QUIETED_KEY) === roomId) return;
+  setSession(QUIETED_KEY, roomId);
+  setSession(QUIET_KEY, roomId);
+  for (const listener of listeners) listener();
+}
+
+/** The screen went, or the player left the room: the device's own choice again. */
+export function endQuiet(): void {
+  if (session(QUIET_KEY) === null) return;
+  setSession(QUIET_KEY, null);
+  for (const listener of listeners) listener();
+}
+
 export function setSoundOn(on: boolean): void {
+  // The player's own choice wins over a screen's quiet.
+  setSession(QUIET_KEY, null);
   try {
     window.localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off');
   } catch {

@@ -182,6 +182,7 @@ export function GameScreen({
           answered={solo ? null : answeredCount}
           onAnswer={submit}
           {...(solo ? { solo: { onLeave: askLeave } } : {})}
+          {...(snapshot.room.screen ? { screen: snapshot.room.screen } : {})}
         />
         {leaveDialog}
       </>
