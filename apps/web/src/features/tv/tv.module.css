@@ -363,6 +363,8 @@
   zoom: calc(var(--tv-scale) * 0.9);
 }
 .zoomed > * {
+  /* Sized by its content, not stretched to the stage: the zoom would push its foot off screen. */
+  align-self: center;
   width: 100%;
   max-width: 900px;
 }

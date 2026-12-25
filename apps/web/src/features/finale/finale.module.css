@@ -154,95 +154,68 @@
   height: 92px;
 }
 
-/* Awards */
+/* Awards, in the crown room (ADR-0043): hairline rows, no cards, colours or avatars. */
+.awardsHead {
+  margin-top: 24px;
+  text-align: center;
+}
+.awardsHead h1 {
+  font: 400 clamp(2.25rem, 1.8rem + 2vw, 3rem) / 1.1 var(--qc-font-family-display);
+}
+.awardsHead p {
+  margin-top: 6px;
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-secondary);
+}
 .awards {
-  display: grid;
-  gap: 10px;
-  margin: 0;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .award {
-  --c: var(--qc-color-gold-400);
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, auto);
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px 12px 12px;
-  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
-  border-radius: var(--qc-radius-lg);
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--c) 18%, var(--qc-color-navy-800)),
-    var(--qc-color-navy-800) 60%
-  );
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
   opacity: 0;
-  animation: rise 500ms var(--qc-motion-easing-pop) var(--at) forwards;
+  animation: rise 300ms var(--qc-motion-easing-standard) var(--at) forwards;
 }
-.speed {
-  --c: var(--qc-color-cyan-400);
-}
-.comeback {
-  --c: var(--qc-color-orange-500);
-}
-.unlucky {
-  --c: var(--qc-color-purple-400);
-}
-.mine {
-  box-shadow: 0 0 0 2px var(--qc-semantic-accent-electric);
-}
-.badge {
-  position: relative;
+.awardIcon {
   display: grid;
-  width: 56px;
-  height: 56px;
-  place-content: center;
-  color: var(--qc-semantic-text-onAccent);
+  color: var(--qc-semantic-accent-highlight);
 }
-.badge > svg:first-child {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--c);
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 60%, transparent));
-}
-.badge > svg + svg {
-  position: relative;
-  width: 26px;
-  height: 26px;
-}
-.awardName {
-  font: var(--qc-typography-displayS);
-  font-size: 15px;
-}
-.awardWhy {
-  font: var(--qc-typography-caption);
-  color: var(--qc-semantic-text-secondary);
+.awardIcon svg {
+  width: 24px;
+  height: 24px;
 }
 .awardText {
   min-width: 0;
 }
-/* B2: the avatar keeps its ring and the name wraps to two lines, ending in an ellipsis only
-   if it is longer still; nothing is clipped at 390 px with a 16-character nickname. */
+.awardName {
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
+}
+.awardWhy {
+  margin-top: 2px;
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
+}
+/* B2: a 16-character nickname is never clipped at 320 px: it wraps, whole words first. */
 .awardWho {
   display: grid;
-  justify-items: center;
-  gap: 4px;
-  width: 92px;
-  padding-top: 4px;
-  font: var(--qc-typography-caption);
-  font-weight: 600;
-  text-align: center;
+  justify-items: end;
+  max-width: 9.5rem;
+  font: italic 500 1.125rem / 1.2 var(--qc-font-family-display);
+  text-align: right;
+  overflow-wrap: break-word;
 }
-.awardWhoName {
-  display: -webkit-box;
-  max-width: 100%;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+.awardYou {
+  font: var(--qc-typography-caption);
+  font-style: normal;
+  color: var(--qc-semantic-accent-highlight);
 }
 
 .sectionLabel {
