@@ -39,23 +39,12 @@ for (const bg of [...surfaces, "semantic.bg.input"]) {
 }
 for (const bg of surfaces) {
   add("semantic.text.muted", bg, TEXT, "captions");
-  add("semantic.accent.electric", bg, TEXT, "light gold text (timer, links)");
   add("semantic.accent.highlight", bg, TEXT, "gold text (scores)");
-  add("color.purple.400", bg, TEXT, "purple text");
-  add("semantic.accent.heat", bg, TEXT, "streak text");
   add("semantic.text.dim", bg, TEXT, "answer out of play");
   add("semantic.feedback.wrong", bg, TEXT, "wrong label");
   add("semantic.feedback.timerUrgent", bg, TEXT, "last 5 seconds");
 }
-for (const fill of [
-  "semantic.action.primary",
-  "semantic.action.primaryHover",
-  "semantic.accent.electric",
-  "color.answer.a",
-  "color.answer.b",
-  "color.answer.c",
-  "color.answer.d",
-]) {
+for (const fill of ["semantic.action.primary", "semantic.action.primaryHover"]) {
   add("semantic.text.onAccent", fill, TEXT, "dark text on fill");
 }
 add("semantic.text.onAccent", "semantic.feedback.wrong", TEXT, "danger button");
@@ -68,15 +57,9 @@ add("color.jewel.missedRing", "semantic.bg.base", UI, "missed jewel");
 add("color.jewel.setting", "semantic.bg.base", UI, "current jewel ring");
 add("color.jewel.missedMark", "color.jewel.missedFill", UI, "missed jewel cross");
 add("semantic.text.onAccent", "semantic.text.primary", TEXT, "selected segment");
-add("semantic.text.onPurple", "semantic.action.secondary", TEXT, "secondary button");
-add("semantic.text.onPurple", "semantic.action.secondaryHover", TEXT, "secondary button hover");
-for (const c of ["a", "b", "c", "d"]) {
-  add(`color.answer.${c}`, "semantic.bg.raised", UI, "answer tile border/badge");
-}
 add("semantic.border.focus", "semantic.bg.base", UI, "focus ring");
 add("semantic.border.focus", "semantic.bg.raised", UI, "focus ring");
 add("semantic.border.strong", "semantic.bg.surface", UI, "input boundary");
-add("semantic.feedback.locked", "semantic.bg.raised", UI, "locked ring");
 
 let failures = 0;
 console.log("| Foreground | Background | Use | Ratio | Min | Result |");

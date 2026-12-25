@@ -1,0 +1,30 @@
+/* Tokens the app no longer has (ADR-0043 step 7), frozen at their last values so the older
+   reference mockups still draw. Hand-kept: tokens.json no longer holds these. Do not use them in
+   the app or in new mockups. */
+:root {
+  --qc-color-purple-400: #f0c97a;
+  --qc-color-purple-500: #e2b35a;
+  --qc-color-purple-700: #5a22b8;
+  --qc-color-cyan-300: #f4ead6;
+  --qc-color-cyan-400: #f0c97a;
+  --qc-color-orange-500: #f0c97a;
+  --qc-color-green-400: #5a22b8;
+  --qc-color-answer-a: #F5A524;
+  --qc-color-answer-b: #A374FF;
+  --qc-color-answer-c: #3D8BFF;
+  --qc-color-answer-d: #2BD46B;
+  --qc-semantic-action-secondary: var(--qc-color-navy-700);
+  --qc-semantic-action-secondaryHover: var(--qc-color-navy-600);
+  --qc-semantic-accent-brand: var(--qc-color-gold-400);
+  --qc-semantic-accent-electric: var(--qc-color-gold-300);
+  --qc-semantic-accent-heat: var(--qc-color-gold-300);
+  --qc-semantic-feedback-locked: var(--qc-color-ink-50);
+  --qc-size-answerTile: 68px;
+  --qc-radius-pill: 4px;
+  --qc-shadow-card: 0px 0px 0px 0px #00000000;
+  --qc-shadow-glowPurple: 0px 0px 0px 0px #00000000;
+  --qc-shadow-glowCyan: 0px 0px 0px 0px #00000000;
+  --qc-shadow-glowGold: 0px 0px 0px 0px #00000000;
+  --qc-shadow-glowCorrect: 0px 0px 0px 0px #00000000;
+  --qc-shadow-glowWrong: 0px 0px 0px 0px #00000000;
+}
