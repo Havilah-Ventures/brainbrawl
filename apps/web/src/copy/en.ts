@@ -8,7 +8,7 @@ export const en = {
   'app.description':
     'The trivia game everyone plays on their own phone. Open a room in seconds, answer fast, win the crown.',
   'app.tagline': 'Know more. Win the crown.',
-  'og.alt': 'Quiz Crown: a gold crown with a purple gem, and the words Know more. Win the crown.',
+  'og.alt': 'Quiz Crown, with the words Know more. Win the crown.',
   'og.invite.title': 'Join my game',
   'og.invite.sub': 'Play on your phone. No app, no sign-up.',
   'og.invite.alt': 'Quiz Crown invite: Join my game, room code {code}.',
@@ -246,6 +246,8 @@ export const en = {
   'state.offline.body': "Check your Wi-Fi or mobile data. We'll try again as soon as you're back.",
   'state.error.title': 'Something went wrong',
   'state.error.body': "We couldn't load the game. Check your connection and try again.",
+  'state.notFound.title': "This page isn't here",
+  'state.notFound.body': 'The link may be old or mistyped. Every game starts from the home page.',
   'lobby.needPlayers': 'Need {n} players',
   'lobby.teamNeedsPlayer': 'Every team needs a player',
   'question.tooLate': 'Too late',

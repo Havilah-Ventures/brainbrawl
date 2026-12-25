@@ -7,9 +7,9 @@ const config: NextConfig = {
   poweredByHeader: false,
   // ADR-0034; the content security policy is set per request in src/proxy.ts.
   headers: () => Promise.resolve([{ source: '/:path*', headers: [...SECURITY_HEADERS] }]),
-  // Link-preview images read the font and the mark from disk at request time (src/lib/og-card.tsx).
+  // Link-preview images read their fonts from disk at request time (src/lib/og-card.tsx).
   outputFileTracingIncludes: {
-    '/**': ['./assets/fonts/**', './public/brand/mark.svg'],
+    '/**': ['./assets/fonts/**'],
   },
   // Next 16.5 writes an AGENTS.md on `next dev`; this repo's agent instructions live in CLAUDE.md.
   agentRules: false,

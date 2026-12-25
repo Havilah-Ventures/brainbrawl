@@ -9,10 +9,10 @@ Quiz Crown includes the following third-party material in its source. npm depend
 - **Licence:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 - **Changes:** two entries are left out, because names cannot contain their characters: an emoji and "s&m". Our own additions, the words matched only as whole words, and the phrases we ignore are kept separately in `apps/web/src/server/nickname/additions.ts`.
 
-## Unbounded (font)
+## Bodoni Moda (font)
 
-- **Used for:** the link-preview image (`apps/web/assets/fonts/unbounded-latin-800-normal.woff`, the Latin subset of the 800 weight). The pages load the same font through `next/font`, served from our own domain.
-- **Source:** <https://github.com/googlefonts/unbounded>, via the Fontsource package `@fontsource/unbounded`. Copyright 2022 The Unbounded Project Authors.
+- **Used for:** the link-preview images (`apps/web/assets/fonts/bodoni-moda-latin-400-normal.woff` and `bodoni-moda-latin-500-italic.woff`, the Latin subsets of the 400 and italic 500 weights), ADR-0043. The pages load the same font through `next/font`, served from our own domain.
+- **Source:** <https://github.com/indestructible-type/Bodoni>, via the Fontsource package `@fontsource/bodoni-moda` 5.3.1. Copyright 2020 The Bodoni Moda Project Authors.
 - **Licence:** [SIL Open Font License 1.1](https://openfontlicense.org/). Unchanged.
 
 ## The crown room scene (images)

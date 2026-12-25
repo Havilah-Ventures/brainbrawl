@@ -3,24 +3,29 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { t } from '@/copy';
 
-// Link-preview images (Phase A B1): the site card and the per-room invite. Drawn on the server
-// from the bundled font and mark (next.config.ts traces both into the functions).
+// Link-preview images (Phase A B1) in the crown room (ADR-0043): words in Bodoni Moda on the
+// room's dark, a gold hairline, no crown picture and no cards. Drawn on the server from the
+// bundled fonts (next.config.ts traces them into the functions). Colours are the tokens' values.
 
 import { OG_SIZE } from './og-size';
 
 export { OG_SIZE };
 
-const GOLD = '#FFC53D';
-const TEXT = '#F5F7FF';
-const SOFT = '#B4BCE3';
+const BASE = '#0a0712';
+const TEXT = '#f4ead6';
+const SOFT = '#ddd3c1';
+const GOLD = '#e2b35a';
 
-async function assets() {
-  const root = process.cwd();
-  const [font, mark] = await Promise.all([
-    readFile(join(root, 'assets', 'fonts', 'unbounded-latin-800-normal.woff')),
-    readFile(join(root, 'public', 'brand', 'mark.svg')),
+async function fonts() {
+  const dir = join(process.cwd(), 'assets', 'fonts');
+  const [regular, italic] = await Promise.all([
+    readFile(join(dir, 'bodoni-moda-latin-400-normal.woff')),
+    readFile(join(dir, 'bodoni-moda-latin-500-italic.woff')),
   ]);
-  return { font, mark: `data:image/svg+xml;base64,${mark.toString('base64')}` };
+  return [
+    { name: 'Bodoni', data: regular, weight: 400 as const, style: 'normal' as const },
+    { name: 'Bodoni', data: italic, weight: 500 as const, style: 'italic' as const },
+  ];
 }
 
 const stage = {
@@ -30,66 +35,65 @@ const stage = {
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  background: 'radial-gradient(circle at 50% 30%, #1D2652 0%, #060918 70%)',
+  padding: '0 90px',
+  background: BASE,
   color: TEXT,
-  fontFamily: 'Unbounded',
+  fontFamily: 'Bodoni',
+  textAlign: 'center',
 } as const;
 
-function respond(node: React.ReactElement, font: Buffer) {
-  return new ImageResponse(node, {
-    ...OG_SIZE,
-    fonts: [{ name: 'Unbounded', data: font, weight: 800, style: 'normal' }],
-  });
+/** Small gold capitals over the title. */
+const kicker = { fontSize: 30, color: GOLD, letterSpacing: 8 } as const;
+
+/** The gold hairline under the name: the one gold mark on every card. */
+function Rule() {
+  return <div style={{ width: 160, height: 3, marginTop: 34, background: GOLD }} />;
 }
 
-/** The site-wide card: the crown, the name and the tagline. */
+/** The name in words, never the crown mark (one crown per screen). */
+function Wordmark({ size }: { size: number }) {
+  return <div style={{ fontSize: size, letterSpacing: 1 }}>{t('app.name')}</div>;
+}
+
+async function respond(node: React.ReactElement) {
+  return new ImageResponse(node, { ...OG_SIZE, fonts: await fonts() });
+}
+
+/** The site-wide card: the name, a gold rule and the tagline. */
 export async function siteCard() {
-  const { font, mark } = await assets();
   return respond(
     <div style={stage}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
-      <img src={mark} width={220} height={220} alt="" />
-      <div style={{ display: 'flex', fontSize: 104, marginTop: 18, letterSpacing: -2 }}>
-        <span>{t('logo.quiz')}</span>
-        <span style={{ marginLeft: 30, color: GOLD }}>{t('logo.crown')}</span>
+      <Wordmark size={132} />
+      <Rule />
+      <div
+        style={{ fontSize: 48, marginTop: 34, color: SOFT, fontStyle: 'italic', fontWeight: 500 }}
+      >
+        {t('app.tagline')}
       </div>
-      <div style={{ fontSize: 38, marginTop: 22, color: SOFT }}>{t('app.tagline')}</div>
     </div>,
-    font,
   );
 }
 
 /** An invite to one room. It shows the code and nothing else about the room or its players. */
 export async function inviteCard(code: string) {
-  const { font, mark } = await assets();
   return respond(
     <div style={stage}>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
-        <img src={mark} width={96} height={96} alt="" />
-        <div style={{ display: 'flex', fontSize: 52, marginLeft: 22 }}>
-          <span>{t('logo.quiz')}</span>
-          <span style={{ marginLeft: 16, color: GOLD }}>{t('logo.crown')}</span>
-        </div>
-      </div>
-      <div style={{ fontSize: 76, marginTop: 44 }}>{t('og.invite.title')}</div>
+      <Wordmark size={44} />
+      <div style={{ fontSize: 84, marginTop: 40 }}>{t('og.invite.title')}</div>
       <div
         style={{
           display: 'flex',
-          marginTop: 30,
-          padding: '18px 30px 18px 44px',
-          border: `4px solid ${GOLD}`,
-          borderRadius: 28,
-          color: GOLD,
-          fontSize: 92,
-          letterSpacing: 14,
+          marginTop: 26,
+          paddingBottom: 10,
+          borderBottom: `3px solid ${GOLD}`,
+          fontSize: 150,
+          letterSpacing: 18,
         }}
       >
         {code}
       </div>
-      <div style={{ fontSize: 32, marginTop: 34, color: SOFT }}>{t('og.invite.sub')}</div>
+      <div style={{ fontSize: 36, marginTop: 36, color: SOFT }}>{t('og.invite.sub')}</div>
     </div>,
-    font,
   );
 }
 
@@ -98,36 +102,31 @@ export async function inviteCard(code: string) {
  * checked is one this server signed. Never a question, a name or anything about the sharer.
  */
 export async function challengeCard(score: number, theme: string | null) {
-  const { font, mark } = await assets();
   return respond(
     <div style={stage}>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
-        <img src={mark} width={96} height={96} alt="" />
-        <div style={{ display: 'flex', fontSize: 52, marginLeft: 22 }}>
-          <span>{t('logo.quiz')}</span>
-          <span style={{ marginLeft: 16, color: GOLD }}>{t('logo.crown')}</span>
+      <Wordmark size={44} />
+      <div style={{ ...kicker, marginTop: 52 }}>{t('og.challenge.kicker')}</div>
+      {theme ? (
+        <div
+          style={{ fontSize: 58, marginTop: 16, fontStyle: 'italic', fontWeight: 500, color: SOFT }}
+        >
+          {theme}
         </div>
-      </div>
-      <div style={{ fontSize: 34, marginTop: 48, color: SOFT, letterSpacing: 6 }}>
-        {t('og.challenge.kicker')}
-      </div>
-      {theme ? <div style={{ fontSize: 56, marginTop: 14 }}>{theme}</div> : null}
-      <div style={{ fontSize: theme ? 84 : 96, marginTop: 18, color: GOLD }}>
+      ) : null}
+      <div style={{ fontSize: theme ? 104 : 120, marginTop: 14 }}>
         {t('og.challenge.title', { score })}
       </div>
-      <div style={{ fontSize: 32, marginTop: 34, color: SOFT }}>{t('og.challenge.sub')}</div>
+      <Rule />
+      <div style={{ fontSize: 36, marginTop: 30, color: SOFT }}>{t('og.challenge.sub')}</div>
     </div>,
-    font,
   );
 }
 
 /**
- * A shared steal (design guide §20, C10): the crown and what happened. A name only when the
- * sharer ticked Show names; never an id, a question or anything else about the crew.
+ * A shared steal (design guide §20, C10): what happened. A name only when the sharer ticked Show
+ * names; never an id, a question or anything else about the crew.
  */
 export async function stealCard(kind: 'claimed' | 'stolen', winner: string | null) {
-  const { font, mark } = await assets();
   const title =
     kind === 'stolen'
       ? winner
@@ -138,18 +137,15 @@ export async function stealCard(kind: 'claimed' | 'stolen', winner: string | nul
         : t('og.steal.claimAnon');
   return respond(
     <div style={stage}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og */}
-      <img src={mark} width={150} height={150} alt="" />
-      <div style={{ fontSize: 34, marginTop: 36, color: SOFT, letterSpacing: 6 }}>
-        {t('og.steal.kicker')}
-      </div>
+      <Wordmark size={44} />
+      <div style={{ ...kicker, marginTop: 56 }}>{t('og.steal.kicker')}</div>
+      <div style={{ fontSize: 96, marginTop: 20, maxWidth: 1040, lineHeight: 1.1 }}>{title}</div>
+      <Rule />
       <div
-        style={{ fontSize: 78, marginTop: 18, color: GOLD, textAlign: 'center', maxWidth: 1040 }}
+        style={{ fontSize: 46, marginTop: 30, color: SOFT, fontStyle: 'italic', fontWeight: 500 }}
       >
-        {title}
+        {t('og.steal.sub')}
       </div>
-      <div style={{ fontSize: 40, marginTop: 30 }}>{t('og.steal.sub')}</div>
     </div>,
-    font,
   );
 }
