@@ -875,8 +875,8 @@ Create a crew · Make a quiz · Host pass ─► (no account) ─► A5 ─► G
 ### A2 · Your progress (a guest)
 
 - **Route:** `/account`, rendered per request.
-- **This phone card:** avatar, nickname, "Playing as a guest on this phone", fact chips (streak, Dailies played, best solo, crews), "Your progress lives on this phone. Getting a new one? Take it with you." → *Move to a new phone* (purple, phone icon) → *I have a move code* (link).
-- **Account card:** *Keep it with an account*, "Optional. Sign in to keep your progress safe on any phone, and to start a crew or make quizzes. Playing never needs it." → *Sign in with Google*.
+- **This phone,** in the crown room (ADR-0043): sections divided by hairlines, no cards or avatars. The nickname in Bodoni, "Playing as a guest on this phone", the facts as hairline rows (streak, Dailies played, best solo, crews), "Your progress lives on this phone. Getting a new one? Take it with you." → *Move to a new phone* (a text button, phone icon) → *I have a move code* (link).
+- **Account section:** *Keep it with an account* in Bodoni, "Optional. Sign in to keep your progress safe on any phone, and to start a crew or make quizzes. Playing never needs it." → *Sign in with Google*.
 - **Footnote:** "Guests' progress is deleted after 30 days without a game."
 - **The Google button** follows Google's branding rules: white, Google's four-colour mark, "Sign in with Google". It's the one outside mark in the interface, as Google requires; everything else stays our own.
 
@@ -884,11 +884,11 @@ Create a crew · Make a quiz · Host pass ─► (no account) ─► A5 ─► G
 
 - **Confirm first** (dialog): *Move to a new phone?* / "Your streak, history and crews go with you. This phone steps aside." → *Show my move code* (gold) · *Not now* (ghost, focus).
 - **The code screen:**
-  - the code in `displayM`, two groups of 5 with a dot between, read out one character at a time;
-  - a QR code (132 px, white surround) that opens `/move#CODE`, so the code stays in the page and never reaches a server log;
+  - the code large in Bodoni, sized to the screen so it stays on one line at 320 px, two groups of 5, read out one character at a time;
+  - a QR code (up to 168 px, white surround, square corners) that opens `/move#CODE`, so the code stays in the page and never reaches a server log;
   - "Valid for {mm:ss}", counting down 15 minutes;
   - "On your new phone, open Quiz Crown, tap Your progress, then I have a move code. Or scan this."
-- **The phone steps aside:** a notice, "This phone has stepped aside: it's no longer you until you take it back. Nothing is lost if the code runs out." → *Keep it on this phone* (ghost) takes it back at once.
+- **The phone steps aside:** a notice with a gold rule on its left (no box), "This phone has stepped aside: it's no longer you until you take it back. Nothing is lost if the code runs out." → *Keep it on this phone* (ghost) takes it back at once.
 - **Used:** "Done: you're now playing on your other phone." → *Start fresh here*.
 - **Run out:** "This code has run out. Nothing was lost." → *Take it back* (gold) · *New code*.
 - **Codes:** 10 characters from the room-code alphabet (no 0, O, 1 or I); at most 3 an hour per player.
@@ -915,7 +915,7 @@ Create a crew · Make a quiz · Host pass ─► (no account) ─► A5 ─► G
 
 ### A6 · Your progress (signed in)
 
-- **Card:** avatar, display name, "Signed in with Google · {email}" (only its owner ever sees the email), fact chips → *Change display name* · *Sign out of this phone* (ghost).
+- **Section:** the display name in Bodoni, "Signed in with Google · {email}" (only its owner ever sees the email), the facts as hairline rows → *Change display name* · *Sign out of this phone* (ghost).
 - "Signing in on another phone brings all of this with you."
 - **Delete my account** (danger link) → dialog *Delete your account?* / "Your streak, history and the crews you started go for good." → *Keep it* (focus) · *Delete* (danger). Then Home as a new guest.
 - Signing out leaves the progress with the account; the phone starts fresh as a guest.

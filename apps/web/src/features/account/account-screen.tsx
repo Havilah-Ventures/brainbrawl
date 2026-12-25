@@ -3,7 +3,6 @@
 import { Smartphone } from 'lucide-react';
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ScreenHeader } from '@/components/ui/screen-header';
@@ -76,7 +75,6 @@ export function AccountScreen({ streak, google, signInFailed, crews }: AccountSc
       <ScreenHeader title={ta('account.title')} back="/" />
       <section className={styles.card} aria-labelledby="me">
         <div className={styles.me}>
-          <AvatarPortrait id={profile?.avatar ?? 'pip'} size={56} decorative />
           <div>
             <h2 id="me" className={styles.name}>
               {profile?.nickname ?? ta('account.you')}

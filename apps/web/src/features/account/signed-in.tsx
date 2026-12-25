@@ -1,7 +1,6 @@
 'use client';
 
 import { type ReactNode, useId, useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
@@ -9,9 +8,7 @@ import { ScreenHeader } from '@/components/ui/screen-header';
 import { t } from '@/copy';
 import { ta } from '@/copy/account';
 import { errorText } from '@/features/entry/error-text';
-import { loadProfile } from '@/features/entry/profile';
 import { cn } from '@/lib/cn';
-import { useMounted } from '@/lib/use-mounted';
 import { deleteAccountAction, renameAccountAction, signOutAction } from './actions';
 import styles from './account.module.css';
 
@@ -26,7 +23,6 @@ interface SignedInProps {
 
 /** A6 · Your progress, signed in (design guide §19). */
 export function SignedIn({ displayName, email, streak, crews }: SignedInProps) {
-  const mounted = useMounted();
   const fieldId = useId();
   const [name, setName] = useState(displayName);
   const [draft, setDraft] = useState<string | null>(null);
@@ -71,11 +67,6 @@ export function SignedIn({ displayName, email, streak, crews }: SignedInProps) {
       <ScreenHeader title={ta('account.title')} back="/" />
       <section className={styles.card} aria-labelledby="me">
         <div className={styles.me}>
-          <AvatarPortrait
-            id={(mounted ? loadProfile()?.avatar : undefined) ?? 'pip'}
-            size={56}
-            decorative
-          />
           <div>
             <h2 id="me" className={styles.name}>
               {name}

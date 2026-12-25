@@ -1,76 +1,80 @@
-/* Your progress and moving phones (design guide §19, mockups/account.html). Tokens only. */
+/*
+ * Your progress and moving phones (design guide §19), in the crown room (ADR-0043): sections
+ * divided by hairlines, the name in Bodoni, no cards, pills or avatars. Tokens only.
+ */
 
 .card {
   display: grid;
   gap: var(--qc-space-3);
-  padding: var(--qc-space-4);
-  border-radius: var(--qc-radius-xl);
-  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
-  border: 1px solid var(--qc-semantic-border-subtle);
+  padding-top: var(--qc-space-4);
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .me {
   display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: var(--qc-space-3);
-  align-items: center;
+  gap: 2px;
 }
 .name {
-  font: var(--qc-typography-bodyStrong);
+  font: 400 clamp(1.75rem, 1.5rem + 1vw, 2.125rem) / 1.15 var(--qc-font-family-display);
+  overflow-wrap: break-word;
 }
 .muted {
-  font: var(--qc-typography-label);
-  font-weight: 400;
+  font: var(--qc-typography-body);
+  font-size: 0.9375rem;
   color: var(--qc-semantic-text-secondary);
 }
+/* What this phone holds: one hairline row each. */
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--qc-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .fact {
-  padding: 4px 10px;
-  border-radius: var(--qc-radius-pill);
-  background: var(--qc-semantic-bg-input);
-  font: var(--qc-typography-caption);
-  color: var(--qc-semantic-text-secondary);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  font: 400 1.125rem / 1.3 var(--qc-font-family-display);
 }
 .link {
+  justify-self: center;
   padding: var(--qc-space-2) 0;
-  font: var(--qc-typography-label);
+  font: var(--qc-typography-body);
+  font-size: 0.9375rem;
   color: var(--qc-semantic-text-secondary);
   text-align: center;
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link:focus-visible,
+.danger:focus-visible {
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
 }
 .note {
-  font: var(--qc-typography-label);
-  font-weight: 400;
-  color: var(--qc-semantic-text-secondary);
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-muted);
   text-align: center;
 }
+/* A line that matters: a gold rule on its left, no box. */
 .notice {
-  padding: var(--qc-space-3);
-  border-radius: var(--qc-radius-md);
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 35%, transparent);
-  background: color-mix(in srgb, var(--qc-semantic-accent-highlight) 7%, transparent);
-  font: var(--qc-typography-label);
-  font-weight: 400;
+  padding: 2px 0 2px var(--qc-space-3);
+  border-left: 2px solid var(--qc-semantic-accent-highlight);
+  font: var(--qc-typography-body);
+  font-size: 0.9375rem;
+  color: var(--qc-semantic-text-secondary);
 }
 .code {
-  font: var(--qc-typography-displayM);
-  letter-spacing: 0.12em;
+  font: 400 clamp(1.75rem, 8.5vw, 3rem) / 1.1 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.08em;
   text-align: center;
-  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 .qr {
   justify-self: center;
-  width: 132px;
+  width: min(10.5rem, 60vw);
   aspect-ratio: 1;
-  padding: 6px;
-  border-radius: var(--qc-radius-md);
+  padding: 8px;
+  border-radius: var(--qc-radius-sm);
   background: #fff;
 }
 .qr svg {
@@ -81,17 +85,18 @@
 .valid {
   text-align: center;
   font: var(--qc-typography-label);
-  color: var(--qc-semantic-accent-electric);
+  color: var(--qc-semantic-accent-highlight);
   font-variant-numeric: tabular-nums;
 }
 .input {
   min-height: 56px;
-  font: var(--qc-typography-displayS);
+  font: 400 1.5rem / 1 var(--qc-font-family-display);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* A2 · Sign in with Google: Google's own colours, as its branding rules require. */
+/* A2 · Sign in with Google: Google's own colours, as its branding rules require; its rectangular
+   form, to sit with the crown room's square corners. */
 .google {
   display: flex;
   align-items: center;
@@ -99,14 +104,14 @@
   gap: 12px;
   min-height: 48px;
   padding: 0 var(--qc-space-4);
-  border-radius: var(--qc-radius-pill);
+  border-radius: var(--qc-radius-sm);
   border: 1px solid #747775;
   background: #fff;
   color: #1f1f1f;
   font: var(--qc-typography-label);
 }
 .google:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
+  outline: 2px solid var(--qc-semantic-border-focus);
   outline-offset: 2px;
 }
 .googleMark {
@@ -115,14 +120,17 @@
   flex: none;
 }
 .title {
-  font: var(--qc-typography-bodyStrong);
+  font: 400 1.5rem / 1.2 var(--qc-font-family-display);
 }
 .danger {
+  justify-self: center;
   padding: var(--qc-space-2) 0;
-  font: var(--qc-typography-label);
+  font: var(--qc-typography-body);
+  font-size: 0.9375rem;
   color: var(--qc-semantic-feedback-wrong);
   text-align: center;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .form {
   display: grid;
