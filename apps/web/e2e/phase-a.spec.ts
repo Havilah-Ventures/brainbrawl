@@ -101,7 +101,7 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
   // B6: Rematch comes first and is on screen without scrolling, for the host and the guest.
   for (const [page, name] of [
     [host, /^Start rematch/],
-    [guest, 'I want a rematch!'],
+    [guest, 'I want a rematch'],
   ] as const) {
     await expect(page.getByRole('list', { name: 'Final standings' })).toBeVisible({
       timeout: 20_000,
@@ -135,7 +135,7 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
     .getByRole('group', { name: 'Would you play again with this group?' })
     .getByText('Yes', { exact: true })
     .click();
-  await expect(guest.getByText('Thanks! That helps us make Quiz Crown better.')).toBeVisible();
+  await expect(guest.getByText('Thanks. That helps us make Quiz Crown better.')).toBeVisible();
 
   // The guest hosts their own game: their name is remembered, and the room is recorded as
   // recruited by a room (ADR-0025).

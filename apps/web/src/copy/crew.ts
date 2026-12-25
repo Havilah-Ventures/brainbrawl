@@ -156,7 +156,7 @@ export const crewCopy = {
   'steal.claimTitle': '{winner} just claimed the crown. Think you could take it?',
   'steal.claimAnon': 'A crown was just claimed. Think you could take it?',
   'steal.question': 'A question from that match',
-  'steal.right': 'Correct! You would have been in the running.',
+  'steal.right': 'Correct. You would have been in the running.',
   'steal.wrong': 'Not this time. The crown is still out there.',
   'steal.start': 'Start your own crew',
   'steal.daily': "Play today's Daily",

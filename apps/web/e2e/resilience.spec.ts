@@ -69,7 +69,7 @@ test('players drop out, come back and join late, and the game still finishes', a
   await kim.goto(`/join/${code}`);
   await kim.getByLabel('Your name').fill('Kim');
   await kim.getByRole('button', { name: 'Join the room' }).click();
-  await expect(kim.getByRole('heading', { name: "The game's already on!" })).toBeVisible();
+  await expect(kim.getByRole('heading', { name: "The game's already on." })).toBeVisible();
   await expect(
     kim.getByText(`You'll jump in at question 3 of ${String(QUESTIONS)}.`),
   ).toBeVisible();

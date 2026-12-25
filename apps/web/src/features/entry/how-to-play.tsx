@@ -1,30 +1,31 @@
-import { Crown, ListOrdered, Timer, UserRound, Users, Zap, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { t, type CopyKey } from '@/copy';
 import styles from './how-to-play.module.css';
 
-const STEPS: readonly { icon: LucideIcon; title: CopyKey; body: CopyKey }[] = [
-  { icon: Users, title: 'howto.gather.title', body: 'howto.gather.body' },
-  { icon: UserRound, title: 'howto.pick.title', body: 'howto.pick.body' },
-  { icon: Timer, title: 'howto.answer.title', body: 'howto.answer.body' },
-  { icon: Zap, title: 'howto.score.title', body: 'howto.score.body' },
-  { icon: ListOrdered, title: 'howto.board.title', body: 'howto.board.body' },
-  { icon: Crown, title: 'howto.win.title', body: 'howto.win.body' },
+const STEPS: readonly { title: CopyKey; body: CopyKey }[] = [
+  { title: 'howto.gather.title', body: 'howto.gather.body' },
+  { title: 'howto.pick.title', body: 'howto.pick.body' },
+  { title: 'howto.answer.title', body: 'howto.answer.body' },
+  { title: 'howto.score.title', body: 'howto.score.body' },
+  { title: 'howto.board.title', body: 'howto.board.body' },
+  { title: 'howto.win.title', body: 'howto.win.body' },
 ];
 
-/** How to play (design guide §13.1b): the whole game in six steps, scoring as in ADR-0005. */
+/**
+ * How to play (design guide §13.1b): the whole game in six numbered steps, scoring as in ADR-0005;
+ * hairline rows with the number in gold Bodoni (ADR-0043). The list is an `ol`, so order is read out.
+ */
 export function HowToPlay() {
   return (
     <div className="flex flex-1 flex-col gap-4">
       <ScreenHeader title={t('howto.title')} back="/" />
       <ol className={styles.steps}>
-        {STEPS.map(({ icon: Icon, title, body }, i) => (
+        {STEPS.map(({ title, body }, i) => (
           <li key={title} className={styles.step}>
-            <span className={styles.badge} aria-hidden="true">
-              <Icon />
-              <span className={styles.no}>{i + 1}</span>
+            <span className={styles.no} aria-hidden="true">
+              {i + 1}
             </span>
             <div>
               <h2>{t(title)}</h2>

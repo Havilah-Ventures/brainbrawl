@@ -1,59 +1,28 @@
-/* How to play (design guide §13.1b): numbered step cards. */
+/* How to play (design guide §13.1b), in the crown room (ADR-0043): numbered hairline rows. */
 .steps {
-  display: grid;
-  gap: 10px;
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 
 .step {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 2rem minmax(0, 1fr);
   gap: 12px;
-  align-items: start;
-  padding: 14px;
-  border: 1px solid var(--qc-semantic-border-subtle);
-  border-radius: var(--qc-radius-lg);
-  background: var(--qc-semantic-bg-surface);
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
 
-.badge {
-  position: relative;
-  display: grid;
-  place-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--qc-semantic-bg-raised);
-  color: var(--qc-semantic-accent-electric);
-}
-
-.badge svg {
-  width: 22px;
-  height: 22px;
-}
-
-/* The step number on the icon: the order never relies on the icon alone. */
 .no {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  display: grid;
-  place-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
-  border-radius: var(--qc-radius-pill);
-  background: var(--qc-semantic-accent-highlight);
-  color: var(--qc-semantic-text-onAccent);
-  font: var(--qc-typography-caption);
-  font-weight: 800;
+  font: 400 1.75rem / 1 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums;
+  color: var(--qc-semantic-accent-highlight);
 }
 
 .step h2 {
-  font: var(--qc-typography-displayS);
-  letter-spacing: var(--qc-typography-displayS-tracking);
+  font: 400 1.375rem / 1.2 var(--qc-font-family-display);
 }
 
 .step p {
