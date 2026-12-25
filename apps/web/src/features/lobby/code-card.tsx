@@ -2,7 +2,6 @@
 
 import { Copy, Share2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
 import { clientEnv } from '@/env';
 import { inviteLink } from '@/lib/invite';
@@ -14,7 +13,10 @@ interface CodeCardProps {
   onNotice: (text: string) => void;
 }
 
-/** The host's code card: the biggest thing on screen, to read out or scan (design guide §13.5). */
+/**
+ * The room code, the hero of the host's lobby (ADR-0043): large in Bodoni, to read out; Copy and
+ * Share invite as words; the QR code under it, which a tap opens full screen.
+ */
 export function CodeCard({ code, onNotice }: CodeCardProps) {
   // Always the permanent address, even when the host opened one of Vercel's per-deploy ones,
   // which friends can't open. Each way of passing it on is marked, to count new players per share.
@@ -48,24 +50,26 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
   }
 
   return (
-    <section className={styles.codeCard} aria-labelledby="room-code-label">
-      <div>
-        <h2 id="room-code-label" className={styles.codeLabel}>
-          {t('lobby.code.label')}
-        </h2>
-        <p className={styles.codeValue} aria-label={code.replace(/(.)(?=.)/g, '$1 ')}>
-          {code}
-        </p>
-        <div className={styles.codeButtons}>
-          <Button type="button" variant="ghost" onClick={() => void copy(code, t('toast.copied'))}>
-            <Copy aria-hidden="true" />
-            {t('lobby.copy')}
-          </Button>
-          <Button type="button" variant="secondary" onClick={() => void invite()}>
-            <Share2 aria-hidden="true" />
-            {t('lobby.share')}
-          </Button>
-        </div>
+    <section className={styles.code} aria-labelledby="room-code-label">
+      <h2 id="room-code-label" className={styles.codeLabel}>
+        {t('lobby.code.label')}
+      </h2>
+      <p className={styles.codeValue} aria-label={code.replace(/(.)(?=.)/g, '$1 ')}>
+        {code}
+      </p>
+      <div className={styles.codeButtons}>
+        <button
+          type="button"
+          className={styles.textButton}
+          onClick={() => void copy(code, t('toast.copied'))}
+        >
+          <Copy aria-hidden="true" />
+          {t('lobby.copy')}
+        </button>
+        <button type="button" className={styles.textButton} onClick={() => void invite()}>
+          <Share2 aria-hidden="true" />
+          {t('lobby.share')}
+        </button>
       </div>
       {/* Tap for full screen: to hold up across a table or pass round (ADR-0034). */}
       <button
@@ -77,6 +81,7 @@ export function CodeCard({ code, onNotice }: CodeCardProps) {
         }}
       >
         <QrCode value={inviteLink(origin, code, 'qr')} label={t('lobby.qr', { code })} />
+        <span aria-hidden="true">{t('lobby.qr.tap')}</span>
       </button>
       <QrFullScreen
         open={big}

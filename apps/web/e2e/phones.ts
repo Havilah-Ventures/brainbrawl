@@ -40,5 +40,5 @@ export async function joinRoom(
   }
   await page.getByLabel('Your name').fill(name);
   await page.getByRole('button', { name: 'Join the room' }).click();
-  await expect(page.getByRole('heading', { name: `You're in, ${name}!` })).toBeVisible();
+  await expect(page.getByRole('heading', { name: `You're in, ${name}.` })).toBeVisible();
 }

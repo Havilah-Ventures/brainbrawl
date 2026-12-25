@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { createRoom } from './phones';
 
-// ADR-0034: the lobby's QR code fits beside the code on every phone, down to 320 px, and a tap
-// shows it full screen.
+// ADR-0034 and ADR-0043: the lobby's QR code fits under the code on every phone, down to 320 px,
+// and a tap shows it full screen.
 
 for (const width of [320, 375, 390]) {
   test(`the QR code fits a ${String(width)} px phone and opens full screen`, async ({
@@ -29,7 +29,12 @@ for (const width of [320, 375, 390]) {
     // The code is whole, not cut or wrapped.
     const value = host.getByText(code, { exact: true }).first();
     const codeBox = await value.boundingBox();
-    if (codeBox && box) expect(codeBox.x + codeBox.width).toBeLessThanOrEqual(box.x);
+    expect(codeBox).not.toBeNull();
+    if (codeBox && box) {
+      expect(codeBox.x).toBeGreaterThanOrEqual(0);
+      expect(codeBox.x + codeBox.width).toBeLessThanOrEqual(width);
+      expect(codeBox.y + codeBox.height).toBeLessThanOrEqual(box.y);
+    }
     await expect(host.locator('body')).toHaveJSProperty('scrollWidth', width);
 
     await open.click();

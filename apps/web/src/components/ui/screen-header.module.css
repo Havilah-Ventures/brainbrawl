@@ -1,0 +1,45 @@
+/* A screen's top in the crown room (ADR-0043): a quiet word to go back, then the title in Bodoni.
+   No boxed icon buttons. */
+.header {
+  display: grid;
+  gap: var(--qc-space-3);
+}
+.row {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-3);
+}
+.back {
+  display: inline-flex;
+  min-height: var(--qc-size-touchMin);
+  align-items: center;
+  gap: var(--qc-space-1);
+  margin-left: -0.25rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  color: var(--qc-semantic-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+.back svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.back:hover {
+  color: var(--qc-semantic-text-primary);
+}
+.back:focus-visible {
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
+.title {
+  font: 400 clamp(2rem, 1.6rem + 2vw, 2.75rem) / 1.1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}

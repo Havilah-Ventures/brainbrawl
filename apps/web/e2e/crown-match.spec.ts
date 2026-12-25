@@ -79,7 +79,7 @@ test('a crown match: the guest wins the game, the best crew member claims the cr
     await ben.getByRole('link', { name: `Join the crown match · ${code}` }).click();
     await ben.getByLabel('Your name').fill('Ben');
     await ben.getByRole('button', { name: 'Join the room' }).click();
-    await expect(ben.getByRole('heading', { name: "You're in, Ben!" })).toBeVisible();
+    await expect(ben.getByRole('heading', { name: "You're in, Ben." })).toBeVisible();
     const eve = await phone(browser);
     await joinRoom(eve, code, 'Eve', 'code');
     await expect(eve.getByText(/You're a guest in this crown match/)).toBeVisible();

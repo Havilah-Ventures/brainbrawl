@@ -1,15 +1,17 @@
 import dynamic from 'next/dynamic';
 import type { CommandResult, GameSettings, RoomSnapshot } from '@quizcrown/contracts';
-import { Crown, Hand, LogOut, Settings2, Share2 } from 'lucide-react';
+import { ChevronRight, LogOut, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
+import { Jewel } from '@/components/room/jewel';
+import play from '@/components/room/play.module.css';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { t } from '@/copy';
+import { tr } from '@/copy/room';
 import { errorText } from '@/features/entry/error-text';
 import wide from '@/room/wide.module.css';
-import gameStyles from '@/features/game/game.module.css';
+import board from '@/features/game/board.module.css';
 import { playerMap } from '@/features/game/parts';
 import { HostSetup } from '@/features/host/host-setup';
 import {
@@ -25,7 +27,7 @@ import { type ShareCardContent, shareCardContent } from '@/room/share-card';
 import type { SettingsOptions } from '@/server/ruleset';
 import { useCrownMoment } from '@/features/crown/use-crown-moment';
 import { FeedbackCard } from './feedback-card';
-import styles from './finale.module.css';
+import styles from './results.module.css';
 import { drawShareCard, shareCard } from './share-card-canvas';
 
 // Only crew members' and crown matches' results load it.
@@ -44,7 +46,10 @@ interface ResultsScreenProps {
   onLeft: () => void;
 }
 
-/** Screen 13: your result, the final standings, and the rematch vote (the Phase 1 metric). */
+/**
+ * Screen 13 in the crown room (ADR-0043): your place, the rematch vote (the Phase 1 metric), and
+ * the final standings as hairline rows, the leader with a small jewel. Names only.
+ */
 export function ResultsScreen({
   snapshot,
   options,
@@ -68,7 +73,6 @@ export function ResultsScreen({
   const meId = snapshot.me?.playerId ?? '';
   const isHost = snapshot.me?.isHost ?? false;
   const mine = standings.find((s) => s.playerId === meId);
-  const me = players.get(meId);
   const votes = game?.rematchVotes ?? [];
   const inForRematch = voted || votes.includes(meId);
   const host = players.get(snapshot.room.hostPlayerId ?? '');
@@ -139,102 +143,98 @@ export function ResultsScreen({
     );
   }
 
+  const rematchLabel = isHost
+    ? robbed?.previousIsMe
+      ? t('final.rematch.takeBackStart', { n: votes.length })
+      : robbed?.previous
+        ? t('final.rematch.wantsBackStart', { holder: robbed.previous.nickname, n: votes.length })
+        : t('final.rematch.start', { n: votes.length })
+    : robbed?.previousIsMe
+      ? t('final.rematch.takeBack')
+      : robbed?.previous
+        ? t('final.rematch.wantsBack', { holder: robbed.previous.nickname })
+        : t('final.rematch.vote');
+
   return (
     <div className={cn(styles.screen, wide.wide)}>
-      <h1 className="sr-only">{t('final.title')}</h1>
       <div className={wide.main}>
-        {mine && me ? (
-          <section className={styles.youCard} aria-label={t('final.title')}>
-            <AvatarPortrait id={me.avatar.presetId} size={64} you decorative />
+        <header className={styles.head}>
+          <p className={play.kicker}>{t('final.title')}</p>
+          {mine ? (
+            <>
+              <h1 className={styles.place}>
+                <b>{formatPlace(mine.rank)}</b> {t('final.of', { n: standings.length })}
+              </h1>
+              <p className={styles.react}>{reactionText(snapshot, meId)}</p>
+            </>
+          ) : (
+            <>
+              <h1 className="sr-only">{t('final.title')}</h1>
+              <p className={styles.react}>{t('final.sitOut')}</p>
+            </>
+          )}
+        </header>
+
+        {mine ? (
+          <dl className={styles.stats}>
             <div>
-              <p className={styles.placeLine}>
-                <span>{formatPlace(mine.rank)}</span> {t('final.of', { n: standings.length })}
-              </p>
-              <p className="text-text-secondary text-sm">{reactionText(snapshot, meId)}</p>
+              <dt>{t('final.stats.points')}</dt>
+              <dd>{formatPoints(mine.score)}</dd>
             </div>
-            <dl className={styles.stats}>
-              <div>
-                <dt>{t('final.stats.points')}</dt>
-                <dd>{formatPoints(mine.score)}</dd>
-              </div>
-              <div>
-                <dt>{t('final.stats.correct')}</dt>
-                <dd>
-                  {t('final.stats.correctValue', {
-                    n: mine.rightAnswers,
-                    total: game?.questionCount ?? 0,
-                  })}
-                </dd>
-              </div>
-              <div>
-                <dt>{t('final.stats.streak')}</dt>
-                <dd>{mine.bestStreak}</dd>
-              </div>
-            </dl>
-          </section>
-        ) : (
-          <p className="text-text-secondary text-center">{t('final.sitOut')}</p>
-        )}
+            <div>
+              <dt>{t('final.stats.correct')}</dt>
+              <dd>
+                {t('final.stats.correctValue', {
+                  n: mine.rightAnswers,
+                  total: game?.questionCount ?? 0,
+                })}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('final.stats.streak')}</dt>
+              <dd>{mine.bestStreak}</dd>
+            </div>
+          </dl>
+        ) : null}
 
         {/* B6 and ADR-0028: Rematch first, above the standings and the rating. */}
-        <div className={styles.bottom}>
-          <div className={styles.meter} role="status">
-            {votes.length > 0 ? (
-              <span className={styles.stack} aria-hidden="true">
-                {votes.slice(0, 5).map((id) => {
-                  const voter = players.get(id);
-                  return voter ? (
-                    <AvatarPortrait key={id} id={voter.avatar.presetId} size={26} decorative />
-                  ) : null;
-                })}
-              </span>
-            ) : null}
-            <span>
-              {votes.length === 0
-                ? t('final.rematch.none')
-                : votes.length === 1
-                  ? t('final.rematch.meterOne', { n: 1 })
-                  : t('final.rematch.meterMany', { n: votes.length })}
-            </span>
-          </div>
-
+        <section className={styles.rematch} aria-label={t('final.rematch.label')}>
+          <p className={styles.meter} role="status">
+            {votes.length === 0
+              ? t('final.rematch.none')
+              : votes.length === 1
+                ? t('final.rematch.meterOne', { n: 1 })
+                : t('final.rematch.meterMany', { n: votes.length })}
+          </p>
           {isHost ? (
             <>
               <Button
                 type="button"
                 size="lg"
                 block
+                className={styles.balance}
                 disabled={busy}
                 onClick={() => {
                   void run(() => startGameAction({ roomId }));
                 }}
               >
-                {robbed?.previousIsMe
-                  ? t('final.rematch.takeBackStart', { n: votes.length })
-                  : robbed?.previous
-                    ? t('final.rematch.wantsBackStart', {
-                        holder: robbed.previous.nickname,
-                        n: votes.length,
-                      })
-                    : t('final.rematch.start', { n: votes.length })}
+                {rematchLabel}
               </Button>
-              <Button
+              <button
                 type="button"
-                variant="secondary"
-                block
+                className={styles.textButton}
                 disabled={busy}
                 onClick={() => {
                   setEditError(null);
                   setEditing(snapshot.room.settings);
                 }}
               >
-                <Settings2 aria-hidden="true" />
                 {t('final.rematch.settings')}
-              </Button>
+              </button>
             </>
           ) : mine ? (
             inForRematch ? (
-              <p className="text-center font-semibold" role="status">
+              <p className={styles.voted} role="status">
                 {t('final.rematch.voted')}
               </p>
             ) : (
@@ -242,6 +242,7 @@ export function ResultsScreen({
                 type="button"
                 size="lg"
                 block
+                className={styles.balance}
                 disabled={busy}
                 onClick={() => {
                   setVoted(true);
@@ -250,116 +251,116 @@ export function ResultsScreen({
                   });
                 }}
               >
-                <Hand aria-hidden="true" />
-                {robbed?.previousIsMe
-                  ? t('final.rematch.takeBack')
-                  : robbed?.previous
-                    ? t('final.rematch.wantsBack', { holder: robbed.previous.nickname })
-                    : t('final.rematch.vote')}
+                {rematchLabel}
               </Button>
             )
           ) : null}
           {!isHost && host ? (
-            <p className="text-text-secondary text-center text-sm">
-              {t('final.rematch.waiting', { host: host.nickname })}
-            </p>
+            <p className={styles.note}>{t('final.rematch.waiting', { host: host.nickname })}</p>
           ) : null}
+        </section>
 
-          {/* The crew's part, after Rematch (ADR-0028's order stays): C3 and C9. */}
-          {snapshot.room.crown || (crews && !snapshot.room.solo) ? (
-            <ResultsCrew snapshot={snapshot} showToast={showToast} />
-          ) : null}
+        {/* The crew's part, after Rematch (ADR-0028's order stays): C3 and C9. */}
+        {snapshot.room.crown || (crews && !snapshot.room.solo) ? (
+          <ResultsCrew snapshot={snapshot} showToast={showToast} />
+        ) : null}
 
-          {/* Every room recruits (ADR-0028): a guest can host their own game in two taps. */}
-          {!isHost ? (
-            <Button asChild variant="secondary" block>
-              <Link href="/host?via=room">
-                <Crown aria-hidden="true" />
-                {t('final.hostOwn')}
-              </Link>
-            </Button>
-          ) : null}
-          {!isHost && daily ? (
-            <Button asChild variant="ghost" block>
-              <Link href="/daily">{t('home.daily.play')}</Link>
-            </Button>
-          ) : null}
-
-          <div className={card ? styles.pair : undefined}>
+        <nav aria-label={t('final.more')}>
+          <ul className={styles.links}>
+            {/* Every room recruits (ADR-0028): a guest can host their own game in two taps. */}
+            {!isHost ? (
+              <li>
+                <Link className={styles.link} href="/host?via=room">
+                  {t('final.hostOwn')}
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              </li>
+            ) : null}
+            {!isHost && daily ? (
+              <li>
+                <Link className={styles.link} href="/daily">
+                  {t('home.daily.play')}
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              </li>
+            ) : null}
             {card ? (
-              <Button
+              <li>
+                <button
+                  type="button"
+                  className={styles.link}
+                  disabled={sharing}
+                  onClick={() => {
+                    void share(card);
+                  }}
+                >
+                  {t('final.share')}
+                  <Share2 aria-hidden="true" />
+                </button>
+              </li>
+            ) : null}
+            <li>
+              <button
                 type="button"
-                variant="secondary"
-                block
-                disabled={sharing}
+                className={styles.link}
                 onClick={() => {
-                  void share(card);
+                  setLeaving(true);
                 }}
               >
-                <Share2 aria-hidden="true" />
-                {t('final.share')}
-              </Button>
-            ) : null}
-            <Button
-              type="button"
-              variant="ghost"
-              block
-              onClick={() => {
-                setLeaving(true);
-              }}
-            >
-              <LogOut aria-hidden="true" />
-              {t('final.leave')}
-            </Button>
-          </div>
-          <Link className={styles.newsLink} href="/news?from=results">
-            {t('final.news')}
-          </Link>
-        </div>
+                {t('final.leave')}
+                <LogOut aria-hidden="true" />
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <Link className={styles.news} href="/news?from=results">
+          {t('final.news')}
+        </Link>
       </div>
       <div className={wide.side}>
-        <h2 className={styles.sectionLabel} id="final-standings">
-          {t('final.standings')}
-        </h2>
-        <ol className={gameStyles.board} aria-labelledby="final-standings">
-          {shown.map((s) => {
-            const player = players.get(s.playerId);
-            if (!player) return null;
-            const you = s.playerId === meId;
-            return (
-              <li
-                key={s.playerId}
-                className={cn(
-                  gameStyles.row,
-                  styles.finalRow,
-                  you && gameStyles.isYou,
-                  s.rank === 1 && gameStyles.isFirst,
-                )}
-              >
-                <span className={gameStyles.rank}>{s.rank}</span>
-                <AvatarPortrait id={player.avatar.presetId} size={40} you={you} decorative />
-                <span className={gameStyles.name}>
-                  {you ? t('board.you', { name: player.nickname }) : player.nickname}
-                </span>
-                <span className={gameStyles.rowScore}>{formatPoints(s.score)}</span>
-              </li>
-            );
-          })}
-        </ol>
-        {standings.length > RESULTS_TOP ? (
-          <button
-            type="button"
-            className={styles.more}
-            aria-expanded={showAll}
-            onClick={() => {
-              setShowAll(!showAll);
-            }}
-          >
-            {showAll
-              ? t('final.showTop', { n: RESULTS_TOP })
-              : t('final.seeAll', { n: standings.length })}
-          </button>
-        ) : null}
+        <section className={styles.side} aria-labelledby="final-standings">
+          <h2 className={styles.label} id="final-standings">
+            {t('final.standings')}
+          </h2>
+          <ol className={board.list} aria-labelledby="final-standings">
+            {shown.map((s) => {
+              const player = players.get(s.playerId);
+              if (!player) return null;
+              const you = s.playerId === meId;
+              return (
+                <li key={s.playerId} className={cn(board.row, styles.row, you && board.isYou)}>
+                  <span className={board.rank}>{s.rank}</span>
+                  <span className={board.name}>
+                    <span className={board.nameLine}>
+                      {s.rank === 1 ? (
+                        <span className={board.leader} role="img" aria-label={tr('board.leader')}>
+                          <Jewel state="right" />
+                        </span>
+                      ) : null}
+                      <span className={board.nameText}>{player.nickname}</span>
+                      {you ? <span className={board.you}>{tr('board.youMark')}</span> : null}
+                    </span>
+                  </span>
+                  <span className={board.score}>{formatPoints(s.score)}</span>
+                </li>
+              );
+            })}
+          </ol>
+          {standings.length > RESULTS_TOP ? (
+            <button
+              type="button"
+              className={styles.more}
+              aria-expanded={showAll}
+              onClick={() => {
+                setShowAll(!showAll);
+              }}
+            >
+              {showAll
+                ? t('final.showTop', { n: RESULTS_TOP })
+                : t('final.seeAll', { n: standings.length })}
+            </button>
+          ) : null}
+        </section>
 
         {mine && game ? (
           <FeedbackCard

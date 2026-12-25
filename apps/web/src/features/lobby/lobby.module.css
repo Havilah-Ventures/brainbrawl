@@ -1,59 +1,85 @@
-/* Lobby (design guide §13.5), ported from docs/design/mockups/flow-host.html. */
+/*
+ * The lobby in the crown room (ADR-0043): the room code is the hero, large in Bodoni; the QR code
+ * under it fits at 320 px and opens full screen on a tap. Players are hairline rows with a small
+ * avatar beside each name. No cards, pills or glows.
+ */
 
-.codeCard {
-  /* Sizes follow the card, so the code and the QR fit side by side down to 320 px (ADR-0034). */
-  container-type: inline-size;
+.code {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 16px;
-  border-radius: var(--qc-radius-xl);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--qc-semantic-accent-electric) 10%, transparent),
-    color-mix(in srgb, var(--qc-semantic-bg-raised) 90%, transparent) 50%
-  );
-  border: 1px solid var(--qc-semantic-border-subtle);
+  justify-items: center;
+  gap: var(--qc-space-2);
+  padding-block: var(--qc-space-2) var(--qc-space-4);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  text-align: center;
 }
 .codeLabel {
   font: var(--qc-typography-caption);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--qc-semantic-text-secondary);
+  color: var(--qc-semantic-accent-highlight);
 }
 .codeValue {
-  font: var(--qc-typography-displayXl);
-  font-size: clamp(24px, 10.5cqi, 34px);
+  font: 400 clamp(3rem, 17vw, 4.5rem) / 1 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.08em;
   white-space: nowrap;
-  letter-spacing: 0.1em;
-  background: linear-gradient(180deg, #fff, var(--qc-color-cyan-300));
-  background-clip: text;
-  color: transparent;
-  margin: 4px 0 10px;
+  color: var(--qc-semantic-text-primary);
 }
 .codeButtons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  justify-content: center;
+  gap: var(--qc-space-1) var(--qc-space-6);
 }
-.qrButton {
-  display: block;
+.textButton {
+  display: inline-flex;
+  min-height: var(--qc-size-touchMin);
+  align-items: center;
+  gap: var(--qc-space-2);
   padding: 0;
   border: 0;
-  border-radius: var(--qc-radius-md);
   background: none;
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--qc-semantic-border-strong);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.textButton svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--qc-semantic-text-secondary);
+}
+.textButton:hover {
+  text-decoration-color: currentcolor;
+}
+.textButton:focus-visible {
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
+.qrButton {
+  display: grid;
+  justify-items: center;
+  gap: var(--qc-space-2);
+  margin-top: var(--qc-space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-secondary);
   cursor: zoom-in;
 }
 .qrButton:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
-  outline-offset: 3px;
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 4px;
 }
+/* Fits any phone from 320 px: never wider than the column. */
 .qr {
-  width: clamp(88px, 36cqi, 132px);
+  width: min(10.5rem, 60vw);
   aspect-ratio: 1;
-  padding: 6px;
-  border-radius: var(--qc-radius-md);
+  padding: 0.5rem;
+  border-radius: var(--qc-radius-sm);
   background: #fff;
 }
 .qr svg,
@@ -96,8 +122,7 @@
   aspect-ratio: 1;
 }
 .qrCode {
-  font: var(--qc-typography-displayXl);
-  font-size: clamp(32px, 10vw, 56px);
+  font: 400 clamp(2.5rem, 12vw, 4.5rem) / 1 var(--qc-font-family-display);
   letter-spacing: 0.14em;
 }
 .qrClose {
@@ -107,7 +132,7 @@
   min-height: 48px;
   padding: 0 24px;
   border: 2px solid #060918;
-  border-radius: 999px;
+  border-radius: var(--qc-radius-sm);
   background: #fff;
   color: #060918;
   font: var(--qc-typography-label);
@@ -122,208 +147,121 @@
   height: 20px;
 }
 
+/* The settings in one line of words; the host gets Edit. */
 .summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--qc-space-1) var(--qc-space-4);
+  padding-block: var(--qc-space-3);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 0 10px;
-  border-radius: var(--qc-radius-pill);
-  background: var(--qc-semantic-bg-raised);
-  border: 1px solid var(--qc-semantic-border-subtle);
-  font: var(--qc-typography-caption);
-  font-weight: 600;
+.summaryText {
+  font: var(--qc-typography-body);
   color: var(--qc-semantic-text-secondary);
 }
-.tag svg {
-  width: 14px;
-  height: 14px;
+.word {
+  white-space: nowrap;
 }
 .edit {
-  min-height: 44px;
-  cursor: pointer;
-  color: var(--qc-semantic-accent-electric);
-  border-color: color-mix(in srgb, var(--qc-semantic-accent-electric) 40%, transparent);
-  background: transparent;
-}
-.edit:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
-  outline-offset: 3px;
+  composes: textButton;
+  font-size: 1.125rem;
 }
 
+/* Players: hairline rows, a small avatar beside each name. */
 .players {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--qc-space-3);
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .player {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 6px;
-  padding: 14px 6px 10px;
-  border-radius: var(--qc-radius-lg);
-  background: var(--qc-semantic-bg-raised);
-  border: 1px solid var(--qc-semantic-border-subtle);
-  text-align: center;
-  min-width: 0;
-}
-.isYou {
-  border-color: var(--qc-semantic-accent-electric);
-  box-shadow: var(--qc-shadow-glowCyan);
-}
-.empty {
-  background: transparent;
-  border: 2px dashed var(--qc-semantic-border-subtle);
-  color: var(--qc-semantic-text-muted);
-  justify-content: center;
-  min-height: 112px;
-  font: var(--qc-typography-caption);
+  gap: var(--qc-space-3);
+  min-height: 3.5rem;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
 .name {
-  font: var(--qc-typography-label);
-  max-width: 100%;
   overflow: hidden;
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 var(--qc-space-2);
 }
 .playerTag {
   font: var(--qc-typography-caption);
   color: var(--qc-semantic-text-secondary);
 }
-.tagYou {
-  color: var(--qc-semantic-accent-electric);
-}
+.tagYou,
 .tagHost {
   color: var(--qc-semantic-accent-highlight);
 }
 .tagOffline {
-  color: var(--qc-semantic-text-muted);
+  color: var(--qc-semantic-text-dim);
 }
 .remove {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 44px;
-  height: 44px;
   display: grid;
+  width: var(--qc-size-touchMin);
+  height: var(--qc-size-touchMin);
   place-content: center;
-  background: none;
+  margin-right: calc(var(--qc-space-3) * -1);
   border: 0;
-  cursor: pointer;
+  background: none;
   color: var(--qc-semantic-text-secondary);
-  border-radius: var(--qc-radius-lg);
-}
-.remove span {
-  display: grid;
-  place-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--qc-semantic-bg-input);
+  cursor: pointer;
 }
 .remove svg {
-  width: 14px;
-  height: 14px;
+  width: 1rem;
+  height: 1rem;
 }
-.remove:hover span,
-.remove:focus-visible span {
-  background: var(--qc-semantic-feedback-wrong);
-  color: var(--qc-semantic-text-onAccent);
+.remove:hover {
+  color: var(--qc-semantic-text-primary);
 }
 .remove:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
-  outline-offset: -3px;
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: -4px;
+}
+.empty {
+  padding-block: var(--qc-space-3);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-dim);
 }
 
+/* A player's own lobby: who they are, and who they wait for. */
+.me {
+  display: flex;
+  align-items: center;
+  gap: var(--qc-space-3);
+}
 .waiting {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px;
-  border-radius: var(--qc-radius-lg);
-  background: color-mix(in srgb, var(--qc-semantic-bg-raised) 90%, transparent);
-  border: 1px solid var(--qc-semantic-border-strong);
-  font: var(--qc-typography-bodyStrong);
-}
-.dots {
-  display: inline-flex;
-  gap: 4px;
-}
-.dots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--qc-semantic-accent-electric);
-  animation: dot 1.2s infinite ease-in-out;
-}
-.dots i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.dots i:nth-child(3) {
-  animation-delay: 0.3s;
-}
-@keyframes dot {
-  0%,
-  80%,
-  100% {
-    opacity: 0.3;
-    transform: translateY(0);
-  }
-  40% {
-    opacity: 1;
-    transform: translateY(-3px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dots i {
-    animation: none;
-  }
-}
-
-/* A crown match (design guide §20, C8). */
-.crownStrip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: var(--qc-radius-pill);
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 35%, transparent);
-  background: color-mix(in srgb, var(--qc-semantic-accent-highlight) 8%, transparent);
-  font: var(--qc-typography-label);
-  overflow-wrap: anywhere;
-}
-.crownStrip svg {
-  width: 20px;
-  height: 14px;
-  flex: none;
-}
-.crownNote {
-  font: var(--qc-typography-label);
-  font-weight: 400;
+  font: var(--qc-typography-body);
+  font-size: 1.125rem;
   color: var(--qc-semantic-text-secondary);
 }
-.cardCrown {
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 30px;
-  transform: translateX(-50%);
-  filter: drop-shadow(
-    0 0 6px color-mix(in srgb, var(--qc-semantic-accent-highlight) 60%, transparent)
-  );
+.room {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-text-dim);
+}
+
+/* A crown match (design guide §20, C8): words, in gold. */
+.crownStrip {
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--qc-semantic-accent-highlight);
+  overflow-wrap: anywhere;
+}
+.crownNote {
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-secondary);
 }

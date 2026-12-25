@@ -148,11 +148,8 @@ export function JoinFlow({ initialCode, via }: { initialCode: string; via?: Refe
         if (code.length === 6) void check(code);
       }}
     >
-      <ScreenHeader title={t('join.title')} back="/" />
-      <div className="mt-8 grid gap-2">
-        <h2 className="type-display-m text-balance">{t('join.heading')}</h2>
-        <p className="text-text-secondary">{t('join.lead')}</p>
-      </div>
+      <ScreenHeader title={t('join.heading')} back="/" />
+      <p className="text-text-secondary">{t('join.lead')}</p>
       <CodeField
         value={code}
         invalid={error !== null}
