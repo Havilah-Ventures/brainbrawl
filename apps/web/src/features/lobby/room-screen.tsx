@@ -1,15 +1,7 @@
 'use client';
 
 import type { CommandResult, GameSettings, RoomSnapshot } from '@quizcrown/contracts';
-import {
-  DoorClosed,
-  House,
-  LoaderCircle,
-  LogOut,
-  RefreshCw,
-  TriangleAlert,
-  WifiOff,
-} from 'lucide-react';
+import { DoorClosed, House, LogOut, RefreshCw, TriangleAlert, WifiOff } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -473,11 +465,7 @@ function ReconnectingBanner({ connection }: { connection: Connection }) {
   if (connection !== 'reconnecting') return null;
   return (
     <div className={overlayStyles.banner} role="status">
-      {stuck ? (
-        <WifiOff aria-hidden="true" />
-      ) : (
-        <LoaderCircle className={overlayStyles.spin} aria-hidden="true" />
-      )}
+      <WifiOff aria-hidden="true" />
       <div>
         {t('state.reconnecting.title')}
         <small>{t('state.reconnecting.body')}</small>

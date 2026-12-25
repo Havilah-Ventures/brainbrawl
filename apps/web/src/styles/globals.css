@@ -27,18 +27,9 @@
   --color-text-on-purple: var(--qc-semantic-text-onPurple);
   --color-action-primary: var(--qc-semantic-action-primary);
   --color-action-primary-hover: var(--qc-semantic-action-primaryHover);
-  --color-action-secondary: var(--qc-semantic-action-secondary);
-  --color-action-secondary-hover: var(--qc-semantic-action-secondaryHover);
-  --color-accent-brand: var(--qc-semantic-accent-brand);
-  --color-accent-electric: var(--qc-semantic-accent-electric);
   --color-accent-highlight: var(--qc-semantic-accent-highlight);
-  --color-accent-heat: var(--qc-semantic-accent-heat);
   --color-feedback-correct: var(--qc-semantic-feedback-correct);
   --color-feedback-wrong: var(--qc-semantic-feedback-wrong);
-  --color-answer-a: var(--qc-color-answer-a);
-  --color-answer-b: var(--qc-color-answer-b);
-  --color-answer-c: var(--qc-color-answer-c);
-  --color-answer-d: var(--qc-color-answer-d);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -49,17 +40,8 @@
   --radius-md: var(--qc-radius-md);
   --radius-lg: var(--qc-radius-lg);
   --radius-xl: var(--qc-radius-xl);
-  --radius-pill: var(--qc-radius-pill);
-
-  --shadow-card: var(--qc-shadow-card);
-  --shadow-glow-purple: var(--qc-shadow-glowPurple);
-  --shadow-glow-cyan: var(--qc-shadow-glowCyan);
-  --shadow-glow-gold: var(--qc-shadow-glowGold);
-  --shadow-glow-correct: var(--qc-shadow-glowCorrect);
-  --shadow-glow-wrong: var(--qc-shadow-glowWrong);
 
   --spacing-touch: var(--qc-size-touchMin);
-  --spacing-answer: var(--qc-size-answerTile);
   --container-content: var(--qc-size-contentMax);
 
   --ease-standard: var(--qc-motion-easing-standard);

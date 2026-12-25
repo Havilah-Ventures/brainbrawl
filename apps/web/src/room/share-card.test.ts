@@ -85,7 +85,7 @@ describe('shareCardContent', () => {
   it('shows the champion, the top 4 with the sharer ringed, and what was played', () => {
     const card = shareCardContent(snapshot());
     expect(card?.championLabel).toBe('Champion');
-    expect(card?.champions).toEqual([{ nickname: 'Zara', avatar: 'mango' }]);
+    expect(card?.champions).toEqual([{ nickname: 'Zara' }]);
     expect(card?.championPoints).toBe('14,210 pts');
     expect(card?.rows.map((r) => [r.rank, r.nickname, r.score, r.isMe])).toEqual([
       [1, 'Zara', '14,210', false],
@@ -97,7 +97,7 @@ describe('shareCardContent', () => {
       full: '10 questions · General Knowledge, Music, Geography',
       short: '10 questions · 3 categories',
     });
-    expect(card?.tagline).toBe('KNOW MORE. WIN THE CROWN.');
+    expect(card?.tagline).toBe('Know more. Win the crown.');
     expect(card?.fileName).toBe('quiz-crown-results.png');
   });
 

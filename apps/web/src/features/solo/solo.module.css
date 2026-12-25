@@ -44,23 +44,6 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.bar {
-  height: 3px;
-  background: var(--qc-semantic-border-subtle);
-  overflow: hidden;
-}
-.bar span {
-  display: block;
-  height: 100%;
-  background: var(--qc-semantic-accent-highlight);
-  transition: width 250ms linear;
-}
-@media (prefers-reduced-motion: reduce) {
-  .bar span {
-    transition: none;
-  }
-}
-
 /* S4 · results. */
 .results {
   display: flex;
@@ -155,4 +138,19 @@
   gap: var(--qc-space-3);
   padding-top: var(--qc-space-4);
   border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+
+/* The moment before a solo game starts: what's happening, in words. */
+.starting {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.startingText {
+  font: var(--qc-typography-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--qc-semantic-text-secondary);
 }

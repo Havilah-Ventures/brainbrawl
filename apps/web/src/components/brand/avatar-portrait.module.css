@@ -1,7 +1,6 @@
-/* One component for every avatar kind (ADR-0008); Phase 1 renders presets. */
+/* One component for every avatar kind (ADR-0008); Phase 1 renders presets. In the crown room
+   (ADR-0043) avatars show only in the picker and the lobby. */
 .avatar {
-  position: relative;
-  isolation: isolate;
   display: inline-block;
   flex: none;
   width: var(--size);
@@ -15,37 +14,6 @@
   border-radius: 50%;
 }
 
-.you > img {
-  box-shadow:
-    0 0 0 3px var(--qc-semantic-bg-base),
-    0 0 0 6px var(--qc-semantic-accent-electric);
-}
-
 .offline > img {
   filter: grayscale(1) brightness(0.55);
-}
-
-/* Streak aura: a cosmetic that works on any avatar kind */
-.streak::before {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  z-index: -1;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    var(--qc-color-orange-500),
-    var(--qc-color-gold-400),
-    var(--qc-color-orange-500),
-    var(--qc-color-red-400),
-    var(--qc-color-orange-500)
-  );
-  filter: blur(1px);
-  animation: spin 3s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }

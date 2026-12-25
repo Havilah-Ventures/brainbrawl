@@ -27,8 +27,6 @@ interface HostSetupProps {
   submitLabel?: string;
   /** "Your solo game" for solo (design guide §17, S2). */
   title?: string;
-  /** Purple for solo's Start: gold stays the Daily's (§17). */
-  submitVariant?: 'primary' | 'secondary';
   /** Above the settings: the crown choice for a crew member (design guide §20, C7). */
   top?: ReactNode;
 }
@@ -47,7 +45,6 @@ export function HostSetup({
   onSubmit,
   submitLabel = t('setup.host.submit'),
   title = t('setup.host.title'),
-  submitVariant = 'primary',
   top,
 }: HostSetupProps) {
   const [minOne, setMinOne] = useState(false);
@@ -173,14 +170,7 @@ export function HostSetup({
             n: value.questionCount,
           })}
         </p>
-        <Button
-          type="submit"
-          variant={submitVariant}
-          size="lg"
-          block
-          disabled={busy}
-          aria-busy={busy}
-        >
+        <Button type="submit" size="lg" block disabled={busy} aria-busy={busy}>
           {submitLabel}
         </Button>
       </div>

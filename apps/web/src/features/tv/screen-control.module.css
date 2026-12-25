@@ -1,13 +1,13 @@
-/* P2 · Show on a big screen (design guide §21): the host's sheet, and the "Screen connected" chip. */
+/* P2 · Show on a big screen (design guide §21): the host's sheet, and "Screen connected" in words
+   with its icon (no chip, ADR-0043). */
 .chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--qc-space-2);
   min-height: var(--qc-size-touchMin);
-  padding: 0 var(--qc-space-4);
-  border-radius: var(--qc-radius-pill);
-  border: 1px solid var(--qc-semantic-border-subtle);
+  padding: 0 var(--qc-space-2);
+  border: 0;
   background: transparent;
   font: var(--qc-typography-label);
   color: var(--qc-semantic-text-primary);
@@ -95,9 +95,9 @@
   padding-left: 0.5em;
 }
 .code:focus-visible {
-  outline: none;
   border-color: var(--qc-semantic-border-focus);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--qc-semantic-border-focus) 20%, transparent);
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
 }
 .error {
   margin: 0 !important;

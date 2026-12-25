@@ -1,11 +1,10 @@
 'use client';
 
-import type { AvatarId, RoomSnapshot } from '@quizcrown/contracts';
+import type { RoomSnapshot } from '@quizcrown/contracts';
 import { CROWN_MOMENT_MS, worldSplit } from '@quizcrown/game-engine/display';
 import { Clock } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { t } from '@/copy';
 import { AwardsScreen } from '@/features/finale/awards-screen';
@@ -127,16 +126,12 @@ export function GameScreen({
       }
     : undefined;
 
-  const myAvatar = snapshot.players.find((p) => p.id === meId)?.avatar.presetId;
   if (stage.kind === 'nextGame') {
-    return (
-      <Waiting avatar={myAvatar} title={t('state.late.title')} body={t('state.late.nextGame')} />
-    );
+    return <Waiting title={t('state.late.title')} body={t('state.late.nextGame')} />;
   }
   if (stage.kind === 'late') {
     return (
       <Waiting
-        avatar={myAvatar}
         title={t('state.late.title')}
         body={[
           t('state.late.at', { n: stage.firstRoundNo, total: stage.total }),
@@ -318,14 +313,11 @@ export function GameScreen({
   );
 }
 
-function Waiting({ title, body, avatar }: { title: string; body: string; avatar?: AvatarId }) {
+/** Waiting to play (a late joiner, ADR-0043: names only, no avatar). */
+function Waiting({ title, body }: { title: string; body: string }) {
   return (
     <div className="m-auto grid justify-items-center gap-4 text-center" role="status">
-      {avatar ? (
-        <AvatarPortrait id={avatar} size={96} you decorative />
-      ) : (
-        <Clock className="size-12 text-accent-highlight" aria-hidden="true" />
-      )}
+      <Clock className="size-10 text-accent-highlight" strokeWidth={1.5} aria-hidden="true" />
       <h1 className="type-display-s text-balance">{title}</h1>
       <p className="text-text-secondary text-balance">{body}</p>
     </div>

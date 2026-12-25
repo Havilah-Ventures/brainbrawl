@@ -24,7 +24,6 @@
   border-radius: var(--qc-radius-lg);
   background: var(--qc-semantic-bg-raised);
   border: 1px solid var(--qc-semantic-border-strong);
-  box-shadow: var(--qc-shadow-card);
   font: var(--qc-typography-bodyStrong);
   animation: rise var(--qc-motion-duration-base) var(--qc-motion-easing-standard);
 }
@@ -32,7 +31,7 @@
   width: 22px;
   height: 22px;
   flex: none;
-  color: var(--qc-semantic-accent-electric);
+  color: var(--qc-semantic-accent-highlight);
 }
 .toast > span {
   flex: 1;
@@ -74,7 +73,6 @@
   border-radius: var(--qc-radius-xl);
   background: var(--qc-semantic-bg-surface);
   border: 1px solid var(--qc-semantic-border-strong);
-  box-shadow: var(--qc-shadow-card), var(--qc-shadow-glowPurple);
   color: var(--qc-semantic-text-primary);
   text-align: center;
 }
@@ -112,7 +110,7 @@
   width: 22px;
   height: 22px;
   flex: none;
-  color: var(--qc-semantic-accent-electric);
+  color: var(--qc-semantic-accent-highlight);
 }
 .banner > div {
   flex: 1;
@@ -123,14 +121,6 @@
   font-weight: 400;
   color: var(--qc-semantic-text-secondary);
 }
-.spin {
-  animation: spin 1s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 /* Behind the banner the screen is dimmed and frozen until the snapshot catches up. */
 .frozen {
   opacity: 0.55;
@@ -138,8 +128,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toast,
-  .spin {
+  .toast {
     animation: none;
   }
 }
