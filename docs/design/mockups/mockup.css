@@ -1,5 +1,6 @@
 /* Quiz Crown mockup styles. Uses only variables from tokens.css (generated from tokens.json).
    These are reference mockups, not production code; the app will map the same tokens into Tailwind. */
+@import url("legacy-tokens.css"); /* tokens the app retired in ADR-0043 step 7 */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; }
