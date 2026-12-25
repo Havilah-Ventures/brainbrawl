@@ -1,24 +1,24 @@
-import type { AvatarId, RoomSnapshot } from '@quizcrown/contracts';
+import type { RoomSnapshot } from '@quizcrown/contracts';
 import { t } from '@/copy';
 import { CATEGORIES } from '@/features/host/categories';
 import { formatPlace, formatPoints } from '@/lib/format';
 import { RESULTS_TOP } from './finale-view';
 
-// What the share card says (design guide §13): pure, so it's tested without a canvas. Nicknames,
-// avatars and scores only (ADR-0009): no room code, no date, nothing else about anyone.
+// What the share card says (design guide §13): pure, so it's tested without a canvas. Nicknames
+// and scores only (ADR-0009; names only in the crown room, ADR-0043): no room code, no date,
+// nothing else about anyone.
 
 export interface ShareCardRow {
   rank: number;
   nickname: string;
-  avatar: AvatarId;
   score: string;
-  /** The sharer's row, drawn with a ring. */
+  /** The sharer's row, marked "You" in words. */
   isMe: boolean;
 }
 
 export interface ShareCardContent {
   championLabel: string;
-  champions: { nickname: string; avatar: AvatarId }[];
+  champions: { nickname: string }[];
   championPoints: string;
   /** The top 4, plus the sharer's own row after them when they placed lower. */
   rows: ShareCardRow[];
@@ -43,7 +43,6 @@ export function shareCardContent(snapshot: RoomSnapshot): ShareCardContent | nul
       {
         rank: s.rank,
         nickname: player.nickname,
-        avatar: player.avatar.presetId,
         points: s.score,
         score: formatPoints(s.score),
         isMe: s.playerId === meId,
@@ -65,20 +64,14 @@ export function shareCardContent(snapshot: RoomSnapshot): ShareCardContent | nul
 
   return {
     championLabel: leaders.length > 1 ? t('share.champions') : t('share.champion'),
-    champions: leaders.map((p) => ({ nickname: p.nickname, avatar: p.avatar })),
+    champions: leaders.map((p) => ({ nickname: p.nickname })),
     championPoints: t('share.points', { points: top.score }),
-    rows: shown.map(({ rank, nickname, avatar, score, isMe }) => ({
-      rank,
-      nickname,
-      avatar,
-      score,
-      isMe,
-    })),
+    rows: shown.map(({ rank, nickname, score, isMe }) => ({ rank, nickname, score, isMe })),
     details: {
       full: `${questions} · ${names.join(', ')}`,
       short: `${questions} · ${categories}`,
     },
-    tagline: t('share.tagline'),
+    tagline: t('app.tagline'),
     alt: t('share.alt', {
       rows: shown
         .map((p) =>

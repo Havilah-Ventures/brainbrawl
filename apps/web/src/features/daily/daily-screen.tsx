@@ -1,7 +1,7 @@
 'use client';
 
 import type { CommandError, CommandResult } from '@quizcrown/contracts';
-import { LoaderCircle, RefreshCw, TriangleAlert } from 'lucide-react';
+import { RefreshCw, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -336,11 +336,8 @@ export function DailyScreen({ challenge }: { challenge?: string }) {
   switch (phase.kind) {
     case 'loading':
       return (
-        <div className={styles.screen} role="status" aria-label={t('common.loading')}>
-          <LoaderCircle
-            aria-hidden="true"
-            className="m-auto size-8 animate-spin motion-reduce:animate-none"
-          />
+        <div className={styles.screen} role="status">
+          <p className="m-auto text-text-secondary">{t('common.loading')}</p>
         </div>
       );
     case 'error':

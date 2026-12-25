@@ -11,10 +11,11 @@
   gap: 8px;
 }
 .cell {
+  position: relative;
   height: 64px;
   display: grid;
   place-content: center;
-  border-radius: var(--qc-radius-sm);
+  border-radius: 0;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--qc-semantic-border-strong);
@@ -33,11 +34,18 @@
   border-bottom: 2px solid var(--qc-semantic-accent-highlight);
 }
 .code:focus-within .active::after {
+  /* Laid over the cell, so a letter already in it (the sixth) doesn't move up. */
   content: '';
+  position: absolute;
+  bottom: 14px;
+  left: calc(50% + 0.6em);
   width: 2px;
   height: 30px;
   background: var(--qc-semantic-accent-highlight);
   animation: blink 1s steps(1) infinite;
+}
+.code:focus-within .active:empty::after {
+  left: calc(50% - 1px);
 }
 .invalid .cell {
   border-bottom-color: var(--qc-semantic-feedback-wrong);

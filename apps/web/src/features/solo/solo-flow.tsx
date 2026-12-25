@@ -1,7 +1,7 @@
 'use client';
 
 import type { CommandError, GameSettings } from '@quizcrown/contracts';
-import { House, LoaderCircle, RefreshCw, TriangleAlert } from 'lucide-react';
+import { House, RefreshCw, TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useEffectEvent, useRef, useState } from 'react';
@@ -12,11 +12,11 @@ import { errorText } from '@/features/entry/error-text';
 import { saveLastRoom } from '@/features/entry/last-room';
 import { pickAvatar } from '@/features/entry/pick-avatar';
 import { loadProfile } from '@/features/entry/profile';
-import gameStyles from '@/features/game/game.module.css';
 import { HostSetup } from '@/features/host/host-setup';
 import { startSoloAction } from '@/features/lobby/actions';
 import { useMounted } from '@/lib/use-mounted';
 import type { SettingsOptions } from '@/server/ruleset';
+import styles from './solo.module.css';
 import { loadSoloSettings, saveSoloSettings, soloSettings } from './storage';
 
 /** S1 → S2: Quick game starts at once; `?choose=1` shows Choose first (design guide §17). */
@@ -138,14 +138,8 @@ function SoloSteps({ options }: { options: SettingsOptions }) {
   }
 
   return (
-    <div className={gameStyles.screen}>
-      <div className={gameStyles.intro} role="status">
-        <p className={gameStyles.kicker}>{t('solo.starting')}</p>
-        <LoaderCircle
-          className="mx-auto size-10 animate-spin text-accent-electric motion-reduce:animate-none"
-          aria-hidden="true"
-        />
-      </div>
+    <div className={styles.starting} role="status">
+      <p className={styles.startingText}>{t('solo.starting')}</p>
     </div>
   );
 }

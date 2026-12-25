@@ -1,23 +1,22 @@
-import type { AvatarId } from '@quizcrown/contracts';
 import { t } from '@/copy';
+import { tr } from '@/copy/room';
 import type { ShareCardContent } from '@/room/share-card';
 
-// Draws the share card (design guide §13; mockup flow-finale "13 · Share card", here at 3×) as a
-// 1080 × 1350 PNG, in the browser, from data already on the phone. Nothing is uploaded.
+// Draws the share card (design guide §13) as a 1080 × 1350 PNG, in the browser, from data already
+// on the phone. Nothing is uploaded. In the crown room (ADR-0043): names only, Bodoni on the
+// room's dark, hairline rows and one gold rule; no pictures, glows or boxes.
 
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
-const PAD_X = 72;
-const INNER = CARD_WIDTH - PAD_X * 2;
+const PAD_X = 84;
+const RIGHT = CARD_WIDTH - PAD_X;
 
 interface Palette {
   base: string;
-  raised: string;
   text: string;
   secondary: string;
-  electric: string;
-  highlight: string;
-  brand: string;
+  line: string;
+  gold: string;
   display: string;
   ui: string;
 }
@@ -27,27 +26,19 @@ function palette(): Palette {
   const style = getComputedStyle(document.documentElement);
   const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
   return {
-    base: read('--qc-semantic-bg-base', '#060918'),
-    raised: read('--qc-semantic-bg-raised', '#131A3A'),
-    text: read('--qc-semantic-text-primary', '#F5F7FF'),
-    secondary: read('--qc-semantic-text-secondary', '#B4BCE3'),
-    electric: read('--qc-semantic-accent-electric', '#22D3EE'),
-    highlight: read('--qc-semantic-accent-highlight', '#FFC53D'),
-    brand: read('--qc-semantic-accent-brand', '#8B5CF6'),
-    display: read('--qc-font-family-display', 'system-ui, sans-serif'),
+    base: read('--qc-semantic-bg-base', '#0a0712'),
+    text: read('--qc-semantic-text-primary', '#f4ead6'),
+    secondary: read('--qc-semantic-text-secondary', '#ddd3c1'),
+    line: read('--qc-semantic-border-subtle', '#3f3650'),
+    gold: read('--qc-semantic-accent-highlight', '#e2b35a'),
+    display: read('--qc-font-family-display', 'Georgia, serif'),
     ui: read('--qc-font-family-ui', 'system-ui, sans-serif'),
   };
 }
 
-/** '"Unbounded", "Unbounded Fallback", system-ui' → '"Unbounded"'. */
+/** '"Bodoni Moda", "Bodoni Moda Fallback", serif' → '"Bodoni Moda"'. */
 function firstFamily(stack: string): string {
   return stack.split(',')[0]?.trim() ?? stack;
-}
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const image = new Image();
-  image.src = src;
-  return image.decode().then(() => image);
 }
 
 /** Shortens text with an ellipsis until it fits. */
@@ -63,46 +54,12 @@ function spacing(ctx: CanvasRenderingContext2D, px: number) {
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${String(px)}px`;
 }
 
-/** Hex colour plus alpha, for the backdrop glows. */
-function alpha(hex: string, a: number): string {
-  const n = Number.parseInt(hex.replace('#', '').slice(0, 6), 16);
-  if (Number.isNaN(n)) return `rgba(0, 0, 0, ${String(a)})`;
-  return `rgba(${String(n >> 16)}, ${String((n >> 8) & 255)}, ${String(n & 255)}, ${String(a)})`;
+function hairline(ctx: CanvasRenderingContext2D, y: number, color: string) {
+  ctx.fillStyle = color;
+  ctx.fillRect(PAD_X, y, RIGHT - PAD_X, 2);
 }
 
-function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
-  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-  g.addColorStop(0, color);
-  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-}
-
-function crown(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, gold: string) {
-  // The podium's crown path (24 × 16), scaled.
-  const s = width / 24;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(s, s);
-  ctx.beginPath();
-  ctx.moveTo(2, 5);
-  ctx.lineTo(7, 9);
-  ctx.lineTo(12, 1);
-  ctx.lineTo(17, 9);
-  ctx.lineTo(22, 5);
-  ctx.lineTo(20, 15);
-  ctx.lineTo(4, 15);
-  ctx.closePath();
-  ctx.fillStyle = gold;
-  ctx.fill();
-  ctx.lineWidth = 1.5;
-  ctx.lineJoin = 'round';
-  ctx.strokeStyle = '#060918';
-  ctx.stroke();
-  ctx.restore();
-}
-
-/** Draws the card and returns it as a PNG. Waits for the fonts and pictures it uses. */
+/** Draws the card and returns it as a PNG. Waits for the fonts it uses. */
 export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
   const p = palette();
   // Only the first family of each stack: next/font's fallback face points at a local Arial, and
@@ -111,140 +68,98 @@ export async function drawShareCard(card: ShareCardContent): Promise<Blob> {
   const display = firstFamily(p.display);
   const ui = firstFamily(p.ui);
   await Promise.allSettled([
-    document.fonts.load(`800 46px ${display}`),
-    document.fonts.load(`700 40px ${display}`),
-    document.fonts.load(`600 44px ${ui}`),
-    document.fonts.load(`500 34px ${ui}`),
+    document.fonts.load(`400 110px ${display}`),
+    document.fonts.load(`italic 500 40px ${display}`),
+    document.fonts.load(`600 30px ${ui}`),
+    document.fonts.load(`400 32px ${ui}`),
   ]);
-  const avatars = new Set<AvatarId>([
-    ...card.champions.map((c) => c.avatar),
-    ...card.rows.map((r) => r.avatar),
-  ]);
-  const [mark, ...pictures] = await Promise.all([
-    loadImage('/brand/mark.svg'),
-    ...[...avatars].map((b) => loadImage(`/avatars/${b}.svg`)),
-  ]);
-  const picture = new Map([...avatars].map((b, i) => [b, pictures[i]]));
 
   const canvas = document.createElement('canvas');
   canvas.width = CARD_WIDTH;
   canvas.height = CARD_HEIGHT;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas unavailable');
-
-  // Backdrop: the arena navy with a purple glow above and a cyan one below.
   ctx.fillStyle = p.base;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  glow(ctx, CARD_WIDTH / 2, 0, 860, alpha(p.brand, 0.4));
-  glow(ctx, CARD_WIDTH / 2, CARD_HEIGHT, 760, alpha(p.electric, 0.27));
-
-  // Logo: the crown mark and the wordmark, "Quiz" in white and "Crown" in gold (design guide §2).
-  ctx.drawImage(mark, PAD_X, 78, 99, 99);
   ctx.textBaseline = 'alphabetic';
-  ctx.font = `800 46px ${p.display}`;
+
+  // The name in words at the top, never the crown mark (one crown per screen).
+  ctx.textAlign = 'center';
+  ctx.fillStyle = p.text;
+  ctx.font = `400 52px ${p.display}`;
+  ctx.fillText(t('app.name'), CARD_WIDTH / 2, 150);
+
+  // The winner: small gold capitals, the name(s) large, the points, then the gold rule.
+  ctx.fillStyle = p.gold;
+  ctx.font = `600 30px ${p.ui}`;
+  spacing(ctx, 8);
+  ctx.fillText(card.championLabel.toUpperCase(), CARD_WIDTH / 2, 320);
   spacing(ctx, 0);
   ctx.fillStyle = p.text;
-  const quiz = `${t('logo.quiz')} `;
-  ctx.fillText(quiz, PAD_X + 124, 146);
-  const quizWidth = ctx.measureText(quiz).width;
-  const gold = ctx.createLinearGradient(0, 110, 0, 150);
-  gold.addColorStop(0, '#FFD873');
-  gold.addColorStop(1, p.highlight);
-  ctx.fillStyle = gold;
-  ctx.fillText(t('logo.crown'), PAD_X + 124 + quizWidth, 146);
-
-  // Champion: avatar with the crown, then the label, name(s) and points.
-  const avatarSize = 252;
-  const avatarY = 300;
-  const shown = card.champions.slice(0, 3);
-  const overlap = 0.55;
-  shown.forEach((c, i) => {
-    const size = shown.length === 1 ? avatarSize : 180;
-    const x = PAD_X + i * size * overlap;
-    const y = avatarY + (avatarSize - size) / 2;
-    const img = picture.get(c.avatar);
-    if (!img) return;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x + size / 2, y + size / 2, size / 2 + 6, 0, Math.PI * 2);
-    ctx.fillStyle = p.base;
-    ctx.fill();
-    ctx.restore();
-    ctx.drawImage(img, x, y, size, size);
-  });
-  const champsWidth = shown.length === 1 ? avatarSize : 180 + (shown.length - 1) * 180 * overlap;
-  crown(ctx, PAD_X + champsWidth / 2 - 60, avatarY - 92, 120, p.highlight);
-
-  const textX = PAD_X + champsWidth + 42;
-  const textWidth = CARD_WIDTH - PAD_X - textX;
-  ctx.fillStyle = p.highlight;
-  ctx.font = `600 34px ${p.ui}`;
-  spacing(ctx, 6);
-  ctx.fillText(card.championLabel.toUpperCase(), textX, avatarY + 76);
-  spacing(ctx, 0);
-  ctx.fillStyle = p.text;
-  ctx.font = `800 72px ${p.display}`;
   const names = card.champions.map((c) => c.nickname).join(' & ');
-  if (ctx.measureText(names).width > textWidth) ctx.font = `800 52px ${p.display}`;
-  ctx.fillText(fit(ctx, names, textWidth), textX, avatarY + 162);
-  ctx.fillStyle = p.highlight;
-  ctx.font = `700 46px ${p.display}`;
-  ctx.fillText(card.championPoints, textX, avatarY + 228);
+  const width = RIGHT - PAD_X;
+  ctx.font = `400 110px ${p.display}`;
+  if (ctx.measureText(names).width > width) ctx.font = `400 76px ${p.display}`;
+  ctx.fillText(fit(ctx, names, width), CARD_WIDTH / 2, 440);
+  ctx.fillStyle = p.secondary;
+  ctx.font = `italic 500 44px ${p.display}`;
+  ctx.fillText(card.championPoints, CARD_WIDTH / 2, 515);
+  ctx.fillStyle = p.gold;
+  ctx.fillRect(CARD_WIDTH / 2 - 80, 568, 160, 3);
 
-  // Standings: rank, avatar, name, score. The sharer's row is ringed in cyan.
-  const gap = 18;
-  const top = 630;
-  const space = CARD_HEIGHT - 170 - top;
-  const rowCount = card.rows.length;
-  const rowH = Math.min(114, Math.floor((space - rowCount * gap) / Math.max(rowCount, 1)));
-  const avatar = Math.min(84, rowH - 24);
+  // Standings: hairline rows, place and name left, score right; the sharer's row says "You".
+  const top = 650;
+  const bottom = CARD_HEIGHT - 170;
+  const rowH = Math.min(120, Math.floor((bottom - top) / Math.max(card.rows.length, 1)));
   let y = top;
+  hairline(ctx, y, p.line);
   card.rows.forEach((row, i) => {
     const previous = card.rows[i - 1];
-    if (previous && row.rank > previous.rank + 1 && i >= 4) y += gap; // the sharer, further down
-    ctx.fillStyle = alpha(p.raised, 0.8);
-    ctx.beginPath();
-    ctx.roundRect(PAD_X, y, INNER, rowH, 30);
-    ctx.fill();
-    if (row.isMe) {
-      ctx.lineWidth = 6;
-      ctx.strokeStyle = p.electric;
-      ctx.stroke();
+    if (previous && row.rank > previous.rank + 1 && i >= 4) {
+      y += 14; // the sharer, further down: a gap and a second line
+      hairline(ctx, y, p.line);
     }
     const mid = y + rowH / 2;
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = p.text;
-    ctx.font = `700 40px ${p.display}`;
-    ctx.textAlign = 'center';
-    ctx.fillText(String(row.rank), PAD_X + 60, mid + 2);
-    const img = picture.get(row.avatar);
-    if (img) ctx.drawImage(img, PAD_X + 108, mid - avatar / 2, avatar, avatar);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = p.secondary;
+    ctx.font = `400 44px ${p.display}`;
+    ctx.fillText(String(row.rank), PAD_X, mid);
     ctx.textAlign = 'right';
-    ctx.fillStyle = p.highlight;
-    ctx.fillText(row.score, CARD_WIDTH - PAD_X - 34, mid + 2);
+    ctx.fillStyle = p.text;
+    ctx.font = `600 40px ${p.ui}`;
+    ctx.fillText(row.score, RIGHT, mid);
     const scoreWidth = ctx.measureText(row.score).width;
+    let you = 0;
+    if (row.isMe) {
+      ctx.fillStyle = p.gold;
+      ctx.font = `600 28px ${p.ui}`;
+      spacing(ctx, 4);
+      const mark = tr('board.youMark').toUpperCase();
+      ctx.fillText(mark, RIGHT - scoreWidth - 36, mid);
+      you = ctx.measureText(mark).width + 36;
+      spacing(ctx, 0);
+    }
     ctx.textAlign = 'left';
     ctx.fillStyle = p.text;
-    ctx.font = `600 44px ${p.ui}`;
-    const nameX = PAD_X + 222;
-    ctx.fillText(fit(ctx, row.nickname, CARD_WIDTH - PAD_X - 70 - scoreWidth - nameX), nameX, mid);
-    y += rowH + gap;
+    ctx.font = `400 52px ${p.display}`;
+    const nameX = PAD_X + 88;
+    ctx.fillText(fit(ctx, row.nickname, RIGHT - scoreWidth - you - 40 - nameX), nameX, mid);
+    y += rowH;
+    hairline(ctx, y, p.line);
   });
 
   // Footer: what was played on the left, the tagline on the right.
   const footY = CARD_HEIGHT - 84;
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'right';
-  ctx.fillStyle = p.electric;
-  ctx.font = `700 34px ${p.display}`;
-  spacing(ctx, 2);
-  ctx.fillText(card.tagline, CARD_WIDTH - PAD_X, footY);
-  const taglineWidth = ctx.measureText(card.tagline).width;
-  spacing(ctx, 0);
-  ctx.textAlign = 'left';
   ctx.fillStyle = p.secondary;
-  ctx.font = `500 34px ${p.ui}`;
-  const room = INNER - taglineWidth - 40;
+  ctx.font = `italic 500 38px ${p.display}`;
+  ctx.fillText(card.tagline, RIGHT, footY);
+  const taglineWidth = ctx.measureText(card.tagline).width;
+  ctx.textAlign = 'left';
+  ctx.font = `400 30px ${p.ui}`;
+  const room = RIGHT - PAD_X - taglineWidth - 40;
   const details =
     ctx.measureText(card.details.full).width <= room ? card.details.full : card.details.short;
   ctx.fillText(fit(ctx, details, room), PAD_X, footY);

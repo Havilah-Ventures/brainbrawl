@@ -396,7 +396,6 @@ export const en = {
   'share.points': '{points} pts',
   'share.questions': '{n} questions',
   'share.categories': '{n} categories',
-  'share.tagline': 'KNOW MORE. WIN THE CROWN.',
   'share.title': 'Quiz Crown results',
   'share.alt': 'Result card. {rows}',
   'share.altRow': '{place}: {name}, {points} points',
