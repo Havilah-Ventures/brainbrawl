@@ -1,6 +1,6 @@
 'use client';
 
-import { MoreHorizontal } from 'lucide-react';
+import { History, UserPlus } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -10,7 +10,6 @@ import { tc } from '@/copy/crew';
 import { formatPoints } from '@/lib/format';
 import type { CrewHome, CrewMemberShown } from '@/server/commands/crew';
 import { CrownCard } from './crown-card';
-import { CrewAvatar, CrownIcon } from './parts';
 import { Sheet } from './sheet';
 import { reignText } from './time';
 import { rememberCrews } from './crew-flag';
@@ -50,22 +49,21 @@ export function CrewHomeScreen({
   }, []);
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-5">
       <ScreenHeader
         title={crew.name}
         back="/account"
         action={
-          <Button
+          <button
             type="button"
-            variant="ghost"
-            size="icon"
+            className={styles.quiet}
             aria-label={tc('crew.home.settings')}
             onClick={() => {
               setOpen('settings');
             }}
           >
-            <MoreHorizontal aria-hidden="true" />
-          </Button>
+            {tc('crew.home.settingsShort')}
+          </button>
         }
       />
 
@@ -88,7 +86,7 @@ export function CrewHomeScreen({
         <p className={styles.lead}>{tc('crew.home.soon')}</p>
       )}
 
-      <section className="grid gap-2" aria-labelledby="members">
+      <section className="grid gap-3" aria-labelledby="members">
         <h2 id="members" className={styles.sectionTitle}>
           {tc('crew.home.members')}
         </h2>
@@ -103,14 +101,9 @@ export function CrewHomeScreen({
                 }}
               >
                 <span className={styles.place}>{i + 1}</span>
-                <CrewAvatar
-                  avatar={member.avatar}
-                  size={36}
-                  crowned={member.memberId === crownedId}
-                />
                 <span className={styles.who}>
                   <b>
-                    {member.nickname}
+                    <span className={styles.whoName}>{member.nickname}</span>
                     {member.isMe ? <span className={styles.tag}>{tc('crew.home.you')}</span> : null}
                   </b>
                   <span>
@@ -120,41 +113,41 @@ export function CrewHomeScreen({
                     })}
                   </span>
                 </span>
-                {member.crownsWon > 0 ? (
-                  <span className={styles.crowns}>
-                    <CrownIcon />
-                    <span aria-hidden="true">{member.crownsWon}</span>
-                    <span className="sr-only">
-                      {member.crownsWon === 1
-                        ? tc('crew.home.crownsOne')
-                        : tc('crew.home.crowns', { n: member.crownsWon })}
-                    </span>
-                  </span>
-                ) : (
-                  <span />
-                )}
+                <span className={styles.crowns}>
+                  {member.memberId === crownedId
+                    ? tc('crew.home.holdsNow')
+                    : member.crownsWon === 1
+                      ? tc('crew.home.crownsOne')
+                      : member.crownsWon > 1
+                        ? tc('crew.home.crowns', { n: member.crownsWon })
+                        : null}
+                </span>
               </button>
             </li>
           ))}
         </ol>
       </section>
 
-      <div className="mt-auto grid gap-3">
-        <Button
-          type="button"
-          variant="secondary"
-          size="lg"
-          block
-          onClick={() => {
-            setOpen('invite');
-          }}
-        >
-          {tc('crew.home.invite')}
-        </Button>
-        <Link className={styles.link} href={`/c/${crew.crewId}/history`}>
-          {tc('crew.home.history')}
-        </Link>
-      </div>
+      <ul className={styles.links}>
+        <li>
+          <button
+            type="button"
+            className={styles.linkRow}
+            onClick={() => {
+              setOpen('invite');
+            }}
+          >
+            {tc('crew.home.invite')}
+            <UserPlus aria-hidden="true" />
+          </button>
+        </li>
+        <li>
+          <Link className={styles.linkRow} href={`/c/${crew.crewId}/history`}>
+            {tc('crew.home.history')}
+            <History aria-hidden="true" />
+          </Link>
+        </li>
+      </ul>
 
       {open === 'invite' ? (
         <InviteSheet

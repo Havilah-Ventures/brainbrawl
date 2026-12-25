@@ -19,7 +19,6 @@ import { pickAvatar } from '@/features/entry/pick-avatar';
 import { loadProfile, saveProfile } from '@/features/entry/profile';
 import { cn } from '@/lib/cn';
 import { joinCrewAction, previewCrewAction } from './actions';
-import { CrewAvatar } from './parts';
 import { aboutName, SeatFields } from './seat-fields';
 import styles from './crew.module.css';
 
@@ -156,10 +155,9 @@ export function JoinCrew({ initialCode }: { initialCode: string }) {
   }
 
   const card = (
-    <section className={cn(styles.card, styles.gold)} aria-labelledby="crew-name">
-      <div className={styles.holder}>
-        {preview.holder ? <CrewAvatar avatar={preview.holder.avatar} size={56} crowned /> : null}
-        <div className={preview.holder ? undefined : 'col-span-2'}>
+    <section className={styles.preview} aria-labelledby="crew-name">
+      <div>
+        <div>
           <h2 id="crew-name" className={styles.holderName}>
             {preview.name}
           </h2>

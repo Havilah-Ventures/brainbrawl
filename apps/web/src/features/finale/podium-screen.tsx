@@ -1,6 +1,6 @@
 import type { StandingEntry } from '@quizcrown/contracts';
 import { type CSSProperties, useEffect, useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
+import { Jewel } from '@/components/room/jewel';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
 import { formatPlace, formatPoints } from '@/lib/format';
@@ -8,7 +8,6 @@ import { play } from '@/lib/sound';
 import type { Player } from '@/features/game/parts';
 import { secondsUntil } from '@/features/game/parts';
 import { podiumPlaces } from '@/room/finale-view';
-import { Confetti } from './confetti';
 import styles from './finale.module.css';
 
 /** When each pedestal rises, in ms from the podium's start: 3rd, then 2nd, a pause, then 1st. */
@@ -26,7 +25,10 @@ interface PodiumScreenProps {
   startedAt: number;
 }
 
-/** Screen 11: crown the winner in front of everyone. */
+/**
+ * Screen 11: the winner in front of everyone, in the crown room (ADR-0043): names on three hairline
+ * plinths that rise 3rd, 2nd, then 1st, and a small jewel for the winner. No avatars or confetti.
+ */
 export function PodiumScreen(props: PodiumScreenProps) {
   const { standings, players, meId, awardsNext, endsAt, now, startedAt } = props;
   // Fixed at mount: the clock ticks every 200 ms, and the animation delays must not move with it.
@@ -63,19 +65,14 @@ export function PodiumScreen(props: PodiumScreenProps) {
 
   return (
     <div className={styles.screen} style={{ '--first-at': at(1) } as CSSProperties}>
-      <div className={styles.sparks} aria-hidden="true" />
-      <Confetti />
       {iWon ? (
         <div className={styles.champSplash} aria-hidden="true">
-          <Crown />
           <p>{winners.length > 1 ? t('podium.shared') : t('podium.champion')}</p>
         </div>
       ) : null}
       <div className={styles.podiumTitle}>
         <p>{t('podium.kicker')}</p>
-        <h1 className="type-display-l">
-          {winners.length > 1 ? t('podium.tie') : t('podium.wins', { name: winnerName })}
-        </h1>
+        <h1>{winners.length > 1 ? t('podium.tie') : t('podium.wins', { name: winnerName })}</h1>
       </div>
       <ol
         className={cn(
@@ -95,21 +92,11 @@ export function PodiumScreen(props: PodiumScreenProps) {
               style={{ '--at': at(rank) } as CSSProperties}
               aria-label={t('podium.label', { place: formatPlace(rank), names, score })}
             >
-              <span className={cn(styles.faces, rank === 1 && styles.crowned)}>
-                {rank === 1 ? <Crown /> : null}
-                {place.map((s) => {
-                  const player = players.get(s.playerId);
-                  return player ? (
-                    <AvatarPortrait
-                      key={s.playerId}
-                      id={player.avatar.presetId}
-                      size={rank === 1 ? 88 : 64}
-                      you={s.playerId === meId}
-                      decorative
-                    />
-                  ) : null;
-                })}
-              </span>
+              {rank === 1 ? (
+                <span className={styles.winnerJewel}>
+                  <Jewel state="right" />
+                </span>
+              ) : null}
               <span className={styles.placeName} aria-hidden="true">
                 {place
                   .map((s) => {
@@ -133,19 +120,5 @@ export function PodiumScreen(props: PodiumScreenProps) {
         {awardsNext ? t('podium.next', { s: seconds }) : t('podium.results', { s: seconds })}
       </p>
     </div>
-  );
-}
-
-function Crown() {
-  return (
-    <svg className={styles.crown} viewBox="0 0 24 16" aria-hidden="true">
-      <path
-        d="M2 5l5 4 5-8 5 8 5-4-2 10H4z"
-        fill="#FFC53D"
-        stroke="#060918"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

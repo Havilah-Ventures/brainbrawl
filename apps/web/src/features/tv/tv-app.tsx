@@ -3,7 +3,7 @@
 import { Maximize, Minimize, Volume2, VolumeX } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Logo } from '@/components/brand/logo';
+import { t } from '@/copy';
 import { tv } from '@/copy/tv';
 import { clientEnv } from '@/env';
 import { errorText } from '@/features/entry/error-text';
@@ -36,7 +36,9 @@ function useTvScale() {
     if (!stage) return;
     const observer = new ResizeObserver(([entry]) => {
       if (!entry) return;
-      const scale = Math.max(1, entry.contentRect.width / SCALE_BASE_PX);
+      // The whole stage, padding included: the padding is in em, so it must not feed the scale.
+      const width = entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width;
+      const scale = Math.max(1, width / SCALE_BASE_PX);
       stage.style.setProperty('--tv-scale', scale.toFixed(3));
     });
     observer.observe(stage);
@@ -157,7 +159,7 @@ function Pairing({ code, ended, error }: { code: string; ended: boolean; error: 
   return (
     <div className={styles.split}>
       <div className={styles.pairText}>
-        <Logo className={styles.logo} />
+        <p className={styles.wordmark}>{t('app.name')}</p>
         {ended ? <p className={styles.muted}>{tv('tv.pair.ended')}</p> : null}
         <h1 className={styles.m}>{tv('tv.pair.title')}</h1>
         {code ? (

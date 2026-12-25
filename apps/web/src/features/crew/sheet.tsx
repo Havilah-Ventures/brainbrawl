@@ -1,8 +1,7 @@
 'use client';
 
-import { X } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useRef } from 'react';
-import { Button } from '@/components/ui/button';
+import { t } from '@/copy';
 import styles from './crew.module.css';
 
 /**
@@ -38,15 +37,14 @@ export function Sheet({
         <>
           <div className={styles.sheetHead}>
             <h2 id={titleId}>{title}</h2>
-            <Button
+            <button
               type="button"
-              variant="ghost"
-              size="icon"
+              className={styles.quiet}
               aria-label={closeLabel}
               onClick={onClose}
             >
-              <X aria-hidden="true" />
-            </Button>
+              {t('common.close')}
+            </button>
           </div>
           <div className={styles.sheetBody}>{children}</div>
         </>

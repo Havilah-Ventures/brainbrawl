@@ -2,11 +2,12 @@
 
 import type { QuestionView, RoomSnapshot } from '@quizcrown/contracts';
 import { CROWN_MOMENT_MS } from '@quizcrown/game-engine/display';
-import { Check } from 'lucide-react';
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
+import { Jewel } from '@/components/room/jewel';
 import { t } from '@/copy';
+import { tr } from '@/copy/room';
 import { tv } from '@/copy/tv';
 import { clientEnv } from '@/env';
 import { playerMap, secondsUntil } from '@/features/game/parts';
@@ -168,7 +169,7 @@ function StageView({
   return <Results snapshot={snapshot} />;
 }
 
-/** T2: join here, and the players arriving. */
+/** T2: join here, and the players arriving: names only (ADR-0043). */
 function Lobby({ snapshot }: { snapshot: RoomSnapshot }) {
   const origin = clientEnv().NEXT_PUBLIC_SITE_URL ?? window.location.origin;
   const code = snapshot.room.code;
@@ -179,8 +180,8 @@ function Lobby({ snapshot }: { snapshot: RoomSnapshot }) {
   return (
     <div className={styles.split}>
       <div className={styles.joinSide}>
-        <p className={styles.b}>{tv('tv.lobby.join', { site: new URL(origin).host })}</p>
-        <p className={cn(styles.xl, styles.code)} aria-label={t('lobby.code.label', { code })}>
+        <p className={styles.over}>{tv('tv.lobby.join', { site: new URL(origin).host })}</p>
+        <p className={styles.code} aria-label={t('lobby.code.label', { code })}>
           {code}
         </p>
         <QrCode
@@ -191,21 +192,20 @@ function Lobby({ snapshot }: { snapshot: RoomSnapshot }) {
       </div>
       <div className={styles.playersSide}>
         {crown ? (
-          <p className={styles.strip}>{t('lobby.crown.strip', { crew: crown.crewName })}</p>
+          <p className={styles.over}>{t('lobby.crown.strip', { crew: crown.crewName })}</p>
         ) : null}
-        <ul className={styles.players} aria-live="polite">
-          {players.map((p) => (
-            <li key={p.id} className={styles.arrive}>
-              <AvatarPortrait id={p.avatar.presetId} size={120} decorative />
-              <span>{p.nickname}</span>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.lab}>
+        <p className={styles.m}>
           {players.length === 1
             ? tv('tv.lobby.playerOne')
             : tv('tv.lobby.players', { n: players.length })}
         </p>
+        <ul className={styles.players} aria-live="polite">
+          {players.map((p) => (
+            <li key={p.id} className={styles.arrive}>
+              {p.nickname}
+            </li>
+          ))}
+        </ul>
         <p className={styles.muted}>
           {tv('tv.lobby.settings', {
             questions: settings.questionCount,
@@ -242,13 +242,21 @@ function Intro({
   const category = categoryName(categoryId);
   return (
     <div className={styles.center}>
-      {category ? <p className={styles.over}>{category}</p> : null}
-      <p className={styles.xl}>{tv('tv.question.of', { n: no, total })}</p>
+      <p className={styles.over}>{category ?? tv('tv.question.of', { n: no, total })}</p>
+      <p className={styles.number} aria-label={tv('tv.question.of', { n: no, total })}>
+        {no}
+      </p>
+      <p className={styles.muted} aria-hidden="true">
+        {tv('tv.question.ofTotal', { total })}
+      </p>
     </div>
   );
 }
 
-/** T3: the question, the four answers with their shapes, the timer and the count. */
+/**
+ * T3, from the desktop question of the crown room (ADR-0043): the seconds left large in gold, the
+ * question in Bodoni, the four answers as hairline rows lettered A to D, and the timer line.
+ */
 function Question(props: {
   question: QuestionView;
   no: number;
@@ -273,78 +281,70 @@ function Question(props: {
         {category ? `${category} · ` : ''}
         {tv('tv.question.of', { n: no, total })}
       </p>
-      <div className={styles.qhead}>
-        <h1 className={styles.q}>{question.text}</h1>
-        <div
-          className={cn(styles.ring, urgent && styles.hot)}
-          style={{ '--left': `${String(fraction * 100)}%` } as CSSProperties}
-          role="timer"
-          aria-label={left > 0 ? t('timer.label', { seconds: left }) : tv('tv.question.timesUp')}
-        >
-          <b aria-hidden="true">{left}</b>
+      <div className={styles.ask}>
+        <div className={styles.askText}>
+          <p
+            className={cn(styles.seconds, urgent && styles.hot)}
+            role="timer"
+            aria-label={left > 0 ? t('timer.label', { seconds: left }) : tv('tv.question.timesUp')}
+          >
+            <span aria-hidden="true">{left}</span>
+          </p>
+          <h1 className={styles.q} data-length={question.text.length > 90 ? 'long' : undefined}>
+            {question.text}
+          </h1>
         </div>
+        <Rows options={question.options} />
       </div>
-      <Tiles options={question.options} />
-      {answered ? (
-        <p className={cn(styles.lab, styles.end)}>
-          {tv('tv.question.answered', { n: answered.answered, total: answered.eligible })}
-        </p>
-      ) : null}
+      <div className={styles.foot}>
+        <span
+          className={cn(styles.line, urgent && styles.hot)}
+          style={{ '--left': `${String(fraction * 100)}%` } as CSSProperties}
+          aria-hidden="true"
+        />
+        {answered ? (
+          <p className={styles.muted}>
+            {tv('tv.question.answered', { n: answered.answered, total: answered.eligible })}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }
 
-function Tiles({
+/** The answers as hairline rows: the letter in gold italic, the words in Bodoni. */
+function Rows({
   options,
   correct = null,
   counts = null,
-  players = 0,
 }: {
   options: readonly string[];
   correct?: number | null;
   counts?: readonly number[] | null;
-  players?: number;
 }) {
   return (
-    <ul className={styles.tiles}>
+    <ul className={styles.rows}>
       {options.map((text, i) => {
         const slot = SLOTS[i] ?? 'a';
         const right = correct === i;
-        const count = counts?.[i] ?? 0;
         return (
           <li
             key={slot}
-            className={cn(
-              styles.tile,
-              styles[slot],
-              correct !== null && (right ? styles.ok : styles.dim),
-            )}
+            className={cn(styles.row, correct !== null && (right ? styles.ok : styles.dim))}
           >
-            <span className={styles.badge}>
-              <svg aria-hidden="true">
-                <use href={`/brand/answer-shapes.svg#qc-shape-${slot}`} />
-              </svg>
-              <b aria-hidden="true">{slot.toUpperCase()}</b>
+            <span className={styles.letter} aria-hidden="true">
+              {slot.toUpperCase()}
             </span>
             <span className={styles.text}>
               <span className="sr-only">{`${slot.toUpperCase()}: `}</span>
               {text}
-              {right ? (
-                <span className={styles.correct}>
-                  <Check aria-hidden="true" />
-                  {tv('tv.reveal.correct')}
-                </span>
-              ) : null}
+              {right ? <span className={styles.correct}>{tv('tv.reveal.correct')}</span> : null}
             </span>
             {counts ? (
-              <>
-                <span className={styles.count}>{count}</span>
-                <span
-                  className={styles.bar}
-                  style={{ width: `${String(players > 0 ? (count / players) * 100 : 0)}%` }}
-                  aria-hidden="true"
-                />
-              </>
+              <span className={styles.count}>
+                <span className="sr-only">{tv('tv.reveal.picked', { n: counts[i] ?? 0 })}</span>
+                <span aria-hidden="true">{counts[i] ?? 0}</span>
+              </span>
             ) : null}
           </li>
         );
@@ -353,7 +353,7 @@ function Tiles({
   );
 }
 
-/** T4: the right answer, how the room split, and why. */
+/** T4: the right answer in purple, how the room split, and why. */
 function Reveal(props: {
   question: QuestionView | null;
   /** The right slot; null in a closest-number round (ADR-0037), which has none. */
@@ -368,14 +368,14 @@ function Reveal(props: {
     play('correct');
   }, []);
   return (
-    <div className={styles.round}>
-      {question ? <h1 className={styles.q}>{question.text}</h1> : null}
-      {question ? (
-        <Tiles options={question.options} correct={correct} counts={counts} players={players} />
-      ) : null}
-      <div className={styles.band} role="status">
-        <p className={styles.lab}>{tv('tv.reveal.right', { n: gotIt, total: players })}</p>
-        <p className={styles.b}>{explanation}</p>
+    <div className={styles.reveal}>
+      <div className={styles.ask}>
+        <div className={styles.askText} role="status">
+          <p className={styles.m}>{tv('tv.reveal.right', { n: gotIt, total: players })}</p>
+          {question ? <h1 className={styles.qSmall}>{question.text}</h1> : null}
+          <p className={styles.b}>{explanation}</p>
+        </div>
+        {question ? <Rows options={question.options} correct={correct} counts={counts} /> : null}
       </div>
     </div>
   );
@@ -387,16 +387,20 @@ function Standings({ snapshot, no, total }: { snapshot: RoomSnapshot; no: number
   const standings = snapshot.game?.standings ?? [];
   const shown = standings.slice(0, TOP);
   return (
-    <div className={styles.round}>
-      <p className={styles.over}>{tv('tv.standings.after', { n: no, total })}</p>
+    <div className={styles.standings}>
+      <div className={styles.standingsHead}>
+        <p className={styles.over}>{tv('tv.standings.after', { n: no, total })}</p>
+        <h1 className={styles.m}>{t('board.title')}</h1>
+        {standings.length > TOP ? (
+          <p className={styles.muted}>{tv('tv.standings.more', { n: standings.length - TOP })}</p>
+        ) : null}
+      </div>
       <Board rows={shown} players={players} moves />
-      {standings.length > TOP ? (
-        <p className={styles.muted}>{tv('tv.standings.more', { n: standings.length - TOP })}</p>
-      ) : null}
     </div>
   );
 }
 
+/** Hairline rows: rank, name, score; the leader with a small jewel (ADR-0043). */
 function Board({
   rows,
   players,
@@ -407,16 +411,24 @@ function Board({
   moves: boolean;
 }) {
   return (
-    <ol className={styles.board}>
+    <ol className={styles.board} data-many={rows.length > 6 ? 'true' : undefined}>
       {rows.map((s) => {
         const player = players.get(s.playerId);
         if (!player) return null;
         const moved = s.prevRank === null ? 0 : s.prevRank - s.rank;
         return (
-          <li key={s.playerId} className={cn(s.rank === 1 && styles.first)}>
-            <span>{s.rank}</span>
+          <li key={s.playerId}>
+            <span className={styles.rank}>{s.rank}</span>
+            <span className={styles.name}>
+              {s.rank === 1 ? (
+                <span className={styles.leader} role="img" aria-label={tr('board.leader')}>
+                  <Jewel state="right" />
+                </span>
+              ) : null}
+              {player.nickname}
+            </span>
             <span
-              className={cn(styles.move, moved < 0 && styles.down)}
+              className={styles.move}
               aria-label={
                 !moves || moved === 0
                   ? undefined
@@ -425,10 +437,13 @@ function Board({
                     : tv('tv.standings.down', { n: -moved })
               }
             >
-              {moves && moved !== 0 ? `${moved > 0 ? '▲' : '▼'} ${String(Math.abs(moved))}` : ''}
+              {moves && moved !== 0 ? (
+                <>
+                  {moved > 0 ? <ArrowUp aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}
+                  <span aria-hidden="true">{Math.abs(moved)}</span>
+                </>
+              ) : null}
             </span>
-            <AvatarPortrait id={player.avatar.presetId} size={64} decorative />
-            <span className={styles.name}>{player.nickname}</span>
             <span className={styles.pts}>{formatPoints(s.score)}</span>
           </li>
         );
@@ -445,9 +460,9 @@ function Results({ snapshot }: { snapshot: RoomSnapshot }) {
   const votes = snapshot.game?.rematchVotes.length ?? 0;
   const [shown] = useState(() => standings.slice(0, TOP));
   return (
-    <div className={cn(styles.split, styles.top)}>
-      <Board rows={shown} players={players} moves={false} />
-      <div className={styles.center}>
+    <div className={styles.standings}>
+      <div className={styles.standingsHead}>
+        <p className={styles.over}>{t('final.standings')}</p>
         <p className={styles.m} role="status">
           {votes === 0
             ? tv('tv.results.rematchNone')
@@ -455,13 +470,16 @@ function Results({ snapshot }: { snapshot: RoomSnapshot }) {
               ? tv('tv.results.rematchOne')
               : tv('tv.results.rematch', { n: votes })}
         </p>
-        <p className={styles.muted}>{tv('tv.results.host')}</p>
-        <QrCode
-          value={`${origin}/host?via=room`}
-          label={tv('tv.results.hostQr')}
-          className={styles.qrSmall}
-        />
+        <div className={styles.hostOwn}>
+          <QrCode
+            value={`${origin}/host?via=room`}
+            label={tv('tv.results.hostQr')}
+            className={styles.qrSmall}
+          />
+          <p className={styles.b}>{tv('tv.results.host')}</p>
+        </div>
       </div>
+      <Board rows={shown} players={players} moves={false} />
     </div>
   );
 }

@@ -1,10 +1,10 @@
 'use client';
 
-import type { CrownShown } from '@/server/commands/crew';
+import { NamePlaque } from '@/components/room/plaque-image';
 import { tc } from '@/copy/crew';
-import { cn } from '@/lib/cn';
+import { tr } from '@/copy/room';
 import { useMounted } from '@/lib/use-mounted';
-import { ClockIcon, CrewAvatar } from './parts';
+import type { CrownShown } from '@/server/commands/crew';
 import { clockText, defencesText, reignText, UNDER_A_DAY } from './time';
 import styles from './crew.module.css';
 
@@ -18,24 +18,30 @@ function Clock({ msLeft, loadedAt }: { msLeft: number; loadedAt: number }) {
     msLeft < UNDER_A_DAY &&
     new Date(loadedAt + msLeft).getDate() === new Date(loadedAt).getDate();
   return (
-    <span className={styles.clock}>
-      <ClockIcon />
+    <p className={styles.clock}>
       {today
         ? tc('crew.home.defendToday', { time: timeOfDay.format(loadedAt + msLeft) })
         : tc('crew.home.defend', { time: clockText(msLeft) })}
-    </span>
+    </p>
   );
 }
 
 /**
- * C5 · The holder card (design guide §20): who holds the crown, for how long, and the clock to
- * defend it; or the crown up for grabs; or no crown yet. Words always say who holds it.
+ * C5 · Whose crown it is (design guide §20), in the crown room (ADR-0043): the holder's name on
+ * the brass plaque, then the reign and the clock to defend it in words; or the crown up for grabs;
+ * or a blank plaque before the first crown. Words always say who holds it.
  */
 export function CrownCard({ crown, loadedAt }: { crown: CrownShown; loadedAt: number }) {
   if (crown.kind === 'none') {
     return (
-      <section className={cn(styles.card, styles.gold)}>
-        <p className={styles.grabs}>{tc('crew.home.none')}</p>
+      <section className={styles.crown} aria-label={tr('plaque.belongsTo')}>
+        <NamePlaque
+          className={styles.plaque}
+          name={null}
+          caption={tr('plaque.belongsTo')}
+          blank={tr('plaque.blank')}
+        />
+        <p className={styles.crownLine}>{tc('crew.home.none')}</p>
       </section>
     );
   }
@@ -43,29 +49,38 @@ export function CrownCard({ crown, loadedAt }: { crown: CrownShown; loadedAt: nu
     length: reignText(crown.reignMs),
     defences: defencesText(crown.defences),
   });
-  return (
-    <section className={cn(styles.card, styles.gold)} aria-labelledby="holder">
-      <div className={styles.holder}>
-        <CrewAvatar avatar={crown.holder.avatar} size={64} crowned={crown.kind === 'held'} />
-        <div>
-          <p className={styles.overline}>
-            {crown.kind === 'held' && crown.holder.isMe
-              ? tc('crew.home.youHold')
-              : tc('crew.home.holder')}
-          </p>
-          <h2 id="holder" className={styles.holderName}>
-            {crown.holder.nickname}
-          </h2>
-          <p className={styles.muted}>{reign}</p>
-          {crown.kind === 'held' ? <Clock msLeft={crown.msLeft} loadedAt={loadedAt} /> : null}
-        </div>
-      </div>
-      {crown.kind === 'upForGrabs' ? (
-        <p className={styles.grabs}>
-          {tc('crew.home.grabs')}
-          <span>{tc('crew.home.grabsBody')}</span>
+  if (crown.kind === 'upForGrabs') {
+    return (
+      <section className={styles.crown} aria-label={tc('crew.home.grabs')}>
+        <NamePlaque
+          className={styles.plaque}
+          name={null}
+          caption={tc('crew.plaque.grabs')}
+          blank={tc('crew.home.grabs')}
+        />
+        <p className={styles.crownTitle}>{tc('crew.home.grabs')}</p>
+        <p className={styles.crownLine}>{tc('crew.home.grabsBody')}</p>
+        <p className={styles.crownLine}>
+          {tc('crew.home.lastHeld', { holder: crown.holder.nickname, reign })}
         </p>
-      ) : null}
+      </section>
+    );
+  }
+  return (
+    <section className={styles.crown} aria-labelledby="holder">
+      <h2 id="holder" className="sr-only">
+        {crown.holder.isMe
+          ? tc('crew.home.youHold')
+          : `${crown.holder.nickname} · ${tc('crew.home.holder')}`}
+      </h2>
+      <NamePlaque
+        className={styles.plaque}
+        name={crown.holder.nickname}
+        caption={crown.holder.isMe ? tc('crew.home.youHold') : tc('crew.home.holder')}
+        blank={tr('plaque.blank')}
+      />
+      <p className={styles.crownLine}>{reign}</p>
+      <Clock msLeft={crown.msLeft} loadedAt={loadedAt} />
     </section>
   );
 }
