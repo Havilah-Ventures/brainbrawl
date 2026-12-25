@@ -117,6 +117,7 @@ export const en = {
   'news.done.home': 'Back to Quiz Crown',
 
   'common.back': 'Back',
+  'common.close': 'Close',
   'common.tryAgain': 'Try again',
   'common.loading': 'Loading…',
   'common.on': 'ON',
@@ -310,10 +311,10 @@ export const en = {
   'place.other': '{n}th',
 
   'podium.kicker': 'Crown winner',
-  'podium.wins': '{name} wins!',
-  'podium.tie': "It's a tie!",
-  'podium.champion': "You're the champion!",
-  'podium.shared': 'You share the crown!',
+  'podium.wins': '{name} wins the game.',
+  'podium.tie': 'A tie at the top.',
+  'podium.champion': 'You win.',
+  'podium.shared': 'You share the win.',
   'podium.next': 'Awards in {s}…',
   'podium.results': 'Final results in {s}…',
   'podium.label': '{place}: {names}, {score} points',

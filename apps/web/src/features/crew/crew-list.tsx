@@ -2,7 +2,6 @@ import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { tc } from '@/copy/crew';
 import type { CrewSummary } from '@/server/commands/crew';
-import { CrewAvatar, CrownIcon } from './parts';
 import styles from './crew.module.css';
 
 function status(crew: CrewSummary): string {
@@ -30,11 +29,6 @@ export function CrewList({ crews }: { crews: readonly CrewSummary[] }) {
       </h2>
       {crews.map((crew) => (
         <Link key={crew.crewId} className={styles.crewLink} href={`/c/${crew.crewId}`}>
-          {crew.crown.kind === 'held' ? (
-            <CrewAvatar avatar={crew.crown.holder.avatar} size={36} crowned />
-          ) : (
-            <CrownIcon className={styles.go} />
-          )}
           <span>
             <b>{crew.name}</b>
             <span>

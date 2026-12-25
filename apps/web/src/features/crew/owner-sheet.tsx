@@ -20,7 +20,6 @@ import {
   resetCodeAction,
   setDeadlineAction,
 } from './actions';
-import { CrewAvatar } from './parts';
 import { Sheet } from './sheet';
 import styles from './crew.module.css';
 
@@ -236,7 +235,6 @@ export function OwnerSheet({
         <div>
           {crew.members.map((member) => (
             <div key={member.memberId} className={styles.memberLine}>
-              <CrewAvatar avatar={member.avatar} size={32} />
               <b>{member.nickname}</b>
               <button
                 type="button"

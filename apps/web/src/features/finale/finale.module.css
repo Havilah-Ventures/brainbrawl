@@ -20,35 +20,7 @@
   color: var(--qc-semantic-text-secondary);
 }
 
-/* Podium */
-.sparks {
-  position: absolute;
-  inset: -16px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 30%, #ffc53d 0 2px, transparent 3px),
-    radial-gradient(circle at 75% 22%, #22d3ee 0 2px, transparent 3px),
-    radial-gradient(circle at 60% 45%, #ffc53d 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 30% 55%, #a78bfa 0 2px, transparent 3px),
-    radial-gradient(circle at 85% 50%, #ffc53d 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 50% 12%, #ffffff 0 1.5px, transparent 2.5px);
-  opacity: 0;
-  animation: sparks 1.6s ease-out var(--first-at) forwards;
-}
-@keyframes sparks {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.7;
-    transform: scale(1.05);
-  }
-}
-
+/* Podium, in the crown room (ADR-0043): names on hairline plinths, no fills, glows or avatars. */
 .podiumTitle {
   position: relative;
   z-index: 1;
@@ -57,13 +29,14 @@
 }
 .podiumTitle p {
   font: var(--qc-typography-caption);
-  font-weight: 700;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   color: var(--qc-semantic-accent-highlight);
 }
 .podiumTitle h1 {
-  margin-top: 6px;
+  margin-top: 8px;
+  font: 400 clamp(2.25rem, 1.8rem + 2vw, 3rem) / 1.1 var(--qc-font-family-display);
   text-wrap: balance;
 }
 
@@ -73,7 +46,7 @@
   display: grid;
   grid-template-columns: 1fr 1.15fr 1fr;
   align-items: end;
-  gap: 8px;
+  gap: 12px;
   margin: auto 0 0;
   padding: 0;
   list-style: none;
@@ -81,16 +54,16 @@
 .place {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
   text-align: center;
   opacity: 0;
-  animation: rise 600ms var(--qc-motion-easing-pop) var(--at) forwards;
+  animation: rise 600ms var(--qc-motion-easing-standard) var(--at) forwards;
 }
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -130,72 +103,55 @@
 .solo .p1 {
   grid-column: 1;
 }
-.faces {
-  display: flex;
-  justify-content: center;
+.winnerJewel {
+  width: 22px;
+  margin-bottom: 2px;
 }
-.faces > * + * {
-  margin-left: -14px;
-}
-.crowned {
-  position: relative;
-  margin-top: 30px;
-}
-.crown {
-  position: absolute;
-  left: 50%;
-  top: -30px;
-  width: 48px;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 0 8px #ffc53d99);
-}
+/* Names wrap rather than being cut (ADR-0043): up to 16 characters, at 320 px too. */
 .placeName {
   max-width: 100%;
-  overflow: hidden;
-  font: var(--qc-typography-bodyStrong);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font: 400 1.125rem / 1.15 var(--qc-font-family-display);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.p1 .placeName {
+  font: italic 500 1.5rem / 1.15 var(--qc-font-family-display);
 }
 .placeScore {
-  font: var(--qc-typography-displayS);
-  font-size: 15px;
-  color: var(--qc-semantic-accent-highlight);
+  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 .pedestal {
   display: grid;
   width: 100%;
   place-content: start center;
+  margin-top: 8px;
   padding-top: 12px;
-  border: 1px solid;
+  border: 1px solid var(--qc-semantic-border-subtle);
   border-bottom: 0;
-  border-radius: 14px 14px 0 0;
-  color: var(--qc-semantic-text-onAccent);
-  font: 800 40px/1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  font: 400 2.5rem / 1 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums;
 }
 .pedestal small {
   display: block;
-  margin-top: 2px;
+  margin-top: 4px;
   font: var(--qc-typography-caption);
-  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--qc-semantic-text-secondary);
 }
 .p1 .pedestal {
   height: 170px;
-  border-color: var(--qc-color-gold-300);
-  background: linear-gradient(180deg, #ffc53d, #ffc53d33 70%, transparent);
-  box-shadow: 0 -10px 40px -10px #ffc53d99;
+  border-color: var(--qc-semantic-accent-highlight);
+  color: var(--qc-semantic-accent-highlight);
 }
 .p2 .pedestal {
   height: 124px;
-  border-color: var(--qc-color-cyan-300);
-  background: linear-gradient(180deg, #22d3ee, #22d3ee26 70%, transparent);
 }
 .p3 .pedestal {
   height: 92px;
-  border-color: var(--qc-color-purple-400);
-  background: linear-gradient(180deg, #a78bfa, #a78bfa26 70%, transparent);
 }
 
 /* Awards */
@@ -303,9 +259,6 @@
     opacity: 1;
     animation: none;
   }
-  .sparks {
-    display: none;
-  }
 }
 
 /* Playtest 1 feedback (design guide §13.13): a quiet section under the standings, no card. */
@@ -365,89 +318,26 @@
   color: var(--qc-semantic-text-primary);
 }
 
-/* The champion's celebration (design guide §13.11): confetti on every phone as the winner rises,
-   and a splash on the winner's own phone. Confetti is off with reduced motion; the splash fades. */
-.confetti {
-  position: absolute;
-  inset: -16px;
-  z-index: 7; /* in front of the champion's splash */
-  overflow: hidden;
-  pointer-events: none;
-}
-.confetti i {
-  position: absolute;
-  top: -24px;
-  left: var(--x);
-  width: var(--w);
-  height: var(--h);
-  border-radius: var(--r);
-  background: var(--c);
-  opacity: 0;
-  animation: confetti-fall var(--dur) cubic-bezier(0.25, 0.6, 0.45, 1)
-    calc(var(--first-at) + var(--d)) forwards;
-}
-@keyframes confetti-fall {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--drift), 100vh, 0) rotate(var(--spin));
-  }
-}
-
+/* The winner's own phone: a quiet line over the podium as it rises, then gone (design guide
+   §13.11). Reduced motion: it simply shows and fades. */
 .champSplash {
   position: absolute;
   inset: 0;
   z-index: 6;
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: 8px;
   padding: 24px;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, #060918e6 0 38%, transparent 72%);
+  background: color-mix(in srgb, var(--qc-semantic-bg-base) 92%, transparent);
   color: var(--qc-semantic-accent-highlight);
   text-align: center;
   opacity: 0;
-  animation: champ-pop 3.2s var(--qc-motion-easing-standard) calc(var(--first-at) + 350ms) forwards;
-}
-.champSplash svg {
-  position: static;
-  width: 72px;
-  height: 48px;
-  transform: none;
-  filter: drop-shadow(var(--qc-shadow-glowGold));
+  animation: champ-fade 3.2s var(--qc-motion-easing-standard) calc(var(--first-at) + 350ms) forwards;
 }
 .champSplash p {
   max-width: 12ch;
-  font: var(--qc-typography-displayXl);
-  text-shadow: 0 0 28px #ffc53d99;
+  font: italic 500 clamp(2.5rem, 2rem + 3vw, 3.5rem) / 1.1 var(--qc-font-family-display);
   text-wrap: balance;
-}
-@keyframes champ-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  12% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-  20% {
-    transform: scale(1);
-  }
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1);
-  }
 }
 @keyframes champ-fade {
   0%,
@@ -457,14 +347,5 @@
   10%,
   78% {
     opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .confetti {
-    display: none;
-  }
-  .champSplash {
-    animation-name: champ-fade;
   }
 }

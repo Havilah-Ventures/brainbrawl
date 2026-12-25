@@ -1,205 +1,211 @@
-/* Crews and the traveling crown (design guide §20, mockups/crews.html). Tokens only. */
+/*
+ * Crews and the traveling crown (design guide §20) in the crown room (ADR-0043): the holder's
+ * name on the brass plaque, members and past holders as hairline rows with names only, quiet
+ * rows for the rest, and one gold button a screen. No cards, washes or glows.
+ */
 
 .lead {
-  font: var(--qc-typography-label);
-  font-weight: 400;
+  font: var(--qc-typography-body);
   color: var(--qc-semantic-text-secondary);
 }
-.card {
-  display: grid;
-  gap: var(--qc-space-3);
-  padding: var(--qc-space-4);
-  border-radius: var(--qc-radius-xl);
-  background: color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent);
-  border: 1px solid var(--qc-semantic-border-subtle);
-}
-.gold {
-  border-color: color-mix(in srgb, var(--qc-semantic-accent-highlight) 40%, transparent);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--qc-semantic-accent-highlight) 8%, transparent),
-    color-mix(in srgb, var(--qc-semantic-bg-surface) 90%, transparent) 60%
-  );
-}
 .sectionTitle {
-  font: var(--qc-typography-bodyStrong);
-}
-
-/* An avatar that may wear the crown. */
-.avatar {
-  position: relative;
-  display: inline-block;
-  flex: none;
-  width: var(--s);
-  height: var(--s);
-}
-.crowned {
-  margin-top: calc(var(--s) * 0.3);
-}
-.avatarCrown {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: calc(var(--s) * -0.42);
-  width: calc(var(--s) * 0.62);
-  transform: translateX(-50%);
-  filter: drop-shadow(
-    0 0 8px color-mix(in srgb, var(--qc-semantic-accent-highlight) 60%, transparent)
-  );
-}
-
-/* C5 · The holder card. */
-.holder {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 14px;
-  align-items: center;
-}
-.overline {
   font: var(--qc-typography-caption);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--qc-semantic-accent-highlight);
-}
-.holderName {
-  display: block;
-  font: var(--qc-typography-displayS);
-  overflow-wrap: anywhere;
+  color: var(--qc-semantic-text-muted);
 }
 .muted {
-  font: var(--qc-typography-label);
-  font-weight: 400;
-  color: var(--qc-semantic-text-secondary);
-}
-.clock {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: var(--qc-typography-label);
-  color: var(--qc-semantic-accent-heat);
-  font-variant-numeric: tabular-nums;
-}
-.clock svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-.grabs {
-  display: grid;
-  gap: 4px;
-  padding: var(--qc-space-3);
-  border-radius: var(--qc-radius-md);
-  border: 1px dashed color-mix(in srgb, var(--qc-semantic-accent-highlight) 55%, transparent);
-  text-align: center;
-  font: var(--qc-typography-bodyStrong);
-  color: var(--qc-semantic-accent-highlight);
-}
-.grabs span {
-  font: var(--qc-typography-label);
-  font-weight: 400;
+  font: var(--qc-typography-body);
   color: var(--qc-semantic-text-secondary);
 }
 
-/* Members, ranked. */
-.rank {
+/* The header's quiet word: "Settings". */
+.quiet {
+  min-height: var(--qc-size-touchMin);
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  color: var(--qc-semantic-text-secondary);
+  cursor: pointer;
+}
+.quiet:hover {
+  color: var(--qc-semantic-text-primary);
+}
+
+/* C5 · Whose crown it is: the plaque, then the reign and the clock in words. */
+.crown {
   display: grid;
-  gap: 6px;
+  justify-items: center;
+  gap: var(--qc-space-2);
+  text-align: center;
+}
+.plaque {
+  width: min(100%, 26rem);
+  margin-bottom: var(--qc-space-2);
+}
+.crownTitle {
+  font: 400 1.5rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-accent-highlight);
+}
+.crownLine {
+  font: var(--qc-typography-body);
+  font-size: 1.0625rem;
+  color: var(--qc-semantic-text-secondary);
+  text-wrap: balance;
+}
+.clock {
+  font: 400 1.375rem / 1.2 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums;
+  color: var(--qc-semantic-accent-highlight);
+}
+
+/* A crew before joining it: its name in Bodoni, who holds the crown. */
+.preview {
+  display: grid;
+  gap: var(--qc-space-1);
+  padding-bottom: var(--qc-space-4);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+}
+.holderName {
+  font: 400 2rem / 1.1 var(--qc-font-family-display);
+  overflow-wrap: anywhere;
+}
+
+/* Members, ranked: hairline rows, names only. */
+.rank {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+.rank li {
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
 .row {
   display: grid;
-  grid-template-columns: 22px 36px 1fr auto;
-  gap: 10px;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: var(--qc-space-3);
   align-items: center;
   width: 100%;
-  min-height: 52px;
-  padding: 8px 10px;
+  min-height: 4rem;
+  padding: var(--qc-space-2) 0;
   border: 0;
-  border-radius: var(--qc-radius-md);
-  background: var(--qc-semantic-bg-input);
+  background: none;
   color: var(--qc-semantic-text-primary);
   text-align: left;
   cursor: pointer;
 }
-.row:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
-  outline-offset: 2px;
+.row:hover .whoName {
+  text-decoration: underline;
+  text-decoration-color: var(--qc-semantic-border-strong);
+  text-underline-offset: 0.2em;
 }
 .place {
-  font: var(--qc-typography-label);
-  color: var(--qc-semantic-text-muted);
-  text-align: center;
+  font: 400 1.375rem / 1 var(--qc-font-family-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--qc-semantic-text-secondary);
 }
 .who {
+  display: grid;
   min-width: 0;
+  gap: 2px;
 }
 .who b {
-  display: block;
-  font: var(--qc-typography-label);
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: var(--qc-space-2);
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
+}
+.whoName {
   overflow-wrap: anywhere;
 }
-.who span {
+.who > span {
   font: var(--qc-typography-caption);
   color: var(--qc-semantic-text-secondary);
 }
 .tag {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 8px;
-  border-radius: var(--qc-radius-pill);
+  flex: none;
   font: var(--qc-typography-caption);
-  background: var(--qc-semantic-bg-raised);
-  color: var(--qc-semantic-text-secondary);
-}
-.crowns {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font: var(--qc-typography-label);
   color: var(--qc-semantic-accent-highlight);
 }
-.crowns svg {
-  width: 16px;
-  height: 12px;
+.crowns {
+  font: var(--qc-typography-caption);
+  color: var(--qc-semantic-accent-highlight);
+  text-align: right;
 }
 
-/* A member's record. */
+/* Quiet rows after the members: Invite, Crown history. */
+.links {
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+.links li {
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+}
+.linkRow {
+  display: flex;
+  width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.linkRow svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  color: var(--qc-semantic-text-secondary);
+}
+
+/* A member's record: label left, figure right, between hairlines. */
 .facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--qc-space-2);
   margin: 0;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .facts div {
-  padding: var(--qc-space-2) var(--qc-space-3);
-  border-radius: var(--qc-radius-md);
-  background: var(--qc-semantic-bg-input);
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-3);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
 .facts dt {
-  font: var(--qc-typography-caption);
+  font: var(--qc-typography-body);
   color: var(--qc-semantic-text-secondary);
 }
 .facts dd {
   margin: 0;
-  font: var(--qc-typography-bodyStrong);
-  font-variant-numeric: tabular-nums;
+  font: 400 1.375rem / 1 var(--qc-font-family-display);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* The invite. */
+/* The invite: the code in Bodoni, the QR on white. */
 .code {
-  font: var(--qc-typography-displayS);
-  letter-spacing: 0.14em;
+  font: 400 2.5rem / 1 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.08em;
   text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 .qr {
   justify-self: center;
-  width: 148px;
+  width: min(10.5rem, 60vw);
   aspect-ratio: 1;
-  padding: 6px;
-  border-radius: var(--qc-radius-md);
+  padding: 0.5rem;
+  border-radius: var(--qc-radius-sm);
   background: #fff;
 }
 .qr svg {
@@ -209,7 +215,7 @@
 }
 .codeInput {
   min-height: 56px;
-  font: var(--qc-typography-displayS);
+  font: 400 1.75rem / 1 var(--qc-font-family-display);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -218,21 +224,18 @@
 .sheet {
   display: grid;
   gap: 0;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .sheetButton {
-  min-height: 48px;
-  padding: 12px 4px;
+  min-height: 3.25rem;
+  padding: 0;
   border: 0;
   border-bottom: 1px solid var(--qc-semantic-border-subtle);
   background: none;
   color: var(--qc-semantic-text-primary);
-  font: var(--qc-typography-label);
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
   text-align: left;
   cursor: pointer;
-}
-.sheetButton:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
-  outline-offset: 2px;
 }
 .danger {
   color: var(--qc-semantic-feedback-wrong);
@@ -240,69 +243,73 @@
 }
 .memberLine {
   display: grid;
-  grid-template-columns: 32px 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: var(--qc-space-2);
   align-items: center;
-  padding: 6px 0;
+  min-height: 3.25rem;
   border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
 .memberLine b {
-  font: var(--qc-typography-label);
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
   overflow-wrap: anywhere;
 }
 .small {
-  min-height: 44px;
+  min-height: var(--qc-size-touchMin);
   padding: 0 var(--qc-space-2);
   border: 0;
   background: none;
-  color: var(--qc-semantic-accent-electric);
-  font: var(--qc-typography-label);
+  color: var(--qc-semantic-text-primary);
+  font: var(--qc-typography-body);
   text-decoration: underline;
+  text-decoration-color: var(--qc-semantic-border-strong);
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
+/* A message in words, set off by a gold rule, not a box. */
 .notice {
-  padding: var(--qc-space-3);
-  border-radius: var(--qc-radius-md);
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 35%, transparent);
-  background: color-mix(in srgb, var(--qc-semantic-accent-highlight) 7%, transparent);
-  font: var(--qc-typography-label);
-  font-weight: 400;
+  padding-left: var(--qc-space-3);
+  border-left: 2px solid var(--qc-semantic-accent-highlight);
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-primary);
   overflow-wrap: anywhere;
 }
 .link {
+  min-height: var(--qc-size-touchMin);
   padding: var(--qc-space-2) 0;
   border: 0;
   background: none;
-  font: var(--qc-typography-label);
-  color: var(--qc-semantic-text-secondary);
+  font: var(--qc-typography-body);
+  color: var(--qc-semantic-text-primary);
   text-align: center;
   text-decoration: underline;
+  text-decoration-color: var(--qc-semantic-border-strong);
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
-/* C10 · Crown history. */
+/* C10 · Crown history: hairline rows, names only. */
 .reigns {
-  display: grid;
-  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .reign {
   display: grid;
-  grid-template-columns: 40px 1fr auto;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--qc-space-3);
   align-items: center;
-  padding: 10px;
-  border-radius: var(--qc-radius-md);
-  background: var(--qc-semantic-bg-input);
+  min-height: 4.5rem;
+  padding-block: var(--qc-space-3);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
-.longest {
-  outline: 2px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 55%, transparent);
+.reign > div:first-child {
+  display: grid;
+  gap: 2px;
 }
 .reign b {
   display: block;
-  font: var(--qc-typography-label);
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
   overflow-wrap: anywhere;
 }
 .reign span {
@@ -315,64 +322,78 @@
   gap: 2px;
   text-align: right;
 }
-.best {
+.reignSide b {
+  font: 400 1.125rem / 1.2 var(--qc-font-family-display);
+  font-variant-numeric: lining-nums;
+}
+.longest .reignSide b {
+  color: var(--qc-semantic-accent-highlight);
+}
+.reign span.best {
   color: var(--qc-semantic-accent-highlight);
 }
 
-/* Your crews, on Your progress. */
+/* Your crews, on Your progress: hairline rows. */
 .crewLink {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--qc-space-3);
   align-items: center;
-  padding: 12px 14px;
-  border-radius: var(--qc-radius-lg);
-  background: var(--qc-semantic-bg-input);
+  min-height: 4rem;
+  padding-block: var(--qc-space-2);
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
   color: inherit;
   text-decoration: none;
-}
-.crewLink:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
-  outline-offset: 2px;
 }
 .crewLink b {
   display: block;
   color: var(--qc-semantic-text-primary);
-  font: var(--qc-typography-label);
+  font: 400 1.25rem / 1.2 var(--qc-font-family-display);
   overflow-wrap: anywhere;
 }
-.crewLink span {
+.crewLink span span {
   font: var(--qc-typography-caption);
   color: var(--qc-semantic-text-secondary);
 }
 .go {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   color: var(--qc-semantic-text-secondary);
 }
 
-/* A sheet: the native modal dialog, from the bottom on a phone. */
+.row:focus-visible,
+.linkRow:focus-visible,
+.sheetButton:focus-visible,
+.small:focus-visible,
+.link:focus-visible,
+.quiet:focus-visible,
+.crewLink:focus-visible {
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
+
+/* A sheet: the native modal dialog, from the bottom on a phone. Square, one hairline on top. */
 .sheetDialog {
   margin: auto auto 0;
   width: 100%;
   max-width: 480px;
   max-height: 88dvh;
   overflow-y: auto;
-  padding: var(--qc-space-4) var(--qc-space-4) var(--qc-space-6);
-  border: 1px solid var(--qc-semantic-border-strong);
-  border-bottom: 0;
-  border-radius: var(--qc-radius-xl) var(--qc-radius-xl) 0 0;
-  background: var(--qc-semantic-bg-raised);
+  padding: var(--qc-space-4) var(--qc-space-5) var(--qc-space-6);
+  border: 0;
+  border-top: 1px solid var(--qc-semantic-border-strong);
+  border-radius: 0;
+  background: var(--qc-semantic-bg-base);
   color: var(--qc-semantic-text-primary);
 }
 .sheetDialog::backdrop {
-  background: rgb(3 5 15 / 72%);
+  background: rgb(3 5 15 / 78%);
 }
 @media (min-width: 640px) {
   .sheetDialog {
     margin: auto;
-    border-bottom: 1px solid var(--qc-semantic-border-strong);
-    border-radius: var(--qc-radius-xl);
+    border: 1px solid var(--qc-semantic-border-strong);
+    border-radius: var(--qc-radius-sm);
   }
 }
 .sheetHead {
@@ -380,13 +401,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--qc-space-2);
-  margin-bottom: var(--qc-space-3);
+  margin-bottom: var(--qc-space-4);
 }
 .sheetHead h2 {
-  font: var(--qc-typography-displayS);
+  font: 400 1.75rem / 1.15 var(--qc-font-family-display);
   overflow-wrap: anywhere;
 }
 .sheetBody {
   display: grid;
-  gap: var(--qc-space-3);
+  gap: var(--qc-space-4);
 }

@@ -543,11 +543,11 @@ Reference: the crown room (ADR-0043, step 5): hairline rows, names left, scores 
 ### 11. Podium
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 
-- **Purpose:** crown the winner in front of everyone.
-- **Layout:** "Crown winner" / "{name} wins!" → podium with 2nd · 1st · 3rd (numbers and "1ST / 2ND / 3RD" on the pedestals) → "Awards in {s}…".
-- **Behaviour:** 3rd, then 2nd, then a pause, then 1st with the crown and sparks. Ties share a pedestal. With 2 players, only 1st and 2nd. Reduced motion: all together, no sparks.
-- **Celebration:** as 1st rises, confetti in the arena's colours (purple, cyan, gold, white) falls on every phone, and the fanfare plays. On the champion's own phone, a splash ("You're the champion!", or "You share the crown!" in a tie) pops over the podium with a crown, then fades after about 3 s so the podium shows again; their phone adds a sparkle sound. Every phone gets the same burst. Reduced motion: no confetti; the splash fades in and out.
-- **Copy:** `podium.kicker` "Crown winner" · `podium.wins` "{name} wins!" · `podium.tie` "It's a tie!" · `podium.next` "Awards in {s}…" · `podium.champion` "You're the champion!" · `podium.shared` "You share the crown!"
+- **Purpose:** name the winner in front of everyone.
+- **Layout, in the crown room (ADR-0043):** "Crown winner" in gold capitals / "{name} wins the game." in Bodoni → three plinths, 2nd · 1st · 3rd, drawn as hairline outlines with the place large in Bodoni and "1ST / 2ND / 3RD" under it; 1st's outline and number in gold → "Awards in {s}…". Above each plinth the name in Bodoni (1st in italic, with a small jewel) and the points. Names only, no avatars; a name wraps rather than being cut.
+- **Behaviour:** 3rd, then 2nd, then a pause, then 1st, each rising 16 px as it fades in. Ties share a plinth. With 2 players, only 1st and 2nd. Reduced motion: all together, at once.
+- **The moment:** as 1st rises the fanfare plays on every phone. On the winner's own phone, "You win." (or "You share the win." in a tie) shows over the podium in gold italic Bodoni for about 3 s, then fades so the podium shows again; their phone adds a sparkle sound. No confetti, sparks or crown icon: a quiet room, not a game show.
+- **Copy:** `podium.kicker` "Crown winner" · `podium.wins` "{name} wins the game." · `podium.tie` "A tie at the top." · `podium.next` "Awards in {s}…" · `podium.champion` "You win." · `podium.shared` "You share the win."
 
 ### 12. Awards
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
@@ -975,21 +975,22 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
 ### C4 · Join a crew
 
 - **Route:** `/c/join/[code]`, from the invite link or the 8-character code (the room-code alphabet, no look-alikes) typed under *Join*. Not indexed.
-- **Shows** the crew name, the holder wearing the crown and the member count, then *Your name in this crew* and the avatar → *Join the crew* (gold).
+- **Shows** the crew name in Bodoni over a hairline, "{holder} holds the crown · {n} members" in words (names only, ADR-0043), then *Your name in this crew* and the avatar → *Join the crew* (gold).
 - **Names are unique in a crew:** "Someone in this crew already uses that name." **Full** at 200: "This crew is full." **Wrong code:** "That crew code didn't work. Check it with whoever invited you."
 - Members are guests: no email, no real name ([ADR-0009](../adr/0009-children-and-privacy.md)).
 
 ### C5 · Crew home
 
 - **Route:** `/c/[id]`, members only, rendered per request. Not indexed.
-- **The holder card** (gold border): the holder's avatar wearing the crown, the reign ("12 days · 3 defences") and the clock ("Defend within 2 days 4 hours", heat orange, under a day: "Defend by 9 pm today").
-  - **Up for grabs:** "The crown is up for grabs" in a dashed gold box: "The next crown match decides it, whoever plays."
-  - **No crown yet:** "No crown yet. Win the first crown match to claim it."
+- **The plaque** (crown room, ADR-0043, step 6, approved 2026-12-24): `plaque.webp` with live text on the brass: "Holds the crown" (or "You hold the crown") above the holder's name in Bodoni italic. Under it, centred, the reign ("12 days · 3 defenses") and the clock in gold Bodoni ("Defend within 2 days 4 hours"; under a day, "Defend by 9 pm today"). No avatars, card or icon.
+  - **Up for grabs:** the plaque reads "Up for grabs" over a blank line; then "The crown is up for grabs" (gold), "The next crown match decides it, whoever plays." and "{holder} held it: {reign}."
+  - **No crown yet:** "This crown belongs to" over a blank line, then "No crown yet. Win the first crown match to claim it."
 - *Play for the crown* (gold): **any member** can start a crown match (ADR-0033, note of 2026-12-23). It opens Create a room with the crew chosen.
 - **A share nudge** (ghost, share icon): "Remind {holder}: {time} left"; for the holder: "Dare your crew to take it".
-- **Members**, ranked by crowns won, then total points: avatar, name, "14 games · 18,400 pts", and crowns with the crown icon and the number in words for screen readers. A row opens that member's record: wins, average, defences, longest reign, steals.
-- *Invite to the crew* (purple) → the link, the 8-character code and a QR code (the lobby's, §18). *See crown history* (link).
-- The settings button (three dots, labelled *Crew settings*) opens C6.
+- **Members**, ranked by crowns won, then total points, as hairline rows: rank, name in Bodoni ("You" in gold), "14 games · 18,400 pts", and at the right in gold words "Holds the crown" or "2 crowns". A row opens that member's record: label left, figure right in Bodoni, between hairlines.
+- Then quiet rows with an icon at the right: *Invite to the crew* → the link, the 8-character code in Bodoni and a QR code (the lobby's, §18), with *Share the invite* (gold, the sheet's one); *Crown history*.
+- *Settings*, a quiet word at the top right (read out as *Crew settings*), opens C6.
+- **Sheets** (record, invite, settings, leave): square, the page's background, one hairline on top, the title in Bodoni and *Close* as a word.
 
 ### C6 · Owner tools
 
@@ -1034,7 +1035,7 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
   - one real question from that match, playable at once with no name first, with the reveal and its explanation;
   - then *Start your own crew* (gold) and *Play today's Daily* (link).
   - No ids, ever; names only when the sharer ticked *Show names*. Expired: "This steal is old news. Start your own crew?"
-- **Crown history**, `/c/[id]/history`, members only: every reign, newest first: avatar, name, how it began ("Stole it from Dad", "Claimed the first crown", "Took it while up for grabs"), its length and defences, and dates. The longest reign is outlined in gold and labelled "longest reign" in words. Members who left show as "Former member".
+- **Crown history**, `/c/[id]/history`, members only: every reign, newest first, as hairline rows (names only, ADR-0043): name, how it began ("Stole it from Dad", "Claimed the first crown", "Took it while up for grabs"), its length and defences, and dates. The longest reign's length is in gold and labelled "longest reign" in words. Members who left show as "Former member".
 
 ### Accessibility and speed
 
@@ -1072,15 +1073,15 @@ A laptop with no TV: W1 two columns
 ### The TV's scale
 
 - **Laid out for 16:9,** at 1920 × 1080 and 1280 × 720; any other size letterboxes inside a 16:9 stage, centred on the arena backdrop.
-- **Type is the token scale, multiplied:** one variable, `--tv-scale`, is 2.5 at 1920 wide and 1.67 at 1280 (it follows the stage width). So the question is `question` × scale (55 px at 1920), answers `answer` × scale, the room code `displayXl` × scale. No new sizes, no new colours.
-- **Readable from across a room:** nothing smaller than `label` × scale (35 px at 1920); contrast 4.5:1 or more on the backdrop, as everywhere; every answer keeps its colour, letter and shape (§7).
+- **Type follows the stage:** one variable, `--tv-scale`, is 2.5 at 1920 wide and 1.67 at 1280 (the stage's full width over 768), and every size is in em of it. The crown room (ADR-0043): Bodoni Moda for what is read (the question 76 px at 1920, the answers 46 px, the seconds 136 px, the room code 136 px), Inter only for small words. No cards, avatars or answer colours.
+- **Readable from 3 metres:** nothing under 28 px at 1080p (0.7 em of the stage), checked on every screen; contrast 4.5:1 or more, as everywhere; every answer has its letter, and the right one its word.
 - **Safe area:** 5% inset on every side, for TVs that crop the edge.
 - **Corner controls,** always visible at the top right: *Mute* / *Unmute* and *Full screen* (real buttons with labels, reachable with a TV remote's arrows and OK). The cursor and the controls fade after 3 s without movement, and come back on any key or move.
 
 ### T1 · Pairing (the TV)
 
 - **Route:** `/tv`, not indexed, no seat and no name. It opens on any modern browser: a smart TV's, a laptop on HDMI, a projector's computer.
-- **Shows:** the logo, "Show a game on this screen", a **4-digit code** (`displayXl` × scale, digits spaced) and a QR code that opens the pairing link on the host's phone. Under it: "On the host's phone, tap *Show on a big screen*, then type this code or scan it."
+- **Shows:** the words "Quiz Crown" (no crown icon), "Show a game on this screen", a **4-digit code** in Bodoni, each digit over a gold underline, and a QR code that opens the pairing link on the host's phone. Under it: "On the host's phone, tap *Show on a big screen*, then type this code or scan it."
 - **The code** changes every 10 minutes and after each use; the screen keeps it fresh by itself. A wrong or old code on the phone: "That code didn't match. Check the code on the TV."
 - **Paired:** "Connected to {host}'s room" for a moment, then T2.
 
@@ -1097,37 +1098,38 @@ A laptop with no TV: W1 two columns
 
 ### T2 · Lobby (the TV)
 
-- **Left half:** "Join at **quizcrown.vercel.app**", the room code in `displayXl` × scale with wide spacing, and the QR code at about 40% of the stage's height (the lobby QR of §18, larger).
-- **Right half:** the players as a grid of avatars with names, each popping in as it joins (scale from 0.6 with a small bounce, 300 ms; reduced motion: a fade), and "{n} players".
+- **Left half:** "Join at **quizcrown.vercel.app**" in gold capitals, the room code in Bodoni with wide spacing, and the QR code at about 40% of the stage's height (the lobby QR of §18, larger).
+- **Right half:** "{n} players", then their names in Bodoni between two hairlines, names only (ADR-0043), each rising in as it joins (300 ms; reduced motion: at once).
 - **Under them:** the room's settings in words ("10 questions · Mixed · 20 seconds") and "Waiting for {host} to start".
-- **A crown match** adds the strip of §20 C8 ("Crown match · {crew}") above the players, and the holder wears the crown.
+- **A crown match** adds the strip of §20 C8 ("Crown match · {crew}") above the players, in gold capitals.
 
 ### T3 · Question (the TV)
 
-- **Intro:** the category and "Question 3 of 10" as on the phone, large, for the intro's time.
-- **Then:** the question across the top (`question` × scale, up to three lines; longer ones shrink one step), the four answers in a 2 × 2 grid, each with its badge (shape and letter) and text, and the timer as a large ring with the seconds in the middle, plus "{n} of {total} answered" underneath.
-- **Last 5 seconds:** the ring turns heat orange and ticks (in the room's sound style); announced once to screen readers as on the phone.
+- **Intro:** the category in gold capitals, the question number large in gold Bodoni, and "of 10", for the intro's time.
+- **Then, from the desktop question of ADR-0043:** the category and "Question 3 of 10" across the top; on the left the seconds left, large in gold, over the question (Bodoni, up to six lines; past 90 characters one step smaller); on the right the four answers as hairline rows, the letter in gold italic and the words in Bodoni; along the bottom the timer as a gold line that shortens, with "{n} of {total} answered" at its end.
+- **Last 5 seconds:** the seconds and the line turn the urgent gold and tick (in the room's sound style); announced once to screen readers as on the phone.
 - The TV never shows who answered what before the reveal.
 
 ### T4 · Reveal (the TV)
 
-- **The right answer:** green border, check icon and "Correct" in words; the others dim, never only by colour.
-- **The split:** each tile fills with a bar and its count, growing over 600 ms (reduced motion: no growth). With a world split (a question with 50 or more world answers, ADR-0025): a second, thinner bar per answer, labelled "The world: {pct}%".
-- **Then:** "{n} of {total} got it right" and the explanation in a band under the grid (`body` × scale).
+- **The right answer:** the one purple fill, with "Correct" in words under it; the others dim, never only by colour.
+- **The split:** the number of players who picked each answer, at the end of its row (read as "{n} picked this").
+- **On the left:** "{n} of {total} got it right" in Bodoni, the question one step smaller, then the explanation.
+- **Not built yet:** the world split ("The world: {pct}%", ADR-0025).
 
 ### T5 · Standings (the TV)
 
-- **The top 10,** each row with place, avatar, name, points and movement (an up or down arrow with the number of places, in words for screen readers). Rows slide into their new order over 500 ms (reduced motion: no slide).
+- **The top 10** as hairline rows on the right: place, name, movement (an up or down arrow with the number of places, in words for screen readers) and points; the leader has a small jewel, not a crown. Names only. On the left: "After question 2 of 10" and "Standings". With more than six rows they step down one size, never under 28 px.
 - **Below the top 10:** "+{n} more players". The last question shows no standings (`classic@v2`, §18): the podium answers it.
 
 ### T6 · Finale (the TV)
 
-- **Podium:** the three steps of §13, full width, with the same timing on the room's clock as every phone; awards after it, one card at a time.
+- **Podium:** the three plinths of §13, drawn at 0.9 of the TV's scale so its smallest words are 28 px, with the same timing on the room's clock as every phone; awards after it.
 - **A crown match:** the crown moment of §20 C9 between the podium and the awards: "The crown goes to…", then the crown flying to the new holder, the headline in `displayXl` × scale.
 
 ### T7 · Results (the TV)
 
-- **The final standings** (top 10) on the left; on the right the rematch meter ("{n} players want a rematch") and a QR code under "Host your own game".
+- **The final standings** (top 10) as hairline rows on the right, as T5 without movement; on the left "Final standings", the rematch meter ("{n} players want a rematch") and a small QR code beside "Host your own game".
 - When the host starts the rematch, the TV goes straight to T3. When the host leaves or the room closes, the TV goes back to T1 with a new code: "That game has ended. Pair this screen for the next one."
 
 ### P1 · Phones while a screen is paired

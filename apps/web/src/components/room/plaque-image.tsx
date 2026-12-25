@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import type { PlaqueBox } from './plaque';
+import { type PlaqueBox, PlaqueName } from './plaque';
 import styles from './plaque.module.css';
 
 // Kept apart from plaque.tsx, which Home loads: Home has no use for next/image or these boxes.
@@ -61,6 +61,40 @@ export function Plaque({
       />
       <PlaqueText box={{ left: 6, top: 10, width: 88, height: 76 }}>
         <p className={styles.engraved}>{children}</p>
+      </PlaqueText>
+    </div>
+  );
+}
+
+/**
+ * The small brass plaque with a caption and a name on it, or a blank line when no one holds the
+ * crown: the crew home (ADR-0043, step 6).
+ */
+export function NamePlaque({
+  name,
+  caption,
+  blank,
+  className,
+}: {
+  name: string | null;
+  caption: string;
+  blank: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn(styles.plaque, className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- see Plaque */}
+      <img
+        src="/brand/crown-room/plaque.webp"
+        alt=""
+        width={702}
+        height={204}
+        fetchPriority="high"
+        decoding="async"
+        className={styles.image}
+      />
+      <PlaqueText box={{ left: 8, top: 14, width: 84, height: 70 }} className={styles.named}>
+        <PlaqueName name={name} caption={caption} blank={blank} />
       </PlaqueText>
     </div>
   );

@@ -108,9 +108,9 @@ test('a crown match: the guest wins the game, the best crew member claims the cr
       await expect(page.getByRole('heading', { name: 'Ben claims the crown.' })).toBeVisible({
         timeout: 30_000,
       });
-      await expect(page.getByText('Eve wins!')).toHaveCount(0);
+      await expect(page.getByText('Eve wins the game.')).toHaveCount(0);
     }
-    await expect(ada.getByText('Eve wins!')).toBeVisible({ timeout: 15_000 });
+    await expect(ada.getByText('Eve wins the game.')).toBeVisible({ timeout: 15_000 });
 
     // C9: Eve, a guest, shares it with names; a friend opens the link on a new phone (C10).
     await eve.evaluate(() => {

@@ -48,3 +48,11 @@
   font: italic 500 min(52cqh, 13cqw) / 1 var(--qc-font-family-display);
   white-space: nowrap;
 }
+
+/* The crew home's plaque: a caption and a name, as large as the small brass allows. */
+.named .caption {
+  font-size: min(17cqh, 4.6cqw);
+}
+.named .name {
+  font-size: min(54cqh, calc(176cqw / var(--chars)));
+}

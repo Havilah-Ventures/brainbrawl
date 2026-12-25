@@ -2,7 +2,6 @@ import { ScreenHeader } from '@/components/ui/screen-header';
 import { tc } from '@/copy/crew';
 import { cn } from '@/lib/cn';
 import type { Reign } from '@/server/commands/crew';
-import { CrewAvatar } from './parts';
 import { defencesText, reignText } from './time';
 import styles from './crew.module.css';
 
@@ -23,8 +22,8 @@ function began(reign: Reign): string {
 
 /**
  * C10 · Crown history (design guide §20): every reign, newest first, how it began, its length and
- * defences. The longest reign is outlined and labelled in words; members who left are "Former
- * member". Rendered on the server: no script of its own.
+ * defences, as hairline rows with names only (ADR-0043). The longest reign is labelled in gold
+ * words; members who left are "Former member". Rendered on the server: no script of its own.
  */
 export function CrownHistory({
   crewId,
@@ -62,7 +61,6 @@ export function CrownHistory({
                 key={reign.startedAt}
                 className={cn(styles.reign, reign.longest && styles.longest)}
               >
-                <CrewAvatar avatar={reign.holder.avatar} size={40} crowned={reign.holding} />
                 <div>
                   <b>{reign.holder.former ? tc('history.former') : reign.holder.nickname}</b>
                   <span>{began(reign)}</span>
