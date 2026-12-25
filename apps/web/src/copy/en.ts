@@ -329,7 +329,7 @@ export const en = {
   'award.comeback': 'Comeback',
   'award.comeback.why': '{from} at halftime → {to}',
   'award.unlucky': 'Unlucky Genius',
-  'award.unlucky.why': '{n} right, still {place}. Too careful!',
+  'award.unlucky.why': '{n} right, still {place}',
   // classic@v3 (ADR-0037, design guide §22 R10)
   'award.photo': 'Photo Finish',
   'award.photo.why': '2nd by just {n} points',

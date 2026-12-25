@@ -552,9 +552,9 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 ### 12. Awards
 Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 
-- **Layout:** "Awards" / "The stories behind the scores" → up to four cards (hexagon badge with icon, name, reason with a number, winner).
+- **Layout, in the crown room (ADR-0043):** "Awards" in Bodoni / "The stories behind the scores" → one hairline row per award: its own line icon in gold, the award in Bodoni with the reason under it (a number in each), and the winner's name on the right in italic Bodoni, with "You" under it on their own phone. No cards, badges, colours or avatars; a name wraps rather than being cut. Each row rises in on its own beat (300 ms; reduced motion: at once).
 - **Rules** (ADR-0005; final thresholds in section 14): Brainiac = highest score · Speed Demon = lowest average `t` on correct answers, needs ≥ 3 correct · Comeback King = biggest rank gain from halftime to the end, ≥ 2 places · Unlucky Genius = most correct answers outside the top 3, needs ≥ 4 players. An award whose rule isn't met is left out. One player can win several.
-- **Copy:** `award.brainiac` "Brainiac" / "Highest score · {score}" · `award.speed` "Speed Demon" / "Fastest correct answers · avg {s} s" · `award.comeback` "Comeback" (renamed from Comeback King, §22) / "{from} at halftime → {to}" · `award.unlucky` "Unlucky Genius" / "{n} right, still {place}. Too careful!"
+- **Copy:** `award.brainiac` "Brainiac" / "Highest score · {score}" · `award.speed` "Speed Demon" / "Fastest correct answers · avg {s} s" · `award.comeback` "Comeback" (renamed from Comeback King, §22) / "{from} at halftime → {to}" · `award.unlucky` "Unlucky Genius" / "{n} right, still {place}"
 
 ### 13. Final results and share card
 Reference: the crown room (ADR-0043, step 6, approved 2026-12-24). The neon mockup `flow-finale.html` is retired for this screen; the share card still follows it.
@@ -1262,7 +1262,7 @@ A new section in Host setup (§13, 4), under the questions and time:
 
 ### R10 · New awards and near misses
 
-- **Every game of 2 or more shows at least 3 awards,** each to a different player where possible, up to 5. The cards and timing are §13, 12.
+- **Every game of 2 or more shows at least 3 awards,** each to a different player where possible, up to 5. The rows and timing are §13, 12.
 - **The awards:**
 
 | Award | Reason line | Rule (the engine decides) |
@@ -1270,7 +1270,7 @@ A new section in Host setup (§13, 4), under the questions and time:
 | Brainiac | "Highest score · {score}" | as now |
 | Speed Demon | "Fastest correct answers · avg {s} s" | as now |
 | **Comeback** (renamed from Comeback King) | "{from} at halftime → {to}" | as now |
-| Unlucky Genius | "{n} right, still {place}. Too careful!" | as now |
+| Unlucky Genius | "{n} right, still {place}" | as now |
 | **Photo Finish** | "2nd by just {n} points" | the closest second place |
 | **Lightning** | "{s} s on question {n}" | the fastest single correct answer |
 | **Steady Hand** | "Answered all {n} questions" | no missed question |

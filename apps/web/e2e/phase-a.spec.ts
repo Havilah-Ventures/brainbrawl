@@ -4,8 +4,8 @@ import { createRoom, joinRoom } from './phones';
 import { answer, correctSlot } from './rounds';
 
 // Phase A playtest fixes on a 390 × 700 phone, with two players and 16-character nicknames
-// (docs/product/phase-a.md): no rank movement on the first standings (B3), award cards that
-// show the whole avatar and name (B2), a centred two-player podium (B5), Rematch visible
+// (docs/product/phase-a.md): no rank movement on the first standings (B3), award rows that
+// show the whole name (B2), a centred two-player podium (B5), Rematch visible
 // without scrolling (B6), and Host your own game for guests (ADR-0028). Set E2E_SHOTS to a
 // folder to keep screenshots for a visual check (B4).
 
@@ -79,24 +79,21 @@ test('Phase A fixes on a small phone with long names', async ({ browser }) => {
   if (box) expect(Math.abs(box.x + box.width / 2 - PHONE.width / 2)).toBeLessThan(4);
   await shot(host, 'b5-podium-two-players');
 
-  // B2: each award card shows the whole avatar and the winner's name, inside the card.
+  // B2: each award row shows the winner's whole name, and "You" on their own phone, inside the
+  // row (the crown room shows names only, ADR-0043).
   await expect(host.getByRole('heading', { name: 'Awards' })).toBeVisible({ timeout: 15_000 });
   const brainiac = host.getByRole('listitem').filter({ hasText: 'Brainiac' });
-  await expect(brainiac).toContainText(`You (${HOST})`);
+  await expect(brainiac).toContainText(HOST);
   await expect(brainiac).toHaveCSS('opacity', '1');
-  const cardBox = await brainiac.boundingBox();
-  const avatarBox = await brainiac
-    .getByRole('img')
-    .or(brainiac.locator('svg'))
-    .last()
-    .boundingBox();
-  const nameBox = await brainiac.getByText(`You (${HOST})`).boundingBox();
-  expect(cardBox && avatarBox && nameBox).toBeTruthy();
-  if (cardBox && avatarBox && nameBox) {
-    for (const inner of [avatarBox, nameBox]) {
-      expect(inner.y).toBeGreaterThanOrEqual(cardBox.y);
-      expect(inner.y + inner.height).toBeLessThanOrEqual(cardBox.y + cardBox.height);
-      expect(inner.x + inner.width).toBeLessThanOrEqual(cardBox.x + cardBox.width);
+  const rowBox = await brainiac.boundingBox();
+  const nameBox = await brainiac.getByText(HOST).boundingBox();
+  const youBox = await brainiac.getByText('You', { exact: true }).boundingBox();
+  expect(rowBox && nameBox && youBox).toBeTruthy();
+  if (rowBox && nameBox && youBox) {
+    for (const inner of [nameBox, youBox]) {
+      expect(inner.y).toBeGreaterThanOrEqual(rowBox.y);
+      expect(inner.y + inner.height).toBeLessThanOrEqual(rowBox.y + rowBox.height);
+      expect(inner.x + inner.width).toBeLessThanOrEqual(rowBox.x + rowBox.width);
     }
   }
   await shot(host, 'b2-awards');

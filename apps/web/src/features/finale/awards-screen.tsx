@@ -1,7 +1,7 @@
 import type { Award } from '@quizcrown/contracts';
 import { type CSSProperties, useState } from 'react';
-import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { t } from '@/copy';
+import { tr } from '@/copy/room';
 import { cn } from '@/lib/cn';
 import { formatPlace, formatPoints } from '@/lib/format';
 import type { Player } from '@/features/game/parts';
@@ -20,7 +20,10 @@ interface AwardsScreenProps {
   startedAt: number;
 }
 
-/** Screen 12: the stories behind the scores. */
+/**
+ * Screen 12: the stories behind the scores, in the crown room (ADR-0043): hairline rows, each with
+ * its own line icon, the award, why, and the player's name. No cards, colours or avatars.
+ */
 export function AwardsScreen(props: AwardsScreenProps) {
   const { awards, players, meId, awardMs, endsAt, now, startedAt } = props;
   // Fixed at mount: the clock ticks every 200 ms, and the animation delays must not move with it.
@@ -28,28 +31,22 @@ export function AwardsScreen(props: AwardsScreenProps) {
   const seconds = endsAt === null ? 0 : secondsUntil(endsAt, now);
   return (
     <div className={styles.screen}>
-      <div className={cn(styles.center, 'mt-3')}>
-        <h1 className="type-display-m">{t('awards.title')}</h1>
-        <p className="text-text-secondary">{t('awards.sub')}</p>
+      <div className={styles.awardsHead}>
+        <h1>{t('awards.title')}</h1>
+        <p>{t('awards.sub')}</p>
       </div>
       <ul className={styles.awards}>
         {awards.map((award, i) => {
           const player = players.get(award.playerId);
           const { name, why } = awardText(award);
+          const mine = award.playerId === meId;
           return (
             <li
               key={award.kind}
-              className={cn(
-                styles.award,
-                award.kind !== 'brainiac' && styles[award.kind],
-                award.playerId === meId && styles.mine,
-              )}
+              className={styles.award}
               style={{ '--at': `${String(i * awardMs - elapsedMs)}ms` } as CSSProperties}
             >
-              <span className={styles.badge}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75" />
-                </svg>
+              <span className={styles.awardIcon}>
                 <AwardIcon kind={award.kind} />
               </span>
               <div className={styles.awardText}>
@@ -57,19 +54,10 @@ export function AwardsScreen(props: AwardsScreenProps) {
                 <p className={styles.awardWhy}>{why}</p>
               </div>
               {player ? (
-                <span className={styles.awardWho}>
-                  <AvatarPortrait
-                    id={player.avatar.presetId}
-                    size={40}
-                    you={award.playerId === meId}
-                    decorative
-                  />
-                  <span className={styles.awardWhoName}>
-                    {award.playerId === meId
-                      ? t('board.you', { name: player.nickname })
-                      : player.nickname}
-                  </span>
-                </span>
+                <p className={styles.awardWho}>
+                  {player.nickname}
+                  {mine ? <span className={styles.awardYou}>{tr('board.youMark')}</span> : null}
+                </p>
               ) : null}
             </li>
           );
@@ -121,7 +109,7 @@ function awardText(award: Award): { name: string; why: string } {
   }
 }
 
-/** Each award has its own icon as well as its colour (never colour alone). */
+/** Each award has its own line icon, drawn in gold. */
 function AwardIcon({ kind }: { kind: Award['kind'] }) {
   const common = {
     viewBox: '0 0 24 24',
