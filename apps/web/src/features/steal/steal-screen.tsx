@@ -1,17 +1,16 @@
 'use client';
 
-import { Check, LoaderCircle, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { AnswerTile, type AnswerTileState } from '@/components/brand/answer-tile';
-import { Logo } from '@/components/brand/logo';
+import { AnswerRow, type AnswerRowState } from '@/components/room/answer-row';
+import play from '@/components/room/play.module.css';
+import { questionLength } from '@/components/room/play';
+import { NamePlaque } from '@/components/room/plaque-image';
 import { Button } from '@/components/ui/button';
 import { t } from '@/copy';
 import { tc } from '@/copy/crew';
-import { CrownIcon } from '@/features/crew/parts';
+import { tr } from '@/copy/room';
 import { SLOTS, answerLabel } from '@/features/game/parts';
-import gameStyles from '@/features/game/game.module.css';
-import { cn } from '@/lib/cn';
 import type { StealAnswer } from '@/server/commands/crown';
 import { answerStealAction } from './actions';
 import styles from './steal.module.css';
@@ -19,15 +18,19 @@ import styles from './steal.module.css';
 interface StealScreenProps {
   token: string;
   title: string;
+  /** The new holder, only when the sharer chose Show names (ADR-0033); otherwise a blank line. */
+  winner: string | null;
   question: { text: string; options: string[] };
   daily: boolean;
 }
 
 /**
- * C10 · A shared steal (design guide §20): what happened, then one real question from that match,
- * played at once with no name first. The answer comes from the server only after the pick.
+ * C10 · A shared steal (design guide §20), in the crown room (ADR-0043): the plaque with the new
+ * holder's name (or a blank line), what happened, then one real question from that match as
+ * hairline rows, played at once with no name first. The answer comes from the server only after
+ * the pick.
  */
-export function StealScreen({ token, title, question, daily }: StealScreenProps) {
+export function StealScreen({ token, title, winner, question, daily }: StealScreenProps) {
   const [picked, setPicked] = useState<number | null>(null);
   const [answer, setAnswer] = useState<StealAnswer | null>(null);
   const [failed, setFailed] = useState(false);
@@ -63,22 +66,15 @@ export function StealScreen({ token, title, question, daily }: StealScreenProps)
     };
   });
 
-  const stateOf = (slot: number): AnswerTileState => {
-    if (!answer) return picked === null ? 'idle' : picked === slot ? 'picked' : 'dimmed';
+  const stateOf = (slot: number): AnswerRowState => {
+    if (!answer) return picked === null ? 'idle' : picked === slot ? 'locked' : 'dim';
     if (slot === answer.correctIndex) return 'correct';
-    return slot === picked ? 'wrong' : 'dimmed';
+    return slot === picked ? 'mine' : 'dim';
   };
   const tagOf = (slot: number) => {
-    if (!answer) {
-      return picked === slot ? (
-        <>
-          <LoaderCircle aria-hidden="true" />
-          {t('question.locking')}
-        </>
-      ) : undefined;
-    }
-    if (slot === answer.correctIndex) return <Check aria-hidden="true" />;
-    return slot === picked ? <X aria-hidden="true" /> : undefined;
+    if (!answer) return picked === slot ? tr('row.locked') : undefined;
+    if (slot === answer.correctIndex) return slot === picked ? tr('row.yours') : tr('row.correct');
+    return slot === picked ? tr('row.yours') : undefined;
   };
   const extraOf = (slot: number) =>
     answer?.correctIndex === slot
@@ -88,24 +84,31 @@ export function StealScreen({ token, title, question, daily }: StealScreenProps)
         : undefined;
 
   return (
-    <main className="flex flex-1 flex-col gap-5">
-      <Link href="/" className="self-center" aria-label={t('app.name')}>
-        <Logo />
+    <main className={styles.screen}>
+      <Link href="/" className={styles.wordmark}>
+        {t('app.name')}
       </Link>
       <header className={styles.head}>
-        <CrownIcon className={styles.crown} />
+        <NamePlaque
+          className={styles.plaque}
+          name={winner}
+          caption={tr('plaque.belongsTo')}
+          blank={tc('steal.hidden')}
+        />
         <h1>{title}</h1>
       </header>
 
-      <div className={gameStyles.qcard}>
-        <p className={styles.overline}>{tc('steal.question')}</p>
-        <h2>{question.text}</h2>
+      <div className={play.prompt}>
+        <p className={play.kicker}>{tc('steal.question')}</p>
+        <h2 className={play.question} data-length={questionLength(question.text)}>
+          {question.text}
+        </h2>
       </div>
-      <ul className={gameStyles.answers}>
+      <ul className={play.answers}>
         {question.options.map((text, slot) => (
           <li key={SLOTS[slot]}>
-            <AnswerTile
-              slot={SLOTS[slot] ?? 'a'}
+            <AnswerRow
+              letter={SLOTS[slot] ?? 'a'}
               text={text}
               state={stateOf(slot)}
               tag={tagOf(slot)}
@@ -126,9 +129,7 @@ export function StealScreen({ token, title, question, daily }: StealScreenProps)
 
       {answer ? (
         <section className={styles.after} aria-live="polite">
-          <p className={cn(styles.result, answer.right ? styles.right : undefined)}>
-            {answer.right ? tc('steal.right') : tc('steal.wrong')}
-          </p>
+          <p className={styles.result}>{answer.right ? tc('steal.right') : tc('steal.wrong')}</p>
           <p className={styles.explain}>{answer.explanation}</p>
           <Button asChild size="lg" block>
             <Link href="/c/new">{tc('steal.start')}</Link>
@@ -147,10 +148,12 @@ export function StealScreen({ token, title, question, daily }: StealScreenProps)
 /** An old or wrong link: "This steal is old news. Start your own crew?" */
 export function StealExpired() {
   return (
-    <main className="m-auto grid justify-items-center gap-4 text-center">
-      <CrownIcon className={styles.crown} />
-      <h1 className="type-display-s text-balance">{tc('steal.expired')}</h1>
-      <Button asChild size="lg">
+    <main className={styles.expired}>
+      <Link href="/" className={styles.wordmark}>
+        {t('app.name')}
+      </Link>
+      <h1>{tc('steal.expired')}</h1>
+      <Button asChild size="lg" block>
         <Link href="/c/new">{tc('steal.start')}</Link>
       </Button>
     </main>
