@@ -138,7 +138,7 @@ test('a crown match: the guest wins the game, the best crew member claims the cr
       }),
     ).toBeVisible();
     await friend.keyboard.press('1');
-    await expect(friend.getByText(/^(Correct!|Not this time)/)).toBeVisible();
+    await expect(friend.getByText(/^(Correct\.|Not this time)/)).toBeVisible();
     await expect(friend.getByRole('link', { name: 'Start your own crew' })).toBeVisible();
     // An old or wrong link says so.
     await friend.goto(`/s/${'A'.repeat(32)}`);

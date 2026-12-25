@@ -59,6 +59,7 @@ export default async function StealPage({ params }: PageProps) {
         <StealScreen
           token={token}
           title={titleOf(found)}
+          winner={found.winnerName}
           question={found.question}
           daily={dailyEnabled()}
         />

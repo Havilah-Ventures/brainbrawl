@@ -1030,9 +1030,9 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
 
 ### C10 · A shared steal, and crown history
 
-- **A shared steal**, `/s/[token]`, public for 30 days, with a preview image of the moment:
+- **A shared steal**, `/s/[token]`, public for 30 days, with a preview image of the moment. In the crown room (ADR-0043): the words "Quiz Crown" (no crown icon), then the plaque, "This crown belongs to" over the new holder's name, or a blank line (read as "Name not shown") when the sharer hid names; the question and its answers as the live room's hairline rows, purple only for the right answer:
   - "Maya just stole the crown. Think you could take it?"; without names: "The crown was just stolen. Think you could take it?";
-  - one real question from that match, playable at once with no name first, with the reveal and its explanation;
+  - one real question from that match, playable at once with no name first (keys 1–4 too), with the reveal ("Correct. You would have been in the running." or "Not this time. The crown is still out there.") and its explanation;
   - then *Start your own crew* (gold) and *Play today's Daily* (link).
   - No ids, ever; names only when the sharer ticked *Show names*. Expired: "This steal is old news. Start your own crew?"
 - **Crown history**, `/c/[id]/history`, members only: every reign, newest first, as hairline rows (names only, ADR-0043): name, how it began ("Stole it from Dad", "Claimed the first crown", "Took it while up for grabs"), its length and defences, and dates. The longest reign's length is in gold and labelled "longest reign" in words. Members who left show as "Former member".

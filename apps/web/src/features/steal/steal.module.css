@@ -1,24 +1,40 @@
-/* C10 · A shared steal (design guide §20). */
+/*
+ * C10 · A shared steal (design guide §20), in the crown room (ADR-0043): the words "Quiz Crown",
+ * the plaque, the question as hairline rows, then one gold button. No crown icon or cards.
+ */
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qc-space-5);
+}
+.wordmark {
+  align-self: center;
+  min-height: var(--qc-size-touchMin);
+  display: inline-flex;
+  align-items: center;
+  font: 400 1.125rem / 1 var(--qc-font-family-display);
+  letter-spacing: 0.02em;
+  color: var(--qc-semantic-text-secondary);
+}
+.wordmark:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
+}
 .head {
   display: grid;
   justify-items: center;
-  gap: var(--qc-space-3);
+  gap: var(--qc-space-4);
   text-align: center;
 }
+.plaque {
+  width: min(100%, 22rem);
+}
 .head h1 {
-  font: var(--qc-typography-displayM);
+  font: 400 clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem) / 1.2 var(--qc-font-family-display);
   text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.crown {
-  width: 56px;
-}
-.overline {
-  font: var(--qc-typography-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--qc-semantic-accent-highlight);
-  margin-bottom: var(--qc-space-2);
+  overflow-wrap: break-word;
 }
 .after {
   display: grid;
@@ -26,11 +42,9 @@
   text-align: center;
 }
 .result {
-  font: var(--qc-typography-label);
+  font: 400 1.5rem / 1.25 var(--qc-font-family-display);
   text-align: center;
-}
-.right {
-  color: var(--qc-semantic-text-primary);
+  text-wrap: balance;
 }
 .explain {
   color: var(--qc-semantic-text-secondary);
@@ -41,6 +55,19 @@
   min-height: var(--qc-size-touchMin);
   display: inline-flex;
   align-items: center;
-  color: var(--qc-semantic-accent-electric);
-  font-weight: 700;
+  font: 400 1.125rem / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.expired {
+  display: grid;
+  gap: var(--qc-space-5);
+  margin: auto 0;
+  justify-items: center;
+  text-align: center;
+}
+.expired h1 {
+  font: 400 clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem) / 1.2 var(--qc-font-family-display);
+  text-wrap: balance;
 }
