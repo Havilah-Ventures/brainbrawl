@@ -472,11 +472,14 @@ No mockup: built from the form components (ADR-0019, approved with the copy on 2
 - **Errors:** `news.emailInvalid` "Check your email address." under the field · `join.error.rateLimited` · `state.error.title`
 - **Copy:** `news.title` "Get news" · `news.lead` "Be the first to hear about new features, the Daily and events. For adults only." · `news.email` "Email" · `news.country` "Country (optional)" · `news.countryNone` "Choose a country" · `news.adult` "I'm 18 or over" · `news.consent` "Send me news about Quiz Crown: new features, the Daily and events. I can unsubscribe at any time." · `news.minors` "Under 18? Ask a parent to sign up for the family." · `news.submit` "Sign me up" · `news.private` "Kept apart from your games. Never shared." · `news.done.title` "You're on the list" · `news.done.body` "We'll email you when there's news. Every email has a link to leave." · `news.done.home` "Back to Quiz Crown" · `news.trap` (the hidden field's label)
 
+### Screen tops (every screen with a back step)
+The crown room (ADR-0043, step 6): a quiet word at the left, *Back* (or *Leave* in the lobby, read out as "Leave room"), anything else at the right (the sound toggle), then the title in Bodoni, 32–44 px. No boxed icon buttons. Built once in `ScreenHeader`, so every screen that has one shares it.
+
 ### 2. Join
-Mockup: [`flow-entry.html`](mockups/flow-entry.html)
+Reference: the crown room (ADR-0043, step 6, approved 2026-12-24). The neon mockup `flow-entry.html` is retired for Join, Player setup, Host setup and the Lobby.
 
 - **Purpose:** get from a code to a room.
-- **Layout:** back + title → "Enter the room code" → six-cell code field → QR hint → *Join* (pinned above the keyboard).
+- **Layout:** *Back* → the title "Enter the room code" → one lead line → six cells drawn as underlines, the characters in Bodoni, the active one underlined in gold → QR hint → *Join* (pinned above the keyboard).
 - **States:** typing · checking (button spinner) · error · rate-limited.
 - **Behaviour:** the field auto-focuses, upper-cases and drops spaces and look-alike characters. The code alphabet leaves out **0/O/Q and 1/I/L** (to confirm in the technical plan). It submits on the 6th character. A game already running is **not** an error: the player goes on to Player setup, then Late join.
 - **Errors:** `join.error.notFound` "No room with that code. Check it with your host." · `join.error.full` "This room is full ({n} of 12). Ask the host to start a new one." · `join.error.ended` "That game has finished. Ask your host for a new code." · `join.error.rateLimited` "Too many tries. Wait a minute and try again."
@@ -485,7 +488,7 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 ### 3. Player setup
 Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 
-- **Purpose:** choose how you appear: a name and a avatar. Nothing else is collected (ADR-0009).
+- **Purpose:** choose how you appear: a name and an avatar. Nothing else is collected (ADR-0009). ADR-0043 keeps the picker, the 36 avatars and taken avatars locking; the chosen avatar gets a gold ring and tick, never a glow.
 - **Layout:** back + room code → name field with counter → "Pick your avatar" with the chosen name → 6 × 4 picker → *Join the room* → privacy line.
 - **Behaviour:** a random free avatar is pre-selected. Taken avatars are greyed with a lock and announced as "taken". The name is checked on the server when submitted; the filter message never repeats the word. The device remembers the last name and avatar. Hosts see this screen first, titled "You're hosting".
 - **Copy:** `setup.player.title` "Room {code}" · `setup.player.hostTitle` "You're hosting" · `setup.player.pick` "Pick your avatar" · `setup.player.taken` "{name}, taken" · `setup.player.nameTaken` "Someone here already has that name." · `setup.player.submit` "Join the room" · `setup.player.hostSubmit` "Next" · `setup.player.privacy` "Only your name and avatar are shared with the room."
@@ -494,7 +497,7 @@ Mockup: [`flow-entry.html`](mockups/flow-entry.html)
 Mockup: [`flow-host.html`](mockups/flow-host.html)
 
 - **Purpose:** pick the game in seconds, or accept the defaults and go.
-- **Layout (scrolls, button pinned):** categories (11 chips, 2 columns, "Select all"; Tech, Civics and Faith from ADR-0017) → difficulty → questions → time per question → family-friendly → time estimate → *Open the room*.
+- **Layout (scrolls, button pinned):** categories (11 hairline rows in 2 columns, each with a small icon and a tick box that fills when chosen, so it never relies on colour; "Select all" as an underlined word; Tech, Civics and Faith from ADR-0017) → difficulty → questions → time per question → family-friendly → time estimate → *Open the room*.
 - **Defaults:** General Knowledge (broad, and quick to change) · Mixed · 10 questions · 20 s · family-friendly on. A host can tap *Open the room* without touching anything.
 - **Behaviour:** at least one category stays selected; tapping the last one shows "Pick at least one category". The time estimate updates live. Settings stay editable from the lobby until the game starts.
 - **Copy:** `setup.host.title` "Set up your game" · `setup.host.categories` "Categories" · `setup.host.selectAll` "Select all" · `setup.host.minOne` "Pick at least one category" · `setup.host.difficulty` "Difficulty" (`easy` / `mixed` / `hard`) · `setup.host.questions` "Questions" · `setup.host.time` "Time per question" · `setup.host.estimate` "About {min} minutes · {n} questions" · `setup.host.submit` "Open the room"
@@ -503,12 +506,13 @@ Mockup: [`flow-host.html`](mockups/flow-host.html)
 Mockup: [`flow-host.html`](mockups/flow-host.html)
 
 - **Purpose:** get everyone in, then start.
-- **Host view:** a code card (code, Copy, Invite, QR) → settings summary with *Edit* → "Players n / 12" grid → *Start game*.
-- **Player view:** your avatar, big → "You're in, {name}!" → "Waiting for {host} to start" → settings summary (read-only) → player grid. A *Leave* icon sits top-left, behind a confirm.
+- **Host view:** "You're hosting, {name}" → the room code, the hero of the screen: "Room code" (gold overline), the code large in Bodoni, *Copy* and *Share invite* as underlined words, the QR code under them with "Tap to make it bigger" → *Show on a big screen* (TV mode) → the settings in one line of words, each kept whole ("General Knowledge · Mixed · 10 questions · 20 s · Family-friendly"), with *Edit* → sound style → "Players n / 30" → *Start game*, the one gold button, pinned.
+- **Player view:** "You're in, {name}." → a small avatar beside "Waiting for {host} to start" and "Room {code}" → the settings line (read-only) → sound style → the players. *Leave* sits top-left, behind a confirm.
+- **Players:** hairline rows, no cards: a 36 px avatar (ADR-0043 keeps a small one in the lobby so friends know each other), the name in Bodoni, then the tag in words (*You · Host*, *Host*, *You* in gold; *Ready*; *Reconnecting…* dimmed) and, for the host, an × to remove. One "Waiting for players…" row below while there's room.
 - **Sound:** a speaker button sits top-right for everyone (`sound.label` "Sound", pressed = on). Below the settings, a *Sound style* choice (Classic, Arcade, Soft) is open to everyone, for their own phone only. The question's top bar carries a small one too, so a player can mute mid-game.
 - **Realtime:** Presence drives the grid and the Reconnecting tags. Joins and leaves show toasts. Snapshot on load and on reconnect (ADR-0004).
 - **Rules:** Start needs ≥ 2 connected players ("Need 2 players" otherwise). Offline players at start are skipped, and can join late. The host can remove anyone except themselves, through a confirm dialog.
-- **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}!" · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / 12" · `lobby.start` "Start game" · `lobby.edit` "Edit" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
+- **Copy:** `lobby.*` keys (section 12) plus `lobby.title.player` "You're in, {name}." · `lobby.waitingFor` "Waiting for {host} to start" · `lobby.players` "Players {n} / {max}" · `lobby.start` "Start game" · `lobby.edit` "Edit" · `lobby.edit.label` "Edit the game settings" · `lobby.qr.tap` "Tap to make it bigger" · `lobby.summary.questions` "{n} questions" · `lobby.summary.family` "Family-friendly" · `lobby.leave.title` "Leave this room?" · `toast.joined` "{name} joined" · `toast.left` "{name} left"
 
 ### 6. Round intro
 Reference: the crown room (ADR-0043, step 5). The neon mockup `flow-round.html` is retired for this screen.
@@ -553,17 +557,18 @@ Mockup: [`flow-finale.html`](mockups/flow-finale.html)
 - **Copy:** `award.brainiac` "Brainiac" / "Highest score · {score}" · `award.speed` "Speed Demon" / "Fastest correct answers · avg {s} s" · `award.comeback` "Comeback" (renamed from Comeback King, §22) / "{from} at halftime → {to}" · `award.unlucky` "Unlucky Genius" / "{n} right, still {place}. Too careful!"
 
 ### 13. Final results and share card
-Mockup: [`flow-finale.html`](mockups/flow-finale.html)
+Reference: the crown room (ADR-0043, step 6, approved 2026-12-24). The neon mockup `flow-finale.html` is retired for this screen; the share card still follows it.
 
-- **Your card:** place ("2nd of 8"), a one-line reaction ("So close. 1,730 behind Zara." / "Champion!" / "Great game!"), then points · correct · best streak.
+- **Look:** no cards and no avatars (names only, ADR-0043). "Final results" (gold overline) → the place in Bodoni, the place itself in gold ("**2nd** of 8") → a one-line reaction ("So close. 1,730 behind Zara." / "You win the game." / "Good game.") → points · correct · best streak, three numbers in Bodoni between hairlines.
+- **One gold button:** the rematch. Everything after it is quiet: *Change settings* as an underlined word, the crew's part as a section between hairlines with an outlined button, then rows of a word and an arrow (*Host your own game*, *Play today's Daily*, *Share*, *Leave*), then the news link.
 - **Order (Phase A B6, ADR-0028):** your card, then the rematch vote, then *Host your own game* (guests only), then Share / Leave, then a quiet *Get Quiz Crown news by email* link for everyone (ADR-0019), then the standings, then the rating. On a 390 × 700 phone *Rematch* and *Host your own game* are on screen without scrolling.
-- **Host your own game (ADR-0028, every room recruits):** for guests, never the host. A full-width secondary link with the crown icon, to `/host?via=room`: the remembered name and avatar are filled in, so it's two taps to their own room. No leave dialog; they stay a member of this room, so the rematch still works if they come back. The room it opens is recorded with referral `room` (ADR-0025). *Play today's Daily* goes under it once the Daily exists (Phase B, §16): a ghost button with today's theme, or *See your Daily result* when it's played.
-- **Standings:** top 4, plus "See all {n}".
-- **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The host's primary button reads *Start rematch ({n} ready)*, with *Change settings* beside it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
-- **Feedback (Playtest 1):** under the standings, for everyone who played, a quiet card: *How fun was that?* (1–5, "Meh" to "Loved it") and *Would you play again with this group?* (Yes / No). The two taps send it. *Add a comment* opens an optional *What was the best or worst moment?* (280 characters, with a hint to leave out real names); once it's open, *Send* waits for the first two answers. The card then becomes a one-line thank-you.
+- **Host your own game (ADR-0028, every room recruits):** for guests, never the host. A row with an arrow, to `/host?via=room`: the remembered name and avatar are filled in, so it's two taps to their own room. No leave dialog; they stay a member of this room, so the rematch still works if they come back. The room it opens is recorded with referral `room` (ADR-0025). *Play today's Daily* is the row under it (Phase B, §16).
+- **Standings:** top 4, plus "See all {n}", as the live standings' hairline rows (§10): rank, name, score; the leader with a small jewel, "You" in gold.
+- **Rematch vote:** players tap *I want a rematch!* and the meter shows who's in. The meter is one line of words. The host's gold button reads *Start rematch ({n} ready)*, with *Change settings* under it. A rematch keeps the room, players and settings, with questions nobody in the room has seen. This makes the Phase 1 success metric visible: we log each vote.
+- **Feedback (Playtest 1):** under the standings, for everyone who played, a quiet section under a hairline: *How fun was that?* (1–5, "Meh" to "Loved it") and *Would you play again with this group?* (Yes / No). The two taps send it. *Add a comment* opens an optional *What was the best or worst moment?* (280 characters, with a hint to leave out real names); once it's open, *Send* waits for the first two answers. The card then becomes a one-line thank-you.
 - **Was any question wrong or unclear? ([ADR-0030](../adr/0030-reports-after-the-game.md)):** a quiet underlined line at the end of the rating card, there before and after the rating is sent. It opens *Tell us about a question*: the game's questions the player saw ("Question {n}" and the text, two lines at most), then *What's wrong with it? This is anonymous.* with four reasons (The answer is wrong · It's unclear · It's out of date · It's offensive). One tap sends it; "Thanks. We'll take a look." shows in the same dialog, with *Done* and *Tell us about another*. A question already sent reads "Sent". No flag icon and no red: it asks, it doesn't apologise.
 - **Share:** a 1080 × 1350 PNG drawn in the browser from the same tokens: the champion, the top 4 with avatars and scores, the sharer's row ringed, and the game's length and categories. Nicknames, avatars and scores only (ADR-0009). Shared through the Web Share API, with download as the fallback.
-- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "Champion!" · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Great game!" · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.hostOwn` "Host your own game" · `final.share` "Share" · `final.leave` "Leave" · `final.news` "Get Quiz Crown news by email" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make Quiz Crown better." · `feedback.private` "Only the Quiz Crown team reads this."
+- **Copy:** `final.place` "{place} of {n}" · `final.react.win` "You win the game." · `final.react.close` "So close. {gap} behind {name}." · `final.react.other` "Good game." · `final.rematch.vote` "I want a rematch!" · `final.rematch.voted` "You're in for a rematch" · `final.rematch.meter` "{n} players want a rematch" · `final.rematch.start` "Start rematch ({n} ready)" · `final.hostOwn` "Host your own game" · `final.share` "Share" · `final.leave` "Leave" · `final.news` "Get Quiz Crown news by email" · `feedback.title` "Quick question" · `feedback.fun` "How fun was that?" · `feedback.funLow` "Meh" · `feedback.funHigh` "Loved it" · `feedback.again` "Would you play again with this group?" · `feedback.yes` / `feedback.no` · `feedback.moment` "What was the best or worst moment?" · `feedback.momentHint` · `feedback.send` "Send" · `feedback.thanks` "Thanks! That helps us make Quiz Crown better." · `feedback.private` "Only the Quiz Crown team reads this."
 
 ### 14. System states
 Mockup: [`states.html`](mockups/states.html)
@@ -836,7 +841,7 @@ Home (S1) ─► Quick game ───────────────► Q1 
 
 ### The lobby QR code
 
-- The code card keeps the code and the QR side by side down to a 320 px screen: the code's size and the QR's (88–132 px) follow the card's width. The QR keeps a white surround for every camera.
+- In the crown room (ADR-0043) the QR sits under the code, centred, at most 168 px and never wider than 60% of the screen, so it fits a 320 px phone. The QR keeps a white surround for every camera.
 - **Tap the QR** to show it full screen: dark on white, as large as the screen allows, "Scan to join" above and the code below, *Close* under it. A tap anywhere or Escape closes it, and focus returns to the QR.
 - Host setup's category chips wrap long names instead of widening the page on a 320 px screen.
 
@@ -1003,8 +1008,8 @@ Crew home (C5) ─► Crown history (C10) · Owner tools (C6)
 
 ### C8 · Lobby, a crown match
 
-- **A strip** under the code: the crown icon and "Crown match · {crew}".
-- **The holder** wears the crown on their player card (the podium's crown, smaller). **Non-members** carry a "Guest" tag in words.
+- **A line** under the code, in gold capitals: "Crown match · {crew}" (in words since ADR-0043; no icon).
+- **The holder's** row says "Holds the crown" in gold. **Non-members** carry a "Guest" tag in words.
 - **A note** when guests are in: "{name} is a guest: they can win the game, but not the crown." On a guest's own phone: "You're a guest in this crown match: play to win the game; only crew members can take the crown."
 - Members who arrive after question 1 see: "You joined late: this game won't count for you for the crown."
 

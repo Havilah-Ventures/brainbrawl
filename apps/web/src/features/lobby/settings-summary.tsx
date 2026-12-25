@@ -1,10 +1,10 @@
 import type { GameSettings } from '@quizcrown/contracts';
-import { Pencil } from 'lucide-react';
+import { Fragment } from 'react';
 import { t } from '@/copy';
 import { CATEGORIES } from '@/features/host/categories';
 import styles from './lobby.module.css';
 
-/** The game settings as tags; the host gets Edit (design guide §13.5). */
+/** The game settings in one line of words; the host gets Edit (ADR-0043, design guide §13.5). */
 export function SettingsSummary({
   settings,
   onEdit,
@@ -15,21 +15,33 @@ export function SettingsSummary({
   const names = CATEGORIES.filter((c) => settings.categories.includes(c.id)).map((c) => t(c.label));
   const categories =
     names.length <= 2 ? names.join(', ') : t('lobby.summary.categories', { n: names.length });
+  const words = [
+    categories,
+    t(`difficulty.${settings.difficulty}`),
+    t('lobby.summary.questions', { n: settings.questionCount }),
+    t('setup.host.seconds', { n: settings.timeLimitMs / 1000 }),
+    ...(settings.familyFriendly ? [t('lobby.summary.family')] : []),
+  ];
   return (
-    <ul className={styles.summary} aria-label={t('lobby.settings')}>
-      <li className={styles.tag}>{categories}</li>
-      <li className={styles.tag}>{t(`difficulty.${settings.difficulty}`)}</li>
-      <li className={styles.tag}>{t('lobby.summary.questions', { n: settings.questionCount })}</li>
-      <li className={styles.tag}>{t('setup.host.seconds', { n: settings.timeLimitMs / 1000 })}</li>
-      {settings.familyFriendly ? <li className={styles.tag}>{t('lobby.summary.family')}</li> : null}
+    <section className={styles.summary} aria-label={t('lobby.settings')}>
+      <p className={styles.summaryText}>
+        {words.map((word, i) => (
+          <Fragment key={word}>
+            {i > 0 ? ' · ' : null}
+            <span className={i > 0 ? styles.word : undefined}>{word}</span>
+          </Fragment>
+        ))}
+      </p>
       {onEdit ? (
-        <li>
-          <button type="button" className={`${styles.tag} ${styles.edit}`} onClick={onEdit}>
-            <Pencil aria-hidden="true" />
-            {t('lobby.edit')}
-          </button>
-        </li>
+        <button
+          type="button"
+          className={styles.edit}
+          aria-label={t('lobby.edit.label')}
+          onClick={onEdit}
+        >
+          {t('lobby.edit')}
+        </button>
       ) : null}
-    </ul>
+    </section>
   );
 }

@@ -289,98 +289,12 @@
   line-clamp: 2;
 }
 
-/* Final results */
-.youCard {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border: 1px solid #22d3ee66;
-  border-radius: var(--qc-radius-xl);
-  background: linear-gradient(160deg, #22d3ee1f, #131a3ae6 50%);
-}
-.placeLine {
-  font: var(--qc-typography-displayM);
-}
-.placeLine span {
-  color: var(--qc-semantic-accent-highlight);
-}
-.stats {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 0;
-}
-.stats div {
-  display: flex;
-  flex-direction: column-reverse;
-  padding: 8px 10px;
-  border-radius: var(--qc-radius-md);
-  background: #060918b3;
-}
-.stats dt {
-  font: var(--qc-typography-caption);
-  color: var(--qc-semantic-text-secondary);
-}
-.stats dd {
-  margin: 0;
-  font: var(--qc-typography-displayS);
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-li.finalRow {
-  /* The leaderboard row without its movement column: nothing moves any more. */
-  grid-template-columns: 30px 40px 1fr auto;
-}
 .sectionLabel {
   font: var(--qc-typography-caption);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--qc-semantic-text-secondary);
-}
-.more {
-  align-self: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  color: var(--qc-semantic-text-primary);
-  font: var(--qc-typography-label);
-  box-shadow: inset 0 0 0 1px var(--qc-semantic-border-strong);
-}
-.bottom {
-  display: grid;
-  gap: 10px;
-}
-/* Share and Leave, side by side */
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.meter {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1px dashed #ffc53d88;
-  border-radius: var(--qc-radius-lg);
-  background: #ffc53d14;
-  font: var(--qc-typography-label);
-}
-.stack {
-  display: flex;
-}
-.stack > * + * {
-  margin-left: -8px;
-}
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -394,14 +308,12 @@ li.finalRow {
   }
 }
 
-/* Playtest 1 feedback (design guide §13.13): a quiet card under the standings. */
+/* Playtest 1 feedback (design guide §13.13): a quiet section under the standings, no card. */
 .feedback {
   display: grid;
   gap: 14px;
-  padding: 14px;
-  border: 1px solid var(--qc-semantic-border-subtle);
-  border-radius: var(--qc-radius-xl);
-  background: var(--qc-semantic-bg-surface);
+  padding-top: var(--qc-space-4);
+  border-top: 1px solid var(--qc-semantic-border-subtle);
 }
 .ends {
   display: flex;
@@ -444,8 +356,6 @@ li.finalRow {
   align-items: center;
   justify-content: center;
   padding: 12px;
-  border-radius: var(--qc-radius-lg);
-  background: var(--qc-semantic-bg-surface);
   color: var(--qc-semantic-text-secondary);
   font: var(--qc-typography-label);
 }
@@ -557,17 +467,4 @@ li.finalRow {
   .champSplash {
     animation-name: champ-fade;
   }
-}
-
-/* A quiet link to the mailing list (ADR-0019), under Share and Leave: never part of the game. */
-.newsLink {
-  justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 8px;
-  color: var(--qc-semantic-text-secondary);
-  font: var(--qc-typography-label);
-  font-weight: 500;
-  text-decoration: underline;
 }

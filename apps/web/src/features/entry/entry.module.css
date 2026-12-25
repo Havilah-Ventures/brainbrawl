@@ -1,4 +1,5 @@
-/* Join code and avatar picker (design guide §13.2–3), ported from the mockups. */
+/* Join code and avatar picker (design guide §13.2–3) in the crown room's look (ADR-0043): 1 px
+   lines, square corners, Bodoni for the code, no glows. */
 
 /* Six-character code: one real input laid over six drawn cells. */
 .code {
@@ -13,11 +14,12 @@
   height: 64px;
   display: grid;
   place-content: center;
-  border-radius: var(--qc-radius-md);
-  background: var(--qc-semantic-bg-input);
-  border: 2px solid var(--qc-semantic-border-strong);
-  font: var(--qc-typography-displayL);
-  font-size: 28px;
+  border-radius: var(--qc-radius-sm);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--qc-semantic-border-strong);
+  font: 400 2.25rem / 1 var(--qc-font-family-display);
+  color: var(--qc-semantic-text-primary);
 }
 .codeInput {
   position: absolute;
@@ -28,18 +30,17 @@
   caret-color: transparent;
 }
 .code:focus-within .active {
-  border-color: var(--qc-semantic-border-focus);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--qc-semantic-border-focus) 20%, transparent);
+  border-bottom: 2px solid var(--qc-semantic-accent-highlight);
 }
 .code:focus-within .active::after {
   content: '';
   width: 2px;
   height: 30px;
-  background: var(--qc-semantic-accent-electric);
+  background: var(--qc-semantic-accent-highlight);
   animation: blink 1s steps(1) infinite;
 }
 .invalid .cell {
-  border-color: var(--qc-semantic-feedback-wrong);
+  border-bottom-color: var(--qc-semantic-feedback-wrong);
 }
 @keyframes blink {
   50% {
@@ -77,8 +78,7 @@
 .pick:has(input:checked) img {
   box-shadow:
     0 0 0 3px var(--qc-semantic-bg-base),
-    0 0 0 6px var(--qc-semantic-accent-electric),
-    var(--qc-shadow-glowCyan);
+    0 0 0 5px var(--qc-semantic-accent-highlight);
 }
 .pick:has(input:focus-visible) {
   outline: 3px solid var(--qc-semantic-border-focus);
@@ -93,7 +93,7 @@
   border-radius: 50%;
   display: none;
   place-content: center;
-  background: var(--qc-semantic-accent-electric);
+  background: var(--qc-semantic-accent-highlight);
   color: var(--qc-semantic-text-onAccent);
   border: 2px solid var(--qc-semantic-bg-base);
 }

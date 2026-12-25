@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import { tc } from '@/copy/crew';
 import { joinFromRoomAction } from '@/features/crew/actions';
 import { rememberCrews } from '@/features/crew/crew-flag';
-import { CrownIcon } from '@/features/crew/parts';
 import { errorText } from '@/features/entry/error-text';
 import { shareStealAction } from '@/features/lobby/actions';
 import styles from './results-crew.module.css';
@@ -48,14 +47,13 @@ export function ResultsCrew({ snapshot, showToast }: ResultsCrewProps) {
   ) : null;
 }
 
-/** C3, for the host: a gold card, after Rematch. */
+/** C3, for the host: a hairline section after Rematch (ADR-0043: one gold button a screen). */
 function KeepGroup({ roomId, code }: { roomId: string; code: string }) {
   return (
     <section className={styles.card} aria-labelledby="keep-title">
-      <CrownIcon className={styles.crown} />
       <h2 id="keep-title">{tc('crew.keep.title')}</h2>
       <p>{tc('crew.keep.body')}</p>
-      <Button asChild block>
+      <Button asChild variant="ghost" block>
         <Link href={`/c/new?${new URLSearchParams({ room: roomId, code }).toString()}`}>
           {tc('crew.keep.go')}
         </Link>
@@ -87,7 +85,6 @@ function JoinOffer(props: {
   }
   return (
     <section className={styles.card} aria-labelledby="offer-title">
-      <CrownIcon className={styles.crown} />
       <h2 id="offer-title">
         {props.ownerName
           ? tc('crew.offer.title', { owner: props.ownerName, crew: props.crewName })
@@ -193,7 +190,6 @@ function ShareSteal({
 
   return (
     <section className={styles.card} aria-labelledby="share-title">
-      <CrownIcon className={styles.crown} />
       <h2 id="share-title" className="sr-only">
         {kind === 'stolen' ? tc('crown.share') : tc('crown.shareClaim')}
       </h2>
@@ -213,6 +209,7 @@ function ShareSteal({
       </label>
       <Button
         type="button"
+        variant="ghost"
         block
         disabled={busy}
         onClick={() => {

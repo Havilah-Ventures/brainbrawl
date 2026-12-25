@@ -1,91 +1,87 @@
-/* Category chips (design guide §13.4), ported from the mockups. */
+/*
+ * Categories in the crown room (ADR-0043, design guide §13.4): hairline rows in two columns, no
+ * cards. A chosen one gets a filled tick and brighter words, so it never relies on colour alone.
+ */
 .chips {
   display: grid;
   /* minmax(0, …): a long name ("Knowledge") wraps instead of widening the page on 320 px phones. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--qc-space-2);
+  column-gap: var(--qc-space-4);
   list-style: none;
   padding: 0;
   margin: 0;
+  border-top: 1px solid var(--qc-semantic-border-subtle);
+}
+.chips li {
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
 }
 .chip {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--qc-space-2);
   width: 100%;
-  min-height: 52px;
-  padding: 0 12px;
-  border-radius: var(--qc-radius-md);
-  background: var(--qc-semantic-bg-raised);
-  border: 2px solid var(--qc-semantic-border-subtle);
-  color: var(--qc-semantic-text-primary);
-  font: var(--qc-typography-label);
+  min-height: 3.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--qc-semantic-text-secondary);
+  font: var(--qc-typography-body);
   text-align: left;
   overflow-wrap: anywhere;
   hyphens: auto;
   cursor: pointer;
 }
-@media (max-width: 359px) {
-  .chip {
-    gap: 8px;
-    padding: 0 8px;
-  }
-}
 .icon {
-  width: 22px;
-  height: 22px;
+  width: 1.125rem;
+  height: 1.125rem;
   flex: none;
-  color: var(--qc-semantic-accent-electric);
+  color: var(--qc-semantic-text-dim);
 }
 .tick {
   margin-left: auto;
-  width: 22px;
-  height: 22px;
+  width: 1.25rem;
+  height: 1.25rem;
   flex: none;
-  border-radius: 6px;
-  border: 2px solid var(--qc-semantic-border-strong);
+  border-radius: 2px;
+  border: 1px solid var(--qc-semantic-border-strong);
   display: grid;
   place-content: center;
 }
 .tick svg {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   visibility: hidden;
 }
 .chip[aria-pressed='true'] {
-  border-color: var(--qc-semantic-accent-brand);
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--qc-semantic-accent-brand) 20%, transparent),
-      color-mix(in srgb, var(--qc-semantic-accent-brand) 8%, transparent)
-    ),
-    var(--qc-semantic-bg-raised);
+  color: var(--qc-semantic-text-primary);
+}
+.chip[aria-pressed='true'] .icon {
+  color: var(--qc-semantic-accent-highlight);
 }
 .chip[aria-pressed='true'] .tick {
-  background: var(--qc-semantic-accent-brand);
-  border-color: var(--qc-semantic-accent-brand);
-  color: var(--qc-semantic-text-primary);
+  background: var(--qc-semantic-text-primary);
+  border-color: var(--qc-semantic-text-primary);
+  color: var(--qc-semantic-bg-base);
 }
 .chip[aria-pressed='true'] .tick svg {
   visibility: visible;
 }
 .chip:focus-visible,
 .tagButton:focus-visible {
-  outline: 3px solid var(--qc-semantic-border-focus);
-  outline-offset: 3px;
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
 }
+/* "Select all" as a quiet underlined word. */
 .tagButton {
   justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: var(--qc-radius-pill);
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-electric) 40%, transparent);
-  background: transparent;
-  color: var(--qc-semantic-accent-electric);
-  font: var(--qc-typography-caption);
-  font-weight: 600;
+  min-height: var(--qc-size-touchMin);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--qc-semantic-text-primary);
+  font: var(--qc-typography-body);
+  text-decoration: underline;
+  text-decoration-color: var(--qc-semantic-border-strong);
+  text-underline-offset: 0.25em;
   cursor: pointer;
 }

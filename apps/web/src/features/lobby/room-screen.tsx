@@ -328,14 +328,14 @@ function Lobby({
         <div className={wide.full}>
           <ScreenHeader
             title={
-              isHost && me
-                ? t('lobby.title.host', { name: me.nickname })
+              me
+                ? t(isHost ? 'lobby.title.host' : 'lobby.title.player', { name: me.nickname })
                 : t('setup.player.title', { code: snapshot.room.code })
             }
             back={() => {
               setLeaving(true);
             }}
-            icon={<LogOut aria-hidden="true" />}
+            backText={t('lobby.leave.confirm')}
             backLabel={t('lobby.leave.label')}
             action={<SoundToggle />}
           />
@@ -344,24 +344,19 @@ function Lobby({
           {isHost ? (
             <CodeCard code={snapshot.room.code} onNotice={showToast} />
           ) : me ? (
-            <>
-              <div className="grid justify-items-center gap-2.5">
-                <AvatarPortrait id={me.avatar.presetId} size={96} you decorative />
-                <h2 className="type-display-m text-center">
-                  {t('lobby.title.player', { name: me.nickname })}
-                </h2>
-              </div>
-              {host ? (
-                <p className={styles.waiting} role="status">
-                  <span className={styles.dots} aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  {t('lobby.waitingFor', { host: host.nickname })}
+            <div className={styles.me}>
+              <AvatarPortrait id={me.avatar.presetId} size={48} decorative />
+              <div>
+                {host ? (
+                  <p className={styles.waiting} role="status">
+                    {t('lobby.waitingFor', { host: host.nickname })}
+                  </p>
+                ) : null}
+                <p className={styles.room}>
+                  {t('setup.player.title', { code: snapshot.room.code })}
                 </p>
-              ) : null}
-            </>
+              </div>
+            </div>
           ) : null}
           {isHost && tv && !snapshot.room.solo ? (
             <ScreenControl snapshot={snapshot} showToast={showToast} scannedCode={scannedScreen} />
@@ -400,7 +395,7 @@ function Lobby({
           </section>
 
           {isHost ? (
-            <div className="sticky bottom-0 mt-auto pt-3 pb-1">
+            <div className="sticky bottom-0 mt-auto bg-bg-base/90 pt-3 pb-1 backdrop-blur-sm">
               <Button
                 type="button"
                 size="lg"
@@ -516,18 +511,7 @@ function CrownStrip({
   const guest = !crown.members.includes(me);
   return (
     <div className="grid gap-2">
-      <p className={styles.crownStrip}>
-        <svg viewBox="0 0 24 16" aria-hidden="true">
-          <path
-            d="M2 5l5 4 5-8 5 8 5-4-2 10H4z"
-            fill="#FFC53D"
-            stroke="#060918"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        </svg>
-        {t('lobby.crown.strip', { crew: crown.crewName })}
-      </p>
+      <p className={styles.crownStrip}>{t('lobby.crown.strip', { crew: crown.crewName })}</p>
       <p className={styles.crownNote}>
         {!crown.counts
           ? t('lobby.crown.notCounting')

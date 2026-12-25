@@ -1,42 +1,53 @@
-import { ArrowLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { t } from '@/copy';
-import { Button } from './button';
+import styles from './screen-header.module.css';
 
 interface ScreenHeaderProps {
   title: string;
   /** A link back, or a handler for in-page steps. */
   back: string | (() => void);
-  /** Replaces the back icon, e.g. Leave in the lobby. */
-  icon?: ReactNode;
+  /** The word shown, "Back" unless given, e.g. "Leave" in the lobby. */
+  backText?: string;
+  /** What a screen reader hears; it starts with the word shown, e.g. "Leave room". */
   backLabel?: string;
   /** Shown at the right end, e.g. the sound toggle in the lobby. */
   action?: ReactNode;
 }
 
-/** Back button and screen title (design guide §12). */
+/**
+ * A screen's top in the crown room (ADR-0043): "Back" (or "Leave") as a quiet word at the left,
+ * anything else at the right, then the title in Bodoni.
+ */
 export function ScreenHeader({
   title,
   back,
-  icon,
-  backLabel = t('common.back'),
+  backText = t('common.back'),
+  backLabel,
   action,
 }: ScreenHeaderProps) {
-  const content = icon ?? <ArrowLeft aria-hidden="true" />;
+  const content = (
+    <>
+      <ChevronLeft aria-hidden="true" />
+      {backText}
+    </>
+  );
   return (
-    <header className="flex min-h-12 items-center gap-2">
-      {typeof back === 'string' ? (
-        <Button asChild variant="ghost" size="icon" aria-label={backLabel}>
-          <Link href={back}>{content}</Link>
-        </Button>
-      ) : (
-        <Button type="button" variant="ghost" size="icon" aria-label={backLabel} onClick={back}>
-          {content}
-        </Button>
-      )}
-      <h1 className="type-display-s flex-1">{title}</h1>
-      {action}
+    <header className={styles.header}>
+      <div className={styles.row}>
+        {typeof back === 'string' ? (
+          <Link href={back} className={styles.back} aria-label={backLabel}>
+            {content}
+          </Link>
+        ) : (
+          <button type="button" className={styles.back} aria-label={backLabel} onClick={back}>
+            {content}
+          </button>
+        )}
+        {action}
+      </div>
+      <h1 className={styles.title}>{title}</h1>
     </header>
   );
 }

@@ -1,25 +1,21 @@
-/* The crew's part of the results (design guide §20, C3 and C9): a gold card after Rematch. */
+/* The crew's part of the results (design guide §20, C3 and C9), in the crown room (ADR-0043): a
+   section between hairlines, no card, and no gold button (the rematch has it). */
 .card {
   display: grid;
   justify-items: center;
   gap: var(--qc-space-3);
-  padding: var(--qc-space-4);
-  border-radius: var(--qc-radius-lg);
-  border: 1px solid color-mix(in srgb, var(--qc-semantic-accent-highlight) 45%, transparent);
-  background: var(--qc-semantic-bg-raised);
+  padding-block: var(--qc-space-4);
+  border-block: 1px solid var(--qc-semantic-border-subtle);
   text-align: center;
 }
 .card h2 {
-  font: var(--qc-typography-displayS);
+  font: 400 1.5rem / 1.2 var(--qc-font-family-display);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .card p {
   color: var(--qc-semantic-text-secondary);
   text-wrap: balance;
-}
-.crown {
-  width: 36px;
 }
 .pair {
   display: grid;
