@@ -128,6 +128,6 @@ test('a TV pairs with the host and shows a whole game', async ({ browser }) => {
 
   // T6, T7: the podium, then the results with the rematch meter.
   await expect(tv.getByText('Rematch?')).toBeVisible({ timeout: 60_000 });
-  await sam.getByRole('button', { name: 'I want a rematch!' }).click();
+  await sam.getByRole('button', { name: 'I want a rematch' }).click();
   await expect(tv.getByText('1 player wants a rematch')).toBeVisible({ timeout: 15_000 });
 });

@@ -175,7 +175,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
     .click();
   await kim.getByLabel('What was the best or worst moment?').fill('The photo finish');
   await send.click();
-  await expect(kim.getByText('Thanks! That helps us make Quiz Crown better.')).toBeVisible();
+  await expect(kim.getByText('Thanks. That helps us make Quiz Crown better.')).toBeVisible();
   const [rating] = await sql<{ fun: number; play_again: boolean; moment: string }[]>`
     select f.fun, f.play_again, f.moment
     from public.game_feedback f
@@ -202,7 +202,7 @@ test('a host and two players play a whole game', async ({ browser }) => {
 
   // Both players ask for a rematch; the host sees them and starts it.
   for (const page of [sam, kim]) {
-    await page.getByRole('button', { name: 'I want a rematch!' }).click();
+    await page.getByRole('button', { name: 'I want a rematch' }).click();
     await expect(page.getByText("You're in for a rematch")).toBeVisible();
   }
   await expect(host.getByText('2 players want a rematch')).toBeVisible();

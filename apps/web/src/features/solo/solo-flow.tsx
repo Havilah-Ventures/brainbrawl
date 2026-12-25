@@ -96,7 +96,6 @@ function SoloSteps({ options }: { options: SettingsOptions }) {
         error={chooseError}
         title={t('solo.setup.title')}
         submitLabel={t('solo.setup.start')}
-        submitVariant="secondary"
         onBack={() => {
           router.push('/');
         }}

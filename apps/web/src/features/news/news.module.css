@@ -1,4 +1,5 @@
-/* Get news (design guide §13.1d): the mailing-list form, on the page background. */
+/* Get news (design guide §13.1d): the mailing-list form, on the page background; the two ticks
+   as hairline rows (ADR-0043). */
 .lead {
   color: var(--qc-semantic-text-secondary);
 }
@@ -13,11 +14,9 @@
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--qc-semantic-border-subtle);
-  border-radius: var(--qc-radius-md);
-  background: var(--qc-semantic-bg-surface);
+  min-height: 48px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
   color: var(--qc-semantic-text-primary);
   cursor: pointer;
 }
@@ -29,7 +28,8 @@
   accent-color: var(--qc-semantic-action-primary);
 }
 .tick:has(input:focus-visible) {
-  border-color: var(--qc-semantic-border-focus);
+  outline: 2px solid var(--qc-semantic-border-focus);
+  outline-offset: 2px;
 }
 
 .small {
