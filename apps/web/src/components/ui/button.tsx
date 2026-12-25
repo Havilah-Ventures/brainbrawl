@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn';
  * primary per screen at most. Secondary is a text link in the display font; ghost is a 1 px
  * outline; danger is a cream outline (no red anywhere), and its words say what happens.
  */
-const buttonVariants = cva(
+export const buttonVariants = cva(
   [
     'inline-flex items-center justify-center gap-2 rounded-sm border border-transparent',
     'font-display font-semibold leading-[1.2] no-underline cursor-pointer select-none',

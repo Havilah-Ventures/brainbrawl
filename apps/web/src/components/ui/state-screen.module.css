@@ -1,4 +1,8 @@
-/* Full-screen system states (design guide §14, mockup states.html): one layout for every dead end. */
+/*
+ * Full-screen system states (design guide §14), in the crown room (ADR-0043): a small line icon,
+ * what happened in Bodoni, what to do next. No circle, glow or colour for the tone: the words and
+ * the icon's shape say it.
+ */
 .screen {
   display: flex;
   flex: 1;
@@ -16,7 +20,7 @@
 }
 
 .state h1 {
-  font: var(--qc-typography-displayM);
+  font: 400 clamp(2rem, 1.6rem + 2vw, 2.75rem) / 1.15 var(--qc-font-family-display);
   text-wrap: balance;
 }
 
@@ -28,28 +32,15 @@
 .icon {
   display: grid;
   place-content: center;
-  width: 104px;
-  height: 104px;
-  border: 2px solid var(--qc-semantic-border-strong);
-  border-radius: 50%;
-  background: var(--qc-semantic-bg-raised);
-  color: var(--qc-semantic-accent-electric);
-  box-shadow: var(--qc-shadow-glowCyan);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--qc-semantic-border-subtle);
+  color: var(--qc-semantic-accent-highlight);
 }
 
 .icon svg {
-  width: 44px;
-  height: 44px;
-}
-
-.warn {
-  color: var(--qc-semantic-accent-highlight);
-  box-shadow: var(--qc-shadow-glowGold);
-}
-
-.bad {
-  color: var(--qc-semantic-feedback-wrong);
-  box-shadow: var(--qc-shadow-glowWrong);
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.5;
 }
 
 .actions {

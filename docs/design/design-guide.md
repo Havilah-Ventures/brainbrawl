@@ -74,11 +74,12 @@ Files in [`assets/logo/`](assets/logo/) (`pnpm design:sync` copies them into the
   - **Why it works:** the crown is the prize and the verb ("win the crown"), and it reads in any language without a word.
 - **Favicon:** the mark without the sparks, cropped tight, so it stays crisp at 16–32 px.
 - **App icon:** the mark centred on a navy stage (a radial glow from navy-700 to navy-950). The platform applies its own corner mask, so the artwork is a full square.
+- **In the crown room (ADR-0043), which replaces the three lines above:** the favicon and app icon are a flat crown in crown-room gold on the room's dark (`#0a0712`), with no gem, sparks, outline or glow; one shape that stays clear at 32 px. The manifest's theme and background colours are the same dark.
 - **Lockup:**
   - the mark, then the wordmark **Quiz Crown** in Unbounded 800, with "Quiz" in white (`#F5F7FF`) and "Crown" in gold-400;
   - always written as two words.
   - In the app the wordmark is live text in the self-hosted Unbounded, so it stays crisp and translatable. `lockup.svg` also uses live text; outline it to paths before sending it outside the project (print, press kits).
-  - The link-preview image (`apps/web/src/app/opengraph-image.tsx`) draws the same lockup from the bundled font file.
+  - The link-preview images (`apps/web/src/lib/og-card.tsx`) are in the crown room (ADR-0043): "Quiz Crown" in Bodoni Moda (bundled font files) on the room's dark, one gold hairline, no crown picture. The site card has the name, the rule and the tagline in italic; the invite, the Daily challenge and the shared crown link put the name small at the top over their own words. No names unless the sharer allowed them (ADR-0033).
 - **Clear space:** at least half the mark's height on every side. **Minimum size:** 16 px for the favicon, 24 px for the mark, 140 px wide for the lockup.
 - **Don't:**
   - recolour the crown or the gem;
@@ -572,6 +573,8 @@ Reference: the crown room (ADR-0043, step 6, approved 2026-12-24). The neon mock
 
 ### 14. System states
 Mockup: [`states.html`](mockups/states.html)
+
+In the crown room (ADR-0043): a small gold line icon over a hairline, the title in Bodoni, the body in Inter, then the way out (one gold button at most). No circle, glow or colour for the kind of state; the icon's shape and the words tell them apart. The reconnecting banner is a bar with a hairline under it. A missing page (404) uses the same layout: "This page isn't here", "The link may be old or mistyped. Every game starts from the home page.", Home (gold) and Join game.
 
 | State | Trigger | What the player sees | Next step |
 |---|---|---|---|
