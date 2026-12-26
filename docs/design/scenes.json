@@ -1,0 +1,10 @@
+{
+  "$description": "Host-chosen scenes (ADR-0044). Behind the lobby, the round intro and the podium, each scene shows its room without the crown, under a veil of the page colour. veil: its strength; keep it equal to --scene-veil in apps/web/src/components/room/scene-backdrop.module.css. room: the brightest point of the room pictures (the 99.5th percentile after a slight blur, both sizes). pnpm design:check tests every text colour against it under the veil.",
+  "veil": 0.55,
+  "scenes": {
+    "crownRoom": { "room": "#181333" },
+    "library": { "room": "#955e40" },
+    "observatory": { "room": "#514d74" },
+    "nightGarden": { "room": "#8f8c90" }
+  }
+}

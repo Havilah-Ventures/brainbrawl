@@ -61,6 +61,28 @@ add("semantic.border.focus", "semantic.bg.base", UI, "focus ring");
 add("semantic.border.focus", "semantic.bg.raised", UI, "focus ring");
 add("semantic.border.strong", "semantic.bg.surface", UI, "input boundary");
 
+// Scenes (ADR-0044): text over a scene's room, dimmed by the veil, at the room's brightest point.
+const scenes = JSON.parse(readFileSync(join(here, "..", "scenes.json"), "utf8"));
+const veiled = (hex) => {
+  const mix = (i) => {
+    const base = parseInt(resolve("semantic.bg.base").slice(i, i + 2), 16);
+    const pic = parseInt(hex.slice(i, i + 2), 16);
+    return Math.round(scenes.veil * base + (1 - scenes.veil) * pic).toString(16).padStart(2, "0");
+  };
+  return `#${mix(1)}${mix(3)}${mix(5)}`;
+};
+const raw = [];
+for (const [id, { room: brightest }] of Object.entries(scenes.scenes)) {
+  for (const [fg, use] of [
+    ["semantic.text.primary", "body text"],
+    ["semantic.text.secondary", "secondary text"],
+    ["semantic.text.muted", "captions"],
+    ["semantic.accent.highlight", "gold text"],
+  ]) {
+    raw.push({ fg, bgHex: veiled(brightest), label: `scene ${id}`, min: TEXT, use: `${use} over the scene` });
+  }
+}
+
 let failures = 0;
 console.log("| Foreground | Background | Use | Ratio | Min | Result |");
 console.log("|---|---|---|---|---|---|");
@@ -71,5 +93,12 @@ for (const p of pairs) {
   const short = (t) => t.replace(/^semantic\.|^color\./, "");
   console.log(`| \`${short(p.fg)}\` | \`${short(p.bg)}\` | ${p.use} | ${r.toFixed(2)} | ${p.min} | ${ok ? "pass" : "**FAIL**"} |`);
 }
-console.log(`\n${pairs.length - failures}/${pairs.length} pairs pass.`);
+for (const p of raw) {
+  const r = ratio(resolve(p.fg), p.bgHex);
+  const ok = r >= p.min;
+  if (!ok) failures++;
+  console.log(`| \`${p.fg.replace(/^semantic\./, "")}\` | ${p.label} (${p.bgHex}) | ${p.use} | ${r.toFixed(2)} | ${p.min} | ${ok ? "pass" : "**FAIL**"} |`);
+}
+const total = pairs.length + raw.length;
+console.log(`\n${total - failures}/${total} pairs pass.`);
 process.exit(failures ? 1 : 0);

@@ -51,7 +51,7 @@ Rules today:
 - the reveal fires as soon as everyone has answered, with a points breakdown and an explanation;
 - awards: Brainiac, Speed Demon, Comeback, Unlucky Genius; a rematch vote at the end;
 - `classic@v3` (ADR-0037), off unless `ROUNDS=on`: true or false, closest number, picture and sound rounds, double points and the Crown Round, and five more awards; screens and teams come next.
-- scenes (ADR-0044), off unless `SCENES=on`: the host's *Scene* setting after *Pace*, stored in the room's settings and on `room_created` and `game_started`; the Crown Room only so far, with the Library, the Observatory, the Night Garden and each scene's music to come.
+- scenes (ADR-0044), off unless `SCENES=on`: the host's *Scene* setting after *Pace*, stored in the room's settings and on `room_created` and `game_started`; the Crown Room, the Library, the Observatory and the Night Garden; the room shows behind the lobby, round intro and podium (phones and TV), and the crown in that room at the crown moment; each scene's music comes next.
 
 **Strengths to protect; never regress them:**
 - joining with no sign-up, and the fast pace;

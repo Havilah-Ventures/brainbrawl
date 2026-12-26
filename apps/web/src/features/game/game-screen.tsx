@@ -12,6 +12,7 @@ import { PodiumScreen } from '@/features/finale/podium-screen';
 import { ResultsScreen } from '@/features/finale/results-screen';
 import { advanceRoundAction, leaveRoomAction } from '@/features/lobby/actions';
 import { SoloResults } from '@/features/solo/solo-results';
+import { sceneOf } from '@/lib/scenes';
 import { roomJewels } from '@/room/jewels';
 import type { useGame } from '@/room/use-game';
 import { useRoomJewels } from '@/room/use-jewels';
@@ -285,6 +286,7 @@ export function GameScreen({
         now={now}
         startedAt={(stage.endsAt ?? now) - CROWN_MOMENT_MS}
         crewName={snapshot.room.crown?.crewName}
+        scene={sceneOf(snapshot.room.settings)}
       />
     );
   }

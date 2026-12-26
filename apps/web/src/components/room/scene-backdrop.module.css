@@ -1,0 +1,36 @@
+/* The scene behind a room screen (ADR-0044). Above the page's plain backdrop, below everything
+   else. The veil keeps text readable: --scene-veil is checked by pnpm design:check. */
+.backdrop {
+  --scene-veil: 0.55;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--qc-semantic-bg-base);
+}
+
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--qc-semantic-bg-base);
+  opacity: var(--scene-veil);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    animation: arrive 600ms ease-out both;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}

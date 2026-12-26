@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
+import { SceneBackdrop } from '@/components/room/scene-backdrop';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
@@ -23,6 +24,7 @@ import { forgetLastRoom } from '@/features/entry/last-room';
 import { GameScreen } from '@/features/game/game-screen';
 import { HostSetup } from '@/features/host/host-setup';
 import { cn } from '@/lib/cn';
+import { showsScene } from '@/lib/scenes';
 import { endQuiet, installSoundUnlock, quietForScreen } from '@/lib/sound';
 import { useWakeLock } from '@/lib/wake-lock';
 import { RELOAD_AFTER_MS, onlineIds, type Notice, type PresenceView } from '@/room/decide';
@@ -217,8 +219,13 @@ export function RoomScreen({
     );
   }
 
+  // The host's scene (ADR-0044), behind the lobby, the round intro and the podium. A room keeps a
+  // scene only while the SCENES switch was on; without one, the page stays plain.
+  const scene = view.at === 'room' ? view.snapshot.room.settings.scene : undefined;
+
   return (
     <>
+      {scene && showsScene(game.stage ?? null) ? <SceneBackdrop scene={scene} /> : null}
       {content}
       <Toaster toasts={toasts} onDismiss={dismiss} />
     </>

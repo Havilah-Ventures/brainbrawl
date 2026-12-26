@@ -20,3 +20,13 @@ Quiz Crown includes the following third-party material in its source. npm depend
 - **Used for:** the crown, cushion, stand and plaque in `apps/web/public/brand/crown-room/` (`scene-phone.webp`, `scene-desk.webp`, `plaque.webp`; sources in `docs/design/assets/crown-room/`), ADR-0043.
 - **Source:** made for Quiz Crown by its owner, Havilah Technologies LLC, with Claude (Anthropic). Not third-party artwork; recorded here because ADR-0043 asks that the tool be named.
 - **Rights:** the owner confirmed on 24 December 2026 that the images may be used commercially.
+
+## The scenes (images)
+
+- **Used for:** the scenes in `apps/web/public/brand/scenes/` (sources in `docs/design/assets/scenes/`), ADR-0044: each scene's room (`room-phone.webp`, `room-desk.webp`) and, for the Library, the Observatory and the Night Garden, the crown in that room (`scene-phone.webp`).
+- **Source:** the Crown Room's room is a soft glow made for Quiz Crown from the colours of the crown room scene (above). Each other room is a photograph from Unsplash, cropped, blurred, darkened and tinted for Quiz Crown; the crown pictures set the crown room's crown, cushion, stand and plaque (above) in front of it:
+  - the Library: "Room filled with lots of books and a chandelier" by Anastasia Meraki, https://unsplash.com/photos/HsHybQQHgWo;
+  - the Observatory: a wooden observatory dome at night by Vasily Ledovsky, https://unsplash.com/photos/r10ijK1CBpc (mirrored; soft stars added to the sky);
+  - the Night Garden: trees hung with lanterns and lights by Maram Alkrdy, https://unsplash.com/photos/3JzuzJ-5Myo (one distant person painted out).
+- **Licence:** the Unsplash License (https://unsplash.com/license): free to use, including commercially, without permission or credit. None of the three is an Unsplash+ photo. The credit above is a courtesy.
+- **Approved:** by the owner on 25 December 2026.

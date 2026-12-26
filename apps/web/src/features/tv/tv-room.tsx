@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { Jewel } from '@/components/room/jewel';
+import { SceneBackdrop } from '@/components/room/scene-backdrop';
 import { t } from '@/copy';
 import { tr } from '@/copy/room';
 import { tv } from '@/copy/tv';
@@ -16,6 +17,7 @@ import { QrCode } from '@/features/lobby/qr-code';
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
 import { inviteLink } from '@/lib/invite';
+import { sceneOf, showsScene } from '@/lib/scenes';
 import { play } from '@/lib/sound';
 import type { Stage } from '@/room/game-view';
 import { screenCrownMomentAction } from './actions';
@@ -53,14 +55,19 @@ export function TvRoom({ code, onEnded }: { code: string; onEnded: () => void })
       </p>
     );
   }
+  const scene = view.snapshot.room.settings.scene;
   return (
-    <StageView
-      snapshot={view.snapshot}
-      stage={stage}
-      now={now}
-      answered={answeredCount}
-      questions={view.questions}
-    />
+    <>
+      {/* The host's scene fills the wall behind the lobby, the intro and the podium (ADR-0044). */}
+      {scene && showsScene(stage) ? <SceneBackdrop scene={scene} /> : null}
+      <StageView
+        snapshot={view.snapshot}
+        stage={stage}
+        now={now}
+        answered={answeredCount}
+        questions={view.questions}
+      />
+    </>
   );
 }
 
@@ -147,6 +154,7 @@ function StageView({
           now={now}
           startedAt={(stage.endsAt ?? now) - CROWN_MOMENT_MS}
           load={screenCrownMomentAction}
+          scene={sceneOf(snapshot.room.settings)}
         />
       </div>
     );
