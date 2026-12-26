@@ -4,6 +4,7 @@
 - Date: 2026-12-25
 - Builds on: [ADR-0010](0010-visual-identity-and-assets.md)'s "an arena is a theme config" (tokens, background, sound set), brought back in the crown room's look; [ADR-0028](0028-game-show-polish-and-sharing.md)'s music beds ("original, generated audio only"); [ADR-0043](0043-the-crown-room.md)'s scene and its rules.
 - Adds to [ADR-0032](0032-build-complete-then-prove.md): a step, behind its own switch, `SCENES`.
+- Note, 2026-12-25 (owner's choice, in PR 2): behind the lobby, the round intro and the podium a scene shows its room without the crown; the crown on its stand, in that room, keeps the crown moment. See *Who chooses, and where it shows*.
 
 ## Context
 Testers want a party to feel like their own. Today every room looks the same, and the room is silent apart from the game's sound effects. The owner asked for "backgrounds a host can choose, to make it more fun", and chose both a different setting and music.
@@ -28,6 +29,7 @@ Pillars: **Instant party** and **Crown-worthy polish** ([ADR-0023](0023-daily-fi
 - **The host chooses** with a new *Scene* setting in the room settings, after *Pace*, and can change it in the lobby. A crew's own game and a solo game can choose too. The default is the Crown Room.
 - **It's a room setting:** `scene` in the room's settings (contracts, Zod-validated, one of the known ids). Unknown or missing means the Crown Room. The engine ignores it: a scene never affects questions, timing or points.
 - **It shows wherever a room shows the scene:** the lobby, the round intro, the crown moment and the podium, on every phone in the room and on a paired TV ([ADR-0035](0035-tv-mode.md)). Question and reveal screens stay plain, as today. Home and the Daily keep the Crown Room.
+- **The room behind the words, the crown at its moment** (note, 2026-12-25). Behind the lobby, the round intro and the podium, a scene shows its room alone, under a veil, because the crown behind text made the scenes look alike on a phone and sat under the player list. The crown on its stand, with the holder's name on the plaque, appears in the chosen room at the crown moment. Each scene therefore has three pictures: the room at phone and desk size, and the crown in the room.
 
 ### Music
 - **Each scene has its own theme, synthesised in the browser with the Web Audio API**, like the sound effects today. It's original by construction (ADR-0010), adds no audio files and costs nothing. The recipes, in short:
@@ -67,7 +69,7 @@ The owner places this step in the ADR-0032 order; the suggestion is right after 
 ## Alternatives considered
 - **Recorded music files:** richer sound, but each track must be original or licensed, adds 1–3 MB to download, and an AI music tool may need a paid plan (ADR-0011). Kept as an option for later if synthesised themes fall short, with the owner's approval of any cost.
 - **Licensed songs:** recognisable, but costly, region-restricted and against ADR-0010 (as in ADR-0028).
-- **Backgrounds without the crown:** more variety, but it breaks the crown room's one idea, the crown everyone plays for, and the plaque would need a new place per scene.
+- **Backgrounds without the crown:** more variety, but it breaks the crown room's one idea, the crown everyone plays for, and the plaque would need a new place per scene. (Partly taken up by the 2026-12-25 note: the room alone sits behind the words, and the crown keeps its moment and its plaque.)
 - **Players each choosing their own scene:** fun alone, but a room would no longer share one mood, and a TV couldn't follow everyone. Solo players get it anyway, as the host of their own room.
 - **Music on every phone:** a room of phones playing out of step is noise; the host's phone or the TV is enough.
 

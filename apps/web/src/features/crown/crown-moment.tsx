@@ -1,6 +1,6 @@
 'use client';
 
-import type { CommandResult } from '@quizcrown/contracts';
+import type { CommandResult, SceneId } from '@quizcrown/contracts';
 import { type CSSProperties, useEffect, useState } from 'react';
 import { PlaqueName } from '@/components/room/plaque';
 import { tc } from '@/copy/crew';
@@ -9,6 +9,7 @@ import { defencesText, reignText } from '@/features/crew/time';
 import { crownMomentAction } from '@/features/lobby/actions';
 import { cn } from '@/lib/cn';
 import { formatPoints } from '@/lib/format';
+import { SCENE_IMAGES } from '@/lib/scenes';
 import { play } from '@/lib/sound';
 import type { CrownMoment as Moment } from '@/server/commands/crown';
 import styles from './crown-moment.module.css';
@@ -106,6 +107,7 @@ export function CrownMoment({
   startedAt,
   now,
   crewName,
+  scene = 'crownRoom',
   load = crownMomentAction,
 }: {
   gameId: string;
@@ -114,6 +116,8 @@ export function CrownMoment({
   now: number;
   /** The crew's name above the crown, for those in the room. */
   crewName?: string | undefined;
+  /** The room's scene (ADR-0044): the crown on its stand, in the room the host picked. */
+  scene?: SceneId;
   /** How to ask for the moment: a player's phone, or a big screen with no seat (ADR-0035). */
   load?: (input: { gameId: string }) => Promise<CommandResult<Moment | null>>;
 }) {
@@ -190,7 +194,7 @@ export function CrownMoment({
         {/* The page's one picture; the name is never in it (ADR-0043). */}
         {/* eslint-disable-next-line @next/next/no-img-element -- a plain picture keeps the room's bundle small */}
         <img
-          src="/brand/crown-room/scene-phone.webp"
+          src={SCENE_IMAGES[scene].crown}
           alt=""
           width={780}
           height={1160}

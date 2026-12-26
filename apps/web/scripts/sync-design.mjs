@@ -8,6 +8,7 @@
 //   docs/design/assets/logo/icon-180.png  → apps/web/src/app/apple-icon.png         (iOS home screen)
 //   docs/design/assets/logo/mark.svg, icon-192.png, icon-512.png → apps/web/public/brand/
 //   docs/design/assets/crown-room/*.webp  → apps/web/public/brand/crown-room/   (the scene, ADR-0043)
+//   docs/design/assets/scenes/<id>/*.webp → apps/web/public/brand/scenes/<id>/  (host-chosen scenes, ADR-0044)
 //
 // tokens.css is itself generated from tokens.json by docs/design/scripts/build-css.mjs.
 
@@ -72,6 +73,14 @@ const room = join(design, 'assets', 'crown-room');
 mkdirSync(join(web, 'public', 'brand', 'crown-room'), { recursive: true });
 for (const file of readdirSync(room).filter((f) => f.endsWith('.webp'))) {
   copyFileSync(join(room, file), join(web, 'public', 'brand', 'crown-room', file));
+}
+
+const scenes = join(design, 'assets', 'scenes');
+for (const id of readdirSync(scenes)) {
+  mkdirSync(join(web, 'public', 'brand', 'scenes', id), { recursive: true });
+  for (const file of readdirSync(join(scenes, id)).filter((f) => f.endsWith('.webp'))) {
+    copyFileSync(join(scenes, id, file), join(web, 'public', 'brand', 'scenes', id, file));
+  }
 }
 
 console.log(`Synced tokens, ${avatars.length} avatars and brand assets.`);
