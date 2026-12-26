@@ -49,6 +49,7 @@ Statuses: `Proposed` · `Accepted` · `Superseded by ADR-XXXX` · `Deprecated`
 | [0041](0041-one-category-rule-for-mixes.md) | One question per category applies to classic mixes, not themed Dailies | Accepted |
 | [0042](0042-crowns-on-for-every-crew.md) | The crown is on for every crew | Accepted |
 | [0043](0043-the-crown-room.md) | The crown room: the redesign of the whole app | Accepted |
+| [0044](0044-host-chosen-scenes.md) | Host-chosen scenes, each with its own music | Proposed |
 
 ## Template
 
