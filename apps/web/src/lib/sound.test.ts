@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   SOUND_STYLES,
   endQuiet,
+  musicChoice,
+  musicOverScreen,
+  setMusicChoice,
   quietForScreen,
   setSoundOn,
   setSoundStyle,
@@ -93,5 +96,41 @@ describe('quiet while a big screen plays', () => {
     quietForScreen('room-1');
     endQuiet();
     expect(soundOn()).toBe(false);
+  });
+});
+
+describe('music choice (ADR-0044)', () => {
+  it('has no choice until the player makes one, so the role decides', () => {
+    stubStorage();
+    expect(musicChoice()).toBeNull();
+  });
+
+  it('remembers the choice on this device', () => {
+    const store = stubStorage();
+    setMusicChoice(true);
+    expect(store.get('qc.music')).toBe('on');
+    expect(musicChoice()).toBe('on');
+    setMusicChoice(false);
+    expect(musicChoice()).toBe('off');
+  });
+
+  it('ignores anything else stored', () => {
+    stubStorage({ 'qc.music': 'loud' });
+    expect(musicChoice()).toBeNull();
+  });
+
+  it('turns sound on when music is turned on', () => {
+    stubStorage({ 'qc.sound': 'off' });
+    setMusicChoice(true);
+    expect(soundOn()).toBe(true);
+  });
+
+  it('remembers, for this tab, that the host chose music over the paired screen', () => {
+    stubStorage();
+    setMusicChoice(true, 'room-1');
+    expect(musicOverScreen('room-1')).toBe(true);
+    expect(musicOverScreen('room-2')).toBe(false);
+    setMusicChoice(false, 'room-1');
+    expect(musicOverScreen('room-1')).toBe(false);
   });
 });

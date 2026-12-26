@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AvatarPortrait } from '@/components/brand/avatar-portrait';
 import { SceneBackdrop } from '@/components/room/scene-backdrop';
+import { MusicToggle } from '@/components/ui/music-toggle';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import formStyles from '@/components/ui/form.module.css';
@@ -29,10 +30,12 @@ import { endQuiet, installSoundUnlock, quietForScreen } from '@/lib/sound';
 import { useWakeLock } from '@/lib/wake-lock';
 import { RELOAD_AFTER_MS, onlineIds, type Notice, type PresenceView } from '@/room/decide';
 import { useGame } from '@/room/use-game';
+import { useRoomMusic } from '@/room/use-music';
 import { useRoom, type Connection } from '@/room/use-room';
 import type { SettingsOptions } from '@/server/ruleset';
 import {
   leaveRoomAction,
+  musicToggledAction,
   removePlayerAction,
   startGameAction,
   updateSettingsAction,
@@ -222,6 +225,14 @@ export function RoomScreen({
   // The host's scene (ADR-0044), behind the lobby, the round intro and the podium. A room keeps a
   // scene only while the SCENES switch was on; without one, the page stays plain.
   const scene = view.at === 'room' ? view.snapshot.room.settings.scene : undefined;
+  // Its music (ADR-0044): on the host's phone by default, off on players' phones.
+  useRoomMusic({
+    roomId: view.at === 'room' ? view.snapshot.room.id : '',
+    role: view.at === 'room' && view.snapshot.me?.isHost ? 'host' : 'player',
+    screenPaired: view.at === 'room' && Boolean(view.snapshot.room.screen),
+    scene,
+    moment: view.at === 'room' ? (game.stage ?? null) : null,
+  });
 
   return (
     <>
@@ -336,7 +347,27 @@ function Lobby({
             }}
             backText={t('lobby.leave.confirm')}
             backLabel={t('lobby.leave.label')}
-            action={<SoundToggle />}
+            action={
+              snapshot.room.settings.scene ? (
+                <div className="flex gap-2">
+                  <MusicToggle
+                    where={{
+                      roomId: snapshot.room.id,
+                      role: isHost ? 'host' : 'player',
+                      screenPaired: Boolean(snapshot.room.screen),
+                    }}
+                    onToggled={(on) => {
+                      void musicToggledAction({ roomId: snapshot.room.id, on }).catch(
+                        () => undefined,
+                      );
+                    }}
+                  />
+                  <SoundToggle />
+                </div>
+              ) : (
+                <SoundToggle />
+              )
+            }
           />
         </div>
         <div className={wide.main}>

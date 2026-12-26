@@ -103,6 +103,52 @@ export function setSoundStyle(style: SoundStyle): void {
   play('correct');
 }
 
+// ── Music (ADR-0044) ─────────────────────────────────────────────────────────
+// The device's own Music choice, remembered per device; none means the role decides (see
+// music-state.ts). While a screen is paired the host's phone goes quiet, unless the host turns
+// music on again in that room: remembered for this tab, like the screen's quiet above.
+const MUSIC_KEY = 'qc.music';
+const MUSIC_OVER_SCREEN_KEY = 'qc.musicOverScreen';
+
+export function musicChoice(): 'on' | 'off' | null {
+  try {
+    const stored = window.localStorage.getItem(MUSIC_KEY);
+    return stored === 'on' || stored === 'off' ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The host turned music back on in this room while its screen was paired. */
+export function musicOverScreen(roomId: string): boolean {
+  return session(MUSIC_OVER_SCREEN_KEY) === roomId;
+}
+
+/** Remembers the choice; `pairedRoomId` when the switch was used while a screen is paired. */
+export function setMusicChoice(on: boolean, pairedRoomId?: string): void {
+  try {
+    window.localStorage.setItem(MUSIC_KEY, on ? 'on' : 'off');
+  } catch {
+    // Not remembered; the choice still holds until the page reloads.
+  }
+  if (pairedRoomId) setSession(MUSIC_OVER_SCREEN_KEY, on ? pairedRoomId : null);
+  if (on) {
+    if (!soundOn()) setSoundOn(true);
+    unlock();
+  }
+  for (const listener of listeners) listener();
+}
+
+/** True once the browser lets this page play audio (after the first tap). */
+export function audioReady(): boolean {
+  return ctx?.state === 'running';
+}
+
+/** Where music connects, once audio is ready: the same context and volume as the sounds. */
+export function audioOut(): { ctx: AudioContext; out: AudioNode } | null {
+  return ctx && master && ctx.state === 'running' ? { ctx, out: master } : null;
+}
+
 export function subscribeSound(listener: () => void): () => void {
   listeners.add(listener);
   return () => {
@@ -163,7 +209,13 @@ function unlock(): void {
   }
   // "suspended" before the first gesture; "interrupted" on iPhone after a lock or a call.
   if ((ctx.state as string) !== 'running') {
-    void ctx.resume().catch(() => undefined);
+    // Music waits for audio to start (audioReady), so say when it does.
+    void ctx
+      .resume()
+      .then(() => {
+        for (const listener of listeners) listener();
+      })
+      .catch(() => undefined);
     // Older iPhones also need a sound to start inside the gesture: one silent sample.
     const blank = ctx.createBufferSource();
     blank.buffer = ctx.createBuffer(1, 1, 22050);

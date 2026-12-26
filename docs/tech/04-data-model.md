@@ -733,7 +733,7 @@ Migration `20261230090000_tv_screens.sql` ([ADR-0035](../adr/0035-tv-mode.md), d
 3. The pairing screen asks `screen_status` until it has a room, then reads `get_screen_snapshot(code)`: the room's snapshot with no `me`, so no answer of its own and never a key before the round closes. The room's snapshot is built by one function, `internal.room_snapshot(room, me)`, for players and screens alike.
 4. The Realtime read policy now asks `can_watch_room`: a member or a paired screen reads the room's channel. Only members send presence, so a screen never shows as connected.
 5. The snapshot carries `room.screen` (the screens' ids and *Buttons only*) only while a screen is paired, since older phones refuse unknown keys.
-6. Analytics: `screen_paired` (how, and how many screens), `screen_unpaired`, `buttons_only_set`.
+6. Analytics: `screen_paired` (how, and how many screens), `screen_unpaired`, `buttons_only_set`. Scenes (ADR-0044) add `music_toggled` (on, who switched: host, player or screen, and whether a screen is paired), recorded by `public.music_toggled`.
 
 ### Functions (server only)
 `screen_code`, `screen_pair`, `screen_link_create`, `screen_link_redeem`, `screen_status`, `screen_unpair`, `screen_leave`, `screen_buttons_only`. Screens call `get_screen_snapshot` and `can_watch_room` themselves, as phones call `get_room_snapshot` and `is_room_member`.

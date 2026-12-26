@@ -11,6 +11,7 @@ import {
   updateSettings,
   voteRematch,
 } from '@/server/commands/lobby';
+import { recordMusicToggled } from '@/server/commands/music';
 import { startSolo } from '@/server/commands/solo';
 import { runCommand } from '@/server/request';
 
@@ -74,4 +75,9 @@ export async function crownMomentAction(input: unknown) {
 /** Share the steal (ADR-0033, design guide §20 C9): a public link, names only if ticked. */
 export async function shareStealAction(input: unknown) {
   return runCommand(shareSteal, input);
+}
+
+/** Music on or off on this phone or screen (ADR-0044): recorded for analytics only. */
+export async function musicToggledAction(input: unknown) {
+  return runCommand(recordMusicToggled, input);
 }

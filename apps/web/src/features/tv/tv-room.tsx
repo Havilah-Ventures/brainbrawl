@@ -20,6 +20,7 @@ import { inviteLink } from '@/lib/invite';
 import { sceneOf, showsScene } from '@/lib/scenes';
 import { play } from '@/lib/sound';
 import type { Stage } from '@/room/game-view';
+import { useRoomMusic } from '@/room/use-music';
 import { screenCrownMomentAction } from './actions';
 import styles from './tv.module.css';
 import { useScreenRoom } from './use-screen-room';
@@ -47,6 +48,14 @@ export function TvRoom({ code, onEnded }: { code: string; onEnded: () => void })
   useEffect(() => {
     if (ended) onEnded();
   }, [ended, onEnded]);
+  // The big screen plays the room's music (ADR-0044); its mute silences it with the sounds.
+  useRoomMusic({
+    roomId: view.at === 'room' ? view.snapshot.room.id : '',
+    role: 'screen',
+    screenPaired: true,
+    scene: view.at === 'room' ? view.snapshot.room.settings.scene : undefined,
+    moment: view.at === 'room' ? (stage ?? null) : null,
+  });
 
   if (view.at !== 'room' || !stage) {
     return (

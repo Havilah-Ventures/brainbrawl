@@ -1282,3 +1282,36 @@ A new section in Host setup (§13, 4), under the questions and time:
 ### Copy keys
 
 `round.trueFalse` "True or false" · `round.true` "True" · `round.false` "False" · `round.closest` "Closest number" · `round.pad.label` "Type a number" · `round.pad.lock` "Lock in" · `round.pad.locked` "Locked · {value}" · `round.closest.off` "{n} off" · `round.closest.best` "Closest!" · `round.closest.exact` "Spot on!" · `round.closest.world` "The world's middle guess: {value}" · `round.picture` "Picture" · `round.picture.enlarge` "Enlarge picture" · `round.sound` "Sound question" · `round.sound.play` "Play" · `round.sound.again` "Play again" · `round.sound.read` "Read the sound" · `round.sound.screen` "Listen to the screen" · `round.sound.here` "Play on this phone" · `round.tv.typeOnPhone` "Type your answer on your phone" · `setup.rounds` "Round types" · `setup.rounds.classic` "Four answers" · `setup.surprises` "Surprises" · `setup.surprises.note` "Double points and the Crown Round" · `setup.surprises.crown` "Crown matches play on standard points" · `setup.teams` "Teams" · `setup.teams.pick` "Players pick" · `setup.teams.balance` "Balance for me" · `intro.double` "Double points!" · `intro.crownRound` "The Crown Round" · `intro.worthDouble` "Worth double" · `reveal.breakdown.double` "Double points · ×2" · `board.lead` "{name} takes the lead" · `team.comets` "Comets" · `team.owls` "Owls" · `team.foxes` "Foxes" · `team.lanterns` "Lanterns" · `team.rockets` "Rockets" · `team.waves` "Waves" · `team.pines` "Pines" · `team.sparks` "Sparks" · `team.join` "Join" · `team.yours` "Your team" · `team.newNames` "New names" · `team.balanced` "Teams are made when the game starts" · `team.needsPlayer` "The {team} need a player" · `team.avg` "{points} avg" · `team.wins` "The {team} win!" · `team.result` "Your team: {team} · {place} of {n}" · `react.clap` "Clap" · `react.laugh` "Laugh" · `react.wow` "Wow" · `react.fire` "Fire" · `react.heart` "Heart" · `react.crown` "Crown" · `react.sent` "Sent" · `award.comeback` "Comeback" · `award.photo` "Photo Finish" / "2nd by just {n} points" · `award.lightning` "Lightning" / "{s} s on question {n}" · `award.steady` "Steady Hand" / "Answered all {n} questions" · `award.bloomer` "Late Bloomer" / "Best second half · {points}" · `award.bold` "Bold Guess" / "{n} right that most of the room missed" · `final.nearMiss` "You were {n} points from {place}. Rematch?" · `final.nearMissTeam` "The {team} were {n} points from the {other}."
+
+## 23. Scenes and their music (ADR-0044)
+
+The host picks the room's scene with *Scene*, after *Pace*: the Crown Room (the default), the Library, the Observatory or the Night Garden. It's a look and a sound, never a rule: questions, timing and points don't change.
+
+### Where a scene shows
+
+- **Behind the lobby, the round intro and the podium** (phones and a paired TV): the scene's room alone, without the crown, under a veil of `bg.base` at 0.55, so every text colour keeps 4.5:1 (`pnpm design:check`, from `docs/design/scenes.json`). Phone picture below 1024 px, desk picture from there; it fades in after the screen is ready, and holds still with reduced motion.
+- **At the crown moment:** the crown on its stand, with the holder's name on the plaque, in the scene's room.
+- **Plain:** questions, reveals, standings, awards and results, as before. Home and the Daily keep the Crown Room.
+
+### Music
+
+| Scene | Theme | Tempo |
+|---|---|---|
+| The Crown Room | string-like pads and a harp arpeggio; C, A minor, F, G | 66 |
+| The Library | soft piano notes over a warm low drone; F, D minor, B flat, C | 60 |
+| The Observatory | bell tones and wide, airy pads; D, G, B minor, A | 54 |
+| The Night Garden | plucked bass, a marimba line and a soft night hiss; G, E minor, C, D | 84 |
+
+- **Synthesised in the browser** (Web Audio), eight bars looped; the code loads only when music is on.
+- **Levels:** full in the lobby, the round intro and the results; low under a question; paused for 1.6 s while the reveal's sting plays, then low; a swell for the podium; low for the crown moment and the awards. Paused while the page is hidden.
+- **Who hears it:** the host's phone and a paired TV by default; players' phones are silent until the player turns music on. While a TV is paired it plays for the room and the host's phone goes quiet, unless the host turns music on again.
+- **The Music switch** sits beside the sound switch in the lobby header: a note, crossed out when off, pressed means on, labelled "Music". Remembered per phone (`qc.music`). Sound off silences music too; turning music on turns sound on. On the TV, the mute button silences both.
+- Music never carries information: every moment it follows has its own picture and words.
+
+### Analytics (ADR-0025)
+
+`room_created` and `game_started` carry `scene` · `music_toggled`: on or off, who switched (host, player or screen) and whether a screen is paired. None carries a name.
+
+### Copy keys
+
+`setup.host.scene` "Scene" · `scene.crownRoom.name` "The Crown Room" · `scene.library.name` "The Library" · `scene.observatory.name` "The Observatory" · `scene.nightGarden.name` "The Night Garden" · `music.label` "Music" · `music.on` "Music on" · `music.off` "Music off"

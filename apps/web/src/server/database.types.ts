@@ -1061,6 +1061,9 @@ isOneToOne: false
 "move_take_back":
 { Args: { "p_take_back_hash": string }; Returns: Json
                            },
+"music_toggled":
+{ Args: { "p_on": boolean,"p_room_id": string,"p_user_id": string }; Returns: undefined
+                           },
 "pick_team":
 { Args: { "p_room_id": string,"p_slot": number,"p_user_id": string }; Returns: number
                            },
