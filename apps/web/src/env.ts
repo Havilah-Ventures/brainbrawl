@@ -143,7 +143,8 @@ export function roundsEnabled(): boolean {
 
 /**
  * Scenes' switch (ADR-0044). Off unless SCENES is `on`: the host's Scene setting appears only then,
- * and games start in the Crown Room whatever a room says. Read per request.
+ * and rooms store no scene. Host and solo setup are static pages, so they read it at build time:
+ * changing it takes a new deployment.
  */
 export function scenesEnabled(): boolean {
   return process.env.SCENES === 'on';
