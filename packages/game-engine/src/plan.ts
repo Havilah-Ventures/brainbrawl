@@ -64,8 +64,10 @@ const PREFERENCE: Record<GameSettings['difficulty'], Difficulty[][]> = {
  *
  * - Only the host's categories; family-friendly draws only `all`-rated questions.
  * - At most 1 in 10 questions from any one country or world region (ADR-0026).
- * - Questions the room has never seen come first, spread across the chosen categories; then
- *   the least recently seen. So a game always starts while the bank has enough questions.
+ * - Questions the players have never seen come first, spread across the chosen categories, at
+ *   every level before any repeat (the host's level first, then the nearest): a rematch repeats
+ *   nothing while the categories hold an unseen question. Then the least recently seen. So a game
+ *   always starts while the bank has enough questions.
  * - `classic@v3` with other round types on (ADR-0037): each type fills its share first, while the
  *   bank has them, so a host who turns one on sees it; four answers fill the rest, and the rounds
  *   are then shuffled so the formats spread through the game.
@@ -120,19 +122,29 @@ export function planGame(input: {
     ? [(q) => (q.type ?? 'choice') !== 'choice', (q) => (q.type ?? 'choice') === 'choice']
     : [() => true];
 
+  // No repeats while anything is unseen: every level's unseen questions (the host's level first)
+  // come before any question the players have seen, so a rematch never repeats a question while
+  // the chosen categories still hold one they haven't had. Then repeats, least recently seen first.
+  const phases: ((q: CandidateQuestion) => boolean)[] = [
+    (q) => q.lastSeenAt === null,
+    (q) => q.lastSeenAt !== null,
+  ];
   const picked: CandidateQuestion[] = [];
-  for (const levels of PREFERENCE[settings.difficulty]) {
-    for (const pass of passes) {
-      if (picked.length >= settings.questionCount) break;
-      const group = pool.filter(
-        (c) => levels.includes(c.difficulty) && typeCap(c.type ?? 'choice') > 0 && pass(c),
-      );
-      for (const q of order(group, random)) {
+  for (const pass of passes) {
+    for (const phase of phases) {
+      for (const levels of PREFERENCE[settings.difficulty]) {
         if (picked.length >= settings.questionCount) break;
-        if (!fits(q) || !typeFits(q)) continue;
-        picked.push(q);
-        for (const key of capKeys(q.regions)) used.set(key, (used.get(key) ?? 0) + 1);
-        typeUsed.set(q.type ?? 'choice', (typeUsed.get(q.type ?? 'choice') ?? 0) + 1);
+        const group = pool.filter(
+          (c) =>
+            levels.includes(c.difficulty) && typeCap(c.type ?? 'choice') > 0 && pass(c) && phase(c),
+        );
+        for (const q of order(group, random)) {
+          if (picked.length >= settings.questionCount) break;
+          if (!fits(q) || !typeFits(q)) continue;
+          picked.push(q);
+          for (const key of capKeys(q.regions)) used.set(key, (used.get(key) ?? 0) + 1);
+          typeUsed.set(q.type ?? 'choice', (typeUsed.get(q.type ?? 'choice') ?? 0) + 1);
+        }
       }
     }
   }
