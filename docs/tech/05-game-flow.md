@@ -184,7 +184,7 @@ A second entry point, `@quizcrown/game-engine/display`, holds the few pure helpe
 
 **Rules the design left open, settled in milestone 1.1:**
 
-- **Question order:** never-seen questions first, taking the chosen categories in turn; then the least recently seen. Easy tops up with medium then hard; Hard with medium then easy.
+- **Question order:** no repeats while anything is unseen. Questions none of the players has seen come first, taking the chosen categories in turn, at every level before any repeat: the host's level first, then the nearest (Easy tops up with medium then hard; Hard with medium then easy). Only when the chosen categories hold no unseen question do repeats come in, the host's level first and the least recently seen first. "Seen" follows each player's device across every room they've played in.
 - **Fair for the world ([ADR-0026](../adr/0026-content-standard.md)):** at most 1 in 10 questions from any one country or world region (1 in games of 5 or 10, 2 in a game of 20); a country also counts against its region, and `global` questions count against nothing. A question that would break the cap is skipped, never squeezed in.
 - **Award ties:** when an award's own measure ties, it goes to the better final rank, then the lower player id. Brainiac needs more than 0 points; Unlucky Genius needs at least one correct answer.
 - **Moment ties:** the better rank after the round, then the lower player id. Round 1 has no climbs, since everyone starts tied first.

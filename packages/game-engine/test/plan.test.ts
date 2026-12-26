@@ -107,6 +107,34 @@ describe('planGame', () => {
     expect(levels).toEqual(['hard', 'hard', 'medium', 'medium', 'easy']);
   });
 
+  it('never repeats a question while any level still has an unseen one (a rematch)', () => {
+    // Hard is used up by the last game; medium and easy are unseen. A repeat comes only after.
+    const pool = [
+      ...many(3, { difficulty: 'hard', lastSeenAt: 500 }),
+      ...many(2, { difficulty: 'medium' }),
+      ...many(2, { difficulty: 'easy' }),
+    ];
+    const picked = plan(pool, { difficulty: 'hard' }).rounds.flatMap((r) =>
+      pool.filter((c) => c.id === r.questionId),
+    );
+    expect(picked.slice(0, 4).every((c) => c.lastSeenAt === null)).toBe(true);
+    expect(picked.map((c) => c.difficulty)).toEqual(['medium', 'medium', 'easy', 'easy', 'hard']);
+  });
+
+  it("keeps the host's level first among unseen questions, and among repeats", () => {
+    const pool = [
+      ...many(2, { difficulty: 'hard' }),
+      ...many(2, { difficulty: 'medium' }),
+      q({ id: 'hard-seen', difficulty: 'hard', lastSeenAt: 900 }),
+      q({ id: 'easy-seen', difficulty: 'easy', lastSeenAt: 100 }),
+    ];
+    const p = plan(pool, { difficulty: 'hard' });
+    const picked = p.rounds.flatMap((r) => pool.filter((c) => c.id === r.questionId));
+    expect(picked.map((c) => c.difficulty)).toEqual(['hard', 'hard', 'medium', 'medium', 'hard']);
+    // Among repeats the host's level still comes first, even over an older easy one.
+    expect(picked[4]?.id).toBe('hard-seen');
+  });
+
   it('mixed draws from every level', () => {
     const pool = [...many(5, { difficulty: 'easy' }), ...many(5, { difficulty: 'hard' })];
     expect(plan(pool, { difficulty: 'mixed', questionCount: 10 }).rounds).toHaveLength(10);
