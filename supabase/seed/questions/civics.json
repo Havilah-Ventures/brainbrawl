@@ -1884,5 +1884,530 @@
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
+  },
+  {
+    "ref": "cv-0117",
+    "text": "How many non-permanent members sit on the UN Security Council?",
+    "options": ["15", "5", "10", "20"],
+    "correct": 2,
+    "explanation": "Ten members are elected for two-year terms, alongside the five permanent members.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council",
+      "quote": "The Security Council consists of 15 members: five permanent members – Russia, China, the United States, the United Kingdom, and France – and ten non-permanent members elected by the General Assembly for two-year terms."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0118",
+    "text": "Who chaired the committee that drafted the Universal Declaration of Human Rights?",
+    "options": ["Indira Gandhi", "Dag Hammarskjöld", "Eleanor Roosevelt", "Ralph Bunche"],
+    "correct": 2,
+    "explanation": "The UN General Assembly adopted the declaration in Paris in 1948.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights",
+      "quote": "Drafted by a United Nations (UN) committee chaired by Eleanor Roosevelt, it was accepted by the General Assembly as Resolution 217 during its third session on 10 December 1948 at the Palais de Chaillot in Paris, France."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0119",
+    "text": "Which 1998 treaty created the International Criminal Court?",
+    "options": [
+      "The Treaty of Lisbon",
+      "The Rome Statute",
+      "The Geneva Protocol",
+      "The Vienna Convention"
+    ],
+    "correct": 1,
+    "explanation": "The court began work in 2002, once enough countries had ratified the treaty.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Rome_Statute",
+      "quote": "It was adopted at a diplomatic conference in Rome, Italy on 17 July 1998 and entered into force on 1 July 2002."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0120",
+    "text": "What is it called when voters number the candidates in order of preference?",
+    "options": ["First past the post", "Party-list voting", "Ranked-choice voting", "A runoff"],
+    "correct": 2,
+    "explanation": "If no one has a majority, the last candidate's votes pass to the voters' next choices.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ranked_voting",
+      "quote": "Ranked voting is any voting system that uses voters' rankings of candidates to choose a single winner or multiple winners."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0121",
+    "text": "What does gerrymandering mean?",
+    "options": [
+      "Buying votes with gifts",
+      "Drawing voting districts to favour a party",
+      "Counting votes twice",
+      "Delaying a vote with long speeches"
+    ],
+    "correct": 1,
+    "explanation": "The word comes from a Massachusetts district of 1812 said to look like a salamander.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gerrymandering",
+      "quote": "Gerrymandering ( JERR-ee-, originally GHERR-ee-), defined in the contexts of representative electoral systems, is the political manipulation of electoral district boundaries to advantage a party, group, or socioeconomic class within the constituency."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0122",
+    "text": "Which of these is not one of the six official languages of the United Nations?",
+    "options": ["Chinese", "Russian", "Portuguese", "Arabic"],
+    "correct": 2,
+    "explanation": "The six are Arabic, Chinese, English, French, Russian and Spanish.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Official_languages_of_the_United_Nations",
+      "quote": "In the Economic and Social Council, as of 1992, there were six official languages (Arabic, English, French, Mandarin, Russian and Spanish) of which three were working languages (English, French, and Spanish)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0123",
+    "text": "What does habeas corpus protect people from?",
+    "options": [
+      "Paying unfair taxes",
+      "Being held in prison unlawfully",
+      "Having their homes searched",
+      "Being forced to vote"
+    ],
+    "correct": 1,
+    "explanation": "It lets a detained person ask a court to rule on whether their detention is lawful.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Habeas_corpus",
+      "quote": "Habeas corpus ( ) is a legal procedure invoking the jurisdiction of a court to determine whether a detention or imprisonment is lawful."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0124",
+    "text": "Which organisation has its headquarters in Addis Ababa?",
+    "options": ["The Arab League", "The African Union", "The Commonwealth", "OPEC"],
+    "correct": 1,
+    "explanation": "The African Union replaced the Organisation of African Unity in 2002.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/African_Union",
+      "quote": "The AU's secretariat, the African Union Commission, is based in Addis Ababa."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0125",
+    "text": "Which country's national legislature has the most members in the world?",
+    "options": ["Indonesia", "The United States", "China", "India"],
+    "correct": 2,
+    "explanation": "China's National People's Congress has close to 3,000 deputies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/National_People%27s_Congress",
+      "quote": "With 2,847 members in 2026, it is the largest legislative organ in the world."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0126",
+    "text": "In politics, what is a filibuster?",
+    "options": [
+      "A very long speech to delay a vote",
+      "A vote of no confidence",
+      "A secret ballot",
+      "A law passed in an emergency"
+    ],
+    "correct": 0,
+    "explanation": "It is a way for a minority to hold up or block a decision without a majority.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Filibuster",
+      "quote": "A filibuster is a parliamentary procedure in which one or more members of a legislative body prolong debate on proposed legislation so as to delay or entirely prevent a decision."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0127",
+    "text": "Which country is led by a seven-member council instead of one president or prime minister?",
+    "options": ["Sweden", "Belgium", "Austria", "Switzerland"],
+    "correct": 3,
+    "explanation": "The seven members of the Federal Council act together as head of state and government.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)",
+      "quote": "Its seven members also serve as the collective head of state and government of Switzerland."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["CH"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0128",
+    "text": "The secret ballot is often called the Australian ballot. Why?",
+    "options": [
+      "Australia was one of the first to use it",
+      "Australia made it compulsory first",
+      "It uses an Australian voting machine",
+      "It was invented by an Australian judge"
+    ],
+    "correct": 0,
+    "explanation": "Tasmania, Victoria and South Australia all brought in secret voting in 1856.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Secret_ballot",
+      "quote": "In Australia, secret balloting appears to have been first implemented in Tasmania on 7 February 1856."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["AU"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0129",
+    "text": "A parliament with just one chamber is called what?",
+    "options": ["Federal", "Plenary", "Unicameral", "Bicameral"],
+    "correct": 2,
+    "explanation": "Countries with one chamber include New Zealand, Denmark and South Korea.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Unicameralism",
+      "quote": "Unicameralism (from uni- \"one\" & Latin camera \"chamber\") is a type of legislature consisting of one house or assembly that legislates and votes as one."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0130",
+    "text": "What did the letters UNICEF originally stand for?",
+    "options": [
+      "UN Institute for Child Education Fund",
+      "UN International Children's Emergency Fund",
+      "UN International Child Equality Forum",
+      "UN Initiative for Children Everywhere"
+    ],
+    "correct": 1,
+    "explanation": "It was set up in 1946 to help children after the Second World War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/UNICEF",
+      "quote": "The United Nations Children's Fund, commonly known as UNICEF ( YOO-nee-SEF) and originally the United Nations International Children's Emergency Fund, is an agency of the United Nations responsible for providing humanitarian and developmental aid to children worldwide."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0131",
+    "text": "Which organisation gives its member countries 'Special Drawing Rights'?",
+    "options": [
+      "The International Monetary Fund",
+      "The World Bank",
+      "The United Nations",
+      "The World Trade Organization"
+    ],
+    "correct": 0,
+    "explanation": "Special Drawing Rights are a reserve asset that countries can swap for currencies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Special_drawing_rights",
+      "quote": "Special drawing rights (SDRs, code XDR) are a supplementary foreign exchange reserve asset defined and maintained by the International Monetary Fund (IMF)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0132",
+    "text": "What is a hung parliament?",
+    "options": [
+      "One with an equal number of men and women",
+      "One where no party has a majority",
+      "One that can't pass a budget",
+      "One that has been suspended"
+    ],
+    "correct": 1,
+    "explanation": "Parties then form a coalition, or one governs with others' support.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hung_parliament",
+      "quote": "A hung parliament is a term used mainly in the United Kingdom, Canada, New Zealand, and Australia to describe a situation in which no single political party or pre-existing coalition has an absolute majority of legislators (commonly known as members or representatives) in a parliament or other legislature."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0133",
+    "text": "The separation of powers splits government into which three branches?",
+    "options": [
+      "Elected, appointed, inherited",
+      "Military, civil, religious",
+      "Federal, state, local",
+      "Legislative, executive, judicial"
+    ],
+    "correct": 3,
+    "explanation": "Each branch can check the others, so no one holds all the power.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Separation_of_powers",
+      "quote": "Montesquieu's philosophy heavily influenced the Founding Fathers of the United States and thereby the United States Constitution, according to which the legislative, executive, and judicial branches of the United States government are kept distinct to prevent abuse of power."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0134",
+    "text": "Which French thinker described the separation of powers in The Spirit of the Laws (1748)?",
+    "options": ["Voltaire", "Rousseau", "Montesquieu", "Descartes"],
+    "correct": 2,
+    "explanation": "His ideas shaped many later constitutions.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Montesquieu",
+      "quote": "Montesquieu, far from the first to have these ideas, introduced them to a broad public during his time in De l'esprit des lois (The Spirit of the Laws)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0135",
+    "text": "Whose reforms in about 508 BC are credited with bringing democracy to Athens?",
+    "options": ["Cleisthenes", "Pericles", "Socrates", "Solon"],
+    "correct": 0,
+    "explanation": "He is often called the father of Athenian democracy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cleisthenes",
+      "quote": "For these accomplishments, historians refer to him as \"the father of Athenian democracy\"."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0136",
+    "text": "The ombudsman, an official who handles complaints about government, began in which country?",
+    "options": ["Denmark", "Sweden", "Norway", "Finland"],
+    "correct": 1,
+    "explanation": "Sweden created its parliamentary ombudsman in 1809; the word itself is Swedish.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ombudsman",
+      "quote": "Use of the term in its modern sense began in Sweden with the Swedish Parliamentary Ombudsman instituted by the Instrument of Government of 1809, to safeguard the rights of citizens by establishing a supervisory agency independent of the executive branch."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["SE"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0137",
+    "text": "Which country has the longest written national constitution in the world?",
+    "options": ["Nigeria", "Brazil", "The United States", "India"],
+    "correct": 3,
+    "explanation": "India's constitution came into force on 26 January 1950.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+      "quote": "The Constitution of India is the supreme legal document of India, and the longest written national constitution in the world."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["IN"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0138",
+    "text": "How many judges sit on the International Court of Justice?",
+    "options": ["21", "9", "15", "12"],
+    "correct": 2,
+    "explanation": "They are elected for nine-year terms by the UN General Assembly and Security Council.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Court_of_Justice",
+      "quote": "The court comprises a panel of 15 judges elected by the UN General Assembly and Security Council to nine-year terms."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0139",
+    "text": "Who appoints the UN Secretary-General, on the Security Council's recommendation?",
+    "options": [
+      "The General Assembly",
+      "The International Court of Justice",
+      "The five permanent members",
+      "The previous Secretary-General"
+    ],
+    "correct": 0,
+    "explanation": "The term is five years and can be renewed.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Secretary-General_of_the_United_Nations",
+      "quote": "The secretary-general is appointed by the General Assembly upon the recommendation of the Security Council, hence any of the five permanent members of the council can veto a nomination."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0140",
+    "text": "Who was the first Secretary-General of the United Nations?",
+    "options": ["Dag Hammarskjöld", "Kofi Annan", "Trygve Lie", "U Thant"],
+    "correct": 2,
+    "explanation": "The Norwegian diplomat served from 1946 to 1952.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Trygve_Lie",
+      "quote": "He was elected as the first secretary-general of the United Nations by a unanimous vote in the Security Council and by a 46–3 vote in the General Assembly."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0141",
+    "text": "The Universal Postal Union, one of the oldest international organisations, is based in which city?",
+    "options": ["Brussels", "Paris", "Geneva", "Bern"],
+    "correct": 3,
+    "explanation": "Founded in 1874, it sets the rules for sending post between countries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Universal_Postal_Union",
+      "quote": "It has 192 member states and is headquartered in Bern, Switzerland."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0142",
+    "text": "When citizens collect signatures to force a public vote on a new law, it's called what?",
+    "options": [
+      "A popular initiative",
+      "A filibuster",
+      "A motion of censure",
+      "A plebiscite by decree"
+    ],
+    "correct": 0,
+    "explanation": "Switzerland and several US states use initiatives often.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Popular_initiative",
+      "quote": "A popular initiative, or people's initiative (also citizens' initiative, or civic initiative) is a form of direct democracy by which a petition meeting certain hurdles can force a legal procedure on a proposition."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0143",
+    "text": "In which city is the World Trade Organization based?",
+    "options": ["New York", "Geneva", "Brussels", "Vienna"],
+    "correct": 1,
+    "explanation": "It began work on 1 January 1995, taking over from the GATT.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/World_Trade_Organization",
+      "quote": "It is headquartered in Geneva, Switzerland."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0144",
+    "text": "Which UN agency, founded in 1919, sets international standards for work and workers?",
+    "options": [
+      "UNESCO",
+      "The World Health Organization",
+      "The International Labour Organization",
+      "The World Bank"
+    ],
+    "correct": 2,
+    "explanation": "It was created in 1919 by the Treaty of Versailles, after the First World War.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Labour_Organization",
+      "quote": "Two milestones in the history of the ILO were the Treaty of Versailles in 1919, establishing the International Labour Organization, Article 427."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0145",
+    "text": "In which city was the Charter of the United Nations signed, in 1945?",
+    "options": ["Geneva", "London", "New York", "San Francisco"],
+    "correct": 3,
+    "explanation": "Fifty countries signed it on 26 June 1945; the UN came into being that October.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations",
+      "quote": "Following two-thirds approval of each part, the final text was unanimously adopted by delegates and opened for signature on 26 June 1945; it was signed in San Francisco, California, United States, by 50 of the 51 original member countries."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0146",
+    "text": "What is government by a small group of powerful people called?",
+    "options": ["Oligarchy", "Theocracy", "Monarchy", "Anarchy"],
+    "correct": 0,
+    "explanation": "The word comes from the Greek for 'rule by few'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Oligarchy",
+      "quote": "Oligarchy (from Ancient Greek ὀλιγαρχία (oligarkhía) 'rule by few'; from ὀλίγος (olígos) 'few' and ἄρχω (árkhō) 'to rule, command') is a form of government in which power rests with a small number of people."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0147",
+    "text": "The Peace of Westphalia of 1648 is often credited with founding which idea?",
+    "options": ["Free trade", "State sovereignty", "Votes for all adults", "Human rights"],
+    "correct": 1,
+    "explanation": "The treaties ended the Thirty Years' War in Europe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
+      "quote": "Several scholars of international relations have identified the Peace of Westphalia as the origin of principles crucial to modern international relations, collectively known as Westphalian sovereignty."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
   }
 ]

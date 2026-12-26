@@ -1607,5 +1607,555 @@
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
+  },
+  {
+    "ref": "fb-0105",
+    "text": "How many branches does a Hanukkah menorah have?",
+    "options": ["Nine", "Eight", "Twelve", "Seven"],
+    "correct": 0,
+    "explanation": "Eight branches mark the eight nights; the ninth holds the candle that lights the others.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Hanukkah_menorah",
+      "quote": "A Hanukkah menorah, also called hanukkiah/chanukkiyah or khanuke lomp, is a nine-branched candelabrum lit during the eight-day Jewish holiday of Hanukkah."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0106",
+    "text": "How many books make up the Torah?",
+    "options": ["Twelve", "Three", "Seven", "Five"],
+    "correct": 3,
+    "explanation": "They are Genesis, Exodus, Leviticus, Numbers and Deuteronomy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Torah",
+      "quote": "\"instruction\", \"teaching\", or \"law\") is the compilation of the first five books of the Hebrew Bible, namely the books of Genesis, Exodus, Leviticus, Numbers and Deuteronomy."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0107",
+    "text": "The Dead Sea Scrolls were found in caves near which ancient site?",
+    "options": ["Qumran", "Jericho", "Petra", "Masada"],
+    "correct": 0,
+    "explanation": "They include the oldest known copies of books of the Hebrew Bible.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls",
+      "quote": "The Dead Sea Scrolls (DSS), which mostly consist of the Qumran Caves Scrolls, are a set of ancient Jewish biblical manuscripts from the Second Temple period."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0108",
+    "text": "In Islam, what is the night journey of the Prophet Muhammad from Mecca to Jerusalem called?",
+    "options": ["Laylat al-Qadr", "Hijra", "Mawlid", "Isra and Mi'raj"],
+    "correct": 3,
+    "explanation": "Muslims mark it as the night he rose to the heavens.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Isra%27_and_Mi%27raj",
+      "quote": "The verse is widely considered to refer to Muhammad's miraculous flight from Mecca's al-Masjid al-Haram to Jerusalem's al-Masjid al-Aqsa at night on the back of a mount called Buraq."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0109",
+    "text": "Ramadan is which month of the Islamic calendar?",
+    "options": ["The first", "The ninth", "The sixth", "The twelfth"],
+    "correct": 1,
+    "explanation": "The calendar follows the moon, so Ramadan moves about 11 days earlier each year.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ramadan",
+      "quote": "Ramadan is the ninth month of the Islamic calendar."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0110",
+    "text": "What does the Arabic word 'Islam' mean?",
+    "options": ["Submission to God", "Peace and light", "The holy book", "The straight path"],
+    "correct": 0,
+    "explanation": "The word comes from the same root as salam, peace.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Islam",
+      "quote": "All of the prophets are said to have preached the same basic message of Islam – submission to the will of God – to various nations in the past, and this is said to account for many similarities among religions."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0111",
+    "text": "The Bhagavad Gita is part of which Hindu epic?",
+    "options": ["The Puranas", "The Ramayana", "The Rigveda", "The Mahabharata"],
+    "correct": 3,
+    "explanation": "It is a conversation between Prince Arjuna and Krishna before a great battle.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bhagavad_Gita",
+      "quote": "The Bhagavad Gita (; Sanskrit: भगवद्गीता, IPA: [ˌbʱɐɡɐʋɐd ˈɡiːtaː], romanized: bhagavad-gītā, lit. 'God's song'), often referred to as the Gita (IAST: Gītā), is a Hindu scripture, likely composed in the second or first century BCE, which forms part of the epic poem Mahabharata."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0112",
+    "text": "In the Hindu trimurti with Brahma and Vishnu, which god is the destroyer?",
+    "options": ["Indra", "Shiva", "Surya", "Ganesha"],
+    "correct": 1,
+    "explanation": "Brahma creates, Vishnu preserves and Shiva destroys, so the world can be made anew.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Trimurti",
+      "quote": "Typically, the designations are that of Brahma the creator, Vishnu the preserver, and Shiva the destroyer."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0113",
+    "text": "In Hinduism, what is moksha?",
+    "options": [
+      "Freedom from the cycle of rebirth",
+      "A sacred river",
+      "A festival of lights",
+      "A daily prayer"
+    ],
+    "correct": 0,
+    "explanation": "Reaching moksha ends the cycle of birth, death and rebirth.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Moksha",
+      "quote": "Moksha means freedom from rebirth or saṃsāra, but the understanding of what is liberated and how this liberation occurs varies."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0114",
+    "text": "Angkor Wat in Cambodia was first built as a temple to which Hindu god?",
+    "options": ["Brahma", "Indra", "Shiva", "Vishnu"],
+    "correct": 3,
+    "explanation": "It later became a Buddhist temple, and is the largest religious monument in the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Angkor_Wat",
+      "quote": "Located on a site measuring 162.6 hectares (1.6 km2; 401.8 acres) within the medieval capital of Angkor, it was constructed between 1113 and 1150 CE during the reign of the Khmer king Suryavarman II as a Hindu temple dedicated to Vishnu."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["KH"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0115",
+    "text": "Where did the Buddha attain enlightenment?",
+    "options": ["Lumbini", "Bodh Gaya", "Kushinagar", "Sarnath"],
+    "correct": 1,
+    "explanation": "He sat in meditation beneath a fig tree, now called the Bodhi Tree.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bodh_Gaya",
+      "quote": "It is famous for being the place where Gautama Buddha is said to have attained enlightenment (Pali: bodhi) under what became known as the Bodhi Tree."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0116",
+    "text": "What is the Pali name of the Buddhist scriptures, meaning 'three baskets'?",
+    "options": ["Tipitaka", "Dhammapada", "Mandala", "Sutra"],
+    "correct": 0,
+    "explanation": "In Sanskrit it is called the Tripitaka.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Buddhist_canons",
+      "quote": "Tipiṭaka (Pāli), or Tripiṭaka (Sanskrit: त्रिपिटक), means \"Three Baskets\"."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0117",
+    "text": "In Buddhism, what is samsara?",
+    "options": [
+      "A form of meditation",
+      "A sacred mountain",
+      "A monk's robe",
+      "The cycle of birth, death and rebirth"
+    ],
+    "correct": 3,
+    "explanation": "Buddhists seek to be freed from samsara by reaching nirvana.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sa%E1%B9%83s%C4%81ra_in_Buddhism",
+      "quote": "Saṃsāra in Buddhism (in Sanskrit (संसार) and Pali) is the beginningless cycle of repeated birth, mundane existence and dying again."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0118",
+    "text": "What is a stupa?",
+    "options": [
+      "A Sikh holy book",
+      "A Shinto gate",
+      "A dome-shaped Buddhist shrine",
+      "A Hindu prayer bell"
+    ],
+    "correct": 2,
+    "explanation": "Many stupas hold relics, and pilgrims walk around them as they pray.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Stupa",
+      "quote": "In Buddhism, a stupa (Sanskrit: स्तूप, lit. 'heap', IAST: stūpa; Pali: thūpa) is a domed hemispherical structure containing several types of sacred relics, including images, statues, metals, and śarīra—the remains of Buddhist monks or nuns."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0119",
+    "text": "How many Gurus in human form does Sikhism recognise?",
+    "options": ["Twelve", "Ten", "Seven", "Five"],
+    "correct": 1,
+    "explanation": "After the tenth, the holy book Guru Granth Sahib became the eternal Guru.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sikh_gurus",
+      "quote": "Then, in 1708, the tenth guru passed the guruship on to the holy Sikh scripture, Guru Granth Sahib, which is now considered the living guru by the followers of the Sikh faith."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0120",
+    "text": "Sikhs wear five articles of faith. What is the steel bracelet called?",
+    "options": ["Kara", "Kangha", "Kesh", "Kirpan"],
+    "correct": 0,
+    "explanation": "The five are often called the five Ks.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Five_Ks",
+      "quote": "They are: kesh (ਕੇਸ਼, keś, uncut hair and beard), kangha (ਕੰਘਾ, kãṅghā, a comb for the kesh, usually wood), kara (ਕੜਾ, kaṛā, a bracelet, usually made of iron or steel), kachhera (ਕਛੈਰਾ, kachairā, an undergarment), and kirpan (ਕਿਰਪਾਨ, kirpān, a small curved sword or knife made of iron or steel)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0121",
+    "text": "How many books are in the Protestant Bible?",
+    "options": ["66", "27", "73", "39"],
+    "correct": 0,
+    "explanation": "There are 39 in the Old Testament and 27 in the New.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Protestant_Bible",
+      "quote": "Typically translated into a vernacular language, the Protestant Bible comprises 39 books of the Old Testament (according to the Hebrew Bible canon, known especially to non-Protestant Christians as the protocanonical books) and 27 books of the New Testament, for a total of 66 books."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0122",
+    "text": "In which year did the Council of Nicaea, which gave the Nicene Creed, first meet?",
+    "options": ["70", "325", "590", "1054"],
+    "correct": 1,
+    "explanation": "It was the first council of bishops from across the Christian world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea",
+      "quote": "The First Council of Nicaea was a council of Christian bishops convened in the city of Nicaea by the Roman Emperor Constantine I. It met from May until the end of July 325."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0123",
+    "text": "In which language was most of the New Testament first written?",
+    "options": ["Aramaic", "Hebrew", "Latin", "Greek"],
+    "correct": 3,
+    "explanation": "Koine Greek was the common language of the eastern Mediterranean at the time.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/New_Testament",
+      "quote": "The New Testament is a collection of 27 Christian texts written in Koine Greek by various authors."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0124",
+    "text": "Which day marks the start of Lent in Western Christianity?",
+    "options": ["Good Friday", "Shrove Tuesday", "Ash Wednesday", "Palm Sunday"],
+    "correct": 2,
+    "explanation": "Lent lasts about 40 days before Easter.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ash_Wednesday",
+      "quote": "As it is the first day of Lent, many Christians begin Ash Wednesday by marking a Lenten calendar, praying a Lenten daily devotional, and making a Lenten sacrifice that they will not partake of until the arrival of Eastertide."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0125",
+    "text": "What does Pentecost celebrate in Christianity?",
+    "options": [
+      "The birth of Jesus",
+      "The visit of the Magi",
+      "The Holy Spirit coming to the apostles",
+      "The building of the first church"
+    ],
+    "correct": 2,
+    "explanation": "It falls on the seventh Sunday after Easter.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pentecost",
+      "quote": "It commemorates the descent of the Holy Spirit upon the Apostles of Jesus, Mary, and other followers of Christ, while they were in Jerusalem celebrating the Feast of Weeks, as described in the Acts of the Apostles (Acts 2:1–31)."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0126",
+    "text": "Which church is led by the Ecumenical Patriarch of Constantinople?",
+    "options": [
+      "The Eastern Orthodox Church",
+      "The Anglican Church",
+      "The Roman Catholic Church",
+      "The Coptic Church"
+    ],
+    "correct": 0,
+    "explanation": "The Patriarch is seen as first among equals among Orthodox bishops.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ecumenical_Patriarch_of_Constantinople",
+      "quote": "The ecumenical patriarch of Constantinople (Greek: Οἰκουμενικὸς Πατριάρχης, romanized: Oikoumenikós Patriárchēs) is the archbishop of Constantinople and primus inter pares (first among equals) among the heads of the several autocephalous churches that comprise the Eastern Orthodox Church."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0127",
+    "text": "In which country is the Coptic Orthodox Church mainly based?",
+    "options": ["Ethiopia", "Greece", "Armenia", "Egypt"],
+    "correct": 3,
+    "explanation": "It traces its history to the apostle Mark in Alexandria.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church",
+      "quote": "The Coptic Orthodox Church, also known as the Coptic Orthodox Patriarchate of Alexandria, is an Oriental Orthodox Christian church based in Egypt."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["EG"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0128",
+    "text": "The Japanese word Shinto means what?",
+    "options": ["The rising sun", "The way of the gods", "The path of peace", "The great teacher"],
+    "correct": 1,
+    "explanation": "Its gods and spirits are called kami.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shinto",
+      "quote": "The term Shinto is often broadly translated into English as \"the way of the kami\", although its meaning has varied throughout Japanese history."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0129",
+    "text": "Who is traditionally said to have written the Tao Te Ching?",
+    "options": ["Sun Tzu", "Mencius", "Confucius", "Laozi"],
+    "correct": 3,
+    "explanation": "It is the founding text of Taoism.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tao_Te_Ching",
+      "quote": "The Tao Te Ching or Dào Dé Jīng, (traditional Chinese: 道德經; simplified Chinese: 道德经; lit. 'Way Virtue Classic/Text') also known as the Laozi, is an ancient Chinese classic text traditionally attributed to the sage Laozi."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0130",
+    "text": "In Jainism, what is the principle of non-violence toward all living things called?",
+    "options": ["Ahimsa", "Samadhi", "Dharma", "Karma"],
+    "correct": 0,
+    "explanation": "Some Jain monks sweep the path ahead so as not to step on insects.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ahimsa_in_Jainism",
+      "quote": "The term ahiṃsā means nonviolence, non-injury, and the absence of desire to harm any life forms."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0131",
+    "text": "Zoroastrianism was founded in ancient Persia by which prophet?",
+    "options": ["Mani", "Cyrus", "Zarathustra", "Mazdak"],
+    "correct": 2,
+    "explanation": "He is also known by the Greek name Zoroaster.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Zoroaster",
+      "quote": "Zarathushtra Spitama, more commonly known as Zoroaster or Zarathustra, was an Iranian religious reformer who challenged the tenets of the contemporary Ancient Iranian religion, becoming the spiritual founder of Zoroastrianism."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0132",
+    "text": "In Aboriginal Australian belief, what is the time of creation called?",
+    "options": ["The Songline", "The Dreaming", "The Awakening", "The Beginning"],
+    "correct": 1,
+    "explanation": "It tells how ancestral beings shaped the land, its people and its laws.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/The_Dreaming",
+      "quote": "The Dreaming (also The Dreamtime or Dreamtime) is a term devised by early anthropologists to refer to a religio-cultural worldview attributed to Australian Aboriginal mythology."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["AU"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0133",
+    "text": "The Jewish festival of Purim celebrates the story of which queen?",
+    "options": ["Bathsheba", "Sheba", "Jezebel", "Esther"],
+    "correct": 3,
+    "explanation": "The Book of Esther is read aloud, and listeners make noise at the villain's name.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Purim",
+      "quote": "Purim (Hebrew: פּוּרִים , lit. 'lots') is a Jewish holiday that commemorates the saving of the Jewish people by Queen Esther from annihilation at the hands of an official of the Achaemenid Empire named Haman, as it is recounted in the Book of Esther."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0134",
+    "text": "At Diwali, many Hindus celebrate the return of which god-king to his city of Ayodhya?",
+    "options": ["Rama", "Krishna", "Ganesha", "Indra"],
+    "correct": 0,
+    "explanation": "Lamps are lit to welcome him home after 14 years in exile.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Diwali",
+      "quote": "Diwali is connected to various religious events, deities, and personalities, such as being the day Rama returned to his kingdom in Ayodhya with his wife Sita and his brother Lakshmana after defeating the demon king Ravana."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0135",
+    "text": "Which Christian feast on 6 January marks the visit of the Magi to the infant Jesus?",
+    "options": ["Candlemas", "Ascension", "Epiphany", "Pentecost"],
+    "correct": 2,
+    "explanation": "In many Eastern churches it marks the baptism of Jesus instead.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Epiphany_(holiday)",
+      "quote": "Epiphany ( ə-PIF-ə-nee), also known as Theophany in Eastern Christian tradition, is a Christian feast day commemorating the visit of the Magi, the baptism of Jesus, and the wedding at Cana."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0136",
+    "text": "Which Islamic pilgrimage to Mecca, unlike the Hajj, is not tied to set dates?",
+    "options": ["Iftar", "Umrah", "Hijra", "Hajj"],
+    "correct": 1,
+    "explanation": "The Hajj can only be made on set days of the month of Dhu al-Hijjah.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Umrah",
+      "quote": "It can be undertaken at any time of the year, in contrast to the Ḥajj (, lit. 'pilgrimage'), which can be undertaken only during specific dates, per the Islamic lunar calendar."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0137",
+    "text": "In Zoroastrianism, what is the name of the supreme god?",
+    "options": ["Ahura Mazda", "Mithra", "Zurvan", "Angra Mainyu"],
+    "correct": 0,
+    "explanation": "He is also known as Ormazd.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ahura_Mazda",
+      "quote": "Ahura Mazda ( ə-HOOR-ə MAZ-də), also known as Ormazd and Horomazes, and Hoormazd, is the principal God in Zoroastrianism."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0138",
+    "text": "In Judaism, what is the coming-of-age ceremony for a 13-year-old boy called?",
+    "options": ["Bat mitzvah", "Brit milah", "Shiva", "Bar mitzvah"],
+    "correct": 3,
+    "explanation": "The bat mitzvah is the ceremony for girls, at 12 or 13.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bar_and_bat_mitzvah",
+      "quote": "In Orthodox communities, boys become bar mitzvah at 13 and girls become bat mitzvah at 12."
+    },
+    "difficulty": "hard",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fb-0139",
+    "text": "What is the last book of the Christian Bible?",
+    "options": ["Malachi", "Acts", "Revelation", "Jude"],
+    "correct": 2,
+    "explanation": "It is also called the Apocalypse of John.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Book_of_Revelation",
+      "quote": "The Book of Revelation, also known as the Book of the Apocalypse or the Apocalypse of John, is canonically the last book of the New Testament."
+    },
+    "difficulty": "medium",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
   }
 ]
