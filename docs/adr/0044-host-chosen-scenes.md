@@ -1,6 +1,6 @@
 # ADR-0044: Host-chosen scenes, each with its own music
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-25
 - Builds on: [ADR-0010](0010-visual-identity-and-assets.md)'s "an arena is a theme config" (tokens, background, sound set), brought back in the crown room's look; [ADR-0028](0028-game-show-polish-and-sharing.md)'s music beds ("original, generated audio only"); [ADR-0043](0043-the-crown-room.md)'s scene and its rules.
 - Adds to [ADR-0032](0032-build-complete-then-prove.md): a step, behind its own switch, `SCENES`.
