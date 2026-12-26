@@ -1631,7 +1631,7 @@
     "explanation": "They are Genesis, Exodus, Leviticus, Numbers and Deuteronomy.",
     "source": {
       "url": "https://en.wikipedia.org/wiki/Torah",
-      "quote": "\"instruction\", \"teaching\", or \"law\") is the compilation of the first five books of the Hebrew Bible, namely the books of Genesis, Exodus, Leviticus, Numbers and Deuteronomy."
+      "quote": "The Torah (; Biblical Hebrew: תּוֹרָה, romanized: tōrā, lit. \"instruction\", \"teaching\", or \"law\") is the compilation of the first five books of the Hebrew Bible, namely the books of Genesis, Exodus, Leviticus, Numbers and Deuteronomy."
     },
     "difficulty": "medium",
     "ageRating": "all",
@@ -2101,7 +2101,7 @@
   {
     "ref": "fb-0136",
     "text": "Which Islamic pilgrimage to Mecca, unlike the Hajj, is not tied to set dates?",
-    "options": ["Iftar", "Umrah", "Hijra", "Hajj"],
+    "options": ["Iftar", "Umrah", "Hijra", "Ziyarat"],
     "correct": 1,
     "explanation": "The Hajj can only be made on set days of the month of Dhu al-Hijjah.",
     "source": {
