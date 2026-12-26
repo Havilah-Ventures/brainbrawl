@@ -2409,5 +2409,390 @@
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
+  },
+  {
+    "ref": "cv-0148",
+    "text": "What do we call the person who leads a city's council?",
+    "options": ["The senator", "The ambassador", "The governor", "The mayor"],
+    "correct": 3,
+    "explanation": "Mayors are elected or appointed in cities all over the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mayor",
+      "quote": "In many countries, a mayor is the highest-ranking executive official in a municipal government such as that of a city or a town."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0149",
+    "text": "What is the money that people and companies pay to the government called?",
+    "options": ["Wages", "Prizes", "Taxes", "Loans"],
+    "correct": 2,
+    "explanation": "Taxes pay for things like roads, schools and hospitals.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tax",
+      "quote": "A tax is a mandatory financial charge or levy imposed on an individual or legal entity by a governmental organization to support government spending and public expenditures collectively or to regulate economic activity through measures designed to mitigate negative externalities."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0150",
+    "text": "Where are laws made in most countries?",
+    "options": ["At the bank", "In parliament", "In court", "At the police station"],
+    "correct": 1,
+    "explanation": "Parliaments are also called legislatures or assemblies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Legislature",
+      "quote": "In most political systems, the laws enacted by legislatures are referred to as primary legislation."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0151",
+    "text": "Who decides if someone has broken the law in a court case?",
+    "options": ["The mayor", "A judge or jury", "The lawyer", "The police"],
+    "correct": 1,
+    "explanation": "The police gather evidence, but the court decides.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Trial",
+      "quote": "The tribunal, which may occur before a judge, jury, or other designated trier of fact, aims to achieve a resolution to their dispute."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0152",
+    "text": "What is a person who represents their country in another country called?",
+    "options": ["A minister", "A mayor", "A senator", "An ambassador"],
+    "correct": 3,
+    "explanation": "Ambassadors usually work from their country's embassy.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ambassador",
+      "quote": "An ambassador is an official envoy, especially a high-ranking diplomat who represents a state and is usually accredited to another sovereign state or to an international organization as the resident representative of their own government or sovereign; or appointed for a special and often temporary diplomatic assignment."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0153",
+    "text": "What is the building where a country's ambassador works abroad called?",
+    "options": ["An embassy", "A parliament", "A consulate", "A palace"],
+    "correct": 0,
+    "explanation": "Embassies are usually in the other country's capital city.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Diplomatic_mission",
+      "quote": "In practice, the phrase usually denotes an embassy or high commission, which is the main office of a country's diplomatic representatives to another country; it is usually, but not necessarily, based in the receiving state's capital city."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0154",
+    "text": "What is the list of people who can vote in an election called?",
+    "options": ["The ballot", "The budget", "The electoral roll", "The census"],
+    "correct": 2,
+    "explanation": "In many countries you must be on it before you can vote.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Electoral_roll",
+      "quote": "Today, poll books are a list of persons who are eligible to vote in an election."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0155",
+    "text": "What is the paper or screen on which you mark your vote called?",
+    "options": ["A passport", "A licence", "A ballot", "A receipt"],
+    "correct": 2,
+    "explanation": "A secret ballot means no one can see how you voted.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ballot",
+      "quote": "A ballot is a device used to cast votes in an election and may be found as a piece of paper or a small ball used in voting."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0156",
+    "text": "In many countries, at what age can people first vote in national elections?",
+    "options": ["30", "18", "12", "25"],
+    "correct": 1,
+    "explanation": "A few countries let people vote from 16.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Voting_age",
+      "quote": "Most nations use 18 years of age as their voting age, but for other countries their voting age ranges between 16 and 21 (with the sole exception of the United Arab Emirates, where the voting age is 25)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0157",
+    "text": "What is a country's official song called?",
+    "options": [
+      "The national anthem",
+      "The national chorus",
+      "The national hymnbook",
+      "The national motto"
+    ],
+    "correct": 0,
+    "explanation": "Anthems are played at ceremonies and before international sports matches.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/National_anthem",
+      "quote": "A national anthem is a patriotic musical composition symbolizing and evoking eulogies of the history and traditions of a country or nation."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0158",
+    "text": "What document lets you travel to other countries and proves who you are?",
+    "options": ["A ticket", "A diploma", "A licence", "A passport"],
+    "correct": 3,
+    "explanation": "Passports are issued by your own country's government.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Passport",
+      "quote": "A passport is a formal travel document issued by a government that certifies a person's identity and nationality for international travel."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0159",
+    "text": "Which organisation's symbol is a red cross or red crescent on white?",
+    "options": [
+      "The WHO",
+      "The Olympic movement",
+      "The United Nations",
+      "The Red Cross and Red Crescent"
+    ],
+    "correct": 3,
+    "explanation": "The symbols protect medical workers and the wounded in war.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Red_Cross_and_Red_Crescent_Movement",
+      "quote": "International Red Cross and Red Crescent Movement is a humanitarian movement founded in 1863 by Swiss businessman Henry Dunant, now having approximately 17 million volunteers, members, and staff."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0160",
+    "text": "What is the main city of a country, where its government sits, called?",
+    "options": ["The province", "The port", "The capital", "The suburb"],
+    "correct": 2,
+    "explanation": "Most countries have one capital; a few have more than one.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Capital_city",
+      "quote": "A capital city, or just capital, is the municipality holding primary status in a country, state, province, department, or other subnational division, usually as its seat of government."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0161",
+    "text": "What is the right to say what you think without being punished called?",
+    "options": ["Freedom of trade", "Freedom of speech", "The right to vote", "Free movement"],
+    "correct": 1,
+    "explanation": "It is protected in the Universal Declaration of Human Rights.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Freedom_of_speech",
+      "quote": "The right to freedom of expression has been recognised as a human right in the Universal Declaration of Human Rights (UDHR) and international human rights law."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0162",
+    "text": "What is a person who has the right to live in and belong to a country called?",
+    "options": ["A citizen", "A guest", "A visitor", "A tourist"],
+    "correct": 0,
+    "explanation": "Citizens usually have the right to vote and to hold a passport.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Citizenship",
+      "quote": "Citizenship is a membership in the political community of and allegiance to a sovereign state."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0163",
+    "text": "What is a group of people with shared ideas who try to win elections called?",
+    "options": ["A trade union", "A political party", "A club", "A charity"],
+    "correct": 1,
+    "explanation": "Parties put forward candidates and plans for government.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Political_party",
+      "quote": "A political party is an organization that coordinates candidates to compete in elections and participate in governance."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0164",
+    "text": "What is it called when a country counts all the people who live there?",
+    "options": ["A census", "A survey of trees", "A referendum", "An election"],
+    "correct": 0,
+    "explanation": "The UN recommends that every country holds one at least every ten years.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Census",
+      "quote": "A census (from the Latin censere, 'to assess') is the procedure of systematically acquiring, recording, and calculating information about the members of a given population, which is then usually presented through statistics."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0165",
+    "text": "What is the group of top ministers who run a government's departments called?",
+    "options": ["The jury", "The council of elders", "The cabinet", "The senate"],
+    "correct": 2,
+    "explanation": "Cabinet ministers are often in charge of areas like health or education.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cabinet_(government)",
+      "quote": "Cabinets and ministers are usually in charge of the preparation of proposed legislation in the ministries before it is passed to the parliament."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0166",
+    "text": "Who keeps order and enforces the law in towns and cities?",
+    "options": ["The firefighters", "The judges", "The army", "The police"],
+    "correct": 3,
+    "explanation": "Police officers prevent crime and help people in emergencies.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Police",
+      "quote": "The police are a constituted body of people empowered by a state with the aim of enforcing the law and protecting the public order as well as the public itself."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0167",
+    "text": "What is a person who has to leave their country to escape war or danger called?",
+    "options": ["A refugee", "An ambassador", "A migrant worker", "A tourist"],
+    "correct": 0,
+    "explanation": "The UN Refugee Agency helps refugees all over the world.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Refugee",
+      "quote": "A refugee, according to the United Nations High Commissioner for Refugees (UNHCR), is a person \"forced to flee their own country and seek safety in another country."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0168",
+    "text": "When people refuse to buy something as a protest, it's called what?",
+    "options": ["A veto", "A boycott", "A strike", "A census"],
+    "correct": 1,
+    "explanation": "The word comes from Charles Boycott, an Irish land agent, in 1880.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Boycott",
+      "quote": "A boycott is an act of nonviolent, voluntary abstention from a product, person, organization, or country as an expression of protest."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0169",
+    "text": "On which date is International Women's Day held each year?",
+    "options": ["1 May", "14 February", "8 March", "25 December"],
+    "correct": 2,
+    "explanation": "It is a public holiday in several countries.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/International_Women%27s_Day",
+      "quote": "International Women's Day (IWD) is celebrated on 8 March, commemorating women's fight for equality and liberation along with the women's rights movement."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0170",
+    "text": "What is the right to follow any religion, or none, called?",
+    "options": ["Free trade", "The right to vote", "Freedom of the press", "Freedom of religion"],
+    "correct": 3,
+    "explanation": "It is one of the rights in the Universal Declaration of Human Rights.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Freedom_of_religion",
+      "quote": "Freedom of religion or religious liberty, also known as freedom of religion or belief (FoRB), is a principle that supports the freedom of an individual or community, in public or private, to manifest religion or belief in teaching, practice, worship, and observance."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0171",
+    "text": "What is a law that has been passed by parliament often called?",
+    "options": ["A verdict", "A ballot", "A motion", "An act"],
+    "correct": 3,
+    "explanation": "Before it is passed, it is called a bill.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Act_of_parliament",
+      "quote": "In most countries with a parliamentary system of government, acts of parliament begin as a bill, which the legislature votes on."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "cv-0172",
+    "text": "When workers stop working together to demand better pay or conditions, it's called what?",
+    "options": ["A recall", "A boycott", "A strike", "A census"],
+    "correct": 2,
+    "explanation": "Trade unions often organise strikes.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Strike_action",
+      "quote": "Strike action, also called labour strike, labor strike in American English, or simply strike, is a form of direct action in which employees collectively refuse to work."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
   }
 ]
