@@ -37,6 +37,7 @@ export default defineConfig({
       GOOGLE_SIGN_IN: 'on',
       CREWS: 'on',
       TV_MODE: 'on',
+      SCENES: 'on',
     },
   },
 });

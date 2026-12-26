@@ -14,6 +14,12 @@ describe('GameSettings', () => {
     expect(GameSettings.safeParse(settings).success).toBe(true);
   });
 
+  it('accepts each scene, and no scene at all (ADR-0044)', () => {
+    for (const scene of ['crownRoom', 'library', 'observatory', 'nightGarden']) {
+      expect(GameSettings.safeParse({ ...settings, scene }).success).toBe(true);
+    }
+  });
+
   it.each<[string, Record<string, unknown>]>([
     ['no categories', { categories: [] }],
     ['a repeated category', { categories: ['general', 'general'] }],
@@ -23,6 +29,7 @@ describe('GameSettings', () => {
     ['a fractional time limit', { timeLimitMs: 1.5 }],
     ['a missing family-friendly flag', { familyFriendly: undefined }],
     ['an unknown field', { theme: 'dark' }],
+    ['an unknown scene', { scene: 'beach' }],
   ])('rejects %s', (_name, change) => {
     expect(GameSettings.safeParse({ ...settings, ...change }).success).toBe(false);
   });

@@ -12,7 +12,15 @@ import {
 import { drawTeamNames } from '@quizcrown/game-engine';
 import { randomInt } from 'node:crypto';
 import { overLimit } from '../rate-limit';
-import { badInput, dbFailure, fail, ok, settingsAllowed, type CommandContext } from './context';
+import {
+  badInput,
+  dbFailure,
+  fail,
+  ok,
+  settingsAllowed,
+  storableSettings,
+  type CommandContext,
+} from './context';
 
 // The lobby's commands (docs/tech/05#commands). Each is limited by the general command limit;
 // the database checks who may do what.
@@ -28,7 +36,7 @@ export async function updateSettings(
   const { error } = await ctx.db.rpc('update_settings', {
     p_user_id: ctx.userId,
     p_room_id: input.data.roomId,
-    p_settings: await lockedSettings(ctx, input.data.settings),
+    p_settings: await lockedSettings(ctx, storableSettings(input.data.settings)),
     // Used only when the room needs names: Teams just turned on, or another number of teams.
     ...teamNames(input.data.settings),
   });

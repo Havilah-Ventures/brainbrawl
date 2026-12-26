@@ -2,7 +2,7 @@ import 'server-only';
 import type { CommandError, CommandResult, GameSettings, Ruleset } from '@quizcrown/contracts';
 import { assertSettings, classicV2, classicV3 } from '@quizcrown/game-engine';
 import type { PostgrestError } from '@supabase/supabase-js';
-import { roundsEnabled } from '@/env';
+import { roundsEnabled, scenesEnabled } from '@/env';
 import { commandErrorFrom } from '../db-errors';
 import { log } from '../log';
 import { checkNickname, type CheckedNickname } from '../nickname/filter';
@@ -40,6 +40,16 @@ export function playableSettings(settings: GameSettings): GameSettings {
     delete playable.surprises;
   }
   return playable;
+}
+
+/**
+ * Settings as a room stores them: no scene while the SCENES switch is off (ADR-0044), so a room
+ * only ever carries a scene its host could pick. Games copy the room's settings as stored.
+ */
+export function storableSettings<S extends { scene?: unknown }>(settings: S): S {
+  if (scenesEnabled() || settings.scene === undefined) return settings;
+  const { scene: _scene, ...rest } = settings;
+  return rest as S;
 }
 
 export const ok = <T>(value: T): CommandResult<T> => ({ ok: true, value });

@@ -141,6 +141,14 @@ export function roundsEnabled(): boolean {
   return process.env.ROUNDS === 'on';
 }
 
+/**
+ * Scenes' switch (ADR-0044). Off unless SCENES is `on`: the host's Scene setting appears only then,
+ * and games start in the Crown Room whatever a room says. Read per request.
+ */
+export function scenesEnabled(): boolean {
+  return process.env.SCENES === 'on';
+}
+
 /** How the app is running, for the content security policy (ADR-0034). */
 export function runtimeMode(): { dev: boolean; preview: boolean } {
   return {

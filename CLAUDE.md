@@ -51,6 +51,7 @@ Rules today:
 - the reveal fires as soon as everyone has answered, with a points breakdown and an explanation;
 - awards: Brainiac, Speed Demon, Comeback, Unlucky Genius; a rematch vote at the end;
 - `classic@v3` (ADR-0037), off unless `ROUNDS=on`: true or false, closest number, picture and sound rounds, double points and the Crown Round, and five more awards; screens and teams come next.
+- scenes (ADR-0044), off unless `SCENES=on`: the host's *Scene* setting after *Pace*, stored in the room's settings and on `room_created` and `game_started`; the Crown Room only so far, with the Library, the Observatory, the Night Garden and each scene's music to come.
 
 **Strengths to protect; never regress them:**
 - joining with no sign-up, and the fast pace;
@@ -74,8 +75,9 @@ Now, in order, each feature behind its own switch, on quizcrown.vercel.app:
 3. **Crews and the traveling crown (ADR-0033).**
 4. **TV mode (ADR-0035).**
 5. **New rounds, teams, reactions and awards (ADR-0037).**
-6. **Host-made quizzes (ADR-0038).**
-7. **The host pass (ADR-0039),** in Stripe test mode, switched off for real money.
+6. **Scenes and their music (ADR-0044).**
+7. **Host-made quizzes (ADR-0038).**
+8. **The host pass (ADR-0039),** in Stripe test mode, switched off for real money.
 
 Alongside: the question bank grows toward 10,000, every question approved by a person (ADR-0026).
 
