@@ -1898,5 +1898,380 @@
     "regions": ["TH"],
     "tags": [],
     "status": "retired"
+  },
+  {
+    "ref": "fw-0121",
+    "text": "Which fruit has its seeds on the outside?",
+    "options": ["Banana", "Raspberry", "Strawberry", "Grape"],
+    "correct": 2,
+    "explanation": "Each little 'seed' on the outside is really a tiny fruit of its own.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Strawberry",
+      "quote": "Each apparent 'seed' on the outside of the strawberry is actually an achene, a botanical fruit with a seed inside it."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0122",
+    "text": "What do caterpillars turn into?",
+    "options": ["Spiders", "Butterflies or moths", "Bees", "Beetles"],
+    "correct": 1,
+    "explanation": "Most shed their skin four or five times before they become adults.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Caterpillar",
+      "quote": "Caterpillars ( KAT-ər-pil-ər) are the larval stage of members of the order Lepidoptera (comprising butterflies and moths)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0123",
+    "text": "What is frozen water called?",
+    "options": ["Fog", "Ice", "Steam", "Dew"],
+    "correct": 1,
+    "explanation": "Water freezes at 0 degrees Celsius.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Ice",
+      "quote": "Ice is water that is frozen into a solid state, typically forming at or below temperatures of 0 °C, 32 °F, or 273.15 K."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0124",
+    "text": "Which animal is known for changing its colour to match its mood or surroundings?",
+    "options": ["The iguana", "The gecko", "The chameleon", "The tortoise"],
+    "correct": 2,
+    "explanation": "Many chameleons change colour to signal to each other, not only to hide.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Chameleon",
+      "quote": "Colour change in chameleons has functions in camouflage, but most commonly in social signalling and reactions to temperature and other conditions."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0125",
+    "text": "Which animal's black-and-white face makes it look like it wears a mask?",
+    "options": ["The skunk", "The fox", "The badger", "The raccoon"],
+    "correct": 3,
+    "explanation": "Its dark eye patches are often called a 'bandit mask'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Raccoon",
+      "quote": "This is reminiscent of a \"bandit's mask\" and has thus enhanced the animal's reputation for mischief."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0126",
+    "text": "What does a penguin use its wings for?",
+    "options": ["Climbing", "Flying", "Swimming", "Digging"],
+    "correct": 2,
+    "explanation": "Penguins cannot fly, but their flippers make them fast swimmers.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Penguin",
+      "quote": "Highly adapted for life in the ocean water, penguins have countershaded dark and white plumage and flippers for swimming."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0127",
+    "text": "Which sea creature has a star shape and can grow back a lost arm?",
+    "options": ["Crab", "Starfish", "Jellyfish", "Sea horse"],
+    "correct": 1,
+    "explanation": "Most starfish have five arms.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Starfish",
+      "quote": "Most can regenerate damaged parts or lost arms and they can shed arms as a means of defense."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0128",
+    "text": "In which sea creature does the male carry the babies?",
+    "options": ["The dolphin", "The shark", "The octopus", "The seahorse"],
+    "correct": 3,
+    "explanation": "The female lays her eggs in a pouch on the male's belly.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Seahorse",
+      "quote": "When mating, the female seahorse deposits up to 1,500 eggs in the male's pouch."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0129",
+    "text": "Which bird is famous for copying human speech?",
+    "options": ["The owl", "The pigeon", "The parrot", "The swan"],
+    "correct": 2,
+    "explanation": "Some African grey parrots learn hundreds of words.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Parrot",
+      "quote": "The parrots' ability to mimic human words and their bright colours and beauty prompt impulse buying from unsuspecting consumers."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0130",
+    "text": "What is the name of the dark spots that come and go on the Sun?",
+    "options": ["Star marks", "Sunspots", "Moonspots", "Sun holes"],
+    "correct": 1,
+    "explanation": "They look dark because they are cooler than the rest of the surface.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sunspot",
+      "quote": "Sunspots are temporary spots on the Sun's surface that are darker than the surrounding area."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0131",
+    "text": "Which hump-backed animal is used to carry people and goods across deserts?",
+    "options": ["The ostrich", "The camel", "The horse", "The elephant"],
+    "correct": 1,
+    "explanation": "It is often called the 'ship of the desert'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Camel",
+      "quote": "Camels are working animals especially suited to their desert habitat and are a vital means of transport for passengers and cargo."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0132",
+    "text": "What is a baby frog called?",
+    "options": ["A grub", "A cub", "A calf", "A tadpole"],
+    "correct": 3,
+    "explanation": "Tadpoles live in water and breathe with gills before they grow legs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Tadpole",
+      "quote": "A tadpole or polliwog (also porwigle) is the larval stage in the biological life cycle of an amphibian."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0133",
+    "text": "Which bird can turn its head almost all the way round?",
+    "options": ["The duck", "The robin", "The owl", "The penguin"],
+    "correct": 2,
+    "explanation": "Its large eyes face forward, which helps it judge distance when hunting at night.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Owl",
+      "quote": "Owls can rotate their heads and necks as much as 270°."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0134",
+    "text": "Which insect makes its own light to glow at night?",
+    "options": ["The grasshopper", "The firefly", "The moth", "The ant"],
+    "correct": 1,
+    "explanation": "The glow is made by a chemical reaction in its body.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Firefly",
+      "quote": "This occurs in specialized light-emitting organs (known as photophores), usually located on a female firefly's lower abdomen."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0135",
+    "text": "Which animal builds dams across rivers with sticks and mud?",
+    "options": ["The beaver", "The badger", "The rabbit", "The otter"],
+    "correct": 0,
+    "explanation": "The dams make quiet ponds where beavers build their homes, called lodges.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Beaver",
+      "quote": "Beavers build dams and lodges using tree branches, vegetation, rocks and mud; they chew down trees for building material."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0136",
+    "text": "Which bird lays the largest eggs?",
+    "options": ["The swan", "The emu", "The eagle", "The ostrich"],
+    "correct": 3,
+    "explanation": "Only extinct birds, such as the elephant bird of Madagascar, laid bigger ones.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+      "quote": "It lays the largest eggs of any living bird, though the extinct giant elephant bird (Aepyornis maximus) of Madagascar and the South Island giant moa (Dinornis robustus) of New Zealand both laid larger eggs."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0137",
+    "text": "Which slow animal spends most of its life hanging in trees?",
+    "options": ["The koala", "The lemur", "The sloth", "The panda"],
+    "correct": 2,
+    "explanation": "They live in the rainforests of Central and South America.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sloth",
+      "quote": "Noted for their slowness of movement, tree sloths spend most of their lives hanging upside down in the trees of the tropical rainforests of South America and Central America."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0138",
+    "text": "What do octopuses and squid squirt to escape from danger?",
+    "options": ["Water only", "Ink", "Sand", "Glue"],
+    "correct": 1,
+    "explanation": "The dark cloud hides them while they swim away.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Cephalopod_ink",
+      "quote": "All cephalopods, with the exception of the Nautilidae and the Cirrina (deep-sea octopuses), are able to release ink to confuse predators."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0139",
+    "text": "What is an animal that eats only plants called?",
+    "options": ["A predator", "A carnivore", "A herbivore", "An omnivore"],
+    "correct": 2,
+    "explanation": "Cows, rabbits and elephants are herbivores.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Herbivore",
+      "quote": "A herbivore is an animal anatomically or physiologically evolved to feed on plants, especially upon vascular tissues such as foliage, fruits or seeds, as the main component of its diet."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0140",
+    "text": "Lions are called the 'king of the jungle', but where do most of them actually live?",
+    "options": ["Grasslands and savannas", "Deserts only", "Snowy mountains", "Thick rainforest"],
+    "correct": 0,
+    "explanation": "They live mostly in grasslands, savannas and shrublands.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Lion",
+      "quote": "The lion inhabits grasslands, savannahs, and shrublands."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0141",
+    "text": "Which animal is famous for spraying a very bad smell to defend itself?",
+    "options": ["The fox", "The hedgehog", "The squirrel", "The skunk"],
+    "correct": 3,
+    "explanation": "Skunks see poorly, but their spray keeps most predators away.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Skunk",
+      "quote": "Skunks are notorious for their use of stench compounds as defensive weapon."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0142",
+    "text": "Which bird fans out a huge tail of colourful feathers with 'eyes' on them?",
+    "options": ["The pigeon", "The flamingo", "The peacock", "The parrot"],
+    "correct": 2,
+    "explanation": "Only the male, the peacock, has the long train; the female is a peahen.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Peafowl",
+      "quote": "The functions of the elaborate iridescent coloration and large \"train\" of peacocks have been the subject of extensive scientific debate."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0143",
+    "text": "Silk is made by which creature?",
+    "options": ["The bee", "The silkworm", "The spider", "The ant"],
+    "correct": 1,
+    "explanation": "Silkworms are the caterpillars of silk moths.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Bombyx_mori",
+      "quote": "Silkworms are the larvae of silk moths."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0144",
+    "text": "Which animal has a shell and can live for more than 100 years?",
+    "options": ["The giant tortoise", "The crab", "The snail", "The armadillo"],
+    "correct": 0,
+    "explanation": "It is one of the longest-lived animals with a backbone.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
+      "quote": "With lifespans in the wild of over 100 years, it is one of the longest-lived vertebrates."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "fw-0145",
+    "text": "What is a young sheep called?",
+    "options": ["A kid", "A calf", "A foal", "A lamb"],
+    "correct": 3,
+    "explanation": "A grown female sheep is called a ewe.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Sheep",
+      "quote": "An adult female is referred to as a ewe ( yoo); an intact male as a ram, occasionally a tup; a castrated male as a wether; and a young sheep as a lamb."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
   }
 ]

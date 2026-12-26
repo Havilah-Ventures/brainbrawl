@@ -1435,5 +1435,410 @@
     "ageRating": "all",
     "regions": ["global"],
     "tags": []
+  },
+  {
+    "ref": "te-0091",
+    "text": "What does the 'e' in email stand for?",
+    "options": ["Extra", "Express", "Electronic", "Easy"],
+    "correct": 2,
+    "explanation": "Email lets people send messages between computers over a network.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Email",
+      "quote": "Electronic mail (usually shortened to email; alternatively hyphenated e-mail) is a method of transmitting and receiving digital messages using electronic devices over a computer network."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0092",
+    "text": "What is the main 'brain' chip of a computer called?",
+    "options": ["The GPS", "The SSD", "The USB", "The CPU"],
+    "correct": 3,
+    "explanation": "CPU stands for central processing unit.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Central_processing_unit",
+      "quote": "A central processing unit (CPU), also known as a central processor, main processor, or simply processor, is the primary processor in a computer."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0093",
+    "text": "Which key do you press to make a capital letter while typing?",
+    "options": ["Space", "Tab", "Enter", "Shift"],
+    "correct": 3,
+    "explanation": "Caps Lock also turns capitals on until you press it again.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Shift_key",
+      "quote": "The Shift key ⇧ Shift is a modifier key on a computer keyboard, used to type capital letters and other alternate \"upper\" characters."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0094",
+    "text": "What is a small picture used to show feelings in a text message called?",
+    "options": ["A pixel", "A cursor", "An emoji", "A font"],
+    "correct": 2,
+    "explanation": "The word comes from Japanese.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Emoji",
+      "quote": "An emoji ( i-MOH-jee or ee-MOH-jee; plural emoji or emojis; Japanese: 絵文字, pronounced [emoꜜ(d)ʑi]) is a pictogram, logogram, or ideogram embedded in text and used in electronic messages and web pages."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0095",
+    "text": "What does a computer mouse let you do?",
+    "options": ["Charge the battery", "Play sound", "Print pages", "Move a pointer on the screen"],
+    "correct": 3,
+    "explanation": "The pointer it moves is often called a cursor.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Computer_mouse",
+      "quote": "This motion is typically translated into the motion of the pointer (called a cursor) on a display, which allows a smooth control of the graphical user interface of a computer."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0096",
+    "text": "What is the name for a program you download onto a phone?",
+    "options": ["A cable", "A chip", "An app", "A charger"],
+    "correct": 2,
+    "explanation": "App is short for application.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Mobile_app",
+      "quote": "A mobile app or application is a computer program or software application designed to run on a mobile device such as a smartphone, tablet, or smartwatch."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0097",
+    "text": "Which website is the world's most visited search engine?",
+    "options": ["Wikipedia", "YouTube", "Google", "Amazon"],
+    "correct": 2,
+    "explanation": "It handles about nine in ten of the world's web searches.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Google_Search",
+      "quote": "Google.com is the most-visited website in the world; as of 2026, it has an est. 90% share of the global search-engine market."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0098",
+    "text": "What does 'PIN' mean, as in the number for a bank card?",
+    "options": [
+      "Private internet number",
+      "Phone input number",
+      "Payment index number",
+      "Personal identification number"
+    ],
+    "correct": 3,
+    "explanation": "Keep it secret, and never write it on the card.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Personal_identification_number",
+      "quote": "A personal identification number (PIN; sometimes redundantly a PIN code or PIN number) is a numeric (sometimes alpha-numeric) passcode used in the process of authenticating a user accessing a system."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0099",
+    "text": "What is the tiny dot of colour that makes up a picture on a screen called?",
+    "options": ["A chip", "A byte", "A spark", "A pixel"],
+    "correct": 3,
+    "explanation": "The word is short for 'picture element'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Pixel",
+      "quote": "In digital imaging, a picture element, pixel (abbr. px) or pel is the smallest addressable element of a raster image."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0100",
+    "text": "What does a printer do?",
+    "options": [
+      "Records sound",
+      "Stores files",
+      "Puts text and pictures onto paper",
+      "Connects to Wi-Fi"
+    ],
+    "correct": 2,
+    "explanation": "Most home printers use ink or toner.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Printer_(device)",
+      "quote": "A printer is a peripheral machine which makes a durable representation of graphics or text, usually on paper."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0101",
+    "text": "Which device lets you talk to people far away through wires or radio waves?",
+    "options": ["A telephone", "A thermometer", "A telescope", "A microscope"],
+    "correct": 0,
+    "explanation": "Alexander Graham Bell patented an early telephone in 1876.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Telephone",
+      "quote": "Charles Bourseul, Antonio Meucci, Johann Philipp Reis, Alexander Graham Bell, and Elisha Gray, amongst others, have all been credited with the invention of the telephone."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0102",
+    "text": "What is a password used for?",
+    "options": [
+      "Charging a phone",
+      "Proving it is you when you sign in",
+      "Speeding up the internet",
+      "Making the screen brighter"
+    ],
+    "correct": 1,
+    "explanation": "A strong password is long and hard to guess.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Password",
+      "quote": "When the claimant successfully demonstrates knowledge of the password to the verifier through an established authentication protocol, the verifier can infer the claimant's identity."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0103",
+    "text": "What is the name for unwanted junk email?",
+    "options": ["Cookies", "Spam", "Ham", "Bugs"],
+    "correct": 1,
+    "explanation": "Spam filters try to catch it before it reaches your inbox.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Spamming",
+      "quote": "Spamming is the use of messaging systems to send multiple unsolicited messages (spam) to large numbers of recipients for the purpose of commercial advertising, non-commercial proselytizing, or any prohibited purpose (especially phishing)."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0104",
+    "text": "What is a mistake or fault in a computer program called?",
+    "options": ["A worm", "A cookie", "A virus", "A bug"],
+    "correct": 3,
+    "explanation": "Fixing bugs is called debugging.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Software_bug",
+      "quote": "A software bug is a defect or bug in computer software."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0105",
+    "text": "What does a robot vacuum cleaner do?",
+    "options": ["Cleans floors by itself", "Folds clothes", "Washes dishes", "Cuts grass"],
+    "correct": 0,
+    "explanation": "It can turn when it meets furniture and avoid falling down stairs.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Robotic_vacuum_cleaner",
+      "quote": "It launched the Roomba in 2002, which was able to change direction when it encountered an obstacle, detect dirty spots on the floor, and identify steep drops to keep it from falling down stairs."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0106",
+    "text": "What is the name of the tiny computer that is sold to learn coding, named after a fruit?",
+    "options": ["Apple Mini", "Banana Box", "Raspberry Pi", "Orange Byte"],
+    "correct": 2,
+    "explanation": "It was first made to help teach computer science in schools.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Raspberry_Pi",
+      "quote": "Raspberry Pi ( PY) is a series of small single-board computers (SBCs) originally developed in the United Kingdom by the Raspberry Pi Foundation in collaboration with Broadcom."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0107",
+    "text": "What is a 3D printer used for?",
+    "options": [
+      "Making solid objects layer by layer",
+      "Printing photos in colour",
+      "Scanning faces",
+      "Printing very fast"
+    ],
+    "correct": 0,
+    "explanation": "The most common kind lays down a thread of melted plastic.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/3D_printing",
+      "quote": "The American National Standards Institute (ANSI) says that international standards such as IS0/ASTM 52900 define additive manufacturing as the process of building parts from 3D model data and adding material layer by layer."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0108",
+    "text": "Which game, played with blocks, is the best-selling video game of all time?",
+    "options": ["Tetris", "Fortnite", "Pac-Man", "Minecraft"],
+    "correct": 3,
+    "explanation": "Having sold over 425 million copies, it is ahead of every other game.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Minecraft",
+      "quote": "Having sold over 425 million copies worldwide, Minecraft is the best-selling video game of all time."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0109",
+    "text": "What does an electric car run on instead of petrol?",
+    "options": ["Gas from water", "Solar sails", "Electricity stored in batteries", "Wind"],
+    "correct": 2,
+    "explanation": "It is charged by plugging it in.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Electric_car",
+      "quote": "The term normally refers to a plug-in electric vehicle, typically a battery electric vehicle (BEV), which only uses energy stored in on-board battery packs, but broadly may also include plug-in hybrid electric vehicle (PHEV), range-extended electric vehicle (REEV) and fuel cell electric vehicle (FCEV), which can convert electric power from other fuels via a generator or a fuel cell."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0110",
+    "text": "What do you call a machine that can be programmed to do jobs by itself?",
+    "options": ["A satellite", "A robot", "A modem", "A router"],
+    "correct": 1,
+    "explanation": "The word was coined by the Czech writer Karel Čapek, in his play R.U.R.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Robot",
+      "quote": "A robot is a machine, especially one programmable via a computer, capable of automatically carrying out a complex series of actions."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0111",
+    "text": "What is a 'smartwatch'?",
+    "options": [
+      "A clock that talks",
+      "A watch for counting money",
+      "A watch that works like a small computer",
+      "A watch that never needs a battery"
+    ],
+    "correct": 2,
+    "explanation": "Many are used as fitness trackers and as companions to a phone.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Smartwatch",
+      "quote": "A smartwatch is a wearable computer that resembles a wristwatch."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0112",
+    "text": "What do QR codes on posters usually do when you scan them with a phone?",
+    "options": [
+      "Turn on the torch",
+      "Open a link or information",
+      "Charge the phone",
+      "Take a photo"
+    ],
+    "correct": 1,
+    "explanation": "QR stands for 'quick response'.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/QR_code",
+      "quote": "A QR code, short for quick-response code, is a type of two-dimensional matrix barcode invented in 1994 by Masahiro Hara of the Japanese company Denso Wave for labelling automobile parts."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0113",
+    "text": "What is a picture of exactly what is on your screen called?",
+    "options": ["A pixel", "A wallpaper", "A selfie", "A screenshot"],
+    "correct": 3,
+    "explanation": "Most phones take one when you press two buttons together.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Screenshot",
+      "quote": "A screenshot (also known as screen capture or screen grab) is an analog or digital image that shows the contents of a computer display."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0114",
+    "text": "Which phone setting turns off calls, data and Wi-Fi signals at once?",
+    "options": ["Flight mode", "Night mode", "Battery saver", "Silent mode"],
+    "correct": 0,
+    "explanation": "It is also called airplane mode.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Airplane_mode",
+      "quote": "When activated, the mode suspends the device's radio-frequency (RF) signal transmission technologies (i.e., Bluetooth, telephony and Wi-Fi), effectively disabling all analog voice, and digital data services, when implemented correctly by the electronic device software author."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
+  },
+  {
+    "ref": "te-0115",
+    "text": "What kind of screen lets you control a phone with your finger?",
+    "options": ["A projector", "A keyboard", "A touchscreen", "A monitor arm"],
+    "correct": 2,
+    "explanation": "Most phones and tablets use one.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Touchscreen",
+      "quote": "A person can give input or control the information processing system through simple or multi-touch gestures by touching the screen with a special stylus or one or more fingers."
+    },
+    "difficulty": "easy",
+    "ageRating": "all",
+    "regions": ["global"],
+    "tags": []
   }
 ]
