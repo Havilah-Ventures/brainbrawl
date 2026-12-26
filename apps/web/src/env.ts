@@ -141,6 +141,15 @@ export function roundsEnabled(): boolean {
   return process.env.ROUNDS === 'on';
 }
 
+/**
+ * Scenes' switch (ADR-0044). Off unless SCENES is `on`: the host's Scene setting appears only then,
+ * and rooms store no scene. Host and solo setup are static pages, so they read it at build time:
+ * changing it takes a new deployment.
+ */
+export function scenesEnabled(): boolean {
+  return process.env.SCENES === 'on';
+}
+
 /** How the app is running, for the content security policy (ADR-0034). */
 export function runtimeMode(): { dev: boolean; preview: boolean } {
   return {

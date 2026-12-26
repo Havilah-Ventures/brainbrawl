@@ -11,6 +11,7 @@ import { Segmented } from '@/components/ui/segmented';
 import { SwitchRow } from '@/components/ui/switch-row';
 import { t } from '@/copy';
 import { cn } from '@/lib/cn';
+import { sceneOf } from '@/lib/scenes';
 import type { SettingsOptions } from '@/server/ruleset';
 import { CATEGORIES, toggleCategory } from './categories';
 import styles from './host.module.css';
@@ -144,6 +145,19 @@ export function HostSetup({
           onChange({ ...value, pace });
         }}
       />
+      {options.scenes.length > 0 ? (
+        <Segmented
+          label={t('setup.host.scene')}
+          options={options.scenes.map((scene) => ({
+            value: scene,
+            label: t(`scene.${scene}.name`),
+          }))}
+          value={sceneOf(value)}
+          onChange={(scene) => {
+            onChange({ ...value, scene });
+          }}
+        />
+      ) : null}
       <SwitchRow
         label={t('setup.familyFriendly.label')}
         detail={value.familyFriendly ? t('setup.familyFriendly.on') : t('setup.familyFriendly.off')}

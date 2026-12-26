@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 \ir fixtures/game.psql
-select plan(28);
+select plan(30);
 
 -- Start from no events: local play leaves Daily events behind, which belong to no room.
 delete from public.rooms;
@@ -32,6 +32,8 @@ select is((select payload -> 'questionCount' from public.game_events where room_
   '5'::jsonb, 'and the room''s settings');
 select is((select count(*)::int from public.game_events where room_id = :'room' and type = 'room_joined'), 0,
   'The host arriving is room_created, not a join');
+select is((select payload ->> 'scene' from public.game_events where room_id = :'room' and type = 'room_created'),
+  'crownRoom', 'room_created names the scene: the Crown Room when none is chosen (ADR-0044)');
 
 select pg_temp.request('{"x-qc-lang":"en","x-qc-country":"KE","x-qc-referral":"qr"}');
 select pg_temp.add_player(:'room', :'u_sam', 'Sam', 'hoot') as p_sam \gset
@@ -66,6 +68,8 @@ set constraints public.track_game_started immediate;
 select is((select array[user_id::text, payload ->> 'players', payload ->> 'rematch', lang]
            from public.game_events where game_id = :'game' and type = 'game_started'),
   array[:'u_host', '3', 'false', 'pt-BR'], 'then counts the players, from the host''s own context');
+select is((select payload ->> 'scene' from public.game_events where game_id = :'game' and type = 'game_started'),
+  'crownRoom', 'game_started names the scene too');
 
 select pg_temp.schedule(:'game', 1, interval '-5 seconds') as round1 \gset
 insert into public.answers (round_id, player_id, choice) values (:'round1', :'p_sam', 2), (:'round1', :'p_kim', 1);

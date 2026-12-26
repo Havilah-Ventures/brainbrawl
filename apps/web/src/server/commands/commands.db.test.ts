@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { AVATAR_IDS, type Avatar } from '@quizcrown/contracts';
 import { createClient } from '@supabase/supabase-js';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { fetchWithAnalytics, withAnalytics } from '../analytics';
 import type { Database } from '../database.types';
 import type { CommandContext } from './context';
@@ -929,5 +929,60 @@ describe('accounts (ADR-0036)', () => {
       .eq('id', theirs.value.roomId)
       .single();
     expect(room?.settings).toMatchObject({ familyFriendly: false });
+  });
+});
+
+describe('scenes (ADR-0044)', () => {
+  async function sceneGame(scene: 'library' | undefined) {
+    const host = await player();
+    const created = await createRoom(host, {
+      settings: scene ? { ...settings, scene } : settings,
+      nickname: 'Ada',
+      avatar: avatar(AVATARS[0]),
+    });
+    if (!created.ok) throw new Error(created.error);
+    const { roomId, code } = created.value;
+    await joinRoom(await player(), { code, nickname: 'Sam', avatar: avatar('hoot') });
+    return { host, roomId };
+  }
+
+  async function payload(roomId: string, type: string) {
+    const { data } = await db
+      .from('game_events')
+      .select('payload')
+      .eq('room_id', roomId)
+      .eq('type', type)
+      .single()
+      .throwOnError();
+    return data.payload as Record<string, unknown>;
+  }
+
+  it('records the scene a room was set in, and the Crown Room when none is chosen', async () => {
+    vi.stubEnv('SCENES', 'on');
+    const chosen = await sceneGame('library');
+    expect((await payload(chosen.roomId, 'room_created')).scene).toBe('library');
+    const plain = await sceneGame(undefined);
+    expect((await payload(plain.roomId, 'room_created')).scene).toBe('crownRoom');
+    vi.unstubAllEnvs();
+  });
+
+  it('keeps a scene in the room only while the switch is on', async () => {
+    vi.stubEnv('SCENES', 'on');
+    const on = await sceneGame('library');
+    expect(await startGame(on.host, { roomId: on.roomId })).toMatchObject({ ok: true });
+    expect((await payload(on.roomId, 'game_started')).scene).toBe('library');
+
+    vi.stubEnv('SCENES', 'off');
+    const off = await sceneGame('library');
+    const { data: room } = await db
+      .from('rooms')
+      .select('settings')
+      .eq('id', off.roomId)
+      .single()
+      .throwOnError();
+    expect(room.settings).not.toHaveProperty('scene');
+    expect(await startGame(off.host, { roomId: off.roomId })).toMatchObject({ ok: true });
+    expect((await payload(off.roomId, 'game_started')).scene).toBe('crownRoom');
+    vi.unstubAllEnvs();
   });
 });

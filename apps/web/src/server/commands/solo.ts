@@ -10,6 +10,7 @@ import {
   fail,
   ok,
   settingsAllowed,
+  storableSettings,
   type CommandContext,
 } from './context';
 import { startGameIn } from './game';
@@ -59,14 +60,14 @@ export async function startSolo(
     const { error } = await ctx.db.rpc('update_settings', {
       p_user_id: ctx.userId,
       p_room_id: room.data.roomId,
-      p_settings: input.data.settings,
+      p_settings: storableSettings(input.data.settings),
     });
     if (error) return dbFailure('update_settings', error);
   } else {
     if (await overLimit(ctx.db, 'create', ctx)) return fail('join.error.rateLimited');
     const { data, error } = await ctx.db.rpc('create_room', {
       ...player,
-      p_settings: input.data.settings,
+      p_settings: storableSettings(input.data.settings),
       p_solo: true,
     });
     if (error) return dbFailure('create_room', error);

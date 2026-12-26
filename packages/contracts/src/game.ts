@@ -12,6 +12,13 @@ export type GameDifficulty = z.infer<typeof GameDifficulty>;
 export const GamePace = z.enum(['quick', 'relaxed']);
 export type GamePace = z.infer<typeof GamePace>;
 
+/**
+ * Where the room is set (ADR-0044): the crown on its stand in a room the host picks. Decoration
+ * only: the engine never reads it. Absent means the Crown Room.
+ */
+export const SceneId = z.enum(['crownRoom', 'library', 'observatory', 'nightGarden']);
+export type SceneId = z.infer<typeof SceneId>;
+
 /** The kinds of question a game can mix (ADR-0037). `choice` is four answers, always on. */
 export const RoundType = z.enum(['choice', 'trueFalse', 'closest', 'picture', 'sound']);
 export type RoundType = z.infer<typeof RoundType>;
@@ -58,6 +65,8 @@ export const GameSettings = z.strictObject({
     .optional(),
   surprises: z.boolean().optional(),
   teams: TeamSettings.optional(),
+  /** With the SCENES switch (ADR-0044). Absent: the Crown Room. */
+  scene: SceneId.optional(),
 });
 export type GameSettings = z.infer<typeof GameSettings>;
 
