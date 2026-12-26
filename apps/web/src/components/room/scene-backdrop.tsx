@@ -19,7 +19,7 @@ export function SceneBackdrop({ scene }: { scene: SceneId }) {
     <div className={styles.backdrop} aria-hidden="true" data-scene={scene}>
       <picture>
         <source media="(min-width: 1024px)" srcSet={roomDesk} />
-        {/* eslint-disable-next-line @next/next/no-img-element -- one fixed picture; next/image's loader would weigh more */}
+        {/* One fixed picture: next/image's loader would weigh more than it saves. */}
         <img
           src={roomPhone}
           alt=""

@@ -19,6 +19,10 @@ export type GamePace = z.infer<typeof GamePace>;
 export const SceneId = z.enum(['crownRoom', 'library', 'observatory', 'nightGarden']);
 export type SceneId = z.infer<typeof SceneId>;
 
+/** A phone or big screen switched its music (ADR-0044): recorded as music_toggled. */
+export const MusicToggledInput = z.strictObject({ roomId: z.uuid(), on: z.boolean() });
+export type MusicToggledInput = z.infer<typeof MusicToggledInput>;
+
 /** The kinds of question a game can mix (ADR-0037). `choice` is four answers, always on. */
 export const RoundType = z.enum(['choice', 'trueFalse', 'closest', 'picture', 'sound']);
 export type RoundType = z.infer<typeof RoundType>;
